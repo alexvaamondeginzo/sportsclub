@@ -1,0 +1,108 @@
+# Base de datos de SportsClub (fase 2)
+
+Estado: **diseñada y probada en local, sin aplicar a ningún proyecto de Supabase.**
+Proyecto independiente: no comparte nada con la app de Auria.
+
+## Cómo está organizada
+
+| Migración | Qué crea |
+| --- | --- |
+| `0100_foundation` | Extensión `pgcrypto`, esquema `private` (no expuesto por la API), utilidades comunes |
+| `0200_platform` | `profiles`, `platform_admins`, `roles`, `permissions`, `role_permissions`, `modules`, `plans`, `plan_modules` + datos de referencia |
+| `0300_clubs_and_membership` | `clubs`, `club_branding`, `club_subscriptions`, `club_modules`, `club_members`, `invitations`, `seasons`; funciones `is_member`, `has_role`, `has_permission`, `has_module`; RPC de plataforma |
+| `0400_catalogs` | `categories`, `levels`, `venues`, `courts` |
+| `0500_people` | `players`, `player_guardians`, `consents`, `coach_profiles`, `groups`, `group_players`, `group_coaches`, `coach_hours`; invitaciones |
+| `0600_training` | `training_schedules`, `training_sessions`, `session_rsvps`, `attendance`; `generate_sessions` |
+| `0700_treasury` | `fee_plans`, `player_fee_plans`, `charges`, `payments`, vista `player_balances`; `generate_monthly_charges` |
+| `0800_comms` | `announcements`, `announcement_targets`, `push_subscriptions`; `post_announcement` |
+| `0900_audit` | `audit_log` y disparadores de auditoría |
+| `1000_hardening` | Permisos finales, columnas editables, bloqueo de cambio de `club_id` |
+
+## Las cinco reglas de aislamiento
+
+1. **`club_id NOT NULL`** en todas las tablas de club.
+2. **Claves foráneas compuestas `(club_id, id)`**: la base de datos rechaza unir filas de dos clubes, aunque lo intente el propietario de la base de datos.
+3. **RLS en todas las tablas**, con funciones en `private` (`SECURITY DEFINER`, `search_path` vacío).
+4. **Ninguna fila cambia de club** (disparador `*_prevent_club_change` en cada tabla de club).
+5. **`anon` no tiene ningún privilegio**; `authenticated` solo puede editar columnas concretas donde una fila mezcla datos editables y protegidos.
+
+## Roles y permisos
+
+Un rol es un paquete de permisos (`role_permissions`). Añadir un rol como "tesorero" es insertar filas, no cambiar código.
+
+| Permiso | admin | coach | assistant |
+| --- | :-: | :-: | :-: |
+| `club.manage`, `members.manage`, `audit.read` | ✔ | | |
+| `players.read.all`, `players.write` | ✔ | | |
+| `players.read.assigned` | ✔ | ✔ | ✔ |
+| `coaches.manage`, `groups.manage` | ✔ | | |
+| `groups.roster.assigned` | ✔ | ✔ | |
+| `training.manage.all` | ✔ | | |
+| `training.manage.assigned` | ✔ | ✔ | |
+| `attendance.record.all` | ✔ | | |
+| `attendance.record.assigned` | ✔ | ✔ | ✔ |
+| `treasury.read.all`, `treasury.write` | ✔ | | |
+| `comms.send.all` | ✔ | | |
+| `comms.send.assigned` | ✔ | ✔ | |
+
+`player` y `guardian` no tienen permisos de club: lo que ven sale de la propiedad (su ficha, sus tutelados). Los entrenadores **nunca** ven la tesorería.
+
+El superadministrador de plataforma **no ve datos de clubes** por la API: gestiona clubes, planes y módulos mediante RPC (`create_club`, `set_club_status`, `set_club_module`). En la auditoría solo ve entradas de nivel plataforma.
+
+## Funciones (RPC) para la app
+
+| Función | Quién | Qué hace |
+| --- | --- | --- |
+| `create_club(name, slug, admin_email, plan, timezone)` | Superadmin | Crea el club, su marca, la suscripción (los módulos siguen al plan) y la invitación del primer admin. Devuelve el token una sola vez |
+| `set_club_status`, `set_club_module` | Superadmin | Suspender/activar clubes y módulos |
+| `create_invitation(club, email, role, player_ids)` | Quien tenga `members.manage` | Devuelve el token (la app lo envía por correo). Solo se guarda su hash |
+| `accept_invitation(token)` | Usuario con correo **confirmado** e igual al invitado | Crea la membresía y, si es tutor, lo enlaza a sus tutelados. Un solo uso, caduca a los 7 días |
+| `club_staff(club)` | Cualquier miembro | Lista de staff con nombres |
+| `generate_sessions(club, desde, hasta)` | Quien gestione los grupos | Crea las sesiones del horario semanal en la zona horaria del club. Idempotente |
+| `generate_monthly_charges(club, mes, día_vencimiento)` | `treasury.write` | Crea las cuotas del mes. Idempotente |
+| `post_announcement(club, título, cuerpo, destinatarios)` | `comms.send.*` | Crea el aviso y sus destinatarios en una sola operación |
+
+## Datos personales (RGPD)
+
+- Sin DNI, sin campos médicos y sin texto libre sin propósito en las fichas.
+- Consentimientos versionados y revocables (`consents`); un consentimiento solo puede revocarse, nunca reescribirse.
+- La auditoría guarda valores completos en membresías, módulos y dinero, pero **solo nombres de campos** cuando cambian datos de jugadores e invitaciones.
+
+## Pruebas
+
+```bash
+# Con PostgreSQL 15+ y pgTAP locales (lo usado en esta fase)
+PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
+
+# En la fase 3, con la Supabase CLI (Docker): supabase test db
+```
+
+`supabase/tests/harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
+
+Resultado actual: **7 ficheros, 119 pruebas, todas en verde.** Cubren:
+
+- **Guardas de estructura.** RLS en todo, `club_id` obligatorio, nada para `anon`, funciones seguras.
+- **Aislamiento genérico.** Recorre todas las tablas con `club_id` como cada rol del otro club. Una tabla nueva queda cubierta sin escribir otra prueba.
+- **Escrituras cruzadas e intentos de mezclar clubes.**
+- **Permisos de cada rol.**
+- **Módulos desactivados y plataforma.**
+- **Invitaciones.** Correo distinto, sin confirmar, reutilización, caducidad y revocación.
+- **Generación de sesiones y cuotas, pagos y saldos.**
+- **Auditoría y suspensión de clubes.**
+
+## Fallos que encontraron las pruebas (ya corregidos)
+
+1. Un entrenador no podía crear un aviso con `insert … returning`: la política de lectura no veía la fila recién insertada. Se comprueba el autor en la propia fila y se añade `post_announcement`.
+2. Tras esa corrección, un autor seguía leyendo sus avisos con el club suspendido. Ahora se exige además membresía activa.
+
+Encontrados en la revisión manual posterior (con prueba añadida):
+
+3. `accept_invitation` aceptaba correos sin confirmar.
+4. El superadmin podía leer en la auditoría datos de miembros y pagos de los clubes.
+
+## Pendiente para fases siguientes
+
+- Aplicar las migraciones con la Supabase CLI a un proyecto nuevo en la UE (fase 3).
+- Políticas de Storage (logos públicos por `club_id/`, documentos privados).
+- Fuera del MVP: `player_history`, `coach_availability`, reservas, torneos, inventario.
+- Precios de los planes: `plans.monthly_price_cents` está vacío a propósito (decisión de negocio).
