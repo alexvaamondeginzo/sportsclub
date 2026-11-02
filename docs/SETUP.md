@@ -35,13 +35,15 @@ Datos que necesitarás (en **Project Settings**):
 
 ## 3. GitHub: secretos para aplicar las migraciones
 
-En el repositorio → **Settings → Environments → New environment** → nombre `supabase`. Dentro, en **Environment secrets**, añade:
+En el repositorio → **Settings → Secrets and variables → Actions → New repository secret**. Crea estos tres (uno cada vez):
 
 | Nombre | Valor |
 | --- | --- |
 | `SUPABASE_ACCESS_TOKEN` | El access token |
 | `SUPABASE_DB_PASSWORD` | La contraseña de la base de datos |
 | `SUPABASE_PROJECT_REF` | El project ref |
+
+(Se usan secretos de repositorio y no "Environments" porque estos últimos requieren un plan de pago en repositorios privados.)
 
 ## 4. Aplicar las migraciones
 
