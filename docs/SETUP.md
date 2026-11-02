@@ -31,7 +31,7 @@ Datos que necesitarás (en **Project Settings**):
 | Publishable key (`sb_publishable_…`) | Settings → API Keys | No |
 | Secret key (`sb_secret_…`) | Settings → API Keys | **Sí** |
 | Project ref (la parte `xxxx` de `https://xxxx.supabase.co`) | Settings → General | No |
-| Database password | La del punto 3 | **Sí** |
+| Database password | La del punto 4 | **Sí** |
 | Access token | supabase.com → Account → Access Tokens → *Generate* (nombre: `github-sportsclub`) | **Sí** |
 
 ## 3. GitHub: secretos para aplicar las migraciones
