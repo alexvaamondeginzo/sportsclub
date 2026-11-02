@@ -1,13 +1,2128 @@
-/**
- * Database types.
- *
- * PLACEHOLDER: replaced by the generated file once the Supabase project
- * exists (phase 4):
- *
- *   npm run db:types
- *
- * Until then the clients are typed loosely, which is why no data access
- * code is written in phase 3.
- */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type Database = any;
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
+
+export type Database = {
+  public: {
+    Tables: {
+      announcement_targets: {
+        Row: {
+          announcement_id: string;
+          club_id: string;
+          group_id: string | null;
+          id: string;
+          kind: Database["public"]["Enums"]["announcement_target_kind"];
+          player_id: string | null;
+          role_key: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          announcement_id: string;
+          club_id: string;
+          group_id?: string | null;
+          id?: string;
+          kind: Database["public"]["Enums"]["announcement_target_kind"];
+          player_id?: string | null;
+          role_key?: string | null;
+        };
+        Update: {
+          announcement_id?: string;
+          club_id?: string;
+          group_id?: string | null;
+          id?: string;
+          kind?: Database["public"]["Enums"]["announcement_target_kind"];
+          player_id?: string | null;
+          role_key?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "announcement_targets_club_id_announcement_id_fkey";
+            columns: ["club_id", "announcement_id"];
+            isOneToOne: false;
+            referencedRelation: "announcements";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "announcement_targets_club_id_group_id_fkey";
+            columns: ["club_id", "group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "announcement_targets_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "announcement_targets_role_key_fkey";
+            columns: ["role_key"];
+            isOneToOne: false;
+            referencedRelation: "roles";
+            referencedColumns: ["key"];
+          },
+        ];
+      };
+      announcements: {
+        Row: {
+          author_id: string | null;
+          body: string;
+          club_id: string;
+          created_at: string;
+          id: string;
+          published_at: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          body: string;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          published_at?: string;
+          title: string;
+        };
+        Update: {
+          author_id?: string | null;
+          body?: string;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          published_at?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "announcements_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "announcements_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      attendance: {
+        Row: {
+          club_id: string;
+          notes: string | null;
+          player_id: string;
+          recorded_at: string;
+          recorded_by: string | null;
+          session_id: string;
+          status: Database["public"]["Enums"]["attendance_status"];
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          notes?: string | null;
+          player_id: string;
+          recorded_at?: string;
+          recorded_by?: string | null;
+          session_id: string;
+          status: Database["public"]["Enums"]["attendance_status"];
+        };
+        Update: {
+          club_id?: string;
+          notes?: string | null;
+          player_id?: string;
+          recorded_at?: string;
+          recorded_by?: string | null;
+          session_id?: string;
+          status?: Database["public"]["Enums"]["attendance_status"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "attendance_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "attendance_club_id_session_id_fkey";
+            columns: ["club_id", "session_id"];
+            isOneToOne: false;
+            referencedRelation: "training_sessions";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "attendance_recorded_by_fkey";
+            columns: ["recorded_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      audit_log: {
+        Row: {
+          action: string;
+          actor_id: string | null;
+          changed_fields: string[] | null;
+          club_id: string | null;
+          id: number;
+          new_data: Json | null;
+          occurred_at: string;
+          old_data: Json | null;
+          record_id: string | null;
+          table_name: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          action: string;
+          actor_id?: string | null;
+          changed_fields?: string[] | null;
+          club_id?: string | null;
+          id?: never;
+          new_data?: Json | null;
+          occurred_at?: string;
+          old_data?: Json | null;
+          record_id?: string | null;
+          table_name: string;
+        };
+        Update: {
+          action?: string;
+          actor_id?: string | null;
+          changed_fields?: string[] | null;
+          club_id?: string | null;
+          id?: never;
+          new_data?: Json | null;
+          occurred_at?: string;
+          old_data?: Json | null;
+          record_id?: string | null;
+          table_name?: string;
+        };
+        Relationships: [];
+      };
+      categories: {
+        Row: {
+          active: boolean;
+          club_id: string;
+          created_at: string;
+          id: string;
+          max_age: number | null;
+          min_age: number | null;
+          name: string;
+          sort: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          max_age?: number | null;
+          min_age?: number | null;
+          name: string;
+          sort?: number;
+        };
+        Update: {
+          active?: boolean;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          max_age?: number | null;
+          min_age?: number | null;
+          name?: string;
+          sort?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "categories_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      charges: {
+        Row: {
+          amount_cents: number;
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          description: string;
+          due_on: string;
+          fee_plan_id: string | null;
+          id: string;
+          kind: Database["public"]["Enums"]["fee_kind"];
+          period: string | null;
+          player_id: string;
+          status: Database["public"]["Enums"]["charge_status"];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_cents: number;
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          description: string;
+          due_on: string;
+          fee_plan_id?: string | null;
+          id?: string;
+          kind: Database["public"]["Enums"]["fee_kind"];
+          period?: string | null;
+          player_id: string;
+          status?: Database["public"]["Enums"]["charge_status"];
+          updated_at?: string;
+        };
+        Update: {
+          amount_cents?: number;
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string;
+          due_on?: string;
+          fee_plan_id?: string | null;
+          id?: string;
+          kind?: Database["public"]["Enums"]["fee_kind"];
+          period?: string | null;
+          player_id?: string;
+          status?: Database["public"]["Enums"]["charge_status"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "charges_club_id_fee_plan_id_fkey";
+            columns: ["club_id", "fee_plan_id"];
+            isOneToOne: false;
+            referencedRelation: "fee_plans";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "charges_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "charges_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      club_branding: {
+        Row: {
+          address: string | null;
+          club_id: string;
+          contact_email: string | null;
+          contact_phone: string | null;
+          cover_path: string | null;
+          custom_domain: string | null;
+          display_name: string;
+          legal_name: string | null;
+          logo_path: string | null;
+          primary_color: string;
+          secondary_color: string;
+          updated_at: string;
+          website: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          address?: string | null;
+          club_id: string;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          cover_path?: string | null;
+          custom_domain?: string | null;
+          display_name: string;
+          legal_name?: string | null;
+          logo_path?: string | null;
+          primary_color?: string;
+          secondary_color?: string;
+          updated_at?: string;
+          website?: string | null;
+        };
+        Update: {
+          address?: string | null;
+          club_id?: string;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          cover_path?: string | null;
+          custom_domain?: string | null;
+          display_name?: string;
+          legal_name?: string | null;
+          logo_path?: string | null;
+          primary_color?: string;
+          secondary_color?: string;
+          updated_at?: string;
+          website?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "club_branding_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: true;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      club_members: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          id: string;
+          role: string;
+          status: Database["public"]["Enums"]["member_status"];
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          role: string;
+          status?: Database["public"]["Enums"]["member_status"];
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          role?: string;
+          status?: Database["public"]["Enums"]["member_status"];
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "club_members_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "club_members_role_fkey";
+            columns: ["role"];
+            isOneToOne: false;
+            referencedRelation: "roles";
+            referencedColumns: ["key"];
+          },
+          {
+            foreignKeyName: "club_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      club_modules: {
+        Row: {
+          club_id: string;
+          enabled: boolean;
+          module_key: string;
+          source: string;
+          updated_at: string;
+          valid_until: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          enabled?: boolean;
+          module_key: string;
+          source?: string;
+          updated_at?: string;
+          valid_until?: string | null;
+        };
+        Update: {
+          club_id?: string;
+          enabled?: boolean;
+          module_key?: string;
+          source?: string;
+          updated_at?: string;
+          valid_until?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "club_modules_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "club_modules_module_key_fkey";
+            columns: ["module_key"];
+            isOneToOne: false;
+            referencedRelation: "modules";
+            referencedColumns: ["key"];
+          },
+        ];
+      };
+      club_subscriptions: {
+        Row: {
+          cancel_at: string | null;
+          canceled_at: string | null;
+          club_id: string;
+          current_period_end: string | null;
+          current_period_start: string | null;
+          plan_key: string;
+          status: Database["public"]["Enums"]["subscription_status"];
+          stripe_customer_id: string | null;
+          stripe_subscription_id: string | null;
+          trial_ends_at: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cancel_at?: string | null;
+          canceled_at?: string | null;
+          club_id: string;
+          current_period_end?: string | null;
+          current_period_start?: string | null;
+          plan_key: string;
+          status?: Database["public"]["Enums"]["subscription_status"];
+          stripe_customer_id?: string | null;
+          stripe_subscription_id?: string | null;
+          trial_ends_at?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          cancel_at?: string | null;
+          canceled_at?: string | null;
+          club_id?: string;
+          current_period_end?: string | null;
+          current_period_start?: string | null;
+          plan_key?: string;
+          status?: Database["public"]["Enums"]["subscription_status"];
+          stripe_customer_id?: string | null;
+          stripe_subscription_id?: string | null;
+          trial_ends_at?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "club_subscriptions_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: true;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "club_subscriptions_plan_key_fkey";
+            columns: ["plan_key"];
+            isOneToOne: false;
+            referencedRelation: "plans";
+            referencedColumns: ["key"];
+          },
+        ];
+      };
+      clubs: {
+        Row: {
+          created_at: string;
+          id: string;
+          name: string;
+          slug: string;
+          sports: string[];
+          status: Database["public"]["Enums"]["club_status"];
+          timezone: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          name: string;
+          slug: string;
+          sports?: string[];
+          status?: Database["public"]["Enums"]["club_status"];
+          timezone?: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          name?: string;
+          slug?: string;
+          sports?: string[];
+          status?: Database["public"]["Enums"]["club_status"];
+          timezone?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      coach_hours: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          member_id: string;
+          minutes: number;
+          notes: string | null;
+          session_id: string | null;
+          worked_on: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          member_id: string;
+          minutes: number;
+          notes?: string | null;
+          session_id?: string | null;
+          worked_on: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          member_id?: string;
+          minutes?: number;
+          notes?: string | null;
+          session_id?: string | null;
+          worked_on?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "coach_hours_club_id_member_id_fkey";
+            columns: ["club_id", "member_id"];
+            isOneToOne: false;
+            referencedRelation: "club_members";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "coach_hours_club_id_session_id_fkey";
+            columns: ["club_id", "session_id"];
+            isOneToOne: false;
+            referencedRelation: "training_sessions";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "coach_hours_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      coach_profiles: {
+        Row: {
+          bio: string | null;
+          club_id: string;
+          member_id: string;
+          specialties: string[];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          bio?: string | null;
+          club_id: string;
+          member_id: string;
+          specialties?: string[];
+          updated_at?: string;
+        };
+        Update: {
+          bio?: string | null;
+          club_id?: string;
+          member_id?: string;
+          specialties?: string[];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "coach_profiles_club_id_member_id_fkey";
+            columns: ["club_id", "member_id"];
+            isOneToOne: false;
+            referencedRelation: "club_members";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      consents: {
+        Row: {
+          club_id: string;
+          document_version: string;
+          granted_at: string;
+          granted_by: string | null;
+          id: string;
+          kind: Database["public"]["Enums"]["consent_kind"];
+          player_id: string;
+          revoked_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          document_version: string;
+          granted_at?: string;
+          granted_by?: string | null;
+          id?: string;
+          kind: Database["public"]["Enums"]["consent_kind"];
+          player_id: string;
+          revoked_at?: string | null;
+        };
+        Update: {
+          club_id?: string;
+          document_version?: string;
+          granted_at?: string;
+          granted_by?: string | null;
+          id?: string;
+          kind?: Database["public"]["Enums"]["consent_kind"];
+          player_id?: string;
+          revoked_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "consents_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "consents_granted_by_fkey";
+            columns: ["granted_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      courts: {
+        Row: {
+          active: boolean;
+          club_id: string;
+          created_at: string;
+          id: string;
+          name: string;
+          sport: string | null;
+          venue_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          name: string;
+          sport?: string | null;
+          venue_id: string;
+        };
+        Update: {
+          active?: boolean;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          name?: string;
+          sport?: string | null;
+          venue_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "courts_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "courts_club_id_venue_id_fkey";
+            columns: ["club_id", "venue_id"];
+            isOneToOne: false;
+            referencedRelation: "venues";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      fee_plans: {
+        Row: {
+          active: boolean;
+          amount_cents: number;
+          club_id: string;
+          created_at: string;
+          id: string;
+          kind: Database["public"]["Enums"]["fee_kind"];
+          name: string;
+          periodicity: Database["public"]["Enums"]["fee_periodicity"];
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          amount_cents: number;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          kind?: Database["public"]["Enums"]["fee_kind"];
+          name: string;
+          periodicity?: Database["public"]["Enums"]["fee_periodicity"];
+        };
+        Update: {
+          active?: boolean;
+          amount_cents?: number;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          kind?: Database["public"]["Enums"]["fee_kind"];
+          name?: string;
+          periodicity?: Database["public"]["Enums"]["fee_periodicity"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "fee_plans_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      group_coaches: {
+        Row: {
+          club_id: string;
+          group_id: string;
+          is_lead: boolean;
+          member_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          group_id: string;
+          is_lead?: boolean;
+          member_id: string;
+        };
+        Update: {
+          club_id?: string;
+          group_id?: string;
+          is_lead?: boolean;
+          member_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "group_coaches_club_id_group_id_fkey";
+            columns: ["club_id", "group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "group_coaches_club_id_member_id_fkey";
+            columns: ["club_id", "member_id"];
+            isOneToOne: false;
+            referencedRelation: "club_members";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      group_players: {
+        Row: {
+          club_id: string;
+          group_id: string;
+          joined_on: string;
+          player_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          group_id: string;
+          joined_on?: string;
+          player_id: string;
+        };
+        Update: {
+          club_id?: string;
+          group_id?: string;
+          joined_on?: string;
+          player_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "group_players_club_id_group_id_fkey";
+            columns: ["club_id", "group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "group_players_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      groups: {
+        Row: {
+          active: boolean;
+          category_id: string | null;
+          club_id: string;
+          created_at: string;
+          id: string;
+          name: string;
+          season_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          category_id?: string | null;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          name: string;
+          season_id?: string | null;
+        };
+        Update: {
+          active?: boolean;
+          category_id?: string | null;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          name?: string;
+          season_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "groups_club_id_category_id_fkey";
+            columns: ["club_id", "category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "groups_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "groups_club_id_season_id_fkey";
+            columns: ["club_id", "season_id"];
+            isOneToOne: false;
+            referencedRelation: "seasons";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      invitations: {
+        Row: {
+          accepted_at: string | null;
+          accepted_by: string | null;
+          club_id: string;
+          created_at: string;
+          email: string;
+          expires_at: string;
+          id: string;
+          invited_by: string | null;
+          player_ids: string[];
+          revoked_at: string | null;
+          role: string;
+          token_hash: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string | null;
+          accepted_by?: string | null;
+          club_id: string;
+          created_at?: string;
+          email: string;
+          expires_at?: string;
+          id?: string;
+          invited_by?: string | null;
+          player_ids?: string[];
+          revoked_at?: string | null;
+          role: string;
+          token_hash: string;
+        };
+        Update: {
+          accepted_at?: string | null;
+          accepted_by?: string | null;
+          club_id?: string;
+          created_at?: string;
+          email?: string;
+          expires_at?: string;
+          id?: string;
+          invited_by?: string | null;
+          player_ids?: string[];
+          revoked_at?: string | null;
+          role?: string;
+          token_hash?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "invitations_accepted_by_fkey";
+            columns: ["accepted_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "invitations_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "invitations_invited_by_fkey";
+            columns: ["invited_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "invitations_role_fkey";
+            columns: ["role"];
+            isOneToOne: false;
+            referencedRelation: "roles";
+            referencedColumns: ["key"];
+          },
+        ];
+      };
+      levels: {
+        Row: {
+          active: boolean;
+          club_id: string;
+          created_at: string;
+          id: string;
+          name: string;
+          sort: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          name: string;
+          sort?: number;
+        };
+        Update: {
+          active?: boolean;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          name?: string;
+          sort?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "levels_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      modules: {
+        Row: {
+          description: string;
+          is_available: boolean;
+          key: string;
+          name: string;
+          sort: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          description?: string;
+          is_available?: boolean;
+          key: string;
+          name: string;
+          sort?: number;
+        };
+        Update: {
+          description?: string;
+          is_available?: boolean;
+          key?: string;
+          name?: string;
+          sort?: number;
+        };
+        Relationships: [];
+      };
+      payments: {
+        Row: {
+          amount_cents: number;
+          charge_id: string;
+          club_id: string;
+          created_at: string;
+          id: string;
+          method: Database["public"]["Enums"]["payment_method"];
+          paid_on: string;
+          recorded_by: string | null;
+          reference: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_cents: number;
+          charge_id: string;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          method: Database["public"]["Enums"]["payment_method"];
+          paid_on?: string;
+          recorded_by?: string | null;
+          reference?: string | null;
+        };
+        Update: {
+          amount_cents?: number;
+          charge_id?: string;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          method?: Database["public"]["Enums"]["payment_method"];
+          paid_on?: string;
+          recorded_by?: string | null;
+          reference?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "payments_club_id_charge_id_fkey";
+            columns: ["club_id", "charge_id"];
+            isOneToOne: false;
+            referencedRelation: "charges";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "payments_recorded_by_fkey";
+            columns: ["recorded_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      permissions: {
+        Row: {
+          description: string;
+          key: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          description?: string;
+          key: string;
+        };
+        Update: {
+          description?: string;
+          key?: string;
+        };
+        Relationships: [];
+      };
+      plan_modules: {
+        Row: {
+          module_key: string;
+          plan_key: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          module_key: string;
+          plan_key: string;
+        };
+        Update: {
+          module_key?: string;
+          plan_key?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "plan_modules_module_key_fkey";
+            columns: ["module_key"];
+            isOneToOne: false;
+            referencedRelation: "modules";
+            referencedColumns: ["key"];
+          },
+          {
+            foreignKeyName: "plan_modules_plan_key_fkey";
+            columns: ["plan_key"];
+            isOneToOne: false;
+            referencedRelation: "plans";
+            referencedColumns: ["key"];
+          },
+        ];
+      };
+      plans: {
+        Row: {
+          active: boolean;
+          is_public: boolean;
+          key: string;
+          max_players: number | null;
+          max_staff: number | null;
+          monthly_price_cents: number | null;
+          name: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          is_public?: boolean;
+          key: string;
+          max_players?: number | null;
+          max_staff?: number | null;
+          monthly_price_cents?: number | null;
+          name: string;
+        };
+        Update: {
+          active?: boolean;
+          is_public?: boolean;
+          key?: string;
+          max_players?: number | null;
+          max_staff?: number | null;
+          monthly_price_cents?: number | null;
+          name?: string;
+        };
+        Relationships: [];
+      };
+      platform_admins: {
+        Row: {
+          created_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "platform_admins_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: true;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      player_fee_plans: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          custom_amount_cents: number | null;
+          ends_on: string | null;
+          fee_plan_id: string;
+          id: string;
+          player_id: string;
+          starts_on: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          custom_amount_cents?: number | null;
+          ends_on?: string | null;
+          fee_plan_id: string;
+          id?: string;
+          player_id: string;
+          starts_on?: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          custom_amount_cents?: number | null;
+          ends_on?: string | null;
+          fee_plan_id?: string;
+          id?: string;
+          player_id?: string;
+          starts_on?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "player_fee_plans_club_id_fee_plan_id_fkey";
+            columns: ["club_id", "fee_plan_id"];
+            isOneToOne: false;
+            referencedRelation: "fee_plans";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "player_fee_plans_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      player_guardians: {
+        Row: {
+          can_manage: boolean;
+          club_id: string;
+          created_at: string;
+          player_id: string;
+          receives_comms: boolean;
+          relationship: Database["public"]["Enums"]["guardian_relationship"];
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          can_manage?: boolean;
+          club_id: string;
+          created_at?: string;
+          player_id: string;
+          receives_comms?: boolean;
+          relationship?: Database["public"]["Enums"]["guardian_relationship"];
+          user_id: string;
+        };
+        Update: {
+          can_manage?: boolean;
+          club_id?: string;
+          created_at?: string;
+          player_id?: string;
+          receives_comms?: boolean;
+          relationship?: Database["public"]["Enums"]["guardian_relationship"];
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "player_guardians_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "player_guardians_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      players: {
+        Row: {
+          birth_date: string | null;
+          category_id: string | null;
+          club_id: string;
+          contact_email: string | null;
+          contact_phone: string | null;
+          created_at: string;
+          first_name: string;
+          id: string;
+          joined_on: string;
+          last_name: string;
+          left_on: string | null;
+          level_id: string | null;
+          status: Database["public"]["Enums"]["player_status"];
+          updated_at: string;
+          user_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          birth_date?: string | null;
+          category_id?: string | null;
+          club_id: string;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          created_at?: string;
+          first_name: string;
+          id?: string;
+          joined_on?: string;
+          last_name: string;
+          left_on?: string | null;
+          level_id?: string | null;
+          status?: Database["public"]["Enums"]["player_status"];
+          updated_at?: string;
+          user_id?: string | null;
+        };
+        Update: {
+          birth_date?: string | null;
+          category_id?: string | null;
+          club_id?: string;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          created_at?: string;
+          first_name?: string;
+          id?: string;
+          joined_on?: string;
+          last_name?: string;
+          left_on?: string | null;
+          level_id?: string | null;
+          status?: Database["public"]["Enums"]["player_status"];
+          updated_at?: string;
+          user_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "players_club_id_category_id_fkey";
+            columns: ["club_id", "category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "players_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "players_club_id_level_id_fkey";
+            columns: ["club_id", "level_id"];
+            isOneToOne: false;
+            referencedRelation: "levels";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "players_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      profiles: {
+        Row: {
+          avatar_path: string | null;
+          created_at: string;
+          full_name: string;
+          id: string;
+          locale: string;
+          phone: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          avatar_path?: string | null;
+          created_at?: string;
+          full_name?: string;
+          id: string;
+          locale?: string;
+          phone?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          avatar_path?: string | null;
+          created_at?: string;
+          full_name?: string;
+          id?: string;
+          locale?: string;
+          phone?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      push_subscriptions: {
+        Row: {
+          auth: string;
+          created_at: string;
+          endpoint: string;
+          id: string;
+          p256dh: string;
+          user_agent: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auth: string;
+          created_at?: string;
+          endpoint: string;
+          id?: string;
+          p256dh: string;
+          user_agent?: string | null;
+          user_id: string;
+        };
+        Update: {
+          auth?: string;
+          created_at?: string;
+          endpoint?: string;
+          id?: string;
+          p256dh?: string;
+          user_agent?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      role_permissions: {
+        Row: {
+          permission_key: string;
+          role_key: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          permission_key: string;
+          role_key: string;
+        };
+        Update: {
+          permission_key?: string;
+          role_key?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "role_permissions_permission_key_fkey";
+            columns: ["permission_key"];
+            isOneToOne: false;
+            referencedRelation: "permissions";
+            referencedColumns: ["key"];
+          },
+          {
+            foreignKeyName: "role_permissions_role_key_fkey";
+            columns: ["role_key"];
+            isOneToOne: false;
+            referencedRelation: "roles";
+            referencedColumns: ["key"];
+          },
+        ];
+      };
+      roles: {
+        Row: {
+          description: string;
+          is_staff: boolean;
+          key: string;
+          name: string;
+          sort: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          description?: string;
+          is_staff?: boolean;
+          key: string;
+          name: string;
+          sort?: number;
+        };
+        Update: {
+          description?: string;
+          is_staff?: boolean;
+          key?: string;
+          name?: string;
+          sort?: number;
+        };
+        Relationships: [];
+      };
+      seasons: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          ends_on: string;
+          id: string;
+          is_current: boolean;
+          name: string;
+          starts_on: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          ends_on: string;
+          id?: string;
+          is_current?: boolean;
+          name: string;
+          starts_on: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          ends_on?: string;
+          id?: string;
+          is_current?: boolean;
+          name?: string;
+          starts_on?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "seasons_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      session_rsvps: {
+        Row: {
+          club_id: string;
+          player_id: string;
+          responded_at: string;
+          responded_by: string | null;
+          response: Database["public"]["Enums"]["rsvp_response"];
+          session_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          player_id: string;
+          responded_at?: string;
+          responded_by?: string | null;
+          response: Database["public"]["Enums"]["rsvp_response"];
+          session_id: string;
+        };
+        Update: {
+          club_id?: string;
+          player_id?: string;
+          responded_at?: string;
+          responded_by?: string | null;
+          response?: Database["public"]["Enums"]["rsvp_response"];
+          session_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "session_rsvps_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "session_rsvps_club_id_session_id_fkey";
+            columns: ["club_id", "session_id"];
+            isOneToOne: false;
+            referencedRelation: "training_sessions";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "session_rsvps_responded_by_fkey";
+            columns: ["responded_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      training_schedules: {
+        Row: {
+          active: boolean;
+          club_id: string;
+          court_id: string | null;
+          created_at: string;
+          end_time: string;
+          group_id: string;
+          id: string;
+          start_time: string;
+          valid_from: string;
+          valid_until: string | null;
+          venue_id: string | null;
+          weekday: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          club_id: string;
+          court_id?: string | null;
+          created_at?: string;
+          end_time: string;
+          group_id: string;
+          id?: string;
+          start_time: string;
+          valid_from?: string;
+          valid_until?: string | null;
+          venue_id?: string | null;
+          weekday: number;
+        };
+        Update: {
+          active?: boolean;
+          club_id?: string;
+          court_id?: string | null;
+          created_at?: string;
+          end_time?: string;
+          group_id?: string;
+          id?: string;
+          start_time?: string;
+          valid_from?: string;
+          valid_until?: string | null;
+          venue_id?: string | null;
+          weekday?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "training_schedules_club_id_court_id_fkey";
+            columns: ["club_id", "court_id"];
+            isOneToOne: false;
+            referencedRelation: "courts";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "training_schedules_club_id_group_id_fkey";
+            columns: ["club_id", "group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "training_schedules_club_id_venue_id_fkey";
+            columns: ["club_id", "venue_id"];
+            isOneToOne: false;
+            referencedRelation: "venues";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      training_sessions: {
+        Row: {
+          cancelled_reason: string | null;
+          club_id: string;
+          coach_member_id: string | null;
+          court_id: string | null;
+          created_at: string;
+          ends_at: string;
+          group_id: string;
+          id: string;
+          notes: string | null;
+          schedule_id: string | null;
+          starts_at: string;
+          status: Database["public"]["Enums"]["session_status"];
+          updated_at: string;
+          venue_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          cancelled_reason?: string | null;
+          club_id: string;
+          coach_member_id?: string | null;
+          court_id?: string | null;
+          created_at?: string;
+          ends_at: string;
+          group_id: string;
+          id?: string;
+          notes?: string | null;
+          schedule_id?: string | null;
+          starts_at: string;
+          status?: Database["public"]["Enums"]["session_status"];
+          updated_at?: string;
+          venue_id?: string | null;
+        };
+        Update: {
+          cancelled_reason?: string | null;
+          club_id?: string;
+          coach_member_id?: string | null;
+          court_id?: string | null;
+          created_at?: string;
+          ends_at?: string;
+          group_id?: string;
+          id?: string;
+          notes?: string | null;
+          schedule_id?: string | null;
+          starts_at?: string;
+          status?: Database["public"]["Enums"]["session_status"];
+          updated_at?: string;
+          venue_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "training_sessions_club_id_coach_member_id_fkey";
+            columns: ["club_id", "coach_member_id"];
+            isOneToOne: false;
+            referencedRelation: "club_members";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "training_sessions_club_id_court_id_fkey";
+            columns: ["club_id", "court_id"];
+            isOneToOne: false;
+            referencedRelation: "courts";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "training_sessions_club_id_group_id_fkey";
+            columns: ["club_id", "group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "training_sessions_club_id_schedule_id_fkey";
+            columns: ["club_id", "schedule_id"];
+            isOneToOne: false;
+            referencedRelation: "training_schedules";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "training_sessions_club_id_venue_id_fkey";
+            columns: ["club_id", "venue_id"];
+            isOneToOne: false;
+            referencedRelation: "venues";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      venues: {
+        Row: {
+          active: boolean;
+          address: string | null;
+          club_id: string;
+          created_at: string;
+          id: string;
+          name: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          address?: string | null;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          name: string;
+        };
+        Update: {
+          active?: boolean;
+          address?: string | null;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          name?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "venues_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+    };
+    Views: {
+      player_balances: {
+        Row: {
+          balance_cents: number | null;
+          charged_cents: number | null;
+          club_id: string | null;
+          overdue_charges: number | null;
+          paid_cents: number | null;
+          player_id: string | null;
+        };
+        ComputedFields: never;
+        Relationships: [
+          {
+            foreignKeyName: "charges_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+    };
+    Functions: {
+      accept_invitation: { Args: { p_token: string }; Returns: string };
+      am_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      club_member_list: {
+        Args: { p_club: string };
+        Returns: {
+          created_at: string;
+          email: string;
+          full_name: string;
+          member_id: string;
+          role: string;
+          status: Database["public"]["Enums"]["member_status"];
+          user_id: string;
+        }[];
+      };
+      club_staff: {
+        Args: { p_club: string };
+        Returns: {
+          full_name: string;
+          member_id: string;
+          role: string;
+          user_id: string;
+        }[];
+      };
+      create_club: {
+        Args: {
+          p_admin_email: string;
+          p_name: string;
+          p_plan_key?: string;
+          p_slug: string;
+          p_timezone?: string;
+        };
+        Returns: {
+          invitation_token: string;
+          new_club_id: string;
+        }[];
+      };
+      create_invitation: {
+        Args: {
+          p_club: string;
+          p_email: string;
+          p_player_ids?: string[];
+          p_role: string;
+        };
+        Returns: string;
+      };
+      generate_monthly_charges: {
+        Args: { p_club: string; p_due_day?: number; p_period: string };
+        Returns: number;
+      };
+      generate_sessions: {
+        Args: { p_club: string; p_from: string; p_to: string };
+        Returns: number;
+      };
+      my_club_context: { Args: { p_slug: string }; Returns: Json };
+      my_clubs: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          club_id: string;
+          club_status: Database["public"]["Enums"]["club_status"];
+          display_name: string;
+          logo_path: string;
+          primary_color: string;
+          roles: string[];
+          slug: string;
+        }[];
+      };
+      platform_clubs: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          active_members: number;
+          admins: number;
+          club_id: string;
+          created_at: string;
+          modules: string[];
+          name: string;
+          pending_admin_invites: number;
+          plan_key: string;
+          players: number;
+          slug: string;
+          status: Database["public"]["Enums"]["club_status"];
+          subscription: Database["public"]["Enums"]["subscription_status"];
+          trial_ends_at: string;
+        }[];
+      };
+      platform_invite_admin: {
+        Args: { p_club: string; p_email: string };
+        Returns: string;
+      };
+      post_announcement: {
+        Args: {
+          p_body: string;
+          p_club: string;
+          p_targets: Json;
+          p_title: string;
+        };
+        Returns: string;
+      };
+      set_club_module: {
+        Args: { p_club: string; p_enabled: boolean; p_module: string };
+        Returns: undefined;
+      };
+      set_club_status: {
+        Args: {
+          p_club: string;
+          p_status: Database["public"]["Enums"]["club_status"];
+        };
+        Returns: undefined;
+      };
+    };
+    Enums: {
+      announcement_target_kind: "club" | "role" | "group" | "player";
+      attendance_status: "present" | "absent" | "excused" | "late";
+      charge_status:
+        | "pending"
+        | "partially_paid"
+        | "paid"
+        | "waived"
+        | "cancelled";
+      club_status: "trial" | "active" | "suspended" | "archived";
+      consent_kind: "data_processing" | "image_rights" | "communications";
+      fee_kind:
+        | "membership_fee"
+        | "license"
+        | "competition_entry"
+        | "one_off"
+        | "other";
+      fee_periodicity: "monthly" | "quarterly" | "yearly" | "one_off";
+      guardian_relationship: "mother" | "father" | "legal_guardian" | "other";
+      member_status: "active" | "suspended";
+      payment_method:
+        | "cash"
+        | "bank_transfer"
+        | "card_external"
+        | "online"
+        | "other";
+      player_status: "active" | "inactive" | "left";
+      rsvp_response: "yes" | "no";
+      session_status: "scheduled" | "cancelled" | "completed";
+      subscription_status: "trialing" | "active" | "past_due" | "canceled";
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<
+  keyof Database,
+  "public"
+>];
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never;
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals;
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never;
+
+export const Constants = {
+  public: {
+    Enums: {
+      announcement_target_kind: ["club", "role", "group", "player"],
+      attendance_status: ["present", "absent", "excused", "late"],
+      charge_status: [
+        "pending",
+        "partially_paid",
+        "paid",
+        "waived",
+        "cancelled",
+      ],
+      club_status: ["trial", "active", "suspended", "archived"],
+      consent_kind: ["data_processing", "image_rights", "communications"],
+      fee_kind: [
+        "membership_fee",
+        "license",
+        "competition_entry",
+        "one_off",
+        "other",
+      ],
+      fee_periodicity: ["monthly", "quarterly", "yearly", "one_off"],
+      guardian_relationship: ["mother", "father", "legal_guardian", "other"],
+      member_status: ["active", "suspended"],
+      payment_method: [
+        "cash",
+        "bank_transfer",
+        "card_external",
+        "online",
+        "other",
+      ],
+      player_status: ["active", "inactive", "left"],
+      rsvp_response: ["yes", "no"],
+      session_status: ["scheduled", "cancelled", "completed"],
+      subscription_status: ["trialing", "active", "past_due", "canceled"],
+    },
+  },
+} as const;

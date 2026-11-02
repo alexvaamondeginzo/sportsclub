@@ -1,0 +1,51 @@
+/**
+ * Turns database and Supabase errors into messages for the person using
+ * the app: plain Spanish, no SQL, no internal details.
+ */
+type PgLikeError = { code?: string | null; message?: string | null } | null | undefined;
+
+const KNOWN_MESSAGES: Array<[RegExp, string]> = [
+  [/invalid or expired invitation/i, "Esta invitación no es válida, ya se ha usado o ha caducado."],
+  [/different email/i, "Esta invitación es para otro correo electrónico."],
+  [/confirm your email/i, "Confirma tu correo electrónico antes de aceptar la invitación."],
+  [/at least one active admin/i, "El club tiene que conservar al menos un administrador."],
+  [/invalid timezone/i, "La zona horaria no es válida."],
+  [/clubs_slug_key|duplicate key.*slug/i, "Ya existe un club con esa dirección. Elige otra."],
+  [/needs at least one player/i, "Indica al menos un jugador para la invitación de tutor."],
+  [/do not belong to this club/i, "Alguno de los jugadores no pertenece a este club."],
+];
+
+export function friendlyDbError(error: PgLikeError, fallback = "No se ha podido completar la operación."): string {
+  if (!error) return fallback;
+  const message = error.message ?? "";
+  for (const [pattern, text] of KNOWN_MESSAGES) {
+    if (pattern.test(message)) return text;
+  }
+  switch (error.code) {
+    case "42501":
+      return "No tienes permiso para hacer esto.";
+    case "23505":
+      return "Ya existe un registro con esos datos.";
+    case "23514":
+    case "22023":
+      return "Algún dato no es válido. Revisa el formulario.";
+    default:
+      return fallback;
+  }
+}
+
+/** Supabase Auth error messages, translated. */
+export function friendlyAuthError(error: { message?: string; code?: string } | null | undefined): string {
+  const message = error?.message ?? "";
+  const code = error?.code ?? "";
+  if (code === "invalid_credentials" || /invalid login credentials/i.test(message))
+    return "Correo o contraseña incorrectos.";
+  if (code === "email_not_confirmed" || /email not confirmed/i.test(message))
+    return "Todavía no has confirmado tu correo. Revisa tu bandeja de entrada.";
+  if (code === "weak_password" || /password/i.test(message) && /weak|short|characters/i.test(message))
+    return "La contraseña no cumple los requisitos de seguridad.";
+  if (code === "over_email_send_rate_limit" || /rate limit/i.test(message))
+    return "Se han enviado demasiados correos. Espera unos minutos y vuelve a intentarlo.";
+  if (code === "same_password") return "La nueva contraseña tiene que ser distinta de la anterior.";
+  return "No se ha podido completar la operación. Inténtalo de nuevo.";
+}

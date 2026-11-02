@@ -1,0 +1,137 @@
+import { expect, test, type Page } from "@playwright/test";
+import { USERS, login, logout } from "./fixtures";
+
+/**
+ * Phase 4 story, end to end, against real Supabase Auth and Postgres:
+ * the platform creates two clubs, their admins join through invitation
+ * links, and nobody can see or reach the other club.
+ */
+test.describe.configure({ mode: "serial" });
+
+const links: Record<string, string> = {};
+
+async function createClub(page: Page, name: string, slug: string, adminEmail: string) {
+  await page.goto("/platform");
+  await page.getByLabel("Nombre del club").fill(name);
+  await expect(page.getByLabel("Dirección")).toHaveValue(slug); // suggested from the name
+  await page.getByLabel("Correo del primer administrador").fill(adminEmail);
+  await page.getByRole("button", { name: "Crear club" }).click();
+  const link = page.getByLabel("Enlace de invitación para el primer administrador");
+  await expect(link).toBeVisible();
+  return (await link.inputValue()).replace(/^https?:\/\/[^/]+/, "");
+}
+
+test("a visitor without session is sent to login from private areas", async ({ page }) => {
+  await page.goto("/clubs");
+  await expect(page).toHaveURL(/\/login\?next=%2Fclubs/);
+  await page.goto("/platform");
+  await expect(page).toHaveURL(/\/login\?next=%2Fplatform/);
+});
+
+test("wrong password shows a plain message", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByLabel("Correo electrónico").fill(USERS.adminA.email);
+  await page.getByLabel("Contraseña").fill("Incorrecta-123");
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await expect(page.getByRole("alert")).toHaveText("Correo o contraseña incorrectos.");
+});
+
+test("the platform admin creates two clubs", async ({ page }) => {
+  await login(page, USERS.platform.email);
+  await expect(page.getByRole("link", { name: /Consola de la plataforma/ })).toBeVisible();
+  links.a = await createClub(page, "Club Tenis Norte", "club-tenis-norte", USERS.adminA.email);
+  links.b = await createClub(page, "Pádel Sur", "padel-sur", USERS.adminB.email);
+  await page.goto("/platform");
+  await expect(page.getByRole("link", { name: "Club Tenis Norte" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Pádel Sur" })).toBeVisible();
+});
+
+test("a club admin cannot open the platform console", async ({ page }) => {
+  await login(page, USERS.adminA.email);
+  await page.goto("/platform");
+  await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+});
+
+test("admin A joins club A through the invitation link", async ({ page }) => {
+  await page.goto(links.a);
+  await expect(page.getByRole("heading", { name: "Te han invitado a Club Tenis Norte" })).toBeVisible();
+  await expect(page.getByText(/ad•+@e2e\.test/)).toBeVisible(); // email masked before sign-in
+  await page.getByRole("link", { name: "Ya tengo cuenta" }).click();
+  await page.getByLabel("Contraseña").fill("Prueba-e2e-2026");
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await page.getByRole("button", { name: "Unirme a Club Tenis Norte" }).click();
+  await expect(page).toHaveURL(/\/c\/club-tenis-norte$/);
+  await expect(page.getByRole("heading", { name: "Hola, Ana" })).toBeVisible();
+  for (const item of ["Inicio", "Miembros", "Ajustes del club"]) {
+    await expect(page.getByRole("link", { name: item })).toBeVisible();
+  }
+});
+
+test("an invitation link works only once", async ({ page }) => {
+  await page.goto(links.a);
+  await expect(page.getByText("Esta invitación ya se ha usado.", { exact: false })).toBeVisible();
+});
+
+test("admin A changes the club colours and they apply everywhere", async ({ page }) => {
+  await login(page, USERS.adminA.email, "/c/club-tenis-norte/settings");
+  await page.getByLabel("Color principal", { exact: true }).fill("#b4232a");
+  await page.getByRole("button", { name: "Guardar cambios" }).click();
+  await expect(page.getByRole("status")).toHaveText("Cambios guardados.");
+  await page.reload();
+  const brand = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--brand-primary").trim());
+  expect(brand).toBe("#b4232a");
+});
+
+test("admin A invites a coach, who joins with fewer permissions", async ({ page }) => {
+  await login(page, USERS.adminA.email, "/c/club-tenis-norte/members");
+  await page.getByLabel("Correo electrónico").fill(USERS.coachA.email);
+  await page.getByLabel("Rol").selectOption("coach");
+  await page.getByRole("button", { name: "Invitar" }).click();
+  const link = (await page.getByLabel("Enlace de invitación").inputValue()).replace(/^https?:\/\/[^/]+/, "");
+  await expect(page.getByText(USERS.coachA.email).first()).toBeVisible(); // pending list
+  await logout(page);
+
+  await login(page, USERS.coachA.email, link);
+  await page.getByRole("button", { name: "Unirme a Club Tenis Norte" }).click();
+  await expect(page).toHaveURL(/\/c\/club-tenis-norte$/);
+  await expect(page.getByRole("link", { name: "Miembros" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Ajustes del club" })).toHaveCount(0);
+  await page.goto("/c/club-tenis-norte/members");
+  await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+  await page.goto("/c/club-tenis-norte/settings");
+  await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+});
+
+test("an invitation cannot be used from another account", async ({ page }) => {
+  await login(page, USERS.adminA.email, links.b);
+  await expect(page.getByText(/la invitación es para ad•+@e2e\.test/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Unirme/ })).toHaveCount(0);
+});
+
+test("admin B joins club B and cannot reach club A in any way", async ({ page }) => {
+  await login(page, USERS.adminB.email, links.b);
+  await page.getByRole("button", { name: "Unirme a Pádel Sur" }).click();
+  await expect(page).toHaveURL(/\/c\/padel-sur$/);
+
+  for (const path of ["/c/club-tenis-norte", "/c/club-tenis-norte/members", "/c/club-tenis-norte/settings"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+    await expect(page.getByText("Club Tenis Norte")).toHaveCount(0);
+  }
+  // A club that does not exist looks exactly the same.
+  await page.goto("/c/no-existe");
+  await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+});
+
+test("the platform suspends club A and its members lose access", async ({ page }) => {
+  await login(page, USERS.platform.email, "/platform");
+  await page.getByRole("link", { name: "Club Tenis Norte" }).click();
+  await page.getByRole("button", { name: "Suspender" }).click();
+  await expect(page.getByRole("button", { name: "Suspender" })).toBeDisabled();
+  await logout(page);
+
+  await login(page, USERS.adminA.email, "/clubs");
+  await expect(page.getByText("Acceso suspendido temporalmente")).toBeVisible();
+  await page.goto("/c/club-tenis-norte");
+  await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+});

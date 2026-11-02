@@ -1,0 +1,85 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { safeNext } from "@/core/auth/redirect";
+import { createClient } from "@/core/db/server";
+import { publicEnv } from "@/core/env";
+import { friendlyAuthError } from "@/core/errors/db";
+import { fail, ok, type ActionResult } from "@/core/errors/result";
+import { parseForm } from "@/lib/forms";
+import { forgotPasswordSchema, resetPasswordSchema, signInSchema, signUpSchema } from "./schemas";
+
+function confirmUrl(next: string): string {
+  const url = new URL("/auth/confirm", publicEnv().NEXT_PUBLIC_SITE_URL);
+  url.searchParams.set("next", next);
+  return url.toString();
+}
+
+export async function signIn(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(signInSchema, formData);
+  if (parsed.error) return parsed.error;
+  const { email, password, next } = parsed.data;
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) return fail(friendlyAuthError(error));
+
+  redirect(safeNext(next));
+}
+
+export async function signUp(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(signUpSchema, formData);
+  if (parsed.error) return parsed.error;
+  const { fullName, email, password, next } = parsed.data;
+  const destination = safeNext(next);
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { data: { full_name: fullName }, emailRedirectTo: confirmUrl(destination) },
+  });
+  if (error) return fail(friendlyAuthError(error));
+
+  // Email confirmation disabled (not our setup): signed in already.
+  if (data.session) redirect(destination);
+
+  // Same answer whether or not the email already had an account, so the
+  // form cannot be used to find out who is registered.
+  return ok(
+    `Te hemos enviado un correo a ${email}. Abre el enlace que contiene, desde este mismo navegador, para activar tu cuenta.`,
+  );
+}
+
+export async function requestPasswordReset(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(forgotPasswordSchema, formData);
+  if (parsed.error) return parsed.error;
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+    redirectTo: confirmUrl("/reset-password"),
+  });
+  if (error && /rate limit/i.test(error.message)) return fail(friendlyAuthError(error));
+
+  return ok("Si existe una cuenta con ese correo, te llegará un enlace para elegir una contraseña nueva.");
+}
+
+export async function resetPassword(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(resetPasswordSchema, formData);
+  if (parsed.error) return parsed.error;
+
+  const supabase = await createClient();
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) return fail("El enlace ha caducado. Pide uno nuevo desde «He olvidado mi contraseña».");
+
+  const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
+  if (error) return fail(friendlyAuthError(error));
+
+  redirect("/clubs");
+}
+
+export async function signOut(): Promise<void> {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/login");
+}

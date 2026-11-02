@@ -1,0 +1,113 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { createClient } from "@/core/db/server";
+import { setClubModule, setClubStatus } from "@/modules/platform/actions";
+import { BackToPlatform, InviteAdminForm } from "@/modules/platform/components/create-club-form";
+import { ClubStatusBadge } from "@/modules/platform/components/status";
+import { clubIdSchema } from "@/modules/platform/schemas";
+
+export const metadata: Metadata = { title: "Club" };
+
+export default function PlatformClubPage(props: PageProps<"/platform/clubs/[clubId]">) {
+  return (
+    <div className="grid gap-8">
+      <BackToPlatform />
+      <Suspense fallback={<Skeleton className="h-64 w-full" />}>
+        <ClubDetail params={props.params} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[clubId]">["params"] }) {
+  const { clubId } = await params;
+  if (!clubIdSchema.safeParse(clubId).success) notFound();
+
+  const supabase = await createClient();
+  const [{ data: clubs }, { data: modules }] = await Promise.all([
+    supabase.rpc("platform_clubs"),
+    supabase.from("modules").select("key, name, description, is_available, sort").order("sort"),
+  ]);
+  const club = clubs?.find((c) => c.club_id === clubId);
+  if (!club) notFound();
+  const enabled = new Set(club.modules ?? []);
+
+  return (
+    <>
+      <header className="flex flex-wrap items-center gap-3">
+        <h1 className="text-2xl font-semibold">{club.name}</h1>
+        <ClubStatusBadge status={club.status} />
+        <span className="text-sm text-muted-foreground">/c/{club.slug}</span>
+      </header>
+
+      <section aria-labelledby="status" className="grid gap-3">
+        <h2 id="status" className="text-lg font-semibold">
+          Estado
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Un club suspendido queda bloqueado para todos sus miembros; sus datos se conservan.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {(["active", "trial", "suspended"] as const).map((status) => (
+            <form key={status} action={setClubStatus}>
+              <input type="hidden" name="clubId" value={club.club_id} />
+              <input type="hidden" name="status" value={status} />
+              <Button
+                type="submit"
+                variant={club.status === status ? "secondary" : status === "suspended" ? "destructive" : "outline"}
+                disabled={club.status === status}
+                size="sm"
+              >
+                {status === "active" ? "Activar" : status === "trial" ? "Pasar a prueba" : "Suspender"}
+              </Button>
+            </form>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="modules" className="grid gap-3">
+        <h2 id="modules" className="text-lg font-semibold">
+          Módulos
+        </h2>
+        <ul className="divide-y rounded-md border bg-card">
+          {(modules ?? []).map((m) => {
+            const on = enabled.has(m.key);
+            return (
+              <li key={m.key} className="flex items-center gap-4 px-4 py-3">
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium">{m.name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {m.is_available ? m.description : "Todavía no disponible en la plataforma"}
+                  </p>
+                </div>
+                <form action={setClubModule}>
+                  <input type="hidden" name="clubId" value={club.club_id} />
+                  <input type="hidden" name="module" value={m.key} />
+                  <input type="hidden" name="enabled" value={on ? "false" : "true"} />
+                  <Button type="submit" size="sm" variant={on ? "outline" : "default"} disabled={!m.is_available && !on}>
+                    {on ? "Desactivar" : "Activar"}
+                  </Button>
+                </form>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section aria-labelledby="admin" className="grid max-w-xl gap-3">
+        <h2 id="admin" className="text-lg font-semibold">
+          Invitar a un administrador
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          {club.admins > 0
+            ? `El club tiene ${club.admins === 1 ? "1 administrador" : `${club.admins} administradores`}. Puedes invitar a otro.`
+            : "El club no tiene administrador todavía. Crea una invitación nueva si la anterior se perdió o caducó."}
+        </p>
+        <InviteAdminForm clubId={club.club_id} />
+      </section>
+    </>
+  );
+}

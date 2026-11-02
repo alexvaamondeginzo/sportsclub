@@ -1,0 +1,116 @@
+"use client";
+
+import { useFormStatus } from "react-dom";
+import { CircleAlert, CircleCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
+import type { ActionResult } from "@/core/errors/result";
+import { cn } from "@/lib/utils";
+
+type FieldProps = React.ComponentProps<typeof Input> & {
+  name: string;
+  label: string;
+  hint?: React.ReactNode;
+  state?: ActionResult<unknown> | null;
+};
+
+/** Label + input + hint + the field's own errors, wired for screen readers. */
+export function TextField({ name, label, hint, state, className, id, ...props }: FieldProps) {
+  const inputId = id ?? `f-${name}`;
+  const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
+  const describedBy = [hint ? `${inputId}-hint` : null, errors ? `${inputId}-error` : null].filter(Boolean).join(" ");
+  return (
+    <div className={cn("grid gap-1.5", className)}>
+      <Label htmlFor={inputId}>{label}</Label>
+      <Input
+        id={inputId}
+        name={name}
+        aria-invalid={errors ? true : undefined}
+        aria-describedby={describedBy || undefined}
+        {...props}
+      />
+      {hint && !errors ? (
+        <p id={`${inputId}-hint`} className="text-sm text-muted-foreground">
+          {hint}
+        </p>
+      ) : null}
+      {errors ? (
+        <p id={`${inputId}-error`} className="text-sm text-destructive">
+          {errors[0]}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+type SelectFieldProps = React.ComponentProps<"select"> & {
+  name: string;
+  label: string;
+  options: ReadonlyArray<{ value: string; label: string }>;
+  state?: ActionResult<unknown> | null;
+};
+
+/** Native select: works without JavaScript and posts with the form. */
+export function SelectField({ name, label, options, state, className, id, ...props }: SelectFieldProps) {
+  const selectId = id ?? `f-${name}`;
+  const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
+  return (
+    <div className={cn("grid gap-1.5", className)}>
+      <Label htmlFor={selectId}>{label}</Label>
+      <select
+        id={selectId}
+        name={name}
+        aria-invalid={errors ? true : undefined}
+        className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive"
+        {...props}
+      >
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+      {errors ? <p className="text-sm text-destructive">{errors[0]}</p> : null}
+    </div>
+  );
+}
+
+export function SubmitButton({
+  children,
+  pendingLabel,
+  className,
+  ...props
+}: React.ComponentProps<typeof Button> & { pendingLabel?: string }) {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" disabled={pending || props.disabled} className={className} {...props}>
+      {pending ? <Spinner /> : null}
+      {pending && pendingLabel ? pendingLabel : children}
+    </Button>
+  );
+}
+
+/** Form-level result: success message or the general error. Announced to screen readers. */
+export function FormMessage({ state }: { state: ActionResult<unknown> | null }) {
+  if (!state) return null;
+  const message = state.ok ? state.message : state.error;
+  if (!message) return null;
+  return (
+    <div
+      role={state.ok ? "status" : "alert"}
+      className={cn(
+        "flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm",
+        state.ok ? "border-brand/30 bg-brand/5 text-foreground" : "border-destructive/30 bg-destructive/5 text-destructive",
+      )}
+    >
+      {state.ok ? (
+        <CircleCheck className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+      ) : (
+        <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+      )}
+      <p>{message}</p>
+    </div>
+  );
+}

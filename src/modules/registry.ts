@@ -1,0 +1,79 @@
+import type { ModuleKey, Permission } from "@/core/auth/roles";
+
+/**
+ * Navigation of a club, built from data: an entry shows only when the
+ * club has its module AND the member has one of its permissions.
+ * `built: false` keeps planned screens out of the menu until they exist.
+ * (The same checks run again on the server for every page and action.)
+ */
+export type NavEntry = {
+  id: string;
+  label: string;
+  path: string; // relative to /c/[club]
+  icon: "home" | "users" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings";
+  module?: ModuleKey;
+  anyPermission?: Permission[];
+  built: boolean;
+  section: "club" | "admin";
+};
+
+export const NAV: NavEntry[] = [
+  { id: "home", label: "Inicio", path: "", icon: "home", built: true, section: "club" },
+  {
+    id: "players",
+    label: "Jugadores",
+    path: "/players",
+    icon: "users",
+    module: "players",
+    anyPermission: ["players.read.all", "players.read.assigned"],
+    built: false,
+    section: "club",
+  },
+  {
+    id: "training",
+    label: "Entrenamientos",
+    path: "/training",
+    icon: "calendar",
+    module: "training",
+    built: false,
+    section: "club",
+  },
+  {
+    id: "treasury",
+    label: "Tesorería",
+    path: "/treasury",
+    icon: "wallet",
+    module: "treasury",
+    anyPermission: ["treasury.read.all"],
+    built: false,
+    section: "club",
+  },
+  { id: "comms", label: "Avisos", path: "/announcements", icon: "megaphone", module: "comms", built: false, section: "club" },
+  {
+    id: "members",
+    label: "Miembros",
+    path: "/members",
+    icon: "user-cog",
+    anyPermission: ["members.manage"],
+    built: true,
+    section: "admin",
+  },
+  {
+    id: "settings",
+    label: "Ajustes del club",
+    path: "/settings",
+    icon: "settings",
+    anyPermission: ["club.manage"],
+    built: true,
+    section: "admin",
+  },
+];
+
+export function visibleNav(ctx: { permissions: ReadonlySet<Permission>; modules: ReadonlySet<ModuleKey> }): NavEntry[] {
+  return NAV.filter(
+    (e) =>
+      e.built &&
+      (!e.module || ctx.modules.has(e.module)) &&
+      (!e.anyPermission || e.anyPermission.some((p) => ctx.permissions.has(p))),
+  );
+}

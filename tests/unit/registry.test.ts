@@ -1,0 +1,22 @@
+import { describe, expect, it } from "vitest";
+import type { ModuleKey, Permission } from "@/core/auth/roles";
+import { NAV, visibleNav } from "@/modules/registry";
+
+const ids = (perms: Permission[], modules: ModuleKey[]) =>
+  visibleNav({ permissions: new Set(perms), modules: new Set(modules) }).map((e) => e.id);
+
+describe("club navigation", () => {
+  it("shows admin screens only with their permission", () => {
+    expect(ids(["members.manage", "club.manage"], [])).toEqual(["home", "members", "settings"]);
+    expect(ids(["players.read.assigned"], ["players"])).toEqual(["home"]);
+  });
+
+  it("never shows screens that are not built yet, even with module and permission", () => {
+    expect(ids(["players.read.all", "treasury.read.all"], ["players", "treasury"])).not.toContain("players");
+  });
+
+  it("has unique ids and paths", () => {
+    expect(new Set(NAV.map((e) => e.id)).size).toBe(NAV.length);
+    expect(new Set(NAV.map((e) => e.path)).size).toBe(NAV.length);
+  });
+});

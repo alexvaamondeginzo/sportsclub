@@ -3,11 +3,18 @@ import { NextResponse, type NextRequest } from "next/server";
 import { hasPublicEnv, publicEnv } from "@/core/env";
 import type { Database } from "./database.types";
 
+/** Areas that need a session. Only a convenience redirect: every page and action re-checks on the server. */
+const PROTECTED_PREFIXES = ["/clubs", "/c/", "/platform", "/reset-password"];
+
+function isProtected(pathname: string): boolean {
+  return PROTECTED_PREFIXES.some((p) => pathname === p.replace(/\/$/, "") || pathname.startsWith(p));
+}
+
 /**
  * Refreshes the Supabase session cookie on every request, before any
- * page renders. Route protection (which pages need a session, which club
- * a user belongs to) is NOT decided here: that happens in the club
- * layout and in every Server Action, close to the data (phase 4).
+ * page renders, and sends signed-out visitors of private areas to the
+ * login page. Authorization (which club, which permission) is decided
+ * close to the data, in the club layout and in every Server Action.
  */
 export async function refreshSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -31,7 +38,19 @@ export async function refreshSession(request: NextRequest) {
 
   // Do not run code between creating the client and this call: it is
   // what validates and, if needed, refreshes the session.
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+  const signedIn = Boolean(data?.claims?.sub);
+
+  const { pathname, search } = request.nextUrl;
+  if (!signedIn && isProtected(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.search = `?next=${encodeURIComponent(pathname + search)}`;
+    const redirect = NextResponse.redirect(url);
+    // Keep any cookie the refresh just set (e.g. clearing an expired session).
+    for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
+    return redirect;
+  }
 
   return response;
 }
