@@ -91,3 +91,14 @@ Si `npm install` falla con `Cannot read properties of null (reading 'edgesOut')`
 
 - Proyecto de producción separado (`sportsclub-prod`) y paso a los planes de pago: antes del primer club real.
 - Resend (correo): fase 4, cuando haya invitaciones que enviar.
+
+## Entorno actual (desarrollo)
+
+| | |
+| --- | --- |
+| Repositorio | `github.com/alexvaamondeginzo/sportsclub` (privado) |
+| Supabase | proyecto `sportsclub-dev`, ref `lfjfxghadombegwwvagh`, región `eu-west-1` (Irlanda), organización `SportsClub` |
+| Vercel | proyecto `sportsclub` en el team Hobby existente, funciones en `dub1`; URL `https://sportsclub-swart.vercel.app` |
+| Migraciones aplicadas | `20261102000100` a `20261102001000` (3 nov 2026, workflow manual) |
+
+El proyecto de Vercel comparte team con otro proyecto ajeno a SportsClub. Son independientes (variables, dominios y despliegues propios); solo comparten los límites del plan Hobby. Antes del primer club de pago: team Pro propio y transferir el proyecto.

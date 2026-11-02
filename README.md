@@ -2,7 +2,7 @@
 
 Plataforma SaaS multi-tenant para la gestión de clubes deportivos (pádel, tenis, bádminton…).
 
-Estado: **fase 3 (configuración del proyecto)**. Hay una web mínima que muestra el estado del despliegue; el acceso para clubes llega en la fase 4.
+Estado: **fase 3 terminada** (proyecto configurado y desplegado en https://sportsclub-swart.vercel.app). Siguiente: fase 4, autenticación y multi-tenant.
 
 ## Stack
 
