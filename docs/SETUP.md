@@ -16,7 +16,8 @@ El código se sube a ese repositorio (lo hace Claude o tú con `git push`).
 
 1. En supabase.com → **New project**. Si te pide organización, crea una nueva (p. ej. "SportsClub"), separada de la de Auria.
 2. Nombre: `sportsclub-dev`. Región: **Central EU (Frankfurt)**.
-3. **Database password**: pulsa *Generate*, cópiala y guárdala en tu gestor de contraseñas. Hará falta en el paso 4.
+3. En **Security**: deja *Enable Data API* marcado, **desmarca** *Automatically expose new tables* y **marca** *Enable automatic RLS*. La región se elige en *Need a specific region?*.
+4. **Database password**: pulsa *Generate*, cópiala y guárdala en tu gestor de contraseñas. Hará falta en el paso 4.
 4. Espera a que el proyecto termine de crearse (1–2 minutos).
 5. **Authentication → Sign In / Providers → Email**: comprueba que **Confirm email** está activado. Las invitaciones dependen de ello.
 6. **Authentication → Policies (o Password security)**: longitud mínima **10** y exigir mayúsculas, minúsculas y números.

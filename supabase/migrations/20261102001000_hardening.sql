@@ -5,9 +5,21 @@
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
--- 1. The anonymous role gets nothing. Supabase grants anon access to
---    new objects in `public` by default; RLS would already block it,
---    this removes the privilege itself as a second layer.
+-- 1. Explicit table privileges. The Supabase project is created with
+--    "Automatically expose new tables" OFF, so nothing is reachable
+--    through the API unless granted here. Signed-in users get table
+--    access, and Row Level Security decides which rows. Works the same
+--    if the setting is ON (the anon revokes below cover that case).
+-- ---------------------------------------------------------------------
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant all on all tables    in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+
+-- ---------------------------------------------------------------------
+-- 2. The anonymous role gets nothing, even if a project exposes new
+--    tables by default.
 -- ---------------------------------------------------------------------
 revoke all on all tables    in schema public from anon;
 revoke all on all sequences in schema public from anon;
@@ -28,12 +40,15 @@ grant execute on function public.generate_sessions(uuid, date, date)            
 grant execute on function public.generate_monthly_charges(uuid, date, integer)           to authenticated;
 grant execute on function public.post_announcement(uuid, text, text, jsonb)              to authenticated;
 
+-- The server (secret key) can call every RPC.
+grant execute on all functions in schema public to service_role;
+
 -- Helpers used inside policies must be executable by the querying role.
 revoke execute on all functions in schema private from public;
 grant execute on all functions in schema private to authenticated, service_role;
 
 -- ---------------------------------------------------------------------
--- 2. Column-level update rights where a row mixes user-editable and
+-- 3. Column-level update rights where a row mixes user-editable and
 --    protected fields.
 -- ---------------------------------------------------------------------
 revoke update on public.clubs         from authenticated;
@@ -54,7 +69,7 @@ grant update (full_name, phone, avatar_path, locale) on public.profiles to authe
 grant update (revoked_at) on public.consents to authenticated;                       -- a consent is only ever revoked
 
 -- ---------------------------------------------------------------------
--- 3. No row ever moves to another club: attach prevent_club_change to
+-- 4. No row ever moves to another club: attach prevent_club_change to
 --    every base table in `public` that has a club_id column.
 -- ---------------------------------------------------------------------
 do $$

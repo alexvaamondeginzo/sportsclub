@@ -67,3 +67,5 @@ jobs:
           sudo -u postgres $BIN/pg_ctl -D /tmp/pg/data -o "-k /tmp/pg -p 54322 -c listen_addresses=''" -l /tmp/pg/log -w start
       - name: Apply migrations and run pgTAP
         run: bash scripts/test-db.sh
+      - name: Same, with "Automatically expose new tables" ON
+        run: AUTO_EXPOSE=1 bash scripts/test-db.sh

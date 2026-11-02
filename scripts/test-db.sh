@@ -5,6 +5,7 @@
 #   With the Supabase CLI (Docker) the equivalent is `supabase test db`.
 #
 # Usage: scripts/test-db.sh [test-file ...]
+#   AUTO_EXPOSE=1 simulates a project with "Automatically expose new tables" ON.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,6 +16,10 @@ dropdb --if-exists "$DB"
 createdb "$DB"
 
 "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/test-harness/00_supabase_stub.sql" >/dev/null
+if [ "${AUTO_EXPOSE:-0}" = "1" ]; then
+  echo "· simulating 'Automatically expose new tables' = ON"
+  "${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/test-harness/05_auto_expose.sql" >/dev/null
+fi
 
 for f in "$ROOT"/supabase/migrations/*.sql; do
   echo "· applying $(basename "$f")"

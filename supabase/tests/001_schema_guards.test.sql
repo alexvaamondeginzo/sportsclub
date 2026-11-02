@@ -3,7 +3,7 @@
 -- mandatory club_id, privileges left to anon, unsafe definer functions.
 begin;
 set search_path = public, tap;
-select plan(10);
+select plan(11);
 
 select is_empty(
   $$ select c.relname::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -51,6 +51,14 @@ select is_empty(
   $$ select table_name::text || ':' || privilege_type from information_schema.role_table_grants
       where grantee = 'anon' and table_schema = 'public' $$,
   'anon has no privileges on any table or view'
+);
+
+select is_empty(
+  $$ select c.relname::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
+      where n.nspname = 'public' and c.relkind in ('r', 'v')
+        and not (has_table_privilege('authenticated', c.oid, 'select')
+                 and has_table_privilege('service_role', c.oid, 'select')) $$,
+  'every table and view is explicitly granted to authenticated and service_role (no reliance on auto-expose)'
 );
 
 select is_empty(

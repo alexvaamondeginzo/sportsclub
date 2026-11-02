@@ -24,7 +24,7 @@ Proyecto independiente: no comparte nada con la app de Auria.
 2. **Claves foráneas compuestas `(club_id, id)`**: la base de datos rechaza unir filas de dos clubes, aunque lo intente el propietario de la base de datos.
 3. **RLS en todas las tablas**, con funciones en `private` (`SECURITY DEFINER`, `search_path` vacío).
 4. **Ninguna fila cambia de club** (disparador `*_prevent_club_change` en cada tabla de club).
-5. **`anon` no tiene ningún privilegio**; `authenticated` solo puede editar columnas concretas donde una fila mezcla datos editables y protegidos.
+5. **Permisos explícitos.** El proyecto se crea con *Automatically expose new tables* desactivado, y la migración `1000_hardening` concede a mano lo necesario. Las pruebas pasan con la opción activada y desactivada. **`anon` no tiene ningún privilegio**; `authenticated` solo puede editar columnas concretas donde una fila mezcla datos editables y protegidos.
 
 ## Roles y permisos
 
@@ -79,7 +79,7 @@ PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
 
 `supabase/test-harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
 
-Resultado actual: **7 ficheros, 119 pruebas, todas en verde.** Cubren:
+Resultado actual: **7 ficheros, 120 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
 
 - **Guardas de estructura.** RLS en todo, `club_id` obligatorio, nada para `anon`, funciones seguras.
 - **Aislamiento genérico.** Recorre todas las tablas con `club_id` como cada rol del otro club. Una tabla nueva queda cubierta sin escribir otra prueba.

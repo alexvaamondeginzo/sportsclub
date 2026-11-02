@@ -54,7 +54,6 @@ $$;
 
 grant execute on all functions in schema auth to anon, authenticated, service_role;
 
--- Supabase's default privileges on `public`.
-alter default privileges in schema public grant all on tables    to anon, authenticated, service_role;
-alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
-alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+-- The project is created with "Automatically expose new tables" OFF,
+-- so no default privileges on `public` here: migrations must grant what
+-- they need explicitly. 05_auto_expose.sql reproduces the ON setting.
