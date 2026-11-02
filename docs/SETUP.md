@@ -15,7 +15,7 @@ El código se sube a ese repositorio (lo hace Claude o tú con `git push`).
 ## 2. Supabase: proyecto de desarrollo en la UE
 
 1. En supabase.com → **New project**. Si te pide organización, crea una nueva (p. ej. "SportsClub"), separada de la de Auria.
-2. Nombre: `sportsclub-dev`. Región: **Central EU (Frankfurt)**.
+2. Nombre: `sportsclub-dev`. Región: una de la UE (el proyecto actual está en **West EU (Ireland)**, `eu-west-1`).
 3. En **Security**: deja *Enable Data API* marcado, **desmarca** *Automatically expose new tables* y **marca** *Enable automatic RLS*. La región se elige en *Need a specific region?*.
 4. **Database password**: pulsa *Generate*, cópiala y guárdala en tu gestor de contraseñas. Hará falta en el paso 4.
 4. Espera a que el proyecto termine de crearse (1–2 minutos).
@@ -70,7 +70,7 @@ Solo se aplica cuando lo lanzas a mano, y solo desde la rama `main`.
 4. **Deploy**. Abre la URL: los tres puntos de "Estado de este despliegue" deben salir en verde. También puedes abrir `/api/health`.
 5. Vuelve a Supabase → **Authentication → URL Configuration** y añade la URL de Vercel en *Redirect URLs* como `https://sportsclub-xxxx.vercel.app/**`.
 
-Las funciones de Vercel están fijadas en Frankfurt (`vercel.json`), junto a la base de datos.
+Las funciones de Vercel están fijadas en Dublín (`dub1`, en `vercel.json`), junto a la base de datos de Irlanda. Si algún día cambia la región de Supabase, hay que cambiar también esta.
 
 ## 6. En tu ordenador (opcional en esta fase)
 

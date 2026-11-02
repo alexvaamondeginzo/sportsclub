@@ -6,7 +6,7 @@ Estado: **fase 3 (configuración del proyecto)**. Hay una web mínima que muestr
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components) · React 19 · TypeScript estricto · Tailwind CSS 4 · shadcn/ui · Supabase (PostgreSQL, Auth, Storage, RLS) · Zod · Vitest · pgTAP · GitHub Actions · Vercel (Frankfurt).
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript estricto · Tailwind CSS 4 · shadcn/ui · Supabase (PostgreSQL, Auth, Storage, RLS) · Zod · Vitest · pgTAP · GitHub Actions · Vercel y Supabase en Irlanda (UE).
 
 ## Comandos
 
