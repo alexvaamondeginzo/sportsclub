@@ -77,7 +77,7 @@ PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
 # En la fase 3, con la Supabase CLI (Docker): supabase test db
 ```
 
-`supabase/tests/harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
+`supabase/test-harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
 
 Resultado actual: **7 ficheros, 119 pruebas, todas en verde.** Cubren:
 

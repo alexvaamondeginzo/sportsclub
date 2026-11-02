@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * SportsClub design tokens
+ *
+ * Idea: court lines, not cards. Structure comes from thin, precise
+ * lines on a cool hard-court surface; shadows are kept for things that
+ * float (menus, dialogs). Colour is reserved for each club's brand,
+ * which is injected per club as --brand-* (see src/core/branding).
+ *
+ *   ink      #142233  text, deep court navy (never pure black)
+ *   surface  #F5F7F6  app background, cool off-white
+ *   paper    #FFFFFF  panels and tables
+ *   line     #D9E0DD  borders, court-line grey-green
+ *   pista    #0F6E5C  platform default brand (turf green)
+ *   alert    #C2412D  destructive actions and errors
+ */
+
+:root {
+  /* Club brand: overridden per club at runtime. */
+  --brand-primary: #0f6e5c;
+  --brand-primary-foreground: #ffffff;
+  --brand-secondary: #142233;
+  --brand-secondary-foreground: #ffffff;
+
+  --radius: 0.625rem;
+
+  --background: #f5f7f6;
+  --foreground: #142233;
+  --card: #ffffff;
+  --card-foreground: #142233;
+  --popover: #ffffff;
+  --popover-foreground: #142233;
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-primary-foreground);
+  --secondary: #e8edeb;
+  --secondary-foreground: #142233;
+  --muted: #edf1ef;
+  --muted-foreground: #5b6b78;
+  --accent: #e3ebe8;
+  --accent-foreground: #142233;
+  --destructive: #c2412d;
+  --border: #d9e0dd;
+  --input: #cdd6d2;
+  --ring: var(--brand-primary);
+
+  --chart-1: var(--brand-primary);
+  --chart-2: #2f6fb3;
+  --chart-3: #c98a1b;
+  --chart-4: #8a5cc2;
+  --chart-5: #5b6b78;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #142233;
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: var(--brand-primary-foreground);
+  --sidebar-accent: #edf1ef;
+  --sidebar-accent-foreground: #142233;
+  --sidebar-border: #d9e0dd;
+  --sidebar-ring: var(--brand-primary);
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand: var(--brand-primary);
+  --color-brand-foreground: var(--brand-primary-foreground);
+  --color-brand-secondary: var(--brand-secondary);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Type scale (perfect fourth from 16px), set on the base step. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  /*
+   * Scoreboard figures: the one expressive device. Condensed width,
+   * tabular numerals, used for headline numbers (stats, balances).
+   */
+  .figure {
+    font-variation-settings: "wdth" 75;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  /* Court line: a thin rule in the club's brand colour. */
+  .court-line {
+    background-image: linear-gradient(var(--brand-primary), var(--brand-primary));
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

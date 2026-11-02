@@ -1,0 +1,90 @@
+# Puesta en marcha (fase 3)
+
+Tres cuentas, todas gratuitas mientras se desarrolla: **GitHub** (código), **Supabase** (base de datos y usuarios) y **Vercel** (la web). Ninguna se mezcla con las de Auria: todo es nuevo y con otro nombre.
+
+Regla para todo lo que sigue: las claves secretas solo se pegan en los paneles de Supabase, GitHub o Vercel. Nunca en el chat, en un archivo que se suba a git ni en capturas de pantalla.
+
+## 1. GitHub: repositorio privado
+
+1. En github.com → **New repository**.
+2. Nombre: `sportsclub`. Visibilidad: **Private**. No marques README, .gitignore ni licencia (el repositorio debe estar vacío).
+3. **Create repository**.
+
+El código se sube a ese repositorio (lo hace Claude o tú con `git push`).
+
+## 2. Supabase: proyecto de desarrollo en la UE
+
+1. En supabase.com → **New project**. Si te pide organización, crea una nueva (p. ej. "SportsClub"), separada de la de Auria.
+2. Nombre: `sportsclub-dev`. Región: **Central EU (Frankfurt)**.
+3. **Database password**: pulsa *Generate*, cópiala y guárdala en tu gestor de contraseñas. Hará falta en el paso 4.
+4. Espera a que el proyecto termine de crearse (1–2 minutos).
+5. **Authentication → Sign In / Providers → Email**: comprueba que **Confirm email** está activado. Las invitaciones dependen de ello.
+6. **Authentication → Policies (o Password security)**: longitud mínima **10** y exigir mayúsculas, minúsculas y números.
+7. **Authentication → URL Configuration**: *Site URL* = `http://localhost:3000` por ahora (en el paso 5 se añade la de Vercel).
+
+Datos que necesitarás (en **Project Settings**):
+
+| Dato | Dónde | Es secreto |
+| --- | --- | --- |
+| Project URL | Settings → API / Data API | No |
+| Publishable key (`sb_publishable_…`) | Settings → API Keys | No |
+| Secret key (`sb_secret_…`) | Settings → API Keys | **Sí** |
+| Project ref (la parte `xxxx` de `https://xxxx.supabase.co`) | Settings → General | No |
+| Database password | La del punto 3 | **Sí** |
+| Access token | supabase.com → Account → Access Tokens → *Generate* (nombre: `github-sportsclub`) | **Sí** |
+
+## 3. GitHub: secretos para aplicar las migraciones
+
+En el repositorio → **Settings → Environments → New environment** → nombre `supabase`. Dentro, en **Environment secrets**, añade:
+
+| Nombre | Valor |
+| --- | --- |
+| `SUPABASE_ACCESS_TOKEN` | El access token |
+| `SUPABASE_DB_PASSWORD` | La contraseña de la base de datos |
+| `SUPABASE_PROJECT_REF` | El project ref |
+
+## 4. Aplicar las migraciones
+
+1. Repositorio → **Actions → Apply database migrations → Run workflow**.
+2. Escribe `apply` y pulsa **Run workflow**.
+3. Cuando termine en verde, en Supabase → **Table Editor** deberían aparecer `clubs`, `players`, `charges`…
+
+Solo se aplica cuando lo lanzas a mano, y solo desde la rama `main`.
+
+## 5. Vercel: la web
+
+1. En vercel.com → **Add New → Project** → importa el repositorio `sportsclub` (dale acceso a ese repositorio, no a todos).
+2. Framework: Next.js (lo detecta solo). No cambies los comandos.
+3. **Environment Variables** (para *Production* y *Preview*):
+
+   | Nombre | Valor |
+   | --- | --- |
+   | `NEXT_PUBLIC_SUPABASE_URL` | Project URL |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key |
+   | `SUPABASE_SECRET_KEY` | Secret key (márcala como *Sensitive*) |
+   | `NEXT_PUBLIC_SITE_URL` | La URL que te dé Vercel, p. ej. `https://sportsclub-xxxx.vercel.app` |
+
+4. **Deploy**. Abre la URL: los tres puntos de "Estado de este despliegue" deben salir en verde. También puedes abrir `/api/health`.
+5. Vuelve a Supabase → **Authentication → URL Configuration** y añade la URL de Vercel en *Redirect URLs* como `https://sportsclub-xxxx.vercel.app/**`.
+
+Las funciones de Vercel están fijadas en Frankfurt (`vercel.json`), junto a la base de datos.
+
+## 6. En tu ordenador (opcional en esta fase)
+
+Necesitas Node.js 22 o superior.
+
+```bash
+git clone https://github.com/TU-USUARIO/sportsclub.git
+cd sportsclub
+npm ci
+copy .env.example .env.local      # en Windows; en macOS/Linux: cp
+# rellena .env.local con los mismos valores que en Vercel
+npm run dev                       # http://localhost:3000
+```
+
+Si `npm install` falla con `Cannot read properties of null (reading 'edgesOut')`, es un fallo conocido de npm 10: usa `npm ci` (instala desde el lockfile) o `npx npm@11 install`.
+
+## Qué queda para más adelante
+
+- Proyecto de producción separado (`sportsclub-prod`) y paso a los planes de pago: antes del primer club real.
+- Resend (correo): fase 4, cuando haya invitaciones que enviar.

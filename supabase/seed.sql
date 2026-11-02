@@ -1,0 +1,4 @@
+-- Local development seed (runs only on `supabase db reset` against the
+-- local stack). Intentionally empty of personal data: create clubs with
+-- the platform console or `select public.create_club(...)`.
+-- Never put real people's data here.

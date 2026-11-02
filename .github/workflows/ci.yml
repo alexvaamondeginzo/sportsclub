@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: Lint, types, unit tests and build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # The build does not need real Supabase settings: pages that use
+      # them render at request time. Placeholders prove that.
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_placeholder_for_ci_only
+          SUPABASE_SECRET_KEY: sb_secret_SENTINEL_must_never_reach_the_browser
+      - name: Secret key is not in the browser bundle
+        run: |
+          if grep -rl "SENTINEL_must_never_reach_the_browser" .next/static; then
+            echo "::error::SUPABASE_SECRET_KEY leaked into client-side code"
+            exit 1
+          fi
+
+  database:
+    name: Database tests (PostgreSQL ${{ matrix.pg }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        pg: [16, 17] # Supabase runs 17 for new projects
+    env:
+      PGHOST: /tmp/pg
+      PGPORT: 54322
+      PGUSER: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL ${{ matrix.pg }} and pgTAP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-${{ matrix.pg }} postgresql-${{ matrix.pg }}-pgtap libtap-parser-sourcehandler-pgtap-perl
+      - name: Start a throwaway cluster
+        run: |
+          BIN=/usr/lib/postgresql/${{ matrix.pg }}/bin
+          sudo mkdir -p /tmp/pg && sudo chown postgres /tmp/pg
+          sudo -u postgres $BIN/initdb -D /tmp/pg/data -U postgres -A trust >/dev/null
+          sudo -u postgres $BIN/pg_ctl -D /tmp/pg/data -o "-k /tmp/pg -p 54322 -c listen_addresses=''" -l /tmp/pg/log -w start
+      - name: Apply migrations and run pgTAP
+        run: bash scripts/test-db.sh

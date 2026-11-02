@@ -14,14 +14,14 @@ PSQL=(psql -v ON_ERROR_STOP=1 -q -X)
 dropdb --if-exists "$DB"
 createdb "$DB"
 
-"${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/harness/00_supabase_stub.sql" >/dev/null
+"${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/test-harness/00_supabase_stub.sql" >/dev/null
 
 for f in "$ROOT"/supabase/migrations/*.sql; do
   echo "· applying $(basename "$f")"
   "${PSQL[@]}" -d "$DB" -f "$f" >/dev/null
 done
 
-"${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/tests/harness/10_test_helpers.sql" >/dev/null
+"${PSQL[@]}" -d "$DB" -f "$ROOT/supabase/test-harness/10_test_helpers.sql" >/dev/null
 
 if [ "$#" -gt 0 ]; then
   TESTS=("$@")

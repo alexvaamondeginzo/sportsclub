@@ -1,0 +1,43 @@
+import "server-only";
+import { z } from "zod";
+
+/**
+ * Server-only secrets. Importing this file from a Client Component is a
+ * build error (`server-only`), so these values can never reach the browser.
+ */
+const serverSchema = z.object({
+  SUPABASE_SECRET_KEY: z.string().min(20),
+  RESEND_API_KEY: z.string().min(10).optional(),
+  CRON_SECRET: z.string().min(32).optional(),
+});
+
+export type ServerEnv = z.infer<typeof serverSchema>;
+
+export function parseServerEnv(raw: Record<string, string | undefined>): ServerEnv {
+  const result = serverSchema.safeParse(raw);
+  if (!result.success) {
+    const fields = result.error.issues.map((i) => i.path.join(".")).join(", ");
+    throw new Error(`Missing or invalid server environment variables: ${fields}. See .env.example.`);
+  }
+  return result.data;
+}
+
+let cached: ServerEnv | undefined;
+
+export function serverEnv(): ServerEnv {
+  cached ??= parseServerEnv({
+    SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY,
+    RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
+    CRON_SECRET: process.env.CRON_SECRET || undefined,
+  });
+  return cached;
+}
+
+export function hasServerEnv(): boolean {
+  try {
+    serverEnv();
+    return true;
+  } catch {
+    return false;
+  }
+}
