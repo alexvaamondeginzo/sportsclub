@@ -33,7 +33,7 @@ test("wrong password shows a plain message", async ({ page }) => {
   await page.getByLabel("Correo electrónico").fill(USERS.adminA.email);
   await page.getByLabel("Contraseña").fill("Incorrecta-123");
   await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page.getByRole("alert")).toHaveText("Correo o contraseña incorrectos.");
+  await expect(page.getByRole("alert").filter({ hasText: "Correo o contraseña incorrectos." })).toBeVisible();
 });
 
 test("the platform admin creates two clubs", async ({ page }) => {
@@ -76,7 +76,7 @@ test("admin A changes the club colours and they apply everywhere", async ({ page
   await login(page, USERS.adminA.email, "/c/club-tenis-norte/settings");
   await page.getByLabel("Color principal", { exact: true }).fill("#b4232a");
   await page.getByRole("button", { name: "Guardar cambios" }).click();
-  await expect(page.getByRole("status")).toHaveText("Cambios guardados.");
+  await expect(page.getByRole("status").filter({ hasText: "Cambios guardados." })).toBeVisible();
   await page.reload();
   const brand = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--brand-primary").trim());
   expect(brand).toBe("#b4232a");
