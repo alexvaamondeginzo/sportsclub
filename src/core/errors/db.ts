@@ -13,6 +13,13 @@ const KNOWN_MESSAGES: Array<[RegExp, string]> = [
   [/clubs_slug_key|duplicate key.*slug/i, "Ya existe un club con esa dirección. Elige otra."],
   [/needs at least one player/i, "Indica al menos un jugador para la invitación de tutor."],
   [/do not belong to this club/i, "Alguno de los jugadores no pertenece a este club."],
+  [/cannot change your own membership/i, "No puedes cambiar tu propio acceso. Pide a otro administrador que lo haga."],
+  [/remove them instead/i, "Marca al menos un rol. Para que deje de tener acceso, quítalo del club."],
+  [/only staff roles/i, "Desde aquí solo se asignan roles del equipo técnico."],
+  [/not a member of this club/i, "Esta persona ya no es miembro del club."],
+  [/reserved for admins/i, "Ese permiso es exclusivo de los administradores."],
+  [/cannot be customised/i, "Los permisos de ese rol no se pueden cambiar."],
+  [/already been used/i, "Esta invitación ya se ha usado."],
 ];
 
 export function friendlyDbError(error: PgLikeError, fallback = "No se ha podido completar la operación."): string {

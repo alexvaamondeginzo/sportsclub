@@ -41,6 +41,15 @@ Usos actuales (revisados):
 - Aceptar una invitación exige un correo **confirmado** e igual al invitado; el token solo se guarda como hash.
 - Los colores de marca se inyectan como CSS solo si son `#rrggbb` válidos.
 
+## Miembros y permisos (fase 5)
+
+- Cambiar roles, suspender, quitar, dar un enlace nuevo de invitación y ajustar permisos se hace con funciones de la base de datos que vuelven a comprobar el permiso (`members.manage`), aunque la Server Action ya lo haya hecho.
+- Nadie puede cambiar su propia membresía (roles, estado o permisos); solo salir del club.
+- Los permisos personalizables tienen límites en la base de datos: solo entrenador y asistente, y nunca `club.manage`, `members.manage` ni `audit.read`. El administrador conserva siempre todos los permisos.
+- No se pueden crear membresías insertando filas: solo aceptando una invitación.
+- Cambiar la contraseña exige la contraseña actual.
+- Cada cambio queda en la auditoría con quién lo hizo; el registro es de solo lectura y solo lo ven los administradores.
+
 ## Cabeceras
 
 `next.config.ts` envía `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS. La Content Security Policy completa llega en la fase 11.

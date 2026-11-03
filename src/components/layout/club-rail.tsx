@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { CalendarDays, Home, LogOut, Megaphone, Menu, Repeat, Settings, UserCog, Users, Wallet } from "lucide-react";
+import { CalendarDays, Home, LogOut, Megaphone, Menu, Repeat, Settings, UserCog, UserRound, Users, Wallet } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { initials } from "@/lib/text";
@@ -99,16 +99,14 @@ export function ClubRail({ slug, clubName, userLabel, roleLabel, nav, multipleCl
               </button>
             </RailTip>
           </form>
-          <RailTip label={`${userLabel} · ${roleLabel}`}>
-            <span
-              tabIndex={0}
-              className="mt-2 flex size-9 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
+          <RailTip label={`Mi cuenta · ${userLabel} · ${roleLabel}`}>
+            <Link
+              href="/account"
+              className="mt-2 flex size-9 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-foreground outline-none hover:bg-white/20 focus-visible:ring-[3px] focus-visible:ring-ring/60"
             >
               <span aria-hidden>{initials(userLabel)}</span>
-              <span className="sr-only">
-                {userLabel}, {roleLabel}
-              </span>
-            </span>
+              <span className="sr-only">Mi cuenta ({userLabel}, {roleLabel})</span>
+            </Link>
           </RailTip>
         </div>
       </nav>
@@ -199,6 +197,10 @@ export function ClubMobileBar({ slug, clubName, userLabel, roleLabel, nav, multi
           </ul>
           <div className="mt-auto grid gap-1 px-3 pb-6">
             <p className="truncate px-3 pb-2 text-sm text-muted-foreground">{userLabel}</p>
+            <Link href="/account" className="flex h-11 items-center gap-3 rounded-lg px-3 text-muted-foreground hover:bg-white/[0.06] hover:text-foreground">
+              <UserRound aria-hidden className="size-5" />
+              Mi cuenta
+            </Link>
             {multipleClubs ? (
               <Link href="/clubs" className="flex h-11 items-center gap-3 rounded-lg px-3 text-muted-foreground hover:bg-white/[0.06] hover:text-foreground">
                 <Repeat aria-hidden className="size-5" />

@@ -2,7 +2,7 @@
 
 Plataforma SaaS multi-tenant para la gestión de clubes deportivos (pádel, tenis, bádminton…).
 
-Estado: **fase 4 (autenticación y multi-tenant)** con el nuevo diseño oscuro, en revisión. Desplegado en https://sportsclub-swart.vercel.app.
+Estado: **fase 5 (usuarios y permisos)** en revisión. Desplegado en https://sportsclub-swart.vercel.app.
 
 ## Stack
 
@@ -25,7 +25,7 @@ Next.js 16 (App Router, Cache Components) · React 19 · TypeScript estricto · 
 src/
   app/            páginas y rutas (Next.js): (auth), clubs, invite, platform, c/[club]
   core/           env, sesión, contexto del club y permisos, clientes de base de datos, marca blanca, errores
-  modules/        un directorio por área: auth, platform, invitations, members, branding; registry.ts = menú
+  modules/        un directorio por área: auth, account, platform, invitations, members, permissions, branding; registry.ts = menú
   components/ui/  componentes shadcn/ui
   hooks/
 supabase/

@@ -474,6 +474,50 @@ export type Database = {
           },
         ];
       };
+      club_role_permissions: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          permission_key: string;
+          role_key: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          permission_key: string;
+          role_key: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          permission_key?: string;
+          role_key?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "club_role_permissions_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "club_role_permissions_permission_key_fkey";
+            columns: ["permission_key"];
+            isOneToOne: false;
+            referencedRelation: "permissions";
+            referencedColumns: ["key"];
+          },
+          {
+            foreignKeyName: "club_role_permissions_role_key_fkey";
+            columns: ["role_key"];
+            isOneToOne: false;
+            referencedRelation: "roles";
+            referencedColumns: ["key"];
+          },
+        ];
+      };
       club_subscriptions: {
         Row: {
           cancel_at: string | null;
@@ -1112,15 +1156,18 @@ export type Database = {
       };
       permissions: {
         Row: {
+          assignable: boolean;
           description: string;
           key: string;
         };
         ComputedFields: never;
         Insert: {
+          assignable?: boolean;
           description?: string;
           key: string;
         };
         Update: {
+          assignable?: boolean;
           description?: string;
           key?: string;
         };
@@ -1494,6 +1541,7 @@ export type Database = {
       };
       roles: {
         Row: {
+          customizable: boolean;
           description: string;
           is_staff: boolean;
           key: string;
@@ -1502,6 +1550,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          customizable?: boolean;
           description?: string;
           is_staff?: boolean;
           key: string;
@@ -1509,6 +1558,7 @@ export type Database = {
           sort?: number;
         };
         Update: {
+          customizable?: boolean;
           description?: string;
           is_staff?: boolean;
           key?: string;
@@ -1824,6 +1874,36 @@ export type Database = {
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
       am_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      club_activity: {
+        Args: { p_before?: number; p_club: string; p_limit?: number };
+        Returns: {
+          action: string;
+          actor_email: string;
+          actor_name: string;
+          changed_fields: string[];
+          id: number;
+          new_value: string;
+          occurred_at: string;
+          old_value: string;
+          permission_key: string;
+          role_key: string;
+          subject_email: string;
+          subject_name: string;
+          table_name: string;
+        }[];
+      };
+      club_member_detail: {
+        Args: { p_club: string; p_user: string };
+        Returns: {
+          email: string;
+          full_name: string;
+          joined_at: string;
+          last_sign_in_at: string;
+          roles: string[];
+          status: Database["public"]["Enums"]["member_status"];
+          user_id: string;
+        }[];
+      };
       club_member_list: {
         Args: { p_club: string };
         Returns: {
@@ -1834,6 +1914,16 @@ export type Database = {
           role: string;
           status: Database["public"]["Enums"]["member_status"];
           user_id: string;
+        }[];
+      };
+      club_permission_matrix: {
+        Args: { p_club: string };
+        Returns: {
+          editable: boolean;
+          enabled: boolean;
+          is_default: boolean;
+          permission_key: string;
+          role_key: string;
         }[];
       };
       club_staff: {
@@ -1875,6 +1965,7 @@ export type Database = {
         Args: { p_club: string; p_from: string; p_to: string };
         Returns: number;
       };
+      leave_club: { Args: { p_club: string }; Returns: undefined };
       my_club_context: { Args: { p_slug: string }; Returns: Json };
       my_clubs: {
         Args: Record<PropertyKey, never>;
@@ -1919,6 +2010,18 @@ export type Database = {
         };
         Returns: string;
       };
+      regenerate_invitation: {
+        Args: { p_invitation: string };
+        Returns: string;
+      };
+      remove_member: {
+        Args: { p_club: string; p_user: string };
+        Returns: undefined;
+      };
+      reset_role_permissions: {
+        Args: { p_club: string; p_role: string };
+        Returns: undefined;
+      };
       set_club_module: {
         Args: { p_club: string; p_enabled: boolean; p_module: string };
         Returns: undefined;
@@ -1927,6 +2030,27 @@ export type Database = {
         Args: {
           p_club: string;
           p_status: Database["public"]["Enums"]["club_status"];
+        };
+        Returns: undefined;
+      };
+      set_member_roles: {
+        Args: { p_club: string; p_roles: string[]; p_user: string };
+        Returns: undefined;
+      };
+      set_member_status: {
+        Args: {
+          p_club: string;
+          p_status: Database["public"]["Enums"]["member_status"];
+          p_user: string;
+        };
+        Returns: undefined;
+      };
+      set_role_permission: {
+        Args: {
+          p_club: string;
+          p_enabled: boolean;
+          p_permission: string;
+          p_role: string;
         };
         Returns: undefined;
       };

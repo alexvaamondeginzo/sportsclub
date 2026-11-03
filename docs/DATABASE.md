@@ -18,6 +18,7 @@ Proyecto independiente: no comparte nada con la app de Auria.
 | `0900_audit` | `audit_log` y disparadores de auditoría |
 | `1000_hardening` | Permisos finales, columnas editables, bloqueo de cambio de `club_id` |
 | `1100_app_context` (fase 4) | Funciones de lectura para la app: `am_platform_admin`, `my_clubs`, `my_club_context`, `platform_clubs`, `platform_invite_admin`, `club_member_list` |
+| `1200_members_and_permissions` (fase 5) | Permisos por club (`club_role_permissions`), gestión de miembros, nuevo enlace de invitación y registro de actividad legible |
 
 ## Las cinco reglas de aislamiento
 
@@ -29,7 +30,16 @@ Proyecto independiente: no comparte nada con la app de Auria.
 
 ## Roles y permisos
 
-Un rol es un paquete de permisos (`role_permissions`). Añadir un rol como "tesorero" es insertar filas, no cambiar código.
+Un rol es un paquete de permisos. `role_permissions` guarda los **valores por defecto** de la plataforma; cada club tiene su propia copia en `club_role_permissions` (fase 5), que se crea al dar de alta el club y que el administrador puede ajustar. `private.has_permission` y `my_club_context` leen la copia del club.
+
+Límites de la personalización (en la base de datos, no solo en la interfaz):
+
+- Solo se pueden cambiar los roles marcados `roles.customizable`: **entrenador** y **entrenador asistente**.
+- Solo se pueden conceder permisos marcados `permissions.assignable`. `club.manage`, `members.manage` y `audit.read` son **exclusivos del administrador**: nadie puede darse más poder a sí mismo ni a otros.
+- El **administrador tiene siempre todos los permisos**, diga lo que diga la tabla, para que un club no pueda bloquearse.
+- Tutores y jugadores no reciben permisos generales; lo que ven sale de la propiedad (sus datos y los de sus hijos).
+
+Valores por defecto:
 
 | Permiso | admin | coach | assistant |
 | --- | :-: | :-: | :-: |
@@ -46,7 +56,7 @@ Un rol es un paquete de permisos (`role_permissions`). Añadir un rol como "teso
 | `comms.send.all` | ✔ | | |
 | `comms.send.assigned` | ✔ | ✔ | |
 
-`player` y `guardian` no tienen permisos de club: lo que ven sale de la propiedad (su ficha, sus tutelados). Los entrenadores **nunca** ven la tesorería.
+`player` y `guardian` no tienen permisos de club: lo que ven sale de la propiedad (su ficha, sus tutelados). Por defecto los entrenadores no ven la tesorería; un club puede permitírselo.
 
 El superadministrador de plataforma **no ve datos de clubes** por la API: gestiona clubes, planes y módulos mediante RPC (`create_club`, `set_club_status`, `set_club_module`). En la auditoría solo ve entradas de nivel plataforma.
 
@@ -68,6 +78,17 @@ El superadministrador de plataforma **no ve datos de clubes** por la API: gestio
 | `platform_clubs()` | Superadmin | Clubes con recuentos agregados, sin datos personales de sus miembros |
 | `platform_invite_admin(club, email)` | Superadmin | Nueva invitación de administrador; anula las anteriores pendientes para ese correo |
 | `club_member_list(club)` | `members.manage` | Miembros con nombre y correo |
+| `club_member_detail(club, user)` | `members.manage` | Un miembro: roles, estado, alta y último acceso |
+| `set_member_roles(club, user, roles)` | `members.manage`, nunca sobre uno mismo | Fija los roles de staff (admin, entrenador, asistente); los de tutor y jugador no se tocan aquí |
+| `set_member_status(club, user, estado)` | `members.manage`, nunca sobre uno mismo | Suspende o reactiva todos sus roles |
+| `remove_member(club, user)` | `members.manage`, nunca sobre uno mismo | Quita a la persona del club (todos sus roles); queda en la auditoría |
+| `leave_club(club)` | Cualquier miembro | Salir del club. El último administrador no puede |
+| `regenerate_invitation(invitación)` | `members.manage` | Anula una invitación pendiente y devuelve un enlace nuevo |
+| `club_permission_matrix(club)` | Cualquier miembro | Roles × permisos: activo, por defecto y si se puede cambiar |
+| `set_role_permission`, `reset_role_permissions` | `members.manage` | Cambia un permiso de un rol personalizable, o lo devuelve a los valores por defecto |
+| `club_activity(club, antes_de, límite)` | `audit.read` | Registro de actividad de miembros, invitaciones, permisos y ajustes, con nombres |
+
+Las membresías solo nacen al aceptar una invitación o con `set_member_roles` (sobre alguien que ya es miembro): no hay política de inserción directa. El club nunca se queda sin un administrador activo (disparador `protect_last_admin`).
 
 ## Datos personales (RGPD)
 
@@ -86,7 +107,7 @@ PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
 
 `supabase/test-harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
 
-Resultado actual: **8 ficheros, 136 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
+Resultado actual: **9 ficheros, 178 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
 
 - **Guardas de estructura.** RLS en todo, `club_id` obligatorio, nada para `anon`, funciones seguras.
 - **Aislamiento genérico.** Recorre todas las tablas con `club_id` como cada rol del otro club. Una tabla nueva queda cubierta sin escribir otra prueba.
@@ -97,6 +118,7 @@ Resultado actual: **8 ficheros, 136 pruebas, todas en verde** (PostgreSQL 16 y 1
 - **Generación de sesiones y cuotas, pagos y saldos.**
 - **Auditoría y suspensión de clubes.**
 - **Funciones de lectura de la app** (fase 4): cada una devuelve solo datos de las membresías de quien la llama.
+- **Miembros y permisos por club** (fase 5): copia de permisos por club, límites de la personalización, que un cambio afecte solo a ese club, nadie se cambia a sí mismo, el último administrador no puede irse, suspender corta el acceso, quitar deja rastro, nuevo enlace de invitación y registro de actividad solo para administradores.
 
 ## Fallos que encontraron las pruebas (ya corregidos)
 

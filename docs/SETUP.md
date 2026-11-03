@@ -99,6 +99,10 @@ Si `npm install` falla con `Cannot read properties of null (reading 'edgesOut')`
    ```
 5. **Cuentas de prueba** (no reciben correos): Supabase → *Authentication → Users → Add user → Create new user*, marcando **Auto Confirm User**. Puedes usar alias de tu correo, por ejemplo `tucorreo+admin@gmail.com`.
 
+## 8. Fase 5
+
+Aplica la migración nueva: Actions → *Apply database migrations* → `apply`. Copia los permisos por defecto a los clubes que ya existen; no cambia nada de lo que ya veían.
+
 ## Qué queda para más adelante
 
 - Proyecto de producción separado (`sportsclub-prod`) y paso a los planes de pago: antes del primer club real.
@@ -111,6 +115,6 @@ Si `npm install` falla con `Cannot read properties of null (reading 'edgesOut')`
 | Repositorio | `github.com/alexvaamondeginzo/sportsclub` (privado) |
 | Supabase | proyecto `sportsclub-dev`, ref `lfjfxghadombegwwvagh`, región `eu-west-1` (Irlanda), organización `SportsClub` |
 | Vercel | proyecto `sportsclub` en el team Hobby existente, funciones en `dub1`; URL `https://sportsclub-swart.vercel.app` |
-| Migraciones aplicadas | `20261102000100` a `20261102001000` (3 nov 2026, workflow manual) |
+| Migraciones aplicadas | `20261102000100` a `20261103000100` (3 nov 2026, workflow manual). Pendiente: `20261104000100` (fase 5) |
 
 El proyecto de Vercel comparte team con otro proyecto ajeno a SportsClub. Son independientes (variables, dominios y despliegues propios); solo comparten los límites del plan Hobby. Antes del primer club de pago: team Pro propio y transferir el proyecto.

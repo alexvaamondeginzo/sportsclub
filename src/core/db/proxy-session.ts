@@ -4,7 +4,7 @@ import { hasPublicEnv, publicEnv } from "@/core/env";
 import type { Database } from "./database.types";
 
 /** Areas that need a session. Only a convenience redirect: every page and action re-checks on the server. */
-const PROTECTED_PREFIXES = ["/clubs", "/c/", "/platform", "/reset-password"];
+const PROTECTED_PREFIXES = ["/clubs", "/c/", "/platform", "/account", "/reset-password"];
 
 function isProtected(pathname: string): boolean {
   return PROTECTED_PREFIXES.some((p) => pathname === p.replace(/\/$/, "") || pathname.startsWith(p));
