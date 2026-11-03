@@ -10,7 +10,7 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: false, // one story, in order: platform → club A → club B
   workers: 1,
-  retries: process.env.CI ? 1 : 0,
+  retries: 0, // the story is serial: a retry would replay it on top of its own data
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   globalSetup: "./tests/e2e/global-setup.ts",
   use: {

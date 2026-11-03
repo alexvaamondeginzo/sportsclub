@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { publicEnv } from "@/core/env";
 import type { Database } from "./database.types";
 
@@ -11,8 +12,13 @@ import type { Database } from "./database.types";
  *
  * Reads cookies(): with Cache Components, call it from code rendered
  * inside a <Suspense> boundary, never at the top level of a layout.
+ *
+ * Waits for a real request first (connection()): everything read through
+ * this client is per-user, and Supabase Auth checks token expiry with the
+ * clock, which Next.js does not allow while prerendering.
  */
 export async function createClient() {
+  await connection();
   const env = publicEnv();
   const cookieStore = await cookies();
 
