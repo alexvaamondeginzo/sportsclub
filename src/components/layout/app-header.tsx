@@ -6,8 +6,8 @@ import { signOut } from "@/modules/auth/actions";
 /** Top bar for pages outside a club (club picker, platform console). */
 export function AppHeader({ email, children }: { email?: string; children?: React.ReactNode }) {
   return (
-    <header className="border-b bg-card">
-      <div className="mx-auto flex h-14 max-w-5xl items-center gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 bg-rail/95 shadow-[0_1px_0_rgb(255_255_255_/_0.05)] backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-8">
         <Wordmark href="/clubs" />
         <nav className="flex flex-1 items-center gap-1 text-sm">{children}</nav>
         {email ? <span className="hidden text-sm text-muted-foreground sm:inline">{email}</span> : null}

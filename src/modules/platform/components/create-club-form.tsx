@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
+import { ArrowLeft } from "lucide-react";
 import { CopyField } from "@/components/forms/copy-field";
 import { FormMessage, SelectField, SubmitButton, TextField } from "@/components/forms/form-controls";
 import { Button } from "@/components/ui/button";
@@ -112,8 +113,12 @@ export function InviteAdminForm({ clubId }: { clubId: string }) {
 
 export function BackToPlatform() {
   return (
-    <Link href="/platform" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
-      ← Todos los clubes
+    <Link
+      href="/platform"
+      className="inline-flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    >
+      <ArrowLeft className="size-4" aria-hidden />
+      Todos los clubes
     </Link>
   );
 }

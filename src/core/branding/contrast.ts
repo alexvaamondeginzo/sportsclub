@@ -55,3 +55,80 @@ export function readableForeground(background: string): Foreground {
   const ratio = Math.max(onWhite, onInk);
   return { color, ratio, meetsAA: ratio >= WCAG_AA_NORMAL };
 }
+
+/*
+ * Dark theme. The app background is near-black, so a club's brand colour
+ * may be too dark to see on it (navy, bottle green). We keep the hue and
+ * lift it towards white just enough to reach the target contrast.
+ */
+export const CANVAS = "#121212";
+export const BLACK = "#000000";
+/** Brand colour as text or icon on the canvas: WCAG AA for normal text. */
+export const ON_CANVAS_TARGET = 4.5;
+
+function toHex(n: number): string {
+  return Math.round(Math.min(255, Math.max(0, n)))
+    .toString(16)
+    .padStart(2, "0");
+}
+
+function parse(hex: string): [number, number, number] {
+  const m = HEX.exec(hex);
+  if (!m) throw new Error(`Invalid colour: ${hex}`);
+  const n = parseInt(m[1], 16);
+  return [(n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff];
+}
+
+function toHsl([r, g, b]: [number, number, number]): [number, number, number] {
+  const [rr, gg, bb] = [r / 255, g / 255, b / 255];
+  const max = Math.max(rr, gg, bb);
+  const min = Math.min(rr, gg, bb);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, l];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  const h = max === rr ? (gg - bb) / d + (gg < bb ? 6 : 0) : max === gg ? (bb - rr) / d + 2 : (rr - gg) / d + 4;
+  return [h / 6, s, l];
+}
+
+function fromHsl([h, s, l]: [number, number, number]): string {
+  if (s === 0) return `#${[l, l, l].map((v) => toHex(v * 255)).join("")}`;
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+  const hue = (t: number) => {
+    const x = t < 0 ? t + 1 : t > 1 ? t - 1 : t;
+    if (x < 1 / 6) return p + (q - p) * 6 * x;
+    if (x < 1 / 2) return q;
+    if (x < 2 / 3) return p + (q - p) * (2 / 3 - x) * 6;
+    return p;
+  };
+  return `#${[hue(h + 1 / 3), hue(h), hue(h - 1 / 3)].map((v) => toHex(v * 255)).join("")}`;
+}
+
+/**
+ * The brand colour as shown on the dark canvas: the original if it is
+ * already visible enough, otherwise the same hue and saturation with
+ * just enough extra lightness to reach the target contrast.
+ */
+export function adaptForDark(hex: string, background: string = CANVAS, target: number = ON_CANVAS_TARGET): string {
+  const base = hex.toLowerCase();
+  if (contrastRatio(base, background) >= target) return base;
+  const [h, s, l] = toHsl(parse(base));
+  for (let lift = l + 0.01; lift <= 1; lift += 0.01) {
+    const tint = fromHsl([h, s, lift]);
+    if (contrastRatio(tint, background) >= target) return tint;
+  }
+  return WHITE;
+}
+
+/** Contrast a filled control (button) needs against the canvas: WCAG non-text 3:1. */
+export const FILL_TARGET = 3;
+
+/** Text colour for a filled brand surface in the dark theme (white or black). */
+export function readableOnFill(background: string): Foreground {
+  const onWhite = contrastRatio(background, WHITE);
+  const onBlack = contrastRatio(background, BLACK);
+  const color = onWhite >= onBlack ? WHITE : BLACK;
+  const ratio = Math.max(onWhite, onBlack);
+  return { color, ratio, meetsAA: ratio >= WCAG_AA_NORMAL };
+}

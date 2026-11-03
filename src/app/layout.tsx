@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "@/components/ui/sonner";
-import { instrumentSans } from "./fonts";
+import { inter, montserrat } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -13,12 +13,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f7f6",
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${instrumentSans.variable} h-full`}>
+    <html lang="es" className={`${inter.variable} ${montserrat.variable} dark h-full`}>
       <body className="min-h-full">
         {children}
         <Toaster position="top-center" />

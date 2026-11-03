@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 /** Public home. The commercial site comes later; for now it leads to sign-in. */
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col px-6 py-8 sm:px-8">
+    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col px-6 py-8 sm:px-8">
       <Wordmark href={null} />
       <div className="flex flex-1 flex-col justify-center py-16">
-        <h1 className="max-w-lg text-3xl font-semibold sm:text-4xl">La gestión de tu club, en un solo sitio.</h1>
-        <p className="mt-4 max-w-md text-lg text-muted-foreground">
+        <h1 className="display max-w-3xl text-[clamp(2.75rem,8vw,5.5rem)]">La gestión de tu club, en un solo sitio.</h1>
+        <p className="mt-6 max-w-md text-lg text-muted-foreground">
           Jugadores, entrenamientos, asistencia y cuotas, con la imagen de tu club.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">

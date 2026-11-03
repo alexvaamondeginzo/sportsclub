@@ -1,6 +1,5 @@
 import { Suspense } from "react";
-import { ClubSidebar } from "@/components/layout/club-sidebar";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { ClubMobileBar, ClubRail, type ClubNavProps } from "@/components/layout/club-rail";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser } from "@/core/auth/session";
@@ -30,26 +29,23 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/c/[club]"
   const supabase = await createClient();
   const { data: myClubs } = await supabase.rpc("my_clubs");
 
+  const navProps: ClubNavProps = {
+    slug: ctx.slug,
+    clubName: ctx.branding.displayName,
+    userLabel: user?.fullName || user?.email || "",
+    roleLabel: ctx.roles.map((r) => ROLE_LABELS[r]).join(" · "),
+    nav: visibleNav(ctx),
+    multipleClubs: (myClubs?.length ?? 0) > 1,
+  };
+
   return (
     <>
       <BrandStyleTag brand={{ primary: ctx.branding.primaryColor, secondary: ctx.branding.secondaryColor }} />
-      <SidebarProvider>
-        <ClubSidebar
-          slug={ctx.slug}
-          clubName={ctx.branding.displayName}
-          userLabel={user?.fullName || user?.email || ""}
-          roleLabel={ctx.roles.map((r) => ROLE_LABELS[r]).join(" · ")}
-          nav={visibleNav(ctx)}
-          multipleClubs={(myClubs?.length ?? 0) > 1}
-        />
-        <SidebarInset>
-          <header className="flex h-12 items-center gap-2 border-b px-4 md:hidden">
-            <SidebarTrigger aria-label="Abrir menú" />
-            <span className="truncate font-semibold">{ctx.branding.displayName}</span>
-          </header>
-          <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8">{children}</div>
-        </SidebarInset>
-      </SidebarProvider>
+      <ClubRail {...navProps} />
+      <ClubMobileBar {...navProps} />
+      <div className="min-h-dvh md:pl-[76px]">
+        <main className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:px-8 lg:px-12 lg:pt-12">{children}</main>
+      </div>
     </>
   );
 }
@@ -57,16 +53,13 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/c/[club]"
 function ShellSkeleton() {
   return (
     <div className="flex min-h-dvh" aria-busy="true">
-      <div className="hidden w-64 border-r bg-card p-4 md:block">
-        <Skeleton className="h-8 w-40" />
-        <div className="mt-8 grid gap-3">
-          <Skeleton className="h-6 w-full" />
-          <Skeleton className="h-6 w-full" />
-          <Skeleton className="h-6 w-3/4" />
-        </div>
+      <div className="fixed inset-y-0 left-0 hidden w-[76px] flex-col items-center gap-3 bg-rail py-5 md:flex">
+        <Skeleton className="size-11 rounded-xl" />
+        <Skeleton className="mt-6 size-11 rounded-xl" />
+        <Skeleton className="size-11 rounded-xl" />
       </div>
-      <div className="flex-1 p-8">
-        <Skeleton className="h-8 w-64" />
+      <div className="flex-1 p-8 md:pl-[124px]">
+        <Skeleton className="h-14 w-80" />
       </div>
     </div>
   );

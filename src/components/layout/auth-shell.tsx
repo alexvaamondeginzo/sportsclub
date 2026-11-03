@@ -22,14 +22,14 @@ export function AuthShell({
         <Wordmark />
         <div className="flex flex-1 items-center">
           <div className="w-full max-w-sm py-10">
-            <h1 className="text-2xl font-semibold">{title}</h1>
-            {description ? <p className="mt-2 text-muted-foreground">{description}</p> : null}
+            <h1 className="text-4xl">{title}</h1>
+            {description ? <p className="mt-4 text-muted-foreground">{description}</p> : null}
             <div className="mt-8">{children}</div>
-            {footer ? <div className="mt-8 border-t pt-6 text-sm text-muted-foreground">{footer}</div> : null}
+            {footer ? <div className="mt-10 text-sm text-muted-foreground">{footer}</div> : null}
           </div>
         </div>
       </main>
-      <aside aria-hidden className="relative hidden overflow-hidden bg-brand-secondary lg:block">
+      <aside aria-hidden className="relative hidden overflow-hidden bg-black shadow-[-1px_0_0_rgb(255_255_255_/_0.05)] lg:block">
         <CourtDiagram />
       </aside>
     </div>
@@ -40,8 +40,15 @@ function CourtDiagram() {
   // A tennis/padel-style court in plan view, drawn with thin lines.
   return (
     <svg viewBox="0 0 400 600" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
-      <rect width="400" height="600" fill="var(--brand-secondary)" />
-      <g fill="none" stroke="var(--brand-primary)" strokeWidth="2" opacity="0.9">
+      <defs>
+        <radialGradient id="court-glow" cx="50%" cy="50%" r="60%">
+          <stop offset="0%" stopColor="var(--brand-primary)" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="var(--brand-primary)" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="400" height="600" fill="#000" />
+      <rect width="400" height="600" fill="url(#court-glow)" />
+      <g fill="none" stroke="var(--brand-primary)" strokeWidth="2" opacity="0.85">
         <rect x="70" y="60" width="260" height="480" />
         <line x1="70" y1="300" x2="330" y2="300" strokeWidth="3" />
         <line x1="100" y1="60" x2="100" y2="540" />

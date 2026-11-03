@@ -2,7 +2,7 @@
 
 Plataforma SaaS multi-tenant para la gestión de clubes deportivos (pádel, tenis, bádminton…).
 
-Estado: **fase 4 (autenticación y multi-tenant)** en revisión. Desplegado en https://sportsclub-swart.vercel.app.
+Estado: **fase 4 (autenticación y multi-tenant)** con el nuevo diseño oscuro, en revisión. Desplegado en https://sportsclub-swart.vercel.app.
 
 ## Stack
 
@@ -34,7 +34,7 @@ supabase/
   test-harness/   sustituto de Supabase para ejecutar las pruebas fuera de él
 tests/unit/       pruebas Vitest
 tests/e2e/        pruebas Playwright (CI, contra Supabase local)
-docs/             DATABASE, SECURITY, SETUP
+docs/             DATABASE, SECURITY, SETUP, DESIGN
 ```
 
 ## Documentación
@@ -42,5 +42,6 @@ docs/             DATABASE, SECURITY, SETUP
 - [Puesta en marcha: GitHub, Supabase y Vercel](docs/SETUP.md)
 - [Base de datos](docs/DATABASE.md)
 - [Reglas de seguridad](docs/SECURITY.md)
+- [Sistema de diseño](docs/DESIGN.md)
 
 Proyecto independiente: no comparte código en ejecución, base de datos ni usuarios con ninguna otra aplicación.

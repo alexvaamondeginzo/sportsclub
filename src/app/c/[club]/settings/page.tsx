@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { PageHeader } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireClubPermission } from "@/core/tenant/context";
 import { BrandingForm } from "@/modules/branding/components/branding-form";
@@ -18,14 +19,11 @@ async function Settings({ params }: { params: PageProps<"/c/[club]/settings">["p
   const { club } = await params;
   const ctx = await requireClubPermission(club, "club.manage");
   return (
-    <div className="grid gap-8">
-      <header>
-        <h1 className="text-2xl font-semibold">Ajustes del club</h1>
-        <p className="mt-1 text-muted-foreground">
-          Nombre, colores y datos de contacto. Los colores se aplican a toda la aplicación de tu club. El logotipo y la
-          portada llegarán más adelante.
-        </p>
-      </header>
+    <div className="grid gap-10">
+      <PageHeader
+        title="Ajustes del club"
+        description="Nombre, colores y datos de contacto. Los colores se aplican a toda la aplicación de tu club. El logotipo y la portada llegarán más adelante."
+      />
       <BrandingForm
         slug={ctx.slug}
         initial={{

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -8,6 +9,7 @@ import { ROLE_LABELS, isRole } from "@/core/auth/roles";
 import { createClient } from "@/core/db/server";
 import { requireClubPermission } from "@/core/tenant/context";
 import { formatDate } from "@/lib/dates";
+import { initials } from "@/lib/text";
 import { revokeInvitation } from "@/modules/members/actions";
 import { InviteMemberForm } from "@/modules/members/components/invite-member-form";
 
@@ -38,30 +40,29 @@ async function Members({ params }: { params: PageProps<"/c/[club]/members">["par
   ]);
 
   return (
-    <div className="grid gap-10">
-      <header>
-        <h1 className="text-2xl font-semibold">Miembros</h1>
-        <p className="mt-1 text-muted-foreground">Las personas con acceso a {ctx.branding.displayName} y su rol.</p>
-      </header>
+    <div className="grid gap-12">
+      <PageHeader title="Miembros" description={`Las personas con acceso a ${ctx.branding.displayName} y su rol.`} />
 
-      <section aria-labelledby="invite" className="grid gap-3">
-        <h2 id="invite" className="text-lg font-semibold">
+      <section aria-labelledby="invite" className="panel grid gap-3 p-6 sm:p-8">
+        <h2 id="invite" className="text-xl">
           Invitar al equipo técnico
         </h2>
         <p className="text-sm text-muted-foreground">
           Administradores y entrenadores. Las familias y los jugadores se invitarán desde la ficha de cada jugador.
         </p>
-        <InviteMemberForm slug={ctx.slug} />
+        <div className="mt-3">
+          <InviteMemberForm slug={ctx.slug} />
+        </div>
       </section>
 
       {invitations && invitations.length > 0 ? (
-        <section aria-labelledby="pending" className="grid gap-3">
-          <h2 id="pending" className="text-lg font-semibold">
+        <section aria-labelledby="pending" className="grid gap-4">
+          <h2 id="pending" className="text-xl">
             Invitaciones pendientes
           </h2>
-          <ul className="divide-y rounded-md border bg-card">
+          <ul className="grid gap-1">
             {invitations.map((inv) => (
-              <li key={inv.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+              <li key={inv.id} className="flex flex-wrap items-center gap-3 rounded-lg px-4 py-4 transition-colors hover:bg-white/[0.05]">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-medium">{inv.email}</p>
                   <p className="text-sm text-muted-foreground">
@@ -81,11 +82,11 @@ async function Members({ params }: { params: PageProps<"/c/[club]/members">["par
         </section>
       ) : null}
 
-      <section aria-labelledby="list" className="grid gap-3">
-        <h2 id="list" className="text-lg font-semibold">
+      <section aria-labelledby="list" className="grid gap-4">
+        <h2 id="list" className="text-xl">
           Con acceso
         </h2>
-        <div className="overflow-x-auto rounded-md border bg-card">
+        <div>
           <Table>
             <TableHeader>
               <TableRow>
@@ -98,7 +99,14 @@ async function Members({ params }: { params: PageProps<"/c/[club]/members">["par
             <TableBody>
               {(members ?? []).map((m) => (
                 <TableRow key={m.member_id}>
-                  <TableCell className="font-medium">{m.full_name || "—"}</TableCell>
+                  <TableCell>
+                    <span className="flex items-center gap-3">
+                      <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-xs font-semibold">
+                        {initials(m.full_name || m.email)}
+                      </span>
+                      <span className="font-medium">{m.full_name || "Sin nombre"}</span>
+                    </span>
+                  </TableCell>
                   <TableCell className="text-muted-foreground">{m.email}</TableCell>
                   <TableCell>
                     <span className="inline-flex items-center gap-2">

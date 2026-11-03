@@ -26,7 +26,7 @@ export function TextField({ name, label, hint, state, className, id, ...props }:
   const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
   const describedBy = [hint ? `${inputId}-hint` : null, errors ? `${inputId}-error` : null].filter(Boolean).join(" ");
   return (
-    <div className={cn("grid gap-1.5", className)}>
+    <div className={cn("grid content-start gap-1.5", className)}>
       <Label htmlFor={inputId}>{label}</Label>
       <Input
         id={inputId}
@@ -62,13 +62,13 @@ export function SelectField({ name, label, options, state, className, id, ...pro
   const selectId = id ?? autoId;
   const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
   return (
-    <div className={cn("grid gap-1.5", className)}>
+    <div className={cn("grid content-start gap-1.5", className)}>
       <Label htmlFor={selectId}>{label}</Label>
       <select
         id={selectId}
         name={name}
         aria-invalid={errors ? true : undefined}
-        className="h-9 w-full rounded-md border border-input bg-card px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive"
+        className="field h-11 w-full cursor-pointer appearance-none rounded-lg bg-[image:var(--chevron)] bg-[length:16px] bg-[position:right_0.85rem_center] bg-no-repeat pr-10 pl-3.5 text-sm text-foreground"
         {...props}
       >
         {options.map((o) => (
@@ -106,8 +106,8 @@ export function FormMessage({ state }: { state: ActionResult<unknown> | null }) 
     <div
       role={state.ok ? "status" : "alert"}
       className={cn(
-        "flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm",
-        state.ok ? "border-brand/30 bg-brand/5 text-foreground" : "border-destructive/30 bg-destructive/5 text-destructive",
+        "flex items-start gap-2 rounded-lg px-3.5 py-3 text-sm",
+        state.ok ? "bg-brand/10 text-foreground shadow-[inset_3px_0_0_var(--brand-primary)]" : "bg-destructive/10 text-destructive shadow-[inset_3px_0_0_var(--destructive)]",
       )}
     >
       {state.ok ? (

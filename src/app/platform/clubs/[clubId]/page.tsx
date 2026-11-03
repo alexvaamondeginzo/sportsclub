@@ -37,20 +37,22 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
 
   return (
     <>
-      <header className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold">{club.name}</h1>
-        <ClubStatusBadge status={club.status} />
-        <span className="text-sm text-muted-foreground">/c/{club.slug}</span>
+      <header>
+        <h1 className="display text-[clamp(2.5rem,7vw,4.5rem)]">{club.name}</h1>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <ClubStatusBadge status={club.status} />
+          <span className="text-sm text-muted-foreground">/c/{club.slug}</span>
+        </div>
       </header>
 
-      <section aria-labelledby="status" className="grid gap-3">
-        <h2 id="status" className="text-lg font-semibold">
+      <section aria-labelledby="status" className="panel grid gap-3 p-6">
+        <h2 id="status" className="text-xl">
           Estado
         </h2>
         <p className="text-sm text-muted-foreground">
           Un club suspendido queda bloqueado para todos sus miembros; sus datos se conservan.
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="mt-2 flex flex-wrap gap-2">
           {(["active", "trial", "suspended"] as const).map((status) => (
             <form key={status} action={setClubStatus}>
               <input type="hidden" name="clubId" value={club.club_id} />
@@ -68,15 +70,19 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
         </div>
       </section>
 
-      <section aria-labelledby="modules" className="grid gap-3">
-        <h2 id="modules" className="text-lg font-semibold">
+      <section aria-labelledby="modules" className="grid gap-4">
+        <h2 id="modules" className="text-xl">
           Módulos
         </h2>
-        <ul className="divide-y rounded-md border bg-card">
+        <ul className="panel grid gap-1 p-2">
           {(modules ?? []).map((m) => {
             const on = enabled.has(m.key);
             return (
-              <li key={m.key} className="flex items-center gap-4 px-4 py-3">
+              <li key={m.key} className="flex items-center gap-4 rounded-lg px-4 py-4 transition-colors hover:bg-white/[0.04]">
+                <span
+                  aria-hidden
+                  className={on ? "size-2.5 shrink-0 rounded-full bg-brand shadow-[0_0_12px_var(--brand-primary)]" : "size-2.5 shrink-0 rounded-full bg-white/15"}
+                />
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">{m.name}</p>
                   <p className="text-sm text-muted-foreground">
@@ -97,8 +103,8 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
         </ul>
       </section>
 
-      <section aria-labelledby="admin" className="grid max-w-xl gap-3">
-        <h2 id="admin" className="text-lg font-semibold">
+      <section aria-labelledby="admin" className="panel grid max-w-2xl gap-3 p-6">
+        <h2 id="admin" className="text-xl">
           Invitar a un administrador
         </h2>
         <p className="text-sm text-muted-foreground">
