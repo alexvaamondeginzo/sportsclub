@@ -33,6 +33,7 @@ async function Invitation({ params }: { params: PageProps<"/invite/[token]">["pa
 
   if (preview.state !== "valid") {
     const messages = {
+      error: "No hemos podido comprobar la invitación ahora mismo. Vuelve a intentarlo en unos minutos; si sigue pasando, avisa al club.",
       invalid: "Este enlace de invitación no es válido. Comprueba que lo has copiado entero.",
       expired: "Esta invitación ha caducado. Pide al club que te envíe una nueva.",
       used: "Esta invitación ya se ha usado. Si eras tú, entra con tu cuenta.",
@@ -40,7 +41,13 @@ async function Invitation({ params }: { params: PageProps<"/invite/[token]">["pa
     } as const;
     return (
       <AuthShell
-        title={preview.state === "invalid" ? "Invitación no válida" : `Invitación a ${preview.clubName}`}
+        title={
+          preview.state === "invalid"
+            ? "Invitación no válida"
+            : preview.state === "error"
+              ? "No se puede comprobar la invitación"
+              : `Invitación a ${preview.clubName}`
+        }
         description={messages[preview.state]}
       >
         <Button asChild variant="outline">

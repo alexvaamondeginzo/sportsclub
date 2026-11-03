@@ -1,6 +1,7 @@
 import "server-only";
 import { hasPublicEnv, publicEnv } from "@/core/env";
 import { hasServerEnv } from "@/core/env.server";
+import { createAdminClient } from "@/core/db/admin";
 
 export type HealthCheck = {
   id: "public_env" | "server_env" | "supabase";
@@ -17,6 +18,27 @@ export async function runHealthChecks(): Promise<HealthCheck[]> {
   const publicOk = hasPublicEnv();
   const serverOk = hasServerEnv();
 
+  let server: HealthCheck = {
+    id: "server_env",
+    label: "Clave secreta del servidor",
+    ok: false,
+    detail: "Falta SUPABASE_SECRET_KEY",
+  };
+  if (serverOk && publicOk) {
+    // Proves the key works AND is the secret one: the anonymous/publishable
+    // key has no access to any table, so it fails here.
+    try {
+      const { error } = await createAdminClient().from("plans").select("key", { head: true, count: "exact" });
+      server = error
+        ? { ...server, detail: "La clave no funciona. Comprueba que es la secret key (sb_secret_…) de este proyecto." }
+        : { ...server, ok: true, detail: "Presente y válida (no se muestra)" };
+    } catch {
+      server = { ...server, detail: "No se ha podido comprobar la clave." };
+    }
+  } else if (serverOk) {
+    server = { ...server, detail: "Presente, pero no se puede comprobar sin la configuración pública" };
+  }
+
   const checks: HealthCheck[] = [
     {
       id: "public_env",
@@ -24,12 +46,7 @@ export async function runHealthChecks(): Promise<HealthCheck[]> {
       ok: publicOk,
       detail: publicOk ? "URL y clave pública presentes" : "Faltan NEXT_PUBLIC_SUPABASE_URL o la clave pública",
     },
-    {
-      id: "server_env",
-      label: "Clave secreta del servidor",
-      ok: serverOk,
-      detail: serverOk ? "Presente (no se muestra)" : "Falta SUPABASE_SECRET_KEY",
-    },
+    server,
   ];
 
   let supabase: HealthCheck = {

@@ -5,6 +5,7 @@ import { createAdminClient } from "@/core/db/admin";
 
 export type InvitationPreview =
   | { state: "invalid" }
+  | { state: "error" }
   | { state: "expired" | "used" | "revoked"; clubName: string }
   | { state: "valid"; clubName: string; role: Role; email: string; expiresAt: string };
 
@@ -24,7 +25,13 @@ export async function getInvitationPreview(token: string): Promise<InvitationPre
     .select("email, role, expires_at, accepted_at, revoked_at, club_id")
     .eq("token_hash", hashInvitationToken(token))
     .maybeSingle();
-  if (error || !data) return { state: "invalid" };
+  if (error) {
+    // Server misconfiguration (e.g. wrong secret key), not a bad link.
+    // The token is never logged.
+    console.error("invitation lookup failed", { code: error.code, message: error.message });
+    return { state: "error" };
+  }
+  if (!data) return { state: "invalid" };
 
   const { data: branding } = await admin
     .from("club_branding")
