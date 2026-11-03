@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { USERS, login, logout } from "./fixtures";
+import { brandPalette } from "../../src/core/branding/theme";
 
 /**
  * Phase 4 story, end to end, against real Supabase Auth and Postgres:
@@ -79,8 +80,11 @@ test("admin A changes the club colours and they apply everywhere", async ({ page
   await page.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Cambios guardados." })).toBeVisible();
   await page.reload();
-  const brand = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--brand-primary").trim());
-  expect(brand).toBe("#b4232a");
+  const css = (name: string) =>
+    page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
+  // Adapted to the dark canvas (see src/core/branding/theme.ts): same red, lifted to read on #121212.
+  expect(await css("--brand-primary")).toBe(brandPalette({ primary: "#b4232a" }).accent);
+  expect(await css("--brand-fill")).toBe(brandPalette({ primary: "#b4232a" }).fill);
 });
 
 test("admin A invites a coach, who joins with fewer permissions", async ({ page }) => {
