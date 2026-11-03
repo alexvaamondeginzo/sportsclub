@@ -17,6 +17,7 @@ Proyecto independiente: no comparte nada con la app de Auria.
 | `0800_comms` | `announcements`, `announcement_targets`, `push_subscriptions`; `post_announcement` |
 | `0900_audit` | `audit_log` y disparadores de auditoría |
 | `1000_hardening` | Permisos finales, columnas editables, bloqueo de cambio de `club_id` |
+| `1100_app_context` (fase 4) | Funciones de lectura para la app: `am_platform_admin`, `my_clubs`, `my_club_context`, `platform_clubs`, `platform_invite_admin`, `club_member_list` |
 
 ## Las cinco reglas de aislamiento
 
@@ -61,6 +62,12 @@ El superadministrador de plataforma **no ve datos de clubes** por la API: gestio
 | `generate_sessions(club, desde, hasta)` | Quien gestione los grupos | Crea las sesiones del horario semanal en la zona horaria del club. Idempotente |
 | `generate_monthly_charges(club, mes, día_vencimiento)` | `treasury.write` | Crea las cuotas del mes. Idempotente |
 | `post_announcement(club, título, cuerpo, destinatarios)` | `comms.send.*` | Crea el aviso y sus destinatarios en una sola operación |
+| `my_clubs()` | Cualquier usuario | Sus clubes (también los suspendidos, marcados) con sus roles |
+| `my_club_context(slug)` | Miembro activo | Roles, permisos, módulos y marca del club en una sola consulta; `NULL` si no es miembro (la app responde 404) |
+| `am_platform_admin()` | Cualquier usuario | Si es superadmin (para la interfaz) |
+| `platform_clubs()` | Superadmin | Clubes con recuentos agregados, sin datos personales de sus miembros |
+| `platform_invite_admin(club, email)` | Superadmin | Nueva invitación de administrador; anula las anteriores pendientes para ese correo |
+| `club_member_list(club)` | `members.manage` | Miembros con nombre y correo |
 
 ## Datos personales (RGPD)
 
@@ -79,7 +86,7 @@ PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
 
 `supabase/test-harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
 
-Resultado actual: **7 ficheros, 120 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
+Resultado actual: **8 ficheros, 136 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
 
 - **Guardas de estructura.** RLS en todo, `club_id` obligatorio, nada para `anon`, funciones seguras.
 - **Aislamiento genérico.** Recorre todas las tablas con `club_id` como cada rol del otro club. Una tabla nueva queda cubierta sin escribir otra prueba.
@@ -89,6 +96,7 @@ Resultado actual: **7 ficheros, 120 pruebas, todas en verde** (PostgreSQL 16 y 1
 - **Invitaciones.** Correo distinto, sin confirmar, reutilización, caducidad y revocación.
 - **Generación de sesiones y cuotas, pagos y saldos.**
 - **Auditoría y suspensión de clubes.**
+- **Funciones de lectura de la app** (fase 4): cada una devuelve solo datos de las membresías de quien la llama.
 
 ## Fallos que encontraron las pruebas (ya corregidos)
 

@@ -2,7 +2,7 @@
 
 Plataforma SaaS multi-tenant para la gestión de clubes deportivos (pádel, tenis, bádminton…).
 
-Estado: **fase 3 terminada** (proyecto configurado y desplegado en https://sportsclub-swart.vercel.app). Siguiente: fase 4, autenticación y multi-tenant.
+Estado: **fase 4 (autenticación y multi-tenant)** en revisión. Desplegado en https://sportsclub-swart.vercel.app.
 
 ## Stack
 
@@ -16,14 +16,16 @@ Next.js 16 (App Router, Cache Components) · React 19 · TypeScript estricto · 
 | `npm run check` | Lint + tipos + pruebas unitarias |
 | `npm run build` | Build de producción |
 | `npm run test:db` | Migraciones + pruebas de base de datos (necesita PostgreSQL con pgTAP) |
-| `npm run db:types` | Regenera los tipos de la base de datos (con el proyecto enlazado) |
+| `npm run db:types` | Regenera los tipos de la base de datos desde las migraciones (PostgreSQL local) |
+| `npm run test:e2e` | Pruebas de punta a punta con Playwright (necesita `supabase start` y una build) |
 
 ## Estructura
 
 ```text
 src/
-  app/            páginas y rutas (Next.js)
-  core/           env, clientes de base de datos, marca blanca, salud del sistema
+  app/            páginas y rutas (Next.js): (auth), clubs, invite, platform, c/[club]
+  core/           env, sesión, contexto del club y permisos, clientes de base de datos, marca blanca, errores
+  modules/        un directorio por área: auth, platform, invitations, members, branding; registry.ts = menú
   components/ui/  componentes shadcn/ui
   hooks/
 supabase/
@@ -31,6 +33,7 @@ supabase/
   tests/          pruebas pgTAP
   test-harness/   sustituto de Supabase para ejecutar las pruebas fuera de él
 tests/unit/       pruebas Vitest
+tests/e2e/        pruebas Playwright (CI, contra Supabase local)
 docs/             DATABASE, SECURITY, SETUP
 ```
 

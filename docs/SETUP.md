@@ -87,6 +87,18 @@ npm run dev                       # http://localhost:3000
 
 Si `npm install` falla con `Cannot read properties of null (reading 'edgesOut')`, es un fallo conocido de npm 10: usa `npm ci` (instala desde el lockfile) o `npx npm@11 install`.
 
+## 7. Fase 4: tu cuenta de superadmin y cuentas de prueba
+
+1. **Aplica las migraciones nuevas**: Actions → *Apply database migrations* → `apply` (cada vez que haya migraciones nuevas).
+2. **Supabase → Authentication → URL Configuration**: *Site URL* = `https://sportsclub-swart.vercel.app`; en *Redirect URLs* deben estar `https://sportsclub-swart.vercel.app/**` y `http://localhost:3000/**`.
+3. **Regístrate** en `/signup` con tu correo (el de tu cuenta de Supabase: el correo de pruebas de Supabase solo envía a los miembros del equipo del proyecto). Confirma desde el correo, en el mismo navegador.
+4. **Hazte superadmin**: Supabase → *SQL Editor* → *New query*:
+   ```sql
+   insert into public.platform_admins (user_id)
+   select id from auth.users where email = 'TU-CORREO';
+   ```
+5. **Cuentas de prueba** (no reciben correos): Supabase → *Authentication → Users → Add user → Create new user*, marcando **Auto Confirm User**. Puedes usar alias de tu correo, por ejemplo `tucorreo+admin@gmail.com`.
+
 ## Qué queda para más adelante
 
 - Proyecto de producción separado (`sportsclub-prod`) y paso a los planes de pago: antes del primer club real.

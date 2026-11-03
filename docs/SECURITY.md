@@ -26,6 +26,21 @@ Salta RLS. Solo para trabajo sin usuario (correos de invitación, webhooks, cron
 - se revisa explícitamente en el pull request;
 - deja rastro en la auditoría cuando cambia datos.
 
+Usos actuales (revisados):
+
+| Dónde | Para qué | Límite |
+| --- | --- | --- |
+| `src/modules/invitations/queries.ts` | Mostrar de qué club es una invitación antes de iniciar sesión | Lee una sola invitación por el hash del token; devuelve nombre del club, rol y correo (que la página enmascara) |
+
+## Sesión y acceso (fase 4)
+
+- El proxy solo redirige al login a quien no tiene sesión en `/clubs`, `/c/…`, `/platform` y `/reset-password`. No decide permisos.
+- Cada página de club obtiene el contexto con `my_club_context` (membresía verificada en la base de datos). Sin membresía, o sin el permiso de la página: **404**, igual que un club que no existe.
+- Cada Server Action llama a `authorizeClubAction` (sesión + membresía + permiso + módulo) aunque la interfaz ya haya ocultado el botón.
+- El destino tras el login (`next`) solo admite rutas internas (`safeNext`), para evitar redirecciones a otras webs.
+- Aceptar una invitación exige un correo **confirmado** e igual al invitado; el token solo se guarda como hash.
+- Los colores de marca se inyectan como CSS solo si son `#rrggbb` válidos.
+
 ## Cabeceras
 
 `next.config.ts` envía `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS. La Content Security Policy completa llega en la fase 11.
