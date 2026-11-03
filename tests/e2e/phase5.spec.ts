@@ -40,7 +40,7 @@ test("the coach joins with the new link", async ({ page }) => {
 
 test("the admin adds a second role and cannot edit their own", async ({ page }) => {
   await login(page, USERS.adminB.email, `${CLUB}/members`);
-  await page.getByRole("link", { name: USERS.coachA.name }).click();
+  await page.getByRole("table").getByRole("link", { name: USERS.coachA.name }).click();
   await expect(page.getByRole("heading", { level: 1, name: USERS.coachA.name })).toBeVisible();
   await page.getByRole("checkbox", { name: /Entrenador asistente/ }).check();
   await page.getByRole("button", { name: "Guardar roles" }).click();
@@ -49,7 +49,7 @@ test("the admin adds a second role and cannot edit their own", async ({ page }) 
   await expect(page.getByRole("checkbox", { name: /Entrenador asistente/ })).toBeChecked();
 
   await page.goto(`${CLUB}/members`);
-  await page.getByRole("link", { name: new RegExp(USERS.adminB.name) }).click();
+  await page.getByRole("table").getByRole("link", { name: new RegExp(USERS.adminB.name) }).click();
   await expect(page.getByText("Esta es tu propia ficha.", { exact: false })).toBeVisible();
   await expect(page.getByRole("checkbox", { name: /Administrador/ })).toBeDisabled();
   await expect(page.getByRole("button", { name: "Suspender acceso" })).toHaveCount(0);
@@ -72,7 +72,7 @@ test("the admin customises what coaches can do", async ({ page }) => {
 
 test("a suspended member loses access until reactivated", async ({ page }) => {
   await login(page, USERS.adminB.email, `${CLUB}/members`);
-  await page.getByRole("link", { name: USERS.coachA.name }).click();
+  await page.getByRole("table").getByRole("link", { name: USERS.coachA.name }).click();
   await page.getByRole("button", { name: "Suspender acceso" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Acceso suspendido." })).toBeVisible();
   const detail = page.url();
@@ -93,7 +93,7 @@ test("a suspended member loses access until reactivated", async ({ page }) => {
 
 test("removing asks first, and every change is in the activity log", async ({ page }) => {
   await login(page, USERS.adminB.email, `${CLUB}/members`);
-  await page.getByRole("link", { name: USERS.coachA.name }).click();
+  await page.getByRole("table").getByRole("link", { name: USERS.coachA.name }).click();
   await page.getByRole("button", { name: "Quitar del club" }).click();
   await expect(page.getByText(`¿Quitar a ${USERS.coachA.name} del club?`)).toBeVisible();
   await page.getByRole("button", { name: "Sí, quitar del club" }).click();
