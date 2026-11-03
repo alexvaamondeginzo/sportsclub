@@ -11,7 +11,7 @@ export const USERS = {
 
 export async function login(page: Page, email: string, next?: string) {
   await page.goto(next ? `/login?next=${encodeURIComponent(next)}` : "/login");
-  await page.getByLabel("Correo electrónico").fill(email);
+  await page.getByRole("textbox", { name: "Correo electrónico" }).fill(email);
   await page.getByLabel("Contraseña").fill(PASSWORD);
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).not.toHaveURL(/\/login/);

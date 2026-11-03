@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { useFormStatus } from "react-dom";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,10 @@ type FieldProps = React.ComponentProps<typeof Input> & {
 
 /** Label + input + hint + the field's own errors, wired for screen readers. */
 export function TextField({ name, label, hint, state, className, id, ...props }: FieldProps) {
-  const inputId = id ?? `f-${name}`;
+  // Unique per instance: Next keeps visited pages mounted (hidden), so an
+  // id derived from the field name could collide with another page's form.
+  const autoId = useId();
+  const inputId = id ?? autoId;
   const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
   const describedBy = [hint ? `${inputId}-hint` : null, errors ? `${inputId}-error` : null].filter(Boolean).join(" ");
   return (
@@ -54,7 +58,8 @@ type SelectFieldProps = React.ComponentProps<"select"> & {
 
 /** Native select: works without JavaScript and posts with the form. */
 export function SelectField({ name, label, options, state, className, id, ...props }: SelectFieldProps) {
-  const selectId = id ?? `f-${name}`;
+  const autoId = useId();
+  const selectId = id ?? autoId;
   const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
   return (
     <div className={cn("grid gap-1.5", className)}>

@@ -12,11 +12,11 @@ const links: Record<string, string> = {};
 
 async function createClub(page: Page, name: string, slug: string, adminEmail: string) {
   await page.goto("/platform");
-  await page.getByLabel("Nombre del club").fill(name);
-  await expect(page.getByLabel("Dirección")).toHaveValue(slug); // suggested from the name
-  await page.getByLabel("Correo del primer administrador").fill(adminEmail);
+  await page.getByRole("textbox", { name: "Nombre del club" }).fill(name);
+  await expect(page.getByRole("textbox", { name: "Dirección" })).toHaveValue(slug); // suggested from the name
+  await page.getByRole("textbox", { name: "Correo del primer administrador" }).fill(adminEmail);
   await page.getByRole("button", { name: "Crear club" }).click();
-  const link = page.getByLabel("Enlace de invitación para el primer administrador");
+  const link = page.getByRole("textbox", { name: "Enlace de invitación para el primer administrador" });
   await expect(link).toBeVisible();
   return (await link.inputValue()).replace(/^https?:\/\/[^/]+/, "");
 }
@@ -30,7 +30,7 @@ test("a visitor without session is sent to login from private areas", async ({ p
 
 test("wrong password shows a plain message", async ({ page }) => {
   await page.goto("/login");
-  await page.getByLabel("Correo electrónico").fill(USERS.adminA.email);
+  await page.getByRole("textbox", { name: "Correo electrónico" }).fill(USERS.adminA.email);
   await page.getByLabel("Contraseña").fill("Incorrecta-123");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "Correo o contraseña incorrectos." })).toBeVisible();
@@ -74,7 +74,7 @@ test("an invitation link works only once", async ({ page }) => {
 
 test("admin A changes the club colours and they apply everywhere", async ({ page }) => {
   await login(page, USERS.adminA.email, "/c/club-tenis-norte/settings");
-  await page.getByLabel("Color principal", { exact: true }).fill("#b4232a");
+  await page.getByRole("textbox", { name: "Color principal", exact: true }).fill("#b4232a");
   await page.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Cambios guardados." })).toBeVisible();
   await page.reload();
@@ -84,10 +84,10 @@ test("admin A changes the club colours and they apply everywhere", async ({ page
 
 test("admin A invites a coach, who joins with fewer permissions", async ({ page }) => {
   await login(page, USERS.adminA.email, "/c/club-tenis-norte/members");
-  await page.getByLabel("Correo electrónico").fill(USERS.coachA.email);
-  await page.getByLabel("Rol").selectOption("coach");
+  await page.getByRole("textbox", { name: "Correo electrónico" }).fill(USERS.coachA.email);
+  await page.getByRole("combobox", { name: "Rol" }).selectOption("coach");
   await page.getByRole("button", { name: "Invitar" }).click();
-  const link = (await page.getByLabel("Enlace de invitación").inputValue()).replace(/^https?:\/\/[^/]+/, "");
+  const link = (await page.getByRole("textbox", { name: "Enlace de invitación" }).inputValue()).replace(/^https?:\/\/[^/]+/, "");
   await expect(page.getByText(USERS.coachA.email).first()).toBeVisible(); // pending list
   await logout(page);
 

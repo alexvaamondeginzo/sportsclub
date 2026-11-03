@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useId, useState } from "react";
 import { TriangleAlert } from "lucide-react";
 import { FormMessage, SubmitButton, TextField } from "@/components/forms/form-controls";
 import { Label } from "@/components/ui/label";
@@ -76,11 +76,12 @@ function ColorField({
   value: string;
   onChange: (v: string) => void;
 }) {
+  const id = useId();
   const valid = isHexColor(value);
   const fg = valid ? readableForeground(value) : null;
   return (
     <div className="grid gap-1.5">
-      <Label htmlFor={`f-${name}`}>{label}</Label>
+      <Label htmlFor={id}>{label}</Label>
       <div className="flex items-center gap-2">
         <input
           type="color"
@@ -90,7 +91,7 @@ function ColorField({
           className="h-9 w-12 cursor-pointer rounded-md border border-input bg-card p-1"
         />
         <input
-          id={`f-${name}`}
+          id={id}
           name={name}
           value={value}
           onChange={(e) => onChange(e.target.value)}
