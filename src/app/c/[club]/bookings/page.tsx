@@ -57,9 +57,17 @@ async function Bookings({
     const hit = (entries ?? []).find((e) => e.court_id === courtId && new Date(e.starts_at).getTime() < to && new Date(e.ends_at).getTime() > from);
     if (hit) {
       const first = new Date(hit.starts_at).getTime() >= from;
+      const ownBooking = hit.mine && hit.kind === "member";
       const tone =
-        hit.kind === "training" ? "bg-[color:var(--brand-fill)]/25 text-white" : hit.mine ? "bg-white text-black" : hit.kind === "member" ? "bg-white/10 text-white/70" : "bg-white/[0.06] text-white/60";
-      const label = hit.mine ? "Tu reserva" : manage && hit.kind === "member" ? (hit.booker ?? "Reservada") : hit.label;
+        hit.kind === "training"
+          ? "bg-[color:var(--brand-fill)]/25 text-white"
+          : ownBooking
+            ? "bg-white text-black"
+            : hit.kind === "member"
+              ? "bg-white/10 text-white/70"
+              : "bg-white/[0.06] text-white/60";
+      // Club bookings and blocks always show what they are for, even to whoever made them.
+      const label = hit.kind !== "member" ? hit.label : ownBooking ? "Tu reserva" : manage ? (hit.booker ?? "Reservada") : "Reservada";
       return (
         <td key={courtId} className={cn("h-14 border-b border-l border-white/10 px-3 text-sm", tone)}>
           {first ? <span className="line-clamp-2">{label}</span> : <span aria-hidden className="opacity-40">·</span>}
