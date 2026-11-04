@@ -11,6 +11,7 @@ import { getSessionUser } from "@/core/auth/session";
 import { DEFAULT_BRAND } from "@/core/branding/theme";
 import { createClient } from "@/core/db/server";
 import { can, requireTenant, type TenantContext } from "@/core/tenant/context";
+import { ageOn } from "@/modules/players/catalog";
 
 export const metadata: Metadata = { title: "Inicio" };
 
@@ -36,8 +37,10 @@ async function Home({ params }: { params: PageProps<"/c/[club]">["params"] }) {
   const user = await getSessionUser();
   const firstName = user?.fullName.split(" ")[0];
   const admin = can(ctx, "members.manage");
+  const family = ctx.roles.includes("guardian") || ctx.roles.includes("player");
   const sections = [
     ...(admin ? [["resumen", "Resumen"], ["primeros-pasos", "Primeros pasos"]] : []),
+    ...(!admin && family && ctx.modules.has("players") ? [["familia", "Tus jugadores"]] : []),
     ["modulos", "Tu club"],
   ];
 
@@ -123,7 +126,7 @@ async function Home({ params }: { params: PageProps<"/c/[club]">["params"] }) {
 
 async function AdminOverview({ ctx }: { ctx: TenantContext }) {
   const supabase = await createClient();
-  const [{ data: members }, { count: pending }] = await Promise.all([
+  const [{ data: members }, { count: pending }, { count: playerCount }] = await Promise.all([
     supabase.rpc("club_member_list", { p_club: ctx.clubId }),
     supabase
       .from("invitations")
@@ -132,6 +135,9 @@ async function AdminOverview({ ctx }: { ctx: TenantContext }) {
       .is("accepted_at", null)
       .is("revoked_at", null)
       .gt("expires_at", new Date().toISOString()),
+    ctx.modules.has("players")
+      ? supabase.from("players").select("id", { count: "exact", head: true }).eq("club_id", ctx.clubId).eq("status", "active")
+      : Promise.resolve({ count: null }),
   ]);
   const active = (members ?? []).filter((m) => m.status === "active");
   const people = new Set(active.map((m) => m.user_id)).size;
@@ -141,12 +147,15 @@ async function AdminOverview({ ctx }: { ctx: TenantContext }) {
   const steps = [
     { done: ctx.branding.primaryColor !== DEFAULT_BRAND.primary, label: "Pon los colores y el nombre de tu club", href: "/settings" },
     { done: staff > 1, label: "Invita a tus entrenadores", href: "/members" },
+    ...(ctx.modules.has("players") ? [{ done: (playerCount ?? 0) > 0, label: "Da de alta o importa a tus jugadores", href: "/players" }] : []),
   ];
   const stats = [
     { v: people, l: people === 1 ? "Persona con acceso" : "Personas con acceso" },
     { v: staff, l: "Del equipo técnico" },
     { v: pending ?? 0, l: pending === 1 ? "Invitación pendiente" : "Invitaciones pendientes" },
-    { v: modules, l: modules === 1 ? "Módulo activo" : "Módulos activos" },
+    ctx.modules.has("players")
+      ? { v: playerCount ?? 0, l: playerCount === 1 ? "Jugador activo" : "Jugadores activos" }
+      : { v: modules, l: modules === 1 ? "Módulo activo" : "Módulos activos" },
   ];
 
   return (
@@ -186,13 +195,77 @@ async function AdminOverview({ ctx }: { ctx: TenantContext }) {
   );
 }
 
-function MemberOverview({ ctx }: { ctx: TenantContext }) {
+async function MemberOverview({ ctx }: { ctx: TenantContext }) {
+  const family = ctx.roles.includes("guardian") || ctx.roles.includes("player");
+  const staff = can(ctx, "players.read.assigned") || can(ctx, "players.read.all");
+  if (!ctx.modules.has("players") || (!family && !staff)) {
+    return (
+      <section className="max-w-3xl">
+        <p className="text-2xl leading-snug text-white/85">
+          Ya formas parte de {ctx.branding.displayName}. Aquí verás tus entrenamientos, tu asistencia y tus cuotas en cuanto el club active esas
+          secciones.
+        </p>
+      </section>
+    );
+  }
+
+  const supabase = await createClient();
+  // RLS returns exactly the players this person may see.
+  const [{ data: players }, { data: consents }] = await Promise.all([
+    supabase.from("players").select("id, first_name, last_name, birth_date, status").eq("club_id", ctx.clubId).order("first_name"),
+    supabase.from("consents").select("player_id, kind").eq("club_id", ctx.clubId).is("revoked_at", null),
+  ]);
+  const given = new Map<string, number>();
+  for (const c of consents ?? []) given.set(c.player_id, (given.get(c.player_id) ?? 0) + 1);
+
+  if (!family) {
+    return (
+      <section aria-labelledby="t-mis" className="scroll-mt-28">
+        <SectionTitle id="t-mis">Tu trabajo</SectionTitle>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Button asChild size="lg">
+            <Link href={`/c/${ctx.slug}/players`}>Jugadores</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href={`/c/${ctx.slug}/groups`}>Tus grupos</Link>
+          </Button>
+        </div>
+      </section>
+    );
+  }
+
+  const mine = (players ?? []).filter((p) => p.status !== "left");
   return (
-    <section className="max-w-3xl">
-      <p className="text-2xl leading-snug text-white/85">
-        Ya formas parte de {ctx.branding.displayName}. Aquí verás tus entrenamientos, tu asistencia y tus cuotas en cuanto el
-        club active esas secciones.
-      </p>
+    <section id="familia" aria-labelledby="t-familia" className="scroll-mt-28">
+      <SectionTitle id="t-familia">{mine.length === 1 && ctx.roles.includes("player") && !ctx.roles.includes("guardian") ? "Tu ficha" : "Tus jugadores"}</SectionTitle>
+      {mine.length === 0 ? (
+        <p className="mt-8 text-lg text-muted-foreground">Todavía no tienes ningún jugador vinculado. Pide al club que te invite desde su ficha.</p>
+      ) : (
+        <ul className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
+          {mine.map((p) => {
+            const pending = 3 - (given.get(p.id) ?? 0);
+            return (
+              <li key={p.id}>
+                <Link
+                  href={`/c/${ctx.slug}/players/${p.id}`}
+                  className="group flex min-h-56 flex-col justify-between rounded-2xl p-7 ring-1 ring-white/15 transition-shadow hover:ring-white"
+                >
+                  <span className="text-muted-foreground">{p.birth_date ? `${ageOn(p.birth_date)} años` : ""}</span>
+                  <span>
+                    <span className="display block text-5xl break-words">
+                      {p.first_name} {p.last_name}
+                    </span>
+                    <span className="mt-4 flex items-center justify-between gap-3 text-white/80">
+                      {pending > 0 ? `${pending === 1 ? "1 consentimiento pendiente" : `${pending} consentimientos pendientes`}` : "Consentimientos al día"}
+                      <ArrowRight className="size-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }

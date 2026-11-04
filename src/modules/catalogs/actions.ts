@@ -1,0 +1,56 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { createClient } from "@/core/db/server";
+import { friendlyDbError } from "@/core/errors/db";
+import { fail, ok, type ActionResult } from "@/core/errors/result";
+import { authorizeClubAction } from "@/core/tenant/context";
+import { parseForm } from "@/lib/forms";
+import { catalogRefSchema, categorySchema, levelSchema } from "./schemas";
+
+const NOT_ALLOWED = "Solo los administradores cambian las categorías y los niveles.";
+
+function duplicate(error: { code?: string } | null) {
+  return error?.code === "23505" ? "Ya existe una con ese nombre." : null;
+}
+
+export async function saveCategory(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(categorySchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, { permission: "club.manage" });
+  if (!ctx) return fail(NOT_ALLOWED);
+  const row = { name: parsed.data.name, min_age: parsed.data.minAge ?? null, max_age: parsed.data.maxAge ?? null };
+  const supabase = await createClient();
+  const { error } = parsed.data.id
+    ? await supabase.from("categories").update(row).eq("id", parsed.data.id).eq("club_id", ctx.clubId)
+    : await supabase.from("categories").insert({ club_id: ctx.clubId, ...row });
+  if (error) return fail(duplicate(error) ?? friendlyDbError(error));
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok(parsed.data.id ? "Categoría guardada." : `Categoría «${parsed.data.name}» creada.`);
+}
+
+export async function saveLevel(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(levelSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, { permission: "club.manage" });
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { error } = parsed.data.id
+    ? await supabase.from("levels").update({ name: parsed.data.name }).eq("id", parsed.data.id).eq("club_id", ctx.clubId)
+    : await supabase.from("levels").insert({ club_id: ctx.clubId, name: parsed.data.name });
+  if (error) return fail(duplicate(error) ?? friendlyDbError(error));
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok(parsed.data.id ? "Nivel guardado." : `Nivel «${parsed.data.name}» creado.`);
+}
+
+/** Categories and levels are archived, not deleted: players keep pointing at them. */
+export async function setCatalogActive(formData: FormData): Promise<void> {
+  const parsed = parseForm(catalogRefSchema, formData);
+  if (parsed.error) return;
+  const ctx = await authorizeClubAction(parsed.data.slug, { permission: "club.manage" });
+  if (!ctx) return;
+  const supabase = await createClient();
+  const table = parsed.data.kind === "category" ? "categories" : "levels";
+  await supabase.from(table).update({ active: parsed.data.active }).eq("id", parsed.data.id).eq("club_id", ctx.clubId);
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+}

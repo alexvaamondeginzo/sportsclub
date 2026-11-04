@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
 import { PageHeader } from "@/components/layout/page-header";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireClubPermission } from "@/core/tenant/context";
 import { BrandingForm } from "@/modules/branding/components/branding-form";
@@ -24,6 +26,11 @@ async function Settings({ params }: { params: PageProps<"/c/[club]/settings">["p
         title="Ajustes del club"
         description="Nombre, colores y datos de contacto. Los colores se aplican a toda la aplicación de tu club. El logotipo y la portada llegarán más adelante."
       />
+      <div className="flex flex-wrap gap-3">
+        <Button asChild variant="outline">
+          <Link href={`/c/${ctx.slug}/settings/catalog`}>Categorías y niveles</Link>
+        </Button>
+      </div>
       <BrandingForm
         slug={ctx.slug}
         initial={{

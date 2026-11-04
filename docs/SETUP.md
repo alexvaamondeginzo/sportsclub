@@ -103,6 +103,10 @@ Si `npm install` falla con `Cannot read properties of null (reading 'edgesOut')`
 
 Aplica la migración nueva: Actions → *Apply database migrations* → `apply`. Copia los permisos por defecto a los clubes que ya existen; no cambia nada de lo que ya veían.
 
+## 9. Fase 6
+
+Aplica la migración nueva (Actions → *Apply database migrations* → `apply`). Añade columnas y funciones; no cambia datos existentes.
+
 ## Qué queda para más adelante
 
 - Proyecto de producción separado (`sportsclub-prod`) y paso a los planes de pago: antes del primer club real.

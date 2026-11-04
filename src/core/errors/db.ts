@@ -20,6 +20,10 @@ const KNOWN_MESSAGES: Array<[RegExp, string]> = [
   [/reserved for admins/i, "Ese permiso es exclusivo de los administradores."],
   [/cannot be customised/i, "Los permisos de ese rol no se pueden cambiar."],
   [/already been used/i, "Esta invitación ya se ha usado."],
+  [/already has an account/i, "Este jugador ya tiene su propia cuenta."],
+  [/only guardian and player invitations/i, "Desde la ficha solo se invita a tutores o al propio jugador."],
+  [/not a guardian member|not a player member/i, "Esa cuenta no está vinculada al club con ese rol."],
+  [/member is not staff/i, "Esa persona no es del equipo técnico."],
 ];
 
 export function friendlyDbError(error: PgLikeError, fallback = "No se ha podido completar la operación."): string {

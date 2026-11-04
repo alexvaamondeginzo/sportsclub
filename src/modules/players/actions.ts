@@ -1,0 +1,268 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { invitationUrl } from "@/core/auth/invitations";
+import { getSessionUser } from "@/core/auth/session";
+import { createClient } from "@/core/db/server";
+import { friendlyDbError } from "@/core/errors/db";
+import { fail, ok, type ActionResult } from "@/core/errors/result";
+import { authorizeClubAction, getTenantContext } from "@/core/tenant/context";
+import { parseForm } from "@/lib/forms";
+import { CONSENT_VERSION } from "./catalog";
+import { MAX_IMPORT_ROWS } from "./import";
+import {
+  consentRefSchema,
+  consentSchema,
+  familyInvitationRefSchema,
+  familyInviteSchema,
+  guardianOptionsSchema,
+  guardianRefSchema,
+  playerFieldsSchema,
+  playerFormSchema,
+  playerRefSchema,
+  playerStatusSchema,
+} from "./schemas";
+
+const NOT_ALLOWED = "No tienes permiso para gestionar jugadores en este club.";
+const writer = { permission: "players.write", module: "players" } as const;
+
+function columns(d: z.infer<typeof playerFieldsSchema>) {
+  return {
+    first_name: d.firstName,
+    last_name: d.lastName,
+    birth_date: d.birthDate ?? null,
+    contact_email: d.contactEmail ?? null,
+    contact_phone: d.contactPhone ?? null,
+    category_id: d.categoryId ?? null,
+    level_id: d.levelId ?? null,
+    ...(d.joinedOn ? { joined_on: d.joinedOn } : {}),
+  };
+}
+
+const path = (slug: string, playerId?: string) => `/c/${slug}/players${playerId ? `/${playerId}` : ""}`;
+
+export async function savePlayer(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(playerFormSchema, formData);
+  if (parsed.error) return parsed.error;
+  const { slug, playerId, ...fields } = parsed.data;
+  const ctx = await authorizeClubAction(slug, writer);
+  if (!ctx) return fail(NOT_ALLOWED);
+
+  const supabase = await createClient();
+  if (playerId) {
+    const { error } = await supabase.from("players").update(columns(fields)).eq("id", playerId).eq("club_id", ctx.clubId);
+    if (error) return fail(friendlyDbError(error));
+    revalidatePath(path(ctx.slug), "layout");
+    return ok("Ficha guardada.");
+  }
+  const { data, error } = await supabase
+    .from("players")
+    .insert({ club_id: ctx.clubId, ...columns(fields) })
+    .select("id")
+    .single();
+  if (error || !data) return fail(friendlyDbError(error));
+  revalidatePath(path(ctx.slug), "layout");
+  redirect(`${path(ctx.slug, data.id)}?created=1`);
+}
+
+export async function setPlayerStatus(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(playerStatusSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, writer);
+  if (!ctx) return fail(NOT_ALLOWED);
+
+  const today = new Date().toISOString().slice(0, 10);
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("players")
+    .update({ status: parsed.data.status, left_on: parsed.data.status === "left" ? today : null })
+    .eq("id", parsed.data.playerId)
+    .eq("club_id", ctx.clubId);
+  if (error) return fail(friendlyDbError(error));
+  revalidatePath(path(ctx.slug), "layout");
+  return ok(parsed.data.status === "left" ? "Jugador dado de baja." : "Estado guardado.");
+}
+
+export async function deletePlayer(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(playerRefSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, writer);
+  if (!ctx) return fail(NOT_ALLOWED);
+
+  const supabase = await createClient();
+  const { error, count } = await supabase
+    .from("players")
+    .delete({ count: "exact" })
+    .eq("id", parsed.data.playerId)
+    .eq("club_id", ctx.clubId);
+  if (error) return fail(friendlyDbError(error));
+  if (!count) return fail("No se ha encontrado el jugador.");
+  revalidatePath(path(ctx.slug), "layout");
+  redirect(`${path(ctx.slug)}?deleted=1`);
+}
+
+// ------------------------------------------------------------------ family
+
+export async function inviteFamily(
+  _prev: ActionResult<{ inviteUrl: string; email: string }> | null,
+  formData: FormData,
+): Promise<ActionResult<{ inviteUrl: string; email: string }>> {
+  const parsed = parseForm(familyInviteSchema, formData);
+  if (parsed.error) return parsed.error;
+  const d = parsed.data;
+  const ctx = await authorizeClubAction(d.slug, writer);
+  if (!ctx) return fail(NOT_ALLOWED);
+
+  const supabase = await createClient();
+  const { data: token, error } = await supabase.rpc("invite_family", {
+    p_club: ctx.clubId,
+    p_player: d.playerId,
+    p_email: d.email,
+    p_role: d.role,
+    p_relationship: d.relationship,
+    p_can_manage: d.canManage === "on",
+    p_receives_comms: d.receivesComms === "on",
+  });
+  if (error || typeof token !== "string") return fail(friendlyDbError(error));
+  revalidatePath(path(ctx.slug, d.playerId));
+  return ok(`Invitación creada para ${d.email}.`, { inviteUrl: invitationUrl(token), email: d.email });
+}
+
+export async function renewFamilyInvitation(
+  _prev: ActionResult<{ inviteUrl: string }> | null,
+  formData: FormData,
+): Promise<ActionResult<{ inviteUrl: string }>> {
+  const parsed = parseForm(familyInvitationRefSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, writer);
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { data: token, error } = await supabase.rpc("regenerate_invitation", { p_invitation: parsed.data.invitationId });
+  if (error || typeof token !== "string") return fail(friendlyDbError(error));
+  return ok("Enlace nuevo creado. El anterior ya no funciona.", { inviteUrl: invitationUrl(token) });
+}
+
+export async function cancelFamilyInvitation(formData: FormData): Promise<void> {
+  const parsed = parseForm(familyInvitationRefSchema, formData);
+  if (parsed.error) return;
+  const ctx = await authorizeClubAction(parsed.data.slug, writer);
+  if (!ctx) return;
+  const supabase = await createClient();
+  await supabase
+    .from("invitations")
+    .update({ revoked_at: new Date().toISOString() })
+    .eq("id", parsed.data.invitationId)
+    .eq("club_id", ctx.clubId)
+    .in("role", ["guardian", "player"])
+    .is("accepted_at", null);
+  revalidatePath(path(ctx.slug, parsed.data.playerId));
+}
+
+export async function updateGuardian(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(guardianOptionsSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, writer);
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("player_guardians")
+    .update({ can_manage: parsed.data.canManage === "on", receives_comms: parsed.data.receivesComms === "on" })
+    .eq("club_id", ctx.clubId)
+    .eq("player_id", parsed.data.playerId)
+    .eq("user_id", parsed.data.userId);
+  if (error) return fail(friendlyDbError(error));
+  revalidatePath(path(ctx.slug, parsed.data.playerId));
+  return ok("Guardado.");
+}
+
+export async function unlinkGuardian(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(guardianRefSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, writer);
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("player_guardians")
+    .delete()
+    .eq("club_id", ctx.clubId)
+    .eq("player_id", parsed.data.playerId)
+    .eq("user_id", parsed.data.userId);
+  if (error) return fail(friendlyDbError(error));
+  revalidatePath(path(ctx.slug, parsed.data.playerId));
+  return ok("Tutor desvinculado de este jugador.");
+}
+
+// ------------------------------------------------------------------ consents
+
+/**
+ * method "app": the family accepts on their own account (RLS checks they
+ * are a managing guardian or the adult player). method "paper": staff
+ * record a signed form (RLS checks players.write).
+ */
+export async function grantConsent(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(consentSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await getTenantContext(parsed.data.slug);
+  const user = await getSessionUser();
+  if (!ctx || !user || !ctx.modules.has("players")) return fail("No se ha podido registrar el consentimiento.");
+
+  const supabase = await createClient();
+  const { error } = await supabase.from("consents").insert({
+    club_id: ctx.clubId,
+    player_id: parsed.data.playerId,
+    kind: parsed.data.kind,
+    method: parsed.data.method,
+    document_version: CONSENT_VERSION,
+    granted_by: user.id,
+  });
+  if (error) {
+    if (error.code === "23505") return fail("Este consentimiento ya está registrado.");
+    if (error.code === "42501") return fail("No puedes registrar este consentimiento.");
+    return fail(friendlyDbError(error));
+  }
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok(parsed.data.method === "paper" ? "Consentimiento en papel registrado." : "Consentimiento aceptado.");
+}
+
+export async function revokeConsent(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(consentRefSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await getTenantContext(parsed.data.slug);
+  if (!ctx) return fail("No se ha podido retirar el consentimiento.");
+  const supabase = await createClient();
+  const { error, count } = await supabase
+    .from("consents")
+    .update({ revoked_at: new Date().toISOString() }, { count: "exact" })
+    .eq("id", parsed.data.consentId)
+    .eq("club_id", ctx.clubId)
+    .is("revoked_at", null);
+  if (error) return fail(friendlyDbError(error));
+  if (!count) return fail("No puedes retirar este consentimiento.");
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok("Consentimiento retirado.");
+}
+
+// ------------------------------------------------------------------ import
+
+const importSchema = z.object({
+  slug: z.string(),
+  players: z.array(playerFieldsSchema).min(1).max(MAX_IMPORT_ROWS),
+});
+
+/** Saves the rows the preview marked as valid, all or nothing. */
+export async function importPlayers(input: unknown): Promise<ActionResult<{ count: number }>> {
+  const parsed = importSchema.safeParse(input);
+  if (!parsed.success) return fail("Hay filas con datos no válidos. Vuelve a cargar el archivo.");
+  const ctx = await authorizeClubAction(parsed.data.slug, writer);
+  if (!ctx) return fail(NOT_ALLOWED);
+
+  const supabase = await createClient();
+  const { error, count } = await supabase
+    .from("players")
+    .insert(parsed.data.players.map((p) => ({ club_id: ctx.clubId, ...columns(p) })), { count: "exact" });
+  if (error) return fail(friendlyDbError(error, "No se ha importado ningún jugador. Revisa el archivo y vuelve a intentarlo."));
+  revalidatePath(path(ctx.slug), "layout");
+  return ok(`${count ?? parsed.data.players.length} jugadores importados.`, { count: count ?? parsed.data.players.length });
+}

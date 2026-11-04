@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   CalendarDays,
   Home,
+  Layers,
   LogOut,
   Megaphone,
   Menu,
@@ -26,6 +27,7 @@ import type { NavEntry } from "@/modules/registry";
 const ICONS = {
   home: Home,
   users: Users,
+  layers: Layers,
   "user-cog": UserCog,
   calendar: CalendarDays,
   wallet: Wallet,

@@ -8,11 +8,12 @@ const ids = (perms: Permission[], modules: ModuleKey[]) =>
 describe("club navigation", () => {
   it("shows admin screens only with their permission", () => {
     expect(ids(["members.manage", "club.manage"], [])).toEqual(["home", "members", "settings"]);
-    expect(ids(["players.read.assigned"], ["players"])).toEqual(["home"]);
+    expect(ids(["players.read.assigned"], ["players"])).toEqual(["home", "players", "groups"]);
+    expect(ids(["players.read.all"], [])).toEqual(["home"]); // module off: hidden
   });
 
   it("never shows screens that are not built yet, even with module and permission", () => {
-    expect(ids(["players.read.all", "treasury.read.all"], ["players", "treasury"])).not.toContain("players");
+    expect(ids(["players.read.all", "treasury.read.all"], ["players", "treasury"])).not.toContain("treasury");
   });
 
   it("has unique ids and paths", () => {

@@ -19,6 +19,7 @@ Proyecto independiente: no comparte nada con la app de Auria.
 | `1000_hardening` | Permisos finales, columnas editables, bloqueo de cambio de `club_id` |
 | `1100_app_context` (fase 4) | Funciones de lectura para la app: `am_platform_admin`, `my_clubs`, `my_club_context`, `platform_clubs`, `platform_invite_admin`, `club_member_list` |
 | `1200_members_and_permissions` (fase 5) | Permisos por club (`club_role_permissions`), gestión de miembros, nuevo enlace de invitación y registro de actividad legible |
+| `1300_players_crm` (fase 6) | Invitaciones de familia desde la ficha (con parentesco y opciones), consentimientos en la app o en papel (uno activo por tipo), `player_family`, `club_player_list`, `club_staff_members` |
 
 ## Las cinco reglas de aislamiento
 
@@ -87,6 +88,10 @@ El superadministrador de plataforma **no ve datos de clubes** por la API: gestio
 | `club_permission_matrix(club)` | Cualquier miembro | Roles × permisos: activo, por defecto y si se puede cambiar |
 | `set_role_permission`, `reset_role_permissions` | `members.manage` | Cambia un permiso de un rol personalizable, o lo devuelve a los valores por defecto |
 | `club_activity(club, antes_de, límite)` | `audit.read` | Registro de actividad de miembros, invitaciones, permisos y ajustes, con nombres |
+| `invite_family(club, jugador, correo, rol, parentesco, gestiona, avisos)` | `players.write` y módulo de jugadores | Invitación de tutor (o del propio jugador adulto) vinculada a una ficha; sustituye la pendiente para esa persona y jugador |
+| `player_family(club, jugador)` | Quien pueda ver al jugador | Tutores y cuenta propia; las invitaciones pendientes solo para `players.write`. **Un tutor solo se ve a sí mismo**, no los datos de contacto de los otros tutores |
+| `club_player_list(club)` | Según RLS | Jugadores visibles con sus grupos y número de tutores |
+| `club_staff_members(club)` | `groups.manage` | Equipo técnico con su id de miembro, para asignarlo a grupos |
 
 Las membresías solo nacen al aceptar una invitación o con `set_member_roles` (sobre alguien que ya es miembro): no hay política de inserción directa. El club nunca se queda sin un administrador activo (disparador `protect_last_admin`).
 
@@ -107,7 +112,7 @@ PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
 
 `supabase/test-harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
 
-Resultado actual: **9 ficheros, 178 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
+Resultado actual: **10 ficheros, 209 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
 
 - **Guardas de estructura.** RLS en todo, `club_id` obligatorio, nada para `anon`, funciones seguras.
 - **Aislamiento genérico.** Recorre todas las tablas con `club_id` como cada rol del otro club. Una tabla nueva queda cubierta sin escribir otra prueba.
@@ -118,6 +123,7 @@ Resultado actual: **9 ficheros, 178 pruebas, todas en verde** (PostgreSQL 16 y 1
 - **Generación de sesiones y cuotas, pagos y saldos.**
 - **Auditoría y suspensión de clubes.**
 - **Funciones de lectura de la app** (fase 4): cada una devuelve solo datos de las membresías de quien la llama.
+- **CRM de jugadores** (fase 6): invitaciones de familia (quién puede, vinculación, opciones), un tutor ve solo a sus hijos y no los contactos de otros tutores, consentimientos (quién los da y cómo, uno activo por tipo, nunca se reescriben, historial), un entrenador lista solo los jugadores de sus grupos.
 - **Miembros y permisos por club** (fase 5): copia de permisos por club, límites de la personalización, que un cambio afecte solo a ese club, nadie se cambia a sí mismo, el último administrador no puede irse, suspender corta el acceso, quitar deja rastro, nuevo enlace de invitación y registro de actividad solo para administradores.
 
 ## Fallos que encontraron las pruebas (ya corregidos)

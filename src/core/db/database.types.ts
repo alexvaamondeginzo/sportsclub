@@ -710,6 +710,7 @@ export type Database = {
           granted_by: string | null;
           id: string;
           kind: Database["public"]["Enums"]["consent_kind"];
+          method: Database["public"]["Enums"]["consent_method"];
           player_id: string;
           revoked_at: string | null;
         };
@@ -721,6 +722,7 @@ export type Database = {
           granted_by?: string | null;
           id?: string;
           kind: Database["public"]["Enums"]["consent_kind"];
+          method?: Database["public"]["Enums"]["consent_method"];
           player_id: string;
           revoked_at?: string | null;
         };
@@ -731,6 +733,7 @@ export type Database = {
           granted_by?: string | null;
           id?: string;
           kind?: Database["public"]["Enums"]["consent_kind"];
+          method?: Database["public"]["Enums"]["consent_method"];
           player_id?: string;
           revoked_at?: string | null;
         };
@@ -974,6 +977,11 @@ export type Database = {
           created_at: string;
           email: string;
           expires_at: string;
+          guardian_can_manage: boolean | null;
+          guardian_receives_comms: boolean | null;
+          guardian_relationship:
+            | Database["public"]["Enums"]["guardian_relationship"]
+            | null;
           id: string;
           invited_by: string | null;
           player_ids: string[];
@@ -989,6 +997,11 @@ export type Database = {
           created_at?: string;
           email: string;
           expires_at?: string;
+          guardian_can_manage?: boolean | null;
+          guardian_receives_comms?: boolean | null;
+          guardian_relationship?:
+            | Database["public"]["Enums"]["guardian_relationship"]
+            | null;
           id?: string;
           invited_by?: string | null;
           player_ids?: string[];
@@ -1003,6 +1016,11 @@ export type Database = {
           created_at?: string;
           email?: string;
           expires_at?: string;
+          guardian_can_manage?: boolean | null;
+          guardian_receives_comms?: boolean | null;
+          guardian_relationship?:
+            | Database["public"]["Enums"]["guardian_relationship"]
+            | null;
           id?: string;
           invited_by?: string | null;
           player_ids?: string[];
@@ -1926,9 +1944,35 @@ export type Database = {
           role_key: string;
         }[];
       };
+      club_player_list: {
+        Args: { p_club: string };
+        Returns: {
+          birth_date: string;
+          category_id: string;
+          first_name: string;
+          group_ids: string[];
+          guardians: number;
+          has_account: boolean;
+          id: string;
+          joined_on: string;
+          last_name: string;
+          level_id: string;
+          status: Database["public"]["Enums"]["player_status"];
+        }[];
+      };
       club_staff: {
         Args: { p_club: string };
         Returns: {
+          full_name: string;
+          member_id: string;
+          role: string;
+          user_id: string;
+        }[];
+      };
+      club_staff_members: {
+        Args: { p_club: string };
+        Returns: {
+          email: string;
           full_name: string;
           member_id: string;
           role: string;
@@ -1965,6 +2009,18 @@ export type Database = {
         Args: { p_club: string; p_from: string; p_to: string };
         Returns: number;
       };
+      invite_family: {
+        Args: {
+          p_can_manage?: boolean;
+          p_club: string;
+          p_email: string;
+          p_player: string;
+          p_receives_comms?: boolean;
+          p_relationship?: Database["public"]["Enums"]["guardian_relationship"];
+          p_role: string;
+        };
+        Returns: string;
+      };
       leave_club: { Args: { p_club: string }; Returns: undefined };
       my_club_context: { Args: { p_slug: string }; Returns: Json };
       my_clubs: {
@@ -2000,6 +2056,22 @@ export type Database = {
       platform_invite_admin: {
         Args: { p_club: string; p_email: string };
         Returns: string;
+      };
+      player_family: {
+        Args: { p_club: string; p_player: string };
+        Returns: {
+          can_manage: boolean;
+          email: string;
+          expires_at: string;
+          full_name: string;
+          invitation_id: string;
+          kind: string;
+          phone: string;
+          receives_comms: boolean;
+          relationship: Database["public"]["Enums"]["guardian_relationship"];
+          role: string;
+          user_id: string;
+        }[];
       };
       post_announcement: {
         Args: {
@@ -2066,6 +2138,7 @@ export type Database = {
         | "cancelled";
       club_status: "trial" | "active" | "suspended" | "archived";
       consent_kind: "data_processing" | "image_rights" | "communications";
+      consent_method: "app" | "paper";
       fee_kind:
         | "membership_fee"
         | "license"
@@ -2226,6 +2299,7 @@ export const Constants = {
       ],
       club_status: ["trial", "active", "suspended", "archived"],
       consent_kind: ["data_processing", "image_rights", "communications"],
+      consent_method: ["app", "paper"],
       fee_kind: [
         "membership_fee",
         "license",

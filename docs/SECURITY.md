@@ -50,6 +50,15 @@ Usos actuales (revisados):
 - Cambiar la contraseña exige la contraseña actual.
 - Cada cambio queda en la auditoría con quién lo hizo; el registro es de solo lectura y solo lo ven los administradores.
 
+## Jugadores y familias (fase 6)
+
+- Ver una ficha lo decide la base de datos: administradores, entrenadores de sus grupos (o todos, si el club les da «ver todos»), sus tutores y el propio jugador adulto.
+- Un tutor no ve los datos de contacto de los otros tutores del mismo jugador.
+- Los consentimientos los acepta la familia en su cuenta (`method = app`) o los registra el club desde un papel firmado (`method = paper`); el club no puede «aceptar en la app» en nombre de la familia. Solo se retiran, nunca se reescriben, y se guarda la versión del texto.
+- **Los textos de los consentimientos (`src/modules/players/catalog.ts`, versión `2026-11-v1`) son provisionales**: deben revisarse con un asesor legal antes de usarse con un club real. Al cambiarlos hay que subir la versión.
+- La exportación CSV solo está disponible con `players.read.all` y no se guarda en caché.
+- La importación valida cada fila en el navegador y otra vez en el servidor, y guarda todas las filas o ninguna.
+
 ## Cabeceras
 
 `next.config.ts` envía `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS. La Content Security Policy completa llega en la fase 11.

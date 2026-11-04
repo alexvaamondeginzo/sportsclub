@@ -10,7 +10,7 @@ export type NavEntry = {
   id: string;
   label: string;
   path: string; // relative to /c/[club]
-  icon: "home" | "users" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings";
+  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings";
   module?: ModuleKey;
   anyPermission?: Permission[];
   built: boolean;
@@ -26,7 +26,17 @@ export const NAV: NavEntry[] = [
     icon: "users",
     module: "players",
     anyPermission: ["players.read.all", "players.read.assigned"],
-    built: false,
+    built: true,
+    section: "club",
+  },
+  {
+    id: "groups",
+    label: "Grupos",
+    path: "/groups",
+    icon: "layers",
+    module: "players",
+    anyPermission: ["groups.manage", "groups.roster.assigned", "players.read.assigned", "players.read.all"],
+    built: true,
     section: "club",
   },
   {
