@@ -23,6 +23,9 @@ Proyecto independiente: no comparte nada con la app de Auria.
 | `1400_training` (fase 7) | Sesiones automáticas desde el horario (8 semanas), días sin entrenamiento (`club_closures`), plazo de aviso por club (`clubs.rsvp_close_hours`), sesiones cambiadas a mano (`customized`), horas del equipo técnico al pasar lista, lecturas `club_sessions` y `session_roster`, y el trabajo diario |
 | `1500_treasury` (fase 8) | Ajustes de tesorería por club (`treasury_settings`: cargos automáticos, día de vencimiento, inicio de temporada, datos del recibo e IBAN), cargos de cualquier periodicidad, estado del cargo solo mediante pagos o funciones, pagos inmutables y numerados, cargos sueltos en bloque, lecturas para el panel |
 | `1600_branding` (fase 9) | Bucket público `club-assets` para logotipos (PNG, JPG o WebP, máx. 1 MB; sin SVG), escritura solo por la administración de cada club y dentro de su carpeta; el logotipo tiene que estar en la carpeta del club; `white_label` (sin «Con SportsClub»), que solo cambia la plataforma con `set_club_white_label`; `my_club_context` lo incluye |
+| `1700_announcements` (fase 10) | Avisos: quién ha leído cada uno (`announcement_reads`, cada persona marca los suyos), destinatarios previstos (`announcement_audience`), avisos fijados, `my_announcements`, `my_unread_announcements`, `announcement_readers`, `mark_announcement_read` |
+| `1800_bookings` (fase 10) | Reservas de pistas (módulo premium): normas por club (`booking_settings`), `court_bookings` con restricción de exclusión (dos reservas nunca se solapan), los entrenamientos bloquean su pista, `book_court`, `cancel_booking`, `court_day` (sin nombres ajenos), `my_bookings`; permiso `bookings.manage` |
+| `1900_tournaments` (fase 10) | Torneos (módulo premium): individual o parejas; eliminatoria, liguilla, grupos + eliminatoria y americano; `enter_tournament` (familias, con cuota en Tesorería), `update_entry`, `withdraw_entry`, `set_tournament_status`, `save_draw` (el sorteo lo calcula la app), `record_result` / `clear_result` (el ganador avanza solo), `tournament_entry_list` (nombres cortos para otras familias); permisos `tournaments.manage` y `tournaments.results` |
 
 ## Las cinco reglas de aislamiento
 
@@ -124,7 +127,7 @@ PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
 
 `supabase/test-harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
 
-Resultado actual: **13 ficheros, 282 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
+Resultado actual: **16 ficheros, 355 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
 
 - **Guardas de estructura.** RLS en todo, `club_id` obligatorio, nada para `anon`, funciones seguras.
 - **Aislamiento genérico.** Recorre todas las tablas con `club_id` como cada rol del otro club. Una tabla nueva queda cubierta sin escribir otra prueba.
@@ -137,6 +140,9 @@ Resultado actual: **13 ficheros, 282 pruebas, todas en verde** (PostgreSQL 16 y 
 - **Funciones de lectura de la app** (fase 4): cada una devuelve solo datos de las membresías de quien la llama.
 - **CRM de jugadores** (fase 6): invitaciones de familia (quién puede, vinculación, opciones), un tutor ve solo a sus hijos y no los contactos de otros tutores, consentimientos (quién los da y cómo, uno activo por tipo, nunca se reescriben, historial), un entrenador lista solo los jugadores de sus grupos.
 - **Entrenamientos y asistencia** (fase 7): días sin entrenamiento que cancelan y restauran sesiones, horarios que generan y mueven solo las sesiones no tocadas a mano, sesiones extra solo en los grupos propios, plazo de aviso del club, sesiones completadas solo cuando ya han empezado, horas del entrenador una vez por sesión (y que desaparecen si se cancela), quién ve la lista y que el trabajo diario no lo puede llamar nadie desde la app.
+- **Avisos** (fase 10): a quién llega cada aviso, que un entrenador solo escriba a sus grupos, no leídos, marcar como leído solo lo propio y lo que se puede leer, quién lo ha leído solo para quien lo envía, fijar solo con `comms.send.all`.
+- **Reservas** (fase 10): sin módulo no hay reservas, horario, franjas, duración, antelación, máximo por persona, solapes imposibles, entrenamientos que bloquean, nombres ocultos, bloqueos solo del club, plazos de anulación, normas solo del club.
+- **Torneos** (fase 10): borradores invisibles, inscripción de familias solo de sus jugadores y una vez, cuota en Tesorería y su anulación al darse de baja, nombres cortos, sorteo solo con inscripciones del torneo y una sola vez, resultados solo del club y entrenadores, ganador que avanza, partidos anteriores protegidos, torneo cerrado.
 - **Marca propia** (fase 9): bucket público y sin SVG, subir solo a la carpeta del propio club y sin subcarpetas, entrenadores y otros clubes sin acceso, logotipo solo de la carpeta propia, `white_label` solo desde la plataforma.
 - **Tesorería** (fase 8): ajustes (quién los lee y cambia, IBAN válido), cargos por periodicidad y temporada, que no se dupliquen, que una asignación terminada no se cobre, que nadie marque un cargo como pagado a mano, pagos que no superan lo debido, numeración de recibos, pagos inmutables, perdonar, anular y reabrir, cargos en bloque solo a jugadores del club, y quién ve qué.
 - **Miembros y permisos por club** (fase 5): copia de permisos por club, límites de la personalización, que un cambio afecte solo a ese club, nadie se cambia a sí mismo, el último administrador no puede irse, suspender corta el acceso, quitar deja rastro, nuevo enlace de invitación y registro de actividad solo para administradores.

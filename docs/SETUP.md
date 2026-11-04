@@ -113,6 +113,14 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 2. **`CRON_SECRET` en Vercel** (para el trabajo diario que mantiene 8 semanas de sesiones): Vercel → proyecto → *Settings → Environment Variables* → *Add* → nombre `CRON_SECRET`, valor una cadena aleatoria de **al menos 32 caracteres** (por ejemplo, la que genera un gestor de contraseñas), entorno *Production* (y *Preview* si quieres). Guarda y vuelve a desplegar. No hace falta que me la pases: Vercel la envía sola al llamar al trabajo.
 3. Comprobación: en Vercel → *Settings → Cron Jobs* aparece `/api/cron/daily` a las 03:00 UTC; puedes pulsar *Run* para probarlo.
 
+## 13. Fase 10
+
+1. Aplica las tres migraciones nuevas (Actions → *Apply database migrations* → `apply`). Una sola ejecución las aplica todas, en orden.
+2. **Avisos** ya están en todos los clubes (van en el plan base): menú → Avisos.
+3. **Reservas y torneos** son premium: Plataforma → el club → Módulos → *Activar* «Reservas de pistas» y/o «Torneos y competiciones».
+4. Reservas: el club necesita sedes y pistas (Ajustes → Catálogos) y, si quiere, ajustar las normas (Reservas → Normas de reserva).
+5. Los permisos nuevos (gestionar reservas, gestionar torneos, apuntar resultados) aparecen en Miembros → Roles y permisos; por defecto los entrenadores pueden apuntar resultados.
+
 ## 12. Fase 9
 
 1. Aplica la migración nueva (Actions → *Apply database migrations* → `apply`). Crea el bucket `club-assets` y sus permisos. No hace falta crear nada a mano en Storage.

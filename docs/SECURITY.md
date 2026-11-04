@@ -67,6 +67,13 @@ Usos actuales (revisados):
 - Las horas automáticas del equipo técnico se apuntan una vez por sesión y persona, y se borran si la sesión se cancela. Las añadidas a mano se quedan.
 - **Trabajo diario** (`/api/cron/daily`, Vercel Cron a las 03:00 UTC): solo responde con la cabecera `Authorization: Bearer $CRON_SECRET` (comparación en tiempo constante); sin `CRON_SECRET` configurado responde 401 siempre. Llama a `cron_generate_sessions` y `cron_generate_charges`, que solo puede ejecutar `service_role`. La ruta queda fuera del proxy de sesión.
 
+## Avisos, reservas y torneos (fase 10)
+
+- **Avisos**: quién puede leer cada aviso lo decide la base de datos (destinatarios: todo el club, un rol, un grupo o un jugador). Los entrenadores solo escriben a sus grupos y a sus jugadores. Cada persona marca como leído lo suyo; la lista de quién lo ha leído solo la ve quien lo envió o la administración. Por ahora solo dentro de la app; el correo llegará con el dominio (fase 12).
+- **Reservas**: nadie escribe en `court_bookings` directamente; todo pasa por `book_court` y `cancel_booking`, que aplican las normas del club. Una restricción de exclusión impide dos reservas solapadas aunque lleguen a la vez. En la ocupación del día, las reservas de otros salen como «Reservada», sin nombre (salvo para quien gestiona reservas).
+- **Torneos**: las familias solo inscriben a sus propios jugadores y solo con inscripciones abiertas. El sorteo lo calcula el servidor (no el navegador) con números aleatorios criptográficos, y la base de datos comprueba que cada lado pertenece al torneo. Los resultados los apuntan el club y los entrenadores (`tournaments.results`, configurable por club). A otras familias los niños se les muestran como «Lucía P.».
+- Reservas y torneos son módulos premium: solo existen para los clubes a los que la plataforma se los activa.
+
 ## Marca propia (fase 9)
 
 - Los logotipos están en un bucket **público** de Supabase Storage (`club-assets`): salen en la página pública, en el icono de la app instalada y en las vistas previas de enlaces. Nunca se guarda ahí nada privado.
