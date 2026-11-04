@@ -228,7 +228,8 @@ export async function makeDraw(_prev: ActionResult | null, formData: FormData): 
   });
   if (error) return fail(friendlyDbError(error));
   revalidatePath(page(ctx.slug, t.id));
-  return ok((existing ?? []).length > 0 ? "Cuadro final sorteado." : "Sorteo hecho. ¡A jugar!");
+  // The draw button goes away once play starts, so the message travels with the page.
+  redirect(`${page(ctx.slug, t.id)}?sorteo=${(existing ?? []).length > 0 ? "final" : "1"}`);
 }
 
 // ------------------------------------------------------------------ results

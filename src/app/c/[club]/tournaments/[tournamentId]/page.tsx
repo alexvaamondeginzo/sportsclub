@@ -185,6 +185,11 @@ async function Tournament({
         </p>
       ) : null}
 
+      {sp.sorteo === "1" || sp.sorteo === "final" ? (
+        <p role="status" className="panel p-5 text-lg">
+          {sp.sorteo === "final" ? "Cuadro final sorteado." : "Sorteo hecho. ¡A jugar!"}
+        </p>
+      ) : null}
       {sp.apuntado === "1" ? (
         <p role="status" className="panel p-5 text-lg">
           Inscripción hecha.
