@@ -45,7 +45,7 @@ export const NAV: NavEntry[] = [
     path: "/training",
     icon: "calendar",
     module: "training",
-    built: false,
+    built: true,
     section: "club",
   },
   {

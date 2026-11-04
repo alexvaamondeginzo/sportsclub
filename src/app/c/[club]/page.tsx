@@ -12,6 +12,7 @@ import { DEFAULT_BRAND } from "@/core/branding/theme";
 import { createClient } from "@/core/db/server";
 import { can, requireTenant, type TenantContext } from "@/core/tenant/context";
 import { ageOn } from "@/modules/players/catalog";
+import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 
 export const metadata: Metadata = { title: "Inicio" };
 
@@ -266,6 +267,11 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
           })}
         </ul>
       )}
+      {mine.length > 0 && ctx.modules.has("training") ? (
+        <div className="mt-20">
+          <FamilyUpcoming ctx={ctx} />
+        </div>
+      ) : null}
     </section>
   );
 }

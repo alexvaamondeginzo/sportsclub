@@ -59,6 +59,14 @@ Usos actuales (revisados):
 - La exportación CSV solo está disponible con `players.read.all` y no se guarda en caché.
 - La importación valida cada fila en el navegador y otra vez en el servidor, y guarda todas las filas o ninguna.
 
+## Entrenamientos (fase 7)
+
+- Pasar lista lo decide la base de datos (`can_record_attendance`): `attendance.record.all`, o `.assigned` solo en los grupos que entrena. Las familias no ven la lista del grupo, solo a sus hijos.
+- Las familias solo pueden decir «no va» para sus jugadores y hasta el plazo del club (`rsvp_close_hours`); después, la base de datos lo rechaza.
+- Una sesión pasa a «hecha» solo si ya ha empezado (o empieza en menos de una hora), aunque se pase lista antes.
+- Las horas automáticas del equipo técnico se apuntan una vez por sesión y persona, y se borran si la sesión se cancela. Las añadidas a mano se quedan.
+- **Trabajo diario** (`/api/cron/sessions`, Vercel Cron a las 03:00 UTC): solo responde con la cabecera `Authorization: Bearer $CRON_SECRET` (comparación en tiempo constante); sin `CRON_SECRET` configurado responde 401 siempre. Llama a `cron_generate_sessions`, que solo puede ejecutar `service_role`. La ruta queda fuera del proxy de sesión.
+
 ## Cabeceras
 
 `next.config.ts` envía `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS. La Content Security Policy completa llega en la fase 11.

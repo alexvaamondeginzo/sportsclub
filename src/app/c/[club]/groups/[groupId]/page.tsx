@@ -14,7 +14,9 @@ import { can, requireTenant } from "@/core/tenant/context";
 import { removeCoach, removeFromRoster, setGroupActive } from "@/modules/groups/actions";
 import { AddCoach, AddPlayers, GroupForm } from "@/modules/groups/components/group-forms";
 import { ageOn } from "@/modules/players/catalog";
-import { getCatalogs } from "@/modules/players/queries";
+import { courtOptions, getCatalogs, getPlaces } from "@/modules/players/queries";
+import { ScheduleForm } from "@/modules/training/components/schedule-forms";
+import { WEEKDAYS, localDate } from "@/modules/training/time";
 
 export const metadata: Metadata = { title: "Grupo" };
 
@@ -49,6 +51,15 @@ async function Group({ params }: { params: PageProps<"/c/[club]/groups/[groupId]
   const iCoach = (coaches ?? []).some((c) => myMembers.has(c.member_id));
   if (!manager && !can(ctx, "players.read.all") && !iCoach) notFound();
   const canRoster = manager || (can(ctx, "groups.roster.assigned") && iCoach);
+
+  const training = ctx.modules.has("training");
+  const canSchedule = training && (can(ctx, "training.manage.all") || (can(ctx, "training.manage.assigned") && iCoach));
+  const [{ data: schedules }, places] = training
+    ? await Promise.all([
+        supabase.from("training_schedules").select("*").eq("group_id", group.id).order("weekday").order("start_time"),
+        getPlaces(ctx.clubId),
+      ])
+    : [{ data: [] as never[] }, { venues: [], courts: [] }];
 
   // Names of the group's coaches: club_staff for everyone in the club.
   const { data: staffNames } = await supabase.rpc("club_staff", { p_club: ctx.clubId });
@@ -94,6 +105,47 @@ async function Group({ params }: { params: PageProps<"/c/[club]/groups/[groupId]
             categories={catalogs.categories.filter((c) => c.active || c.id === group.category_id)}
             submitLabel="Guardar"
           />
+        </section>
+      ) : null}
+
+      {training ? (
+        <section aria-labelledby="t-schedule" className="grid gap-8">
+          <SectionTitle
+            id="t-schedule"
+            action={
+              <Link href={`/c/${ctx.slug}/training?grupo=${group.id}`} className="display text-xl hover:opacity-70">
+                Ver sesiones
+              </Link>
+            }
+          >
+            Horario
+          </SectionTitle>
+          {canSchedule ? (
+            <>
+              <p className="max-w-3xl text-muted-foreground">
+                Al guardar, se crean solas las sesiones de las próximas 8 semanas (saltando los días sin entrenamiento). Cambiar un horario mueve las
+                sesiones futuras que no se hayan tocado a mano.
+              </p>
+              <div className="border-t border-white/15">
+                {(schedules ?? []).map((sc) => (
+                  <ScheduleForm key={sc.id} slug={ctx.slug} groupId={group.id} schedule={sc} courts={courtOptions(places, sc.court_id)} today={localDate(new Date(), ctx.timezone)} />
+                ))}
+              </div>
+              <div className="panel p-6 sm:p-8">
+                <ScheduleForm slug={ctx.slug} groupId={group.id} courts={courtOptions(places)} today={localDate(new Date(), ctx.timezone)} />
+              </div>
+            </>
+          ) : (schedules ?? []).length === 0 ? (
+            <p className="text-muted-foreground">Este grupo no tiene horario semanal.</p>
+          ) : (
+            <ul className="border-t border-white/15">
+              {(schedules ?? []).map((sc) => (
+                <li key={sc.id} className="display border-b border-white/15 py-4 text-2xl">
+                  {WEEKDAYS[sc.weekday - 1]} · {sc.start_time.slice(0, 5)}–{sc.end_time.slice(0, 5)}
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       ) : null}
 

@@ -1,0 +1,298 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { getSessionUser } from "@/core/auth/session";
+import { createClient } from "@/core/db/server";
+import { friendlyDbError } from "@/core/errors/db";
+import { fail, ok, type ActionResult } from "@/core/errors/result";
+import { authorizeClubAction, getTenantContext } from "@/core/tenant/context";
+import { parseForm } from "@/lib/forms";
+import {
+  attendanceSchema,
+  cancelSessionSchema,
+  closureRefSchema,
+  closureSchema,
+  hoursEditSchema,
+  hoursRefSchema,
+  hoursSchema,
+  rsvpDeadlineSchema,
+  rsvpSchema,
+  scheduleRefSchema,
+  scheduleSchema,
+  sessionRefSchema,
+  sessionSchema,
+} from "./schemas";
+
+const NOT_ALLOWED = "No tienes permiso para gestionar los entrenamientos de este grupo.";
+const training = { module: "training" } as const;
+
+/** RLS decides group by group; these errors mean "not your group". */
+const denied = (error: { code?: string } | null) => (error?.code === "42501" ? NOT_ALLOWED : null);
+
+async function venueOf(courtId: string | undefined) {
+  if (!courtId) return null;
+  const supabase = await createClient();
+  const { data } = await supabase.from("courts").select("venue_id").eq("id", courtId).maybeSingle();
+  return data?.venue_id ?? null;
+}
+
+// ------------------------------------------------------------------ schedules
+
+export async function saveSchedule(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(scheduleSchema, formData);
+  if (parsed.error) return parsed.error;
+  const d = parsed.data;
+  const ctx = await authorizeClubAction(d.slug, training);
+  if (!ctx) return fail(NOT_ALLOWED);
+
+  const row = {
+    weekday: d.weekday,
+    start_time: d.startTime,
+    end_time: d.endTime,
+    court_id: d.courtId ?? null,
+    venue_id: await venueOf(d.courtId),
+    valid_from: d.validFrom,
+    valid_until: d.validUntil ?? null,
+  };
+  const supabase = await createClient();
+  const { error } = d.scheduleId
+    ? await supabase.from("training_schedules").update(row).eq("id", d.scheduleId).eq("club_id", ctx.clubId)
+    : await supabase.from("training_schedules").insert({ club_id: ctx.clubId, group_id: d.groupId, ...row });
+  if (error) return fail(denied(error) ?? friendlyDbError(error));
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok(d.scheduleId ? "Horario guardado. Las próximas sesiones se han actualizado." : "Horario creado. Ya están las sesiones de las próximas 8 semanas.");
+}
+
+export async function deleteSchedule(formData: FormData): Promise<void> {
+  const parsed = parseForm(scheduleRefSchema, formData);
+  if (parsed.error) return;
+  const ctx = await authorizeClubAction(parsed.data.slug, training);
+  if (!ctx) return;
+  const supabase = await createClient();
+  await supabase.from("training_schedules").delete().eq("id", parsed.data.scheduleId).eq("club_id", ctx.clubId);
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+}
+
+// ------------------------------------------------------------------ sessions
+
+export async function saveSession(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(sessionSchema, formData);
+  if (parsed.error) return parsed.error;
+  const d = parsed.data;
+  const ctx = await authorizeClubAction(d.slug, training);
+  if (!ctx) return fail(NOT_ALLOWED);
+
+  const supabase = await createClient();
+  const { data: id, error } = await supabase.rpc("save_session", {
+    p_club: ctx.clubId,
+    p_session: d.sessionId ?? (null as unknown as string),
+    p_group: d.groupId,
+    p_day: d.day,
+    p_start: d.startTime,
+    p_end: d.endTime,
+    p_venue: (await venueOf(d.courtId)) ?? undefined,
+    p_court: d.courtId,
+    p_coach: d.coachId,
+    p_notes: d.notes,
+  });
+  if (error || !id) return fail(denied(error) ?? friendlyDbError(error));
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  if (!d.sessionId) redirect(`/c/${ctx.slug}/training/${id}?created=1`);
+  return ok("Sesión guardada.");
+}
+
+export async function cancelSession(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(cancelSessionSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, training);
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { error, count } = await supabase
+    .from("training_sessions")
+    .update({ status: "cancelled", cancelled_reason: parsed.data.reason, customized: true }, { count: "exact" })
+    .eq("id", parsed.data.sessionId)
+    .eq("club_id", ctx.clubId)
+    .eq("status", "scheduled");
+  if (error) return fail(denied(error) ?? friendlyDbError(error));
+  if (!count) return fail(NOT_ALLOWED);
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok("Sesión cancelada.");
+}
+
+export async function restoreSession(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(sessionRefSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, training);
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { error, count } = await supabase
+    .from("training_sessions")
+    .update({ status: "scheduled", cancelled_reason: null, closure_id: null }, { count: "exact" })
+    .eq("id", parsed.data.sessionId)
+    .eq("club_id", ctx.clubId)
+    .eq("status", "cancelled");
+  if (error) return fail(denied(error) ?? friendlyDbError(error));
+  if (!count) return fail(NOT_ALLOWED);
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok("Sesión recuperada.");
+}
+
+export async function deleteSession(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(sessionRefSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, training);
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { error, count } = await supabase
+    .from("training_sessions")
+    .delete({ count: "exact" })
+    .eq("id", parsed.data.sessionId)
+    .eq("club_id", ctx.clubId)
+    .is("schedule_id", null);
+  if (error) return fail(denied(error) ?? friendlyDbError(error));
+  if (!count) return fail("Solo se borran las sesiones extra. Las del horario se cancelan.");
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  redirect(`/c/${ctx.slug}/training`);
+}
+
+// ------------------------------------------------------------------ attendance
+
+/** Saves the whole list at once; RLS checks the caller may record in this session. */
+export async function saveAttendance(input: unknown): Promise<ActionResult> {
+  const parsed = attendanceSchema.safeParse(input);
+  if (!parsed.success) return fail("Revisa la lista.");
+  const ctx = await authorizeClubAction(parsed.data.slug, training);
+  const user = await getSessionUser();
+  if (!ctx || !user) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { error } = await supabase.from("attendance").upsert(
+    parsed.data.entries.map((e) => ({
+      club_id: ctx.clubId,
+      session_id: parsed.data.sessionId,
+      player_id: e.playerId,
+      status: e.status,
+      recorded_by: user.id,
+      recorded_at: new Date().toISOString(),
+    })),
+    { onConflict: "session_id,player_id" },
+  );
+  if (error) return fail(error.code === "42501" ? "No puedes pasar lista en esta sesión." : friendlyDbError(error));
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok("Lista guardada.");
+}
+
+// ------------------------------------------------------------------ families
+
+/** "Attends unless they say no": a "no" row; changing their mind removes it. */
+export async function answerSession(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(rsvpSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await getTenantContext(parsed.data.slug);
+  const user = await getSessionUser();
+  if (!ctx || !user || !ctx.modules.has("training")) return fail("No se ha podido guardar la respuesta.");
+  const supabase = await createClient();
+  const { error } = parsed.data.attending
+    ? await supabase.from("session_rsvps").delete().eq("session_id", parsed.data.sessionId).eq("player_id", parsed.data.playerId)
+    : await supabase.from("session_rsvps").upsert(
+        {
+          club_id: ctx.clubId,
+          session_id: parsed.data.sessionId,
+          player_id: parsed.data.playerId,
+          response: "no",
+          responded_by: user.id,
+          responded_at: new Date().toISOString(),
+        },
+        { onConflict: "session_id,player_id" },
+      );
+  if (error) return fail(error.code === "42501" ? "El plazo para responder a esta sesión ya se ha cerrado." : friendlyDbError(error));
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok(parsed.data.attending ? "Apuntado: va." : "Avisado: no va.");
+}
+
+// ------------------------------------------------------------------ club calendar settings
+
+export async function addClosure(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(closureSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, { module: "training", permission: "training.manage.all" });
+  const user = await getSessionUser();
+  if (!ctx || !user) return fail("Solo quien gestiona todos los entrenamientos marca días sin entrenamiento.");
+  const supabase = await createClient();
+  const { error } = await supabase.from("club_closures").insert({
+    club_id: ctx.clubId,
+    starts_on: parsed.data.startsOn,
+    ends_on: parsed.data.endsOn ?? parsed.data.startsOn,
+    reason: parsed.data.reason,
+    created_by: user.id,
+  });
+  if (error) return fail(friendlyDbError(error));
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok("Guardado. Las sesiones de esos días se han cancelado.");
+}
+
+export async function removeClosure(formData: FormData): Promise<void> {
+  const parsed = parseForm(closureRefSchema, formData);
+  if (parsed.error) return;
+  const ctx = await authorizeClubAction(parsed.data.slug, { module: "training", permission: "training.manage.all" });
+  if (!ctx) return;
+  const supabase = await createClient();
+  await supabase.from("club_closures").delete().eq("id", parsed.data.closureId).eq("club_id", ctx.clubId);
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+}
+
+export async function setRsvpDeadline(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(rsvpDeadlineSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, { permission: "club.manage" });
+  if (!ctx) return fail("Solo los administradores cambian el plazo.");
+  const supabase = await createClient();
+  const { error } = await supabase.from("clubs").update({ rsvp_close_hours: parsed.data.hours }).eq("id", ctx.clubId);
+  if (error) return fail(friendlyDbError(error));
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok("Plazo guardado.");
+}
+
+// ------------------------------------------------------------------ coach hours
+
+export async function addHours(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(hoursSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, { module: "coaches" });
+  const user = await getSessionUser();
+  if (!ctx || !user) return fail("No puedes registrar horas en este club.");
+  const supabase = await createClient();
+  const { error } = await supabase.from("coach_hours").insert({
+    club_id: ctx.clubId,
+    member_id: parsed.data.memberId,
+    worked_on: parsed.data.workedOn,
+    minutes: parsed.data.minutes,
+    notes: parsed.data.notes ?? null,
+    created_by: user.id,
+  });
+  if (error) return fail(error.code === "42501" ? "Solo puedes registrar tus propias horas." : friendlyDbError(error));
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok("Horas registradas.");
+}
+
+export async function editHours(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(hoursEditSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, { module: "coaches", permission: "coaches.manage" });
+  if (!ctx) return fail("Solo quien gestiona al equipo técnico corrige horas.");
+  const supabase = await createClient();
+  const { error } = await supabase.from("coach_hours").update({ minutes: parsed.data.minutes }).eq("id", parsed.data.hoursId).eq("club_id", ctx.clubId);
+  if (error) return fail(friendlyDbError(error));
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+  return ok("Corregido.");
+}
+
+export async function deleteHours(formData: FormData): Promise<void> {
+  const parsed = parseForm(hoursRefSchema, formData);
+  if (parsed.error) return;
+  const ctx = await authorizeClubAction(parsed.data.slug, { module: "coaches", permission: "coaches.manage" });
+  if (!ctx) return;
+  const supabase = await createClient();
+  await supabase.from("coach_hours").delete().eq("id", parsed.data.hoursId).eq("club_id", ctx.clubId);
+  revalidatePath(`/c/${ctx.slug}`, "layout");
+}

@@ -107,6 +107,12 @@ Aplica la migración nueva: Actions → *Apply database migrations* → `apply`.
 
 Aplica la migración nueva (Actions → *Apply database migrations* → `apply`). Añade columnas y funciones; no cambia datos existentes.
 
+## 10. Fase 7
+
+1. Aplica la migración nueva (Actions → *Apply database migrations* → `apply`). Añade tablas y funciones; los horarios que ya existan generarán sus sesiones la próxima vez que se guarden o cuando pase el trabajo diario.
+2. **`CRON_SECRET` en Vercel** (para el trabajo diario que mantiene 8 semanas de sesiones): Vercel → proyecto → *Settings → Environment Variables* → *Add* → nombre `CRON_SECRET`, valor una cadena aleatoria de **al menos 32 caracteres** (por ejemplo, la que genera un gestor de contraseñas), entorno *Production* (y *Preview* si quieres). Guarda y vuelve a desplegar. No hace falta que me la pases: Vercel la envía sola al llamar al trabajo.
+3. Comprobación: en Vercel → *Settings → Cron Jobs* aparece `/api/cron/sessions` a las 03:00 UTC; puedes pulsar *Run* para probarlo.
+
 ## Qué queda para más adelante
 
 - Proyecto de producción separado (`sportsclub-prod`) y paso a los planes de pago: antes del primer club real.

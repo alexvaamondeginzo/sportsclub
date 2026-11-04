@@ -18,8 +18,8 @@ export default function StatusPage() {
             marca.
           </p>
         </div>
-        <div className="shrink-0 text-right" aria-label="Fase 6 de 12">
-          <span className="figure block text-[5.5rem]">06</span>
+        <div className="shrink-0 text-right" aria-label="Fase 7 de 12">
+          <span className="figure block text-[5.5rem]">07</span>
           <span className="text-sm text-muted-foreground">de 12 fases</span>
         </div>
       </header>

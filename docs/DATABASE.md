@@ -20,6 +20,7 @@ Proyecto independiente: no comparte nada con la app de Auria.
 | `1100_app_context` (fase 4) | Funciones de lectura para la app: `am_platform_admin`, `my_clubs`, `my_club_context`, `platform_clubs`, `platform_invite_admin`, `club_member_list` |
 | `1200_members_and_permissions` (fase 5) | Permisos por club (`club_role_permissions`), gestión de miembros, nuevo enlace de invitación y registro de actividad legible |
 | `1300_players_crm` (fase 6) | Invitaciones de familia desde la ficha (con parentesco y opciones), consentimientos en la app o en papel (uno activo por tipo), `player_family`, `club_player_list`, `club_staff_members` |
+| `1400_training` (fase 7) | Sesiones automáticas desde el horario (8 semanas), días sin entrenamiento (`club_closures`), plazo de aviso por club (`clubs.rsvp_close_hours`), sesiones cambiadas a mano (`customized`), horas del equipo técnico al pasar lista, lecturas `club_sessions` y `session_roster`, y el trabajo diario |
 
 ## Las cinco reglas de aislamiento
 
@@ -70,7 +71,11 @@ El superadministrador de plataforma **no ve datos de clubes** por la API: gestio
 | `create_invitation(club, email, role, player_ids)` | Quien tenga `members.manage` | Devuelve el token (la app lo envía por correo). Solo se guarda su hash |
 | `accept_invitation(token)` | Usuario con correo **confirmado** e igual al invitado | Crea la membresía y, si es tutor, lo enlaza a sus tutelados. Un solo uso, caduca a los 7 días |
 | `club_staff(club)` | Cualquier miembro | Lista de staff con nombres |
-| `generate_sessions(club, desde, hasta)` | Quien gestione los grupos | Crea las sesiones del horario semanal en la zona horaria del club. Idempotente |
+| `generate_sessions(club, desde, hasta)` | Quien gestione los entrenamientos de ese grupo | Crea las sesiones del horario semanal en la zona horaria del club, saltando días sin entrenamiento y horas ya pasadas. Idempotente. Normalmente no hace falta: guardar un horario ya crea 8 semanas |
+| `save_session(club, sesión, grupo, día, inicio, fin, sede, pista, entrenador, nota)` | `training.manage.all`, o `.assigned` en sus grupos | Crea una sesión extra o cambia una (en la zona horaria del club). Una sesión cambiada a mano ya no la mueve el horario |
+| `club_sessions(club, desde, hasta)` | Según RLS | Sesiones visibles con grupo, lugar, entrenador y recuentos (plantilla, avisos de que no van, lista pasada) y si quien llama puede gestionarla o pasar lista |
+| `session_roster(sesión)` | Quien pueda pasar lista o gestionar esa sesión | Jugadores del grupo con su aviso y su asistencia |
+| `cron_generate_sessions()` | Solo `service_role` (el trabajo diario) | Mantiene 8 semanas de sesiones por delante en todos los clubes |
 | `generate_monthly_charges(club, mes, día_vencimiento)` | `treasury.write` | Crea las cuotas del mes. Idempotente |
 | `post_announcement(club, título, cuerpo, destinatarios)` | `comms.send.*` | Crea el aviso y sus destinatarios en una sola operación |
 | `my_clubs()` | Cualquier usuario | Sus clubes (también los suspendidos, marcados) con sus roles |
@@ -112,7 +117,7 @@ PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
 
 `supabase/test-harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
 
-Resultado actual: **10 ficheros, 209 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
+Resultado actual: **11 ficheros, 234 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
 
 - **Guardas de estructura.** RLS en todo, `club_id` obligatorio, nada para `anon`, funciones seguras.
 - **Aislamiento genérico.** Recorre todas las tablas con `club_id` como cada rol del otro club. Una tabla nueva queda cubierta sin escribir otra prueba.
@@ -124,6 +129,7 @@ Resultado actual: **10 ficheros, 209 pruebas, todas en verde** (PostgreSQL 16 y 
 - **Auditoría y suspensión de clubes.**
 - **Funciones de lectura de la app** (fase 4): cada una devuelve solo datos de las membresías de quien la llama.
 - **CRM de jugadores** (fase 6): invitaciones de familia (quién puede, vinculación, opciones), un tutor ve solo a sus hijos y no los contactos de otros tutores, consentimientos (quién los da y cómo, uno activo por tipo, nunca se reescriben, historial), un entrenador lista solo los jugadores de sus grupos.
+- **Entrenamientos y asistencia** (fase 7): días sin entrenamiento que cancelan y restauran sesiones, horarios que generan y mueven solo las sesiones no tocadas a mano, sesiones extra solo en los grupos propios, plazo de aviso del club, sesiones completadas solo cuando ya han empezado, horas del entrenador una vez por sesión (y que desaparecen si se cancela), quién ve la lista y que el trabajo diario no lo puede llamar nadie desde la app.
 - **Miembros y permisos por club** (fase 5): copia de permisos por club, límites de la personalización, que un cambio afecte solo a ese club, nadie se cambia a sí mismo, el último administrador no puede irse, suspender corta el acceso, quitar deja rastro, nuevo enlace de invitación y registro de actividad solo para administradores.
 
 ## Fallos que encontraron las pruebas (ya corregidos)

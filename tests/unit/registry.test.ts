@@ -12,6 +12,11 @@ describe("club navigation", () => {
     expect(ids(["players.read.all"], [])).toEqual(["home"]); // module off: hidden
   });
 
+  it("shows training to everyone in a club with the module, families included", () => {
+    expect(ids([], ["training"])).toEqual(["home", "training"]);
+    expect(ids([], [])).toEqual(["home"]);
+  });
+
   it("never shows screens that are not built yet, even with module and permission", () => {
     expect(ids(["players.read.all", "treasury.read.all"], ["players", "treasury"])).not.toContain("treasury");
   });

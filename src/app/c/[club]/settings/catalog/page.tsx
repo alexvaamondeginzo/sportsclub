@@ -3,8 +3,11 @@ import { Suspense } from "react";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireClubPermission } from "@/core/tenant/context";
+import { setPlaceActive } from "@/modules/catalogs/actions";
 import { CategoryForm, LevelForm } from "@/modules/catalogs/components/catalog-forms";
-import { getCatalogs } from "@/modules/players/queries";
+import { CourtForm, VenueForm } from "@/modules/catalogs/components/place-forms";
+import { Button } from "@/components/ui/button";
+import { getCatalogs, getPlaces } from "@/modules/players/queries";
 
 export const metadata: Metadata = { title: "Categorías y niveles" };
 
@@ -19,14 +22,14 @@ export default function CatalogPage(props: PageProps<"/c/[club]/settings/catalog
 async function Catalog({ params }: { params: PageProps<"/c/[club]/settings/catalog">["params"] }) {
   const { club } = await params;
   const ctx = await requireClubPermission(club, "club.manage");
-  const { categories, levels } = await getCatalogs(ctx.clubId);
+  const [{ categories, levels }, places] = await Promise.all([getCatalogs(ctx.clubId), getPlaces(ctx.clubId)]);
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-20">
       <div className="grid gap-10">
         <BackLink href={`/c/${ctx.slug}/settings`}>Ajustes del club</BackLink>
         <PageHeader
-          title="Categorías y niveles"
-          description="Las categorías agrupan por edad y sirven para proponer la de cada jugador. Los niveles, por habilidad. Archivar no borra: las fichas que ya los usan los conservan."
+          title="Catálogos del club"
+          description="Categorías (por edad), niveles (por habilidad) y las sedes y pistas donde se entrena. Archivar no borra: lo que ya los usa los conserva."
         />
       </div>
       <section aria-labelledby="t-cat" className="grid gap-8">
@@ -49,6 +52,53 @@ async function Catalog({ params }: { params: PageProps<"/c/[club]/settings/catal
         </div>
         <div className="panel max-w-2xl p-6 sm:p-8">
           <LevelForm slug={ctx.slug} />
+        </div>
+      </section>
+      <section aria-labelledby="t-places" className="grid gap-8">
+        <SectionTitle id="t-places">Sedes y pistas</SectionTitle>
+        {places.venues.length === 0 ? <p className="text-muted-foreground">Todavía no hay sedes.</p> : null}
+        <ul className="max-w-4xl border-t border-white/15">
+          {places.venues.map((v) => (
+            <li key={v.id} className="grid gap-3 border-b border-white/15 py-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className={v.active ? "display text-3xl" : "display text-3xl text-white/50"}>
+                  {v.name}
+                  {v.address ? <span className="ml-3 font-sans text-base font-normal normal-case text-muted-foreground">{v.address}</span> : null}
+                </p>
+                <form action={setPlaceActive}>
+                  <input type="hidden" name="slug" value={ctx.slug} />
+                  <input type="hidden" name="id" value={v.id} />
+                  <input type="hidden" name="kind" value="venue" />
+                  <input type="hidden" name="active" value={v.active ? "false" : "true"} />
+                  <Button type="submit" variant="ghost" size="sm">
+                    {v.active ? "Archivar sede" : "Recuperar sede"}
+                  </Button>
+                </form>
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {places.courts
+                  .filter((c) => c.venue_id === v.id)
+                  .map((c) => (
+                    <li key={c.id}>
+                      <form action={setPlaceActive} className="flex items-center gap-1 px-3 py-1 ring-1 ring-white/25">
+                        <input type="hidden" name="slug" value={ctx.slug} />
+                        <input type="hidden" name="id" value={c.id} />
+                        <input type="hidden" name="kind" value="court" />
+                        <input type="hidden" name="active" value={c.active ? "false" : "true"} />
+                        <span className={c.active ? "" : "text-white/50 line-through"}>{c.name}</span>
+                        <button type="submit" className="ml-2 text-sm text-white/60 hover:text-white" aria-label={c.active ? `Archivar ${c.name}` : `Recuperar ${c.name}`}>
+                          {c.active ? "×" : "↺"}
+                        </button>
+                      </form>
+                    </li>
+                  ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <div className="panel grid max-w-4xl gap-8 p-6 sm:p-8">
+          <VenueForm slug={ctx.slug} />
+          <CourtForm slug={ctx.slug} venues={places.venues.filter((v) => v.active)} />
         </div>
       </section>
     </div>

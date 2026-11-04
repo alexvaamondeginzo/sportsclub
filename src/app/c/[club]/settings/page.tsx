@@ -28,7 +28,7 @@ async function Settings({ params }: { params: PageProps<"/c/[club]/settings">["p
       />
       <div className="flex flex-wrap gap-3">
         <Button asChild variant="outline">
-          <Link href={`/c/${ctx.slug}/settings/catalog`}>Categorías y niveles</Link>
+          <Link href={`/c/${ctx.slug}/settings/catalog`}>Catálogos: categorías, niveles, sedes y pistas</Link>
         </Button>
       </div>
       <BrandingForm

@@ -16,6 +16,8 @@ import { FamilyInviteForm, GuardianRow, PendingFamilyInvitation } from "@/module
 import { PlayerForm } from "@/modules/players/components/player-form";
 import { PlayerStatusControl } from "@/modules/players/components/player-status";
 import { getCatalogs } from "@/modules/players/queries";
+import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
+import { PlayerAttendance } from "@/modules/training/components/player-attendance";
 
 export const metadata: Metadata = { title: "Jugador" };
 
@@ -180,6 +182,9 @@ async function Player({
           </ul>
         )}
       </section>
+
+      {ctx.modules.has("training") && !staffView && groups.length > 0 ? <FamilyUpcoming ctx={ctx} playerId={p.id} /> : null}
+      {ctx.modules.has("training") ? <PlayerAttendance ctx={ctx} playerId={p.id} /> : null}
 
       <section aria-labelledby="t-familia" className="grid gap-8">
         <SectionTitle id="t-familia">Familia</SectionTitle>

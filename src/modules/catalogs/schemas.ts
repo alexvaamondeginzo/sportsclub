@@ -27,3 +27,23 @@ export const catalogRefSchema = z.object({
   kind: z.enum(["category", "level"]),
   active: z.enum(["true", "false"]).transform((v) => v === "true"),
 });
+
+export const venueSchema = z.object({
+  slug: z.string(),
+  id: z.uuid().optional(),
+  name: z.string({ error: "Escribe el nombre." }).min(1, { error: "Escribe el nombre." }).max(120, { error: "Máximo 120 caracteres." }),
+  address: z.string().max(300, { error: "Máximo 300 caracteres." }).optional(),
+});
+
+export const courtSchema = z.object({
+  slug: z.string(),
+  venueId: z.uuid({ error: "Elige la sede." }),
+  name: z.string({ error: "Escribe el nombre." }).min(1, { error: "Escribe el nombre." }).max(60, { error: "Máximo 60 caracteres." }),
+});
+
+export const placeRefSchema = z.object({
+  slug: z.string(),
+  id: z.uuid(),
+  kind: z.enum(["venue", "court"]),
+  active: z.enum(["true", "false"]).transform((v) => v === "true"),
+});

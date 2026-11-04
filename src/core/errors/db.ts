@@ -24,6 +24,8 @@ const KNOWN_MESSAGES: Array<[RegExp, string]> = [
   [/only guardian and player invitations/i, "Desde la ficha solo se invita a tutores o al propio jugador."],
   [/not a guardian member|not a player member/i, "Esa cuenta no está vinculada al club con ese rol."],
   [/member is not staff/i, "Esa persona no es del equipo técnico."],
+  [/must end after it starts/i, "La hora de fin tiene que ser posterior a la de inicio."],
+  [/the range must be/i, "El periodo es demasiado largo."],
 ];
 
 export function friendlyDbError(error: PgLikeError, fallback = "No se ha podido completar la operación."): string {

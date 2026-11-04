@@ -378,6 +378,52 @@ export type Database = {
           },
         ];
       };
+      club_closures: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          ends_on: string;
+          id: string;
+          reason: string;
+          starts_on: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          ends_on: string;
+          id?: string;
+          reason: string;
+          starts_on: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          ends_on?: string;
+          id?: string;
+          reason?: string;
+          starts_on?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "club_closures_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "club_closures_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       club_members: {
         Row: {
           club_id: string;
@@ -581,6 +627,7 @@ export type Database = {
           created_at: string;
           id: string;
           name: string;
+          rsvp_close_hours: number;
           slug: string;
           sports: string[];
           status: Database["public"]["Enums"]["club_status"];
@@ -592,6 +639,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           name: string;
+          rsvp_close_hours?: number;
           slug: string;
           sports?: string[];
           status?: Database["public"]["Enums"]["club_status"];
@@ -602,6 +650,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           name?: string;
+          rsvp_close_hours?: number;
           slug?: string;
           sports?: string[];
           status?: Database["public"]["Enums"]["club_status"];
@@ -1745,10 +1794,12 @@ export type Database = {
       training_sessions: {
         Row: {
           cancelled_reason: string | null;
+          closure_id: string | null;
           club_id: string;
           coach_member_id: string | null;
           court_id: string | null;
           created_at: string;
+          customized: boolean;
           ends_at: string;
           group_id: string;
           id: string;
@@ -1762,10 +1813,12 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           cancelled_reason?: string | null;
+          closure_id?: string | null;
           club_id: string;
           coach_member_id?: string | null;
           court_id?: string | null;
           created_at?: string;
+          customized?: boolean;
           ends_at: string;
           group_id: string;
           id?: string;
@@ -1778,10 +1831,12 @@ export type Database = {
         };
         Update: {
           cancelled_reason?: string | null;
+          closure_id?: string | null;
           club_id?: string;
           coach_member_id?: string | null;
           court_id?: string | null;
           created_at?: string;
+          customized?: boolean;
           ends_at?: string;
           group_id?: string;
           id?: string;
@@ -1793,6 +1848,13 @@ export type Database = {
           venue_id?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: "training_sessions_club_id_closure_id_fkey";
+            columns: ["club_id", "closure_id"];
+            isOneToOne: false;
+            referencedRelation: "club_closures";
+            referencedColumns: ["club_id", "id"];
+          },
           {
             foreignKeyName: "training_sessions_club_id_coach_member_id_fkey";
             columns: ["club_id", "coach_member_id"];
@@ -1960,6 +2022,27 @@ export type Database = {
           status: Database["public"]["Enums"]["player_status"];
         }[];
       };
+      club_sessions: {
+        Args: { p_club: string; p_from: string; p_to: string };
+        Returns: {
+          can_manage: boolean;
+          can_record: boolean;
+          cancelled_reason: string;
+          coach_name: string;
+          court_name: string;
+          ends_at: string;
+          group_id: string;
+          group_name: string;
+          id: string;
+          not_coming: number;
+          present: number;
+          recorded: number;
+          roster: number;
+          starts_at: string;
+          status: Database["public"]["Enums"]["session_status"];
+          venue_name: string;
+        }[];
+      };
       club_staff: {
         Args: { p_club: string };
         Returns: {
@@ -2000,6 +2083,10 @@ export type Database = {
           p_role: string;
         };
         Returns: string;
+      };
+      cron_generate_sessions: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
       };
       generate_monthly_charges: {
         Args: { p_club: string; p_due_day?: number; p_period: string };
@@ -2093,6 +2180,32 @@ export type Database = {
       reset_role_permissions: {
         Args: { p_club: string; p_role: string };
         Returns: undefined;
+      };
+      save_session: {
+        Args: {
+          p_club: string;
+          p_coach?: string;
+          p_court?: string;
+          p_day: string;
+          p_end: string;
+          p_group: string;
+          p_notes?: string;
+          p_session: string;
+          p_start: string;
+          p_venue?: string;
+        };
+        Returns: string;
+      };
+      session_roster: {
+        Args: { p_session: string };
+        Returns: {
+          attendance: Database["public"]["Enums"]["attendance_status"];
+          first_name: string;
+          last_name: string;
+          notes: string;
+          player_id: string;
+          rsvp: Database["public"]["Enums"]["rsvp_response"];
+        }[];
       };
       set_club_module: {
         Args: { p_club: string; p_enabled: boolean; p_module: string };

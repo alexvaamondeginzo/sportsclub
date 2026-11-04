@@ -5,21 +5,25 @@ select plan(15);
 select tests.seed();
 
 -- --------------------------------------------------------------- training
+-- Since 1400 a saved schedule creates its own sessions (next 8 weeks,
+-- future only); generate_sessions only fills gaps.
 select tests.login_as('coach_a2');
-select is(public.generate_sessions(tests.id('club_a'), date '2026-11-02', date '2026-11-30'), 0,
+select is(public.generate_sessions(tests.id('club_a'), current_date, current_date + 30), 0,
   'a coach generates nothing for groups they do not coach');
 select tests.logout();
 
 select tests.login_as('coach_a');
-select is(public.generate_sessions(tests.id('club_a'), date '2026-11-02', date '2026-11-30'), 4,
-  'the group''s coach generates the 4 Tuesdays of the range');
-select is(public.generate_sessions(tests.id('club_a'), date '2026-11-02', date '2026-11-30'), 0,
-  'running it again adds nothing (idempotent)');
 select is(
-  (select min(starts_at) from public.training_sessions where schedule_id = tests.id('sched_a1')),
-  '2026-11-03 17:00:00+00'::timestamptz,
-  '18:00 in Madrid (winter time) is stored as 17:00 UTC'
-);
+  (select count(*)::integer from public.training_sessions where schedule_id = tests.id('sched_a1')),
+  (select count(*)::integer from generate_series(current_date, current_date + 56, interval '1 day') d
+    where extract(isodow from d) = 2 and (d::date + time '18:00') at time zone 'Europe/Madrid' > now()),
+  'the saved schedule already created every coming Tuesday for 8 weeks');
+select is(public.generate_sessions(tests.id('club_a'), current_date, current_date + 56), 0,
+  'generating again adds nothing (idempotent)');
+select is(
+  (select distinct (starts_at at time zone 'Europe/Madrid')::time from public.training_sessions where schedule_id = tests.id('sched_a1')),
+  time '18:00',
+  'sessions keep 18:00 local time in the club''s timezone, whatever the season');
 select throws_ok($$ select public.generate_sessions(tests.id('club_a'), date '2026-11-01', date '2027-06-01') $$,
   '22023', null, 'ranges longer than 120 days are rejected');
 select tests.logout();
