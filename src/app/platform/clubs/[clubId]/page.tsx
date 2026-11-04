@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Club" };
 
 export default function PlatformClubPage(props: PageProps<"/platform/clubs/[clubId]">) {
   return (
-    <div className="grid gap-8">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-16">
       <BackToPlatform />
       <Suspense fallback={<Skeleton className="h-64 w-full" />}>
         <ClubDetail params={props.params} />
@@ -38,15 +38,15 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
   return (
     <>
       <header>
-        <h1 className="display text-[clamp(2.5rem,7vw,4.5rem)]">{club.name}</h1>
+        <h1 className="text-[clamp(3.25rem,8vw,7rem)] break-words">{club.name}</h1>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <ClubStatusBadge status={club.status} />
           <span className="text-sm text-muted-foreground">/c/{club.slug}</span>
         </div>
       </header>
 
-      <section aria-labelledby="status" className="panel grid gap-3 p-6">
-        <h2 id="status" className="text-xl">
+      <section aria-labelledby="status" className="grid gap-4">
+        <h2 id="status" className="text-[clamp(2rem,4vw,3rem)]">
           Estado
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -71,20 +71,20 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
       </section>
 
       <section aria-labelledby="modules" className="grid gap-4">
-        <h2 id="modules" className="text-xl">
+        <h2 id="modules" className="text-[clamp(2rem,4vw,3rem)]">
           Módulos
         </h2>
-        <ul className="panel grid gap-1 p-2">
+        <ul className="border-t border-white/15">
           {(modules ?? []).map((m) => {
             const on = enabled.has(m.key);
             return (
-              <li key={m.key} className="flex items-center gap-4 rounded-lg px-4 py-4 transition-colors hover:bg-white/[0.04]">
+              <li key={m.key} className="flex items-center gap-5 border-b border-white/15 py-5">
                 <span
                   aria-hidden
-                  className={on ? "size-2.5 shrink-0 rounded-full bg-brand shadow-[0_0_12px_var(--brand-primary)]" : "size-2.5 shrink-0 rounded-full bg-white/15"}
+                  className={on ? "size-2.5 shrink-0 rounded-full bg-white" : "size-2.5 shrink-0 rounded-full ring-1 ring-white/40"}
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium">{m.name}</p>
+                  <p className="display text-2xl">{m.name}</p>
                   <p className="text-sm text-muted-foreground">
                     {m.is_available ? m.description : "Todavía no disponible en la plataforma"}
                   </p>
@@ -103,8 +103,8 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
         </ul>
       </section>
 
-      <section aria-labelledby="admin" className="panel grid max-w-2xl gap-3 p-6">
-        <h2 id="admin" className="text-xl">
+      <section aria-labelledby="admin" className="grid max-w-2xl gap-4">
+        <h2 id="admin" className="text-[clamp(2rem,4vw,3rem)]">
           Invitar a un administrador
         </h2>
         <p className="text-sm text-muted-foreground">

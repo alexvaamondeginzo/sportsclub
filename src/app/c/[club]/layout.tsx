@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { ClubMobileBar, ClubRail, type ClubNavProps } from "@/components/layout/club-rail";
+import { ClubCorner, ClubMobileBar, ClubRail, type ClubNavProps } from "@/components/layout/club-rail";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser } from "@/core/auth/session";
@@ -43,8 +43,9 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/c/[club]"
       <BrandStyleTag brand={{ primary: ctx.branding.primaryColor, secondary: ctx.branding.secondaryColor }} />
       <ClubRail {...navProps} />
       <ClubMobileBar {...navProps} />
-      <div className="min-h-dvh md:pl-[76px]">
-        <main className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:px-8 lg:px-12 lg:pt-12">{children}</main>
+      <div className="relative min-h-dvh md:pl-[104px]">
+        <ClubCorner clubName={navProps.clubName} userLabel={navProps.userLabel} />
+        <main>{children}</main>
       </div>
     </>
   );
@@ -53,13 +54,13 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/c/[club]"
 function ShellSkeleton() {
   return (
     <div className="flex min-h-dvh" aria-busy="true">
-      <div className="fixed inset-y-0 left-0 hidden w-[76px] flex-col items-center gap-3 bg-rail py-5 md:flex">
-        <Skeleton className="size-11 rounded-xl" />
-        <Skeleton className="mt-6 size-11 rounded-xl" />
-        <Skeleton className="size-11 rounded-xl" />
+      <div className="fixed inset-y-0 left-0 hidden w-[104px] flex-col items-center gap-4 bg-black py-7 md:flex">
+        <Skeleton className="size-14" />
+        <Skeleton className="mt-8 size-10" />
+        <Skeleton className="size-10" />
       </div>
-      <div className="flex-1 p-8 md:pl-[124px]">
-        <Skeleton className="h-14 w-80" />
+      <div className="page md:pl-[152px]">
+        <Skeleton className="h-24 w-96 max-w-full" />
       </div>
     </div>
   );

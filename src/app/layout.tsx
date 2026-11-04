@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "@/components/ui/sonner";
-import { inter, montserrat } from "./fonts";
+import { barlow, barlowCondensed } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${inter.variable} ${montserrat.variable} dark h-full`}>
+    <html lang="es" className={`${barlow.variable} ${barlowCondensed.variable} dark h-full`}>
       <body className="min-h-full">
         {children}
         <Toaster position="top-center" />

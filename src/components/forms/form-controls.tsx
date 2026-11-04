@@ -26,7 +26,7 @@ export function TextField({ name, label, hint, state, className, id, ...props }:
   const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
   const describedBy = [hint ? `${inputId}-hint` : null, errors ? `${inputId}-error` : null].filter(Boolean).join(" ");
   return (
-    <div className={cn("grid content-start gap-1.5", className)}>
+    <div className={cn("grid content-start gap-1", className)}>
       <Label htmlFor={inputId}>{label}</Label>
       <Input
         id={inputId}
@@ -62,13 +62,13 @@ export function SelectField({ name, label, options, state, className, id, ...pro
   const selectId = id ?? autoId;
   const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
   return (
-    <div className={cn("grid content-start gap-1.5", className)}>
+    <div className={cn("grid content-start gap-1", className)}>
       <Label htmlFor={selectId}>{label}</Label>
       <select
         id={selectId}
         name={name}
         aria-invalid={errors ? true : undefined}
-        className="field h-11 w-full cursor-pointer appearance-none rounded-lg bg-[image:var(--chevron)] bg-[length:16px] bg-[position:right_0.85rem_center] bg-no-repeat pr-10 pl-3.5 text-sm text-foreground"
+        className="field h-12 w-full cursor-pointer appearance-none bg-[image:var(--chevron)] bg-[length:18px] bg-[position:right_0_center] bg-no-repeat pr-8 pl-0 text-base text-white"
         {...props}
       >
         {options.map((o) => (
@@ -106,12 +106,12 @@ export function FormMessage({ state }: { state: ActionResult<unknown> | null }) 
     <div
       role={state.ok ? "status" : "alert"}
       className={cn(
-        "flex items-start gap-2 rounded-lg px-3.5 py-3 text-sm",
-        state.ok ? "bg-brand/10 text-foreground shadow-[inset_3px_0_0_var(--brand-primary)]" : "bg-destructive/10 text-destructive shadow-[inset_3px_0_0_var(--destructive)]",
+        "flex items-start gap-2 px-4 py-3 text-sm",
+        state.ok ? "text-white shadow-[inset_2px_0_0_#fff]" : "text-destructive shadow-[inset_2px_0_0_var(--destructive)]",
       )}
     >
       {state.ok ? (
-        <CircleCheck className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+        <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />
       ) : (
         <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
       )}

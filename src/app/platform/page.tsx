@@ -12,23 +12,23 @@ export const metadata: Metadata = { title: "Plataforma" };
 
 export default function PlatformPage() {
   return (
-    <div className="grid gap-16">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-24">
       <section aria-labelledby="clubs">
-        <h1 id="clubs" className="display text-[clamp(3rem,8vw,5.5rem)]">
+        <h1 id="clubs" className="text-[clamp(3.25rem,8vw,7rem)]">
           Clubes
         </h1>
         <Suspense fallback={<Skeleton className="mt-6 h-40 w-full" />}>
           <ClubTable />
         </Suspense>
       </section>
-      <section aria-labelledby="new" className="panel max-w-2xl p-6 sm:p-8">
-        <h2 id="new" className="text-2xl">
+      <section aria-labelledby="new" className="max-w-2xl">
+        <h2 id="new" className="text-[clamp(2.25rem,5vw,3.75rem)]">
           Dar de alta un club
         </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-4 text-lg text-muted-foreground">
           Se crea con el plan Base y 30 días de prueba, y se genera la invitación para su primer administrador.
         </p>
-        <div className="mt-6">
+        <div className="mt-10">
           <CreateClubForm />
         </div>
       </section>
@@ -59,7 +59,7 @@ async function ClubTable() {
               <TableCell>
                 <Link
                   href={`/platform/clubs/${c.club_id}`}
-                  className="font-semibold text-foreground outline-none after:absolute after:inset-0 focus-visible:underline"
+                  className="display text-2xl text-white outline-none after:absolute after:inset-0 focus-visible:underline"
                 >
                   {c.name}
                 </Link>

@@ -31,22 +31,22 @@ export function MemberRolesForm({
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="userId" value={userId} />
       <FormMessage state={state} />
-      <fieldset className="grid gap-2" disabled={disabled}>
+      <fieldset className="grid border-t border-white/15" disabled={disabled}>
         <legend className="sr-only">Roles</legend>
         {STAFF_ROLES.map((r) => (
           <label
             key={r}
-            className="flex cursor-pointer items-start gap-3 rounded-lg px-3 py-3 transition-colors hover:bg-white/[0.04] has-[:checked]:bg-brand/10 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60"
+            className="flex cursor-pointer items-start gap-4 border-b border-white/15 py-4 transition-colors hover:bg-white/[0.03] has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60"
           >
             <input
               type="checkbox"
               name="roles"
               value={r}
               defaultChecked={roles.includes(r)}
-              className="mt-1 size-4 accent-[var(--brand-fill)]"
+              className="mt-1.5 size-5 accent-white"
             />
             <span>
-              <span className="block font-medium">{ROLE_LABELS[r]}</span>
+              <span className="display block text-2xl">{ROLE_LABELS[r]}</span>
               <span className="block text-sm text-muted-foreground">{ROLE_HELP[r]}</span>
             </span>
           </label>

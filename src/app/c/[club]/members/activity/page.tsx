@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowLeft } from "lucide-react";
-import { PageHeader } from "@/components/layout/page-header";
+import { BackLink, PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -40,11 +39,8 @@ async function Activity({
   const base = `/c/${ctx.slug}/members`;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-10">
-      <Link href={base} className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" aria-hidden />
-        Miembros
-      </Link>
+    <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
+      <BackLink href={base}>Miembros</BackLink>
       <PageHeader
         title="Actividad"
         description="Quién invitó, cambió roles o permisos, suspendió o quitó a alguien, y cuándo. No se puede editar ni borrar."
@@ -59,16 +55,16 @@ async function Activity({
           {cursor ? "No hay actividad más antigua." : "Todavía no hay actividad registrada en el club."}
         </p>
       ) : (
-        <ol className="grid gap-1">
+        <ol className="border-t border-white/15">
           {rows.map((a) => {
             const d = describeActivity(a);
             return (
               <li
                 key={a.id}
-                className="grid gap-1 rounded-lg px-4 py-3.5 transition-colors hover:bg-white/[0.04] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
+                className="grid gap-1 border-b border-white/15 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
               >
                 <p className="min-w-0">
-                  <span className="font-semibold">{d.actor}</span> <span className="text-foreground/85">{d.text}</span>
+                  <span className="text-lg"><span className="font-semibold">{d.actor}</span> <span className="text-white/80">{d.text}</span></span>
                 </p>
                 <time dateTime={a.occurred_at} className="text-sm text-muted-foreground tabular-nums">
                   {formatDateTime(a.occurred_at, ctx.timezone)}

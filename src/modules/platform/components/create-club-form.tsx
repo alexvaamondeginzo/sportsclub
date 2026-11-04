@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState, useState } from "react";
-import { ArrowLeft } from "lucide-react";
 import { CopyField } from "@/components/forms/copy-field";
+import { BackLink } from "@/components/layout/page-header";
 import { FormMessage, SelectField, SubmitButton, TextField } from "@/components/forms/form-controls";
 import { Button } from "@/components/ui/button";
 import { slugify } from "@/lib/text";
@@ -45,7 +44,7 @@ export function CreateClubForm() {
   }
 
   return (
-    <form key={formKey} action={action} className="grid gap-5" noValidate>
+    <form key={formKey} action={action} className="grid gap-7" noValidate>
       <FormMessage state={state} />
       <TextField
         name="name"
@@ -112,13 +111,5 @@ export function InviteAdminForm({ clubId }: { clubId: string }) {
 }
 
 export function BackToPlatform() {
-  return (
-    <Link
-      href="/platform"
-      className="inline-flex w-fit items-center gap-2 rounded-md text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
-    >
-      <ArrowLeft className="size-4" aria-hidden />
-      Todos los clubes
-    </Link>
-  );
+  return <BackLink href="/platform">Todos los clubes</BackLink>;
 }

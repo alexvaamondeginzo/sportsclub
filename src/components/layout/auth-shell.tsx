@@ -18,13 +18,13 @@ export function AuthShell({
 }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <main className="flex flex-col px-6 py-8 sm:px-10">
+      <main className="flex flex-col px-6 py-8 sm:px-12">
         <Wordmark />
         <div className="flex flex-1 items-center">
-          <div className="w-full max-w-sm py-10">
-            <h1 className="text-4xl">{title}</h1>
-            {description ? <p className="mt-4 text-muted-foreground">{description}</p> : null}
-            <div className="mt-8">{children}</div>
+          <div className="w-full max-w-md py-10">
+            <h1 className="text-[clamp(3rem,6vw,4.75rem)] break-words">{title}</h1>
+            {description ? <p className="mt-5 text-lg text-muted-foreground">{description}</p> : null}
+            <div className="mt-10">{children}</div>
             {footer ? <div className="mt-10 text-sm text-muted-foreground">{footer}</div> : null}
           </div>
         </div>

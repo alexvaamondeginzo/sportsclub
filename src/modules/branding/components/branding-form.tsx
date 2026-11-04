@@ -2,7 +2,8 @@
 
 import { useActionState, useId, useState } from "react";
 import { Info } from "lucide-react";
-import { CourtLines } from "@/components/brand/court-lines";
+import { CourtScene } from "@/components/brand/court-scene";
+import { initials } from "@/lib/text";
 import { FormMessage, SubmitButton, TextField } from "@/components/forms/form-controls";
 import { Label } from "@/components/ui/label";
 import { isHexColor } from "@/core/branding/contrast";
@@ -27,7 +28,7 @@ export function BrandingForm({ slug, initial }: { slug: string; initial: Initial
 
   return (
     <form action={action} className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]" noValidate>
-      <div className="panel grid gap-5 p-6 sm:p-8">
+      <div className="grid content-start gap-7">
         <FormMessage state={state} />
         <input type="hidden" name="slug" value={slug} />
         <TextField
@@ -43,7 +44,7 @@ export function BrandingForm({ slug, initial }: { slug: string; initial: Initial
           <ColorField name="secondaryColor" label="Color secundario" value={secondary} onChange={setSecondary} />
         </div>
         <fieldset className="mt-3 grid gap-5">
-          <legend className="mb-5 font-display text-lg font-bold">Contacto</legend>
+          <legend className="display mb-6 text-3xl">Contacto</legend>
           <div className="grid gap-5 sm:grid-cols-2">
             <TextField name="contactEmail" label="Correo" type="email" defaultValue={initial.contactEmail ?? ""} state={state} />
             <TextField name="contactPhone" label="Teléfono" type="tel" defaultValue={initial.contactPhone ?? ""} state={state} />
@@ -83,7 +84,7 @@ function ColorField({
 }) {
   const id = useId();
   const valid = isHexColor(value);
-  const shown = valid && adapt ? brandPalette({ primary: value }).accent : null;
+  const shown = valid && adapt ? brandPalette({ primary: value }).fill : null;
   const lifted = shown !== null && shown !== value.toLowerCase();
   return (
     <div className="grid content-start gap-1.5">
@@ -94,7 +95,7 @@ function ColorField({
           aria-label={`${label}: selector`}
           value={valid ? value : "#000000"}
           onChange={(e) => onChange(e.target.value)}
-          className="field h-11 w-14 cursor-pointer rounded-lg p-1.5"
+          className="h-12 w-14 cursor-pointer border-0 bg-transparent p-0"
         />
         <input
           id={id}
@@ -102,7 +103,7 @@ function ColorField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           spellCheck={false}
-          className="field h-11 w-full rounded-lg px-3.5 font-mono text-sm text-foreground uppercase"
+          className="field h-12 w-full px-0 font-mono text-base text-white uppercase"
           aria-invalid={valid ? undefined : true}
         />
       </div>
@@ -110,9 +111,9 @@ function ColorField({
         <p className="flex items-start gap-1.5 text-sm text-muted-foreground">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>
-            Sobre el fondo oscuro, los textos e iconos en este color se verán un poco más claros (
+            Sobre el fondo negro este color se verá un poco más claro (
             <span className="inline-block size-3 translate-y-0.5 rounded-sm" style={{ background: shown }} aria-hidden />{" "}
-            <span className="font-mono uppercase">{shown}</span>) para que se lean bien.
+            <span className="font-mono uppercase">{shown}</span>) para que se distinga.
           </span>
         </p>
       ) : null}
@@ -124,33 +125,25 @@ function ColorField({
 function Preview({ name, primary, secondary }: { name: string; primary: string; secondary: string }) {
   const p = brandPalette({ primary, secondary });
   return (
-    <div aria-label="Vista previa" className="panel h-fit overflow-hidden lg:sticky lg:top-8">
-      <div className="relative isolate overflow-hidden bg-black px-5 pt-16 pb-5">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10"
-          style={{
-            background: `radial-gradient(100% 130% at 0% 0%, color-mix(in srgb, ${p.secondary} 60%, transparent), transparent 65%), radial-gradient(80% 120% at 100% 100%, color-mix(in srgb, ${p.accent} 35%, transparent), transparent 70%)`,
-          }}
-        />
-        <CourtLines className="absolute inset-0 -z-10 h-full w-full text-white/[0.08]" />
-        <p className="text-xs text-foreground/80">Vista previa</p>
-        <p className="display mt-1 truncate text-2xl">{name || "Nombre del club"}</p>
-        <span aria-hidden className="mt-3 block h-1 w-10 rounded-full" style={{ background: p.accent }} />
+    <div aria-label="Vista previa" className="h-fit lg:sticky lg:top-8">
+      <p className="display mb-3 text-xl text-muted-foreground">Vista previa</p>
+      <div
+        className="relative isolate flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-2xl p-6 ring-1 ring-white/15"
+        style={{ "--brand-fill": p.fill, "--brand-secondary": p.secondary } as React.CSSProperties}
+      >
+        <CourtScene />
+        <p className="text-sm text-white/85">Hola</p>
+        <p className="display mt-1 text-4xl break-words">{name || "Nombre del club"}</p>
       </div>
-      <div className="grid gap-4 p-5">
-        <p className="text-sm text-muted-foreground">Así se verán los botones y los elementos activos.</p>
-        <div className="flex items-center gap-3">
-          <span
-            className="inline-flex h-10 w-fit items-center rounded-lg px-5 text-sm font-semibold"
-            style={{ background: p.fill, color: p.fillForeground }}
-          >
-            Botón principal
-          </span>
-          <span className="figure text-3xl" style={{ color: p.accent }}>
-            12
-          </span>
-        </div>
+      <div className="mt-4 flex items-center gap-3">
+        <span
+          aria-hidden
+          className="display flex size-12 items-center justify-center rounded-xl text-xl"
+          style={{ background: p.fill, color: p.fillForeground }}
+        >
+          {initials(name || "Club")}
+        </span>
+        <p className="text-sm text-muted-foreground">La pista va en el color principal y su entorno en el secundario. El distintivo aparece en la lista de clubes.</p>
       </div>
     </div>
   );

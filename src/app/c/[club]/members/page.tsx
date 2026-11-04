@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -53,28 +54,28 @@ async function Members({
   const base = `/c/${ctx.slug}`;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
+    <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <PageHeader title="Miembros" description={`Las personas con acceso a ${ctx.branding.displayName} y su rol.`}>
-        <div className="flex gap-2 text-sm">
-          <Link href={`${base}/members/roles`} className="rounded-lg px-3 py-2 text-muted-foreground hover:bg-white/[0.06] hover:text-foreground">
-            Roles y permisos
-          </Link>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="outline">
+            <Link href={`${base}/members/roles`}>Roles y permisos</Link>
+          </Button>
           {can(ctx, "audit.read") ? (
-            <Link href={`${base}/members/activity`} className="rounded-lg px-3 py-2 text-muted-foreground hover:bg-white/[0.06] hover:text-foreground">
-              Actividad
-            </Link>
+            <Button asChild variant="outline">
+              <Link href={`${base}/members/activity`}>Actividad</Link>
+            </Button>
           ) : null}
         </div>
       </PageHeader>
 
       {removed ? (
-        <p role="status" className="rounded-lg bg-brand/10 px-4 py-3 text-sm shadow-[inset_3px_0_0_var(--brand-primary)]">
+        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
           La persona se ha quitado del club. Queda constancia en el registro de actividad.
         </p>
       ) : null}
 
-      <section aria-labelledby="invite" className="panel grid gap-3 p-6 sm:p-8">
-        <h2 id="invite" className="text-xl">
+      <section aria-labelledby="invite" className="panel grid gap-3 p-6 sm:p-10">
+        <h2 id="invite" className="text-[clamp(2rem,4vw,3rem)]">
           Invitar al equipo técnico
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -87,10 +88,10 @@ async function Members({
 
       {invitations && invitations.length > 0 ? (
         <section aria-labelledby="pending" className="grid gap-4">
-          <h2 id="pending" className="text-xl">
+          <h2 id="pending" className="text-[clamp(2rem,4vw,3rem)]">
             Invitaciones pendientes
           </h2>
-          <ul className="grid gap-1">
+          <ul className="border-t border-white/15">
             {invitations.map((inv) => (
               <PendingInvitation
                 key={inv.id}
@@ -105,8 +106,8 @@ async function Members({
       ) : null}
 
       <section aria-labelledby="list" className="grid gap-4">
-        <h2 id="list" className="text-xl">
-          Con acceso <span className="figure ml-2 text-base text-muted-foreground">{people.length}</span>
+        <h2 id="list" className="text-[clamp(2rem,4vw,3rem)]">
+          Con acceso <span className="ml-3 text-white/40">{people.length}</span>
         </h2>
         <Table>
           <TableHeader>
@@ -124,13 +125,13 @@ async function Members({
               <TableRow key={p.userId} className="relative">
                 <TableCell>
                   <span className="flex items-center gap-3">
-                    <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-xs font-semibold">
+                    <span aria-hidden className="display flex size-11 shrink-0 items-center justify-center rounded-full ring-1 ring-white/30 text-lg">
                       {initials(p.fullName || p.email)}
                     </span>
                     <span className="min-w-0">
                       <Link
                         href={`${base}/members/${p.userId}`}
-                        className="block truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline"
+                        className={`${p.fullName ? "display text-2xl" : "text-lg font-medium"} block truncate outline-none after:absolute after:inset-0 focus-visible:underline`}
                       >
                         {p.fullName || p.email}
                         {p.userId === me?.id ? <span className="ml-2 text-xs text-muted-foreground">(tú)</span> : null}

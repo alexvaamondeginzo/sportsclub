@@ -4,73 +4,70 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * SportsClub design tokens: dark stadium theme
+ * SportsClub design tokens: black and white, like a big club's site
  *
- * Idea: a floodlit pitch at night. Pure black frames the app (the
- * navigation rail), the playing area is a hair lighter, and raised
- * surfaces are lit from above with a faint white wash instead of hard
- * borders. The only saturated colour on screen is the club's own brand,
- * lifted where needed so it reads on black (src/core/branding).
+ * Idea: very little on screen, very large type. Pure black frames
+ * everything, white carries the actions (buttons, the section bar, the
+ * brand block), and structure comes from thin outlines and hairlines,
+ * never from filled grey boxes. The club's colour appears in few places:
+ * the court on the club's front page, its monogram and one tile.
  *
- *   rail     #000000  navigation rail, page frame
- *   canvas   #121212  app background
- *   raised   #1a1a1a  panels, menus
- *   field    #1e1e1e  inputs (a step lighter than the canvas)
- *   text     #f4f4f4  primary text
- *   muted    #a3a3a3  supporting text (7.6:1 on canvas)
- *   alert    #ff6369  errors and destructive actions
+ *   black   #000000  page, navigation
+ *   white   #FFFFFF  text, primary buttons, section bar
+ *   soft    #A6A6A6  supporting text (8.6:1 on black)
+ *   rule    16% white  outlines and hairlines
+ *   alert   #FF7B72  errors and destructive actions
+ *
+ *   Barlow Condensed  titles, navigation, buttons, figures (capitals)
+ *   Barlow            everything else
  */
 
 :root {
   color-scheme: dark;
 
-  /* Club brand: overridden per club at runtime (brandStyle). Defaults are
-     the platform colour #0f6e5c already adapted to the dark canvas. */
+  /* Club brand, overridden per club at runtime (brandStyle). Defaults
+     are the platform colour #0f6e5c adapted to black. */
   --brand-primary: #138d76;
   --brand-fill: #0f6e5c;
   --brand-fill-foreground: #ffffff;
   --brand-secondary: #142233;
   --brand-secondary-foreground: #ffffff;
 
-  --radius: 0.75rem;
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --radius: 1rem;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
   --rail: #000000;
-  --background: #121212;
-  --foreground: #f4f4f4;
-  --card: #1a1a1a;
-  --card-foreground: #f4f4f4;
-  --popover: #1c1c1c;
-  --popover-foreground: #f4f4f4;
-  --primary: var(--brand-fill);
-  --primary-foreground: var(--brand-fill-foreground);
-  --secondary: #262626;
-  --secondary-foreground: #f4f4f4;
-  --muted: #1e1e1e;
-  --muted-foreground: #a3a3a3;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: transparent;
+  --card-foreground: #ffffff;
+  --popover: #0d0d0d;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: rgb(255 255 255 / 0.1);
+  --secondary-foreground: #ffffff;
+  --muted: rgb(255 255 255 / 0.06);
+  --muted-foreground: #a6a6a6;
   --accent: rgb(255 255 255 / 0.06);
   --accent-foreground: #ffffff;
-  --destructive: #ff6369;
-  --border: rgb(255 255 255 / 0.08);
-  --input: #1e1e1e;
-  --field-hover: #242424;
-  --ring: var(--brand-primary);
+  --destructive: #ff7b72;
+  --border: rgb(255 255 255 / 0.16);
+  --input: rgb(255 255 255 / 0.32);
+  --ring: #ffffff;
 
-  --chart-1: var(--brand-primary);
-  --chart-2: #5a9cf8;
+  --chart-1: #ffffff;
+  --chart-2: var(--brand-primary);
   --chart-3: #f5b546;
-  --chart-4: #b48cf2;
-  --chart-5: #a3a3a3;
-
+  --chart-4: #8ab4ff;
+  --chart-5: #a6a6a6;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-condensed), "Arial Narrow", Impact, var(--font-barlow), sans-serif;
 
   --color-rail: var(--rail);
-  --color-field-hover: var(--field-hover);
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -99,19 +96,11 @@
   --color-brand-fill-foreground: var(--brand-fill-foreground);
   --color-brand-secondary: var(--brand-secondary);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  /* Type scale (perfect fourth from 16px), set on the base step. */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5625rem;
-  --text-2xl: 1.953rem;
-  --text-3xl: 2.441rem;
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 6px);
+  --radius-lg: calc(var(--radius) - 4px);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 4px);
 }
 
 @layer base {
@@ -120,92 +109,108 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
-    background: var(--rail);
+    background: #000;
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv11", "ss03";
   }
   ::selection {
-    background: color-mix(in srgb, var(--brand-primary) 45%, transparent);
-    color: #ffffff;
+    background: #ffffff;
+    color: #000000;
   }
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 0.92;
     text-wrap: balance;
   }
   h1 {
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: -0.015em;
-    line-height: 0.95;
-  }
-  h2,
-  h3 {
-    font-weight: 700;
-    letter-spacing: -0.01em;
   }
   p {
     text-wrap: pretty;
   }
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
 }
 
 @layer utilities {
-  /* Hero titles: the club name, the greeting. Fluid and heavy. */
+  /* Condensed capitals for titles, navigation and buttons. */
   .display {
     font-family: var(--font-display);
-    font-weight: 900;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: -0.025em;
+    letter-spacing: 0.005em;
     line-height: 0.9;
   }
-  /* Scoreboard figures: headline numbers (stats, balances). */
+  /* Scoreboard figures: headline numbers. */
   .figure {
     font-family: var(--font-display);
+    font-weight: 600;
     font-variant-numeric: tabular-nums lining-nums;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
+    line-height: 0.85;
   }
-  /* A raised dark surface, lit from above; no hard border. */
+  /* A tile: thin outline on black, no fill. */
   .panel {
-    background-color: var(--card);
-    background-image: linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0) 60%);
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.06),
-      0 18px 40px -24px rgb(0 0 0 / 0.9);
-    border-radius: calc(var(--radius) + 4px);
+    border-radius: var(--radius-2xl);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
   }
-  /* Court line: a thin rule in the club's brand colour. */
+  /* Court line under the wordmark. */
   .court-line {
-    background-image: linear-gradient(var(--brand-primary), var(--brand-primary));
+    background-image: linear-gradient(#fff, #fff);
     background-size: 100% 2px;
     background-repeat: no-repeat;
     background-position: 0 100%;
   }
-  /* Shared look for every text input and select. */
+  /* Text fields and selects: a single underline that turns white on focus. */
   .field {
-    background-color: var(--input);
-    border: 1px solid transparent;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04);
-    transition:
-      background-color 120ms,
-      border-color 120ms,
-      box-shadow 120ms;
+    background-color: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--input);
+    border-radius: 0;
+    transition: border-color 120ms;
   }
   .field:hover {
-    background-color: var(--field-hover);
+    border-bottom-color: rgb(255 255 255 / 0.6);
   }
   .field:focus-visible {
-    background-color: var(--field-hover);
-    border-color: var(--brand-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-primary) 25%, transparent);
+    border-bottom-color: #ffffff;
+    box-shadow: 0 1px 0 0 #ffffff;
     outline: none;
   }
   .field[aria-invalid="true"] {
-    border-color: var(--destructive);
+    border-bottom-color: var(--destructive);
+  }
+  select.field option {
+    background: #0d0d0d;
+    color: #fff;
+  }
+  /* Content area of a page: room for the brand block on the top right. */
+  .page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1400px;
+    padding: 2.5rem 1.25rem 5rem;
+  }
+  @media (min-width: 768px) {
+    .page {
+      padding: 8.5rem 3rem 7rem;
+    }
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
   }
 }
 

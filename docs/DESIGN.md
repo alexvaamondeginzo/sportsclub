@@ -1,41 +1,44 @@
 # Sistema de diseño
 
-Tema oscuro único, inspirado en la estética de los grandes clubes: negro de estadio, tipografía pesada en mayúsculas y el color del club como único acento.
+Blanco y negro, inspirado en la web de un gran club de fútbol: muy pocos elementos en pantalla, tipografía condensada enorme en mayúsculas, contornos finos en lugar de cajas grises, y el color del club solo donde identifica al club.
 
 ## Colores
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--rail` | `#000000` | Barra de navegación, cabeceras, fondo de los héroes |
-| `--background` | `#121212` | Fondo de la aplicación |
-| `--card` | `#1a1a1a` | Paneles (`.panel`: degradado sutil y borde de luz, sin líneas duras) |
-| `--input` | `#1e1e1e` | Campos de formulario (`.field`); al enfocar se iluminan con el color del club |
-| `--foreground` | `#f4f4f4` | Texto principal |
-| `--muted-foreground` | `#a3a3a3` | Texto de apoyo (7,6:1 sobre el fondo) |
-| `--destructive` | `#ff6369` | Errores y acciones destructivas |
+| Negro | `#000000` | Fondo de toda la aplicación y navegación |
+| Blanco | `#FFFFFF` | Texto, botón principal, franja de secciones, bloque con el nombre del club |
+| `--muted-foreground` | `#A6A6A6` | Texto de apoyo (8,6:1 sobre negro) |
+| `--border` | blanco al 16 % | Contornos de las tarjetas y líneas finas entre filas |
+| `--input` | blanco al 32 % | Línea inferior de los campos; blanca al escribir |
+| `--destructive` | `#FF7B72` | Errores y acciones destructivas |
 
-## Color del club sobre fondo oscuro
+## El color del club
 
-El club elige dos colores en Ajustes. `src/core/branding/theme.ts` (`brandPalette`) deriva lo que se pinta:
+El club elige dos colores en Ajustes (`src/core/branding/theme.ts`):
 
-- `--brand-primary` (acento: textos, iconos, foco, brillos): el color del club con la luminosidad justa para llegar a **4,5:1** sobre `#121212`, manteniendo tono y saturación.
-- `--brand-fill` (botones, insignias): el color original si llega a **3:1** sobre el fondo; si no, aclarado lo mínimo. El texto encima es blanco o negro, el que mejor se lea.
-- `--brand-secondary`: tal cual, para los degradados de los héroes.
+- **Principal** (`--brand-fill`): la pista de la portada del club, su distintivo en la lista de clubes y la primera tarjeta de "Tu club". Si es tan oscuro que no se distingue del negro, se aclara lo justo (contraste 3:1) sin cambiar el tono.
+- **Secundario** (`--brand-secondary`): el entorno de la pista en la portada.
 
-La pantalla de Ajustes avisa cuando el color se aclara y muestra el resultado.
+Botones, foco, interruptores y marcas de sección activa son blancos en todos los clubes.
 
 ## Tipografía
 
-- **Montserrat** (variable): títulos (`h1` en mayúsculas, peso 800), nombre del club (`.display`, peso 900) y cifras (`.figure`).
-- **Inter** (variable): todo lo demás.
+- **Barlow Condensed** (500–800): títulos, navegación, botones, insignias y cifras, siempre en mayúsculas.
+- **Barlow** (400–600): texto, etiquetas, tablas y correos electrónicos.
 
-Ambas se sirven desde el propio proyecto (`@fontsource-variable/*`), sin depender de Google Fonts.
+Se sirven desde el propio proyecto (`@fontsource/*`), subconjunto latino.
+
+## Componentes
+
+- **Botones**: rectos. Principal blanco con texto negro; secundario con contorno blanco que se rellena al pasar el ratón.
+- **Campos**: sin caja, una sola línea inferior que se vuelve blanca al escribir.
+- **Tarjetas** (`.panel` y mosaicos): contorno fino redondeado sobre negro, sin relleno. Los mosaicos grandes llevan el nombre sobreimpreso abajo.
+- **Listas y tablas**: filas separadas por líneas finas, cabecera en mayúsculas condensadas, la fila se aclara al pasar el ratón.
+- **Página** (`.page`): ancho máximo 1400 px y margen superior que deja sitio al bloque blanco del nombre del club.
 
 ## Navegación
 
-- Escritorio: barra lateral estrecha (76 px) de iconos sobre negro puro; el nombre de cada sección aparece en un tooltip al pasar el ratón o con el teclado. El enlace activo lleva una marca en el color del club.
-- Móvil: barra superior con menú desplegable con los nombres completos.
-
-## Listas y tablas
-
-Las tablas no tienen bordes de celda: filas separadas por espacio, cabecera discreta y fila iluminada al pasar el ratón (`src/components/ui/table.tsx`).
+- **Escritorio**: barra lateral negra de 104 px con iconos de trazo fino; el nombre de cada sección sale como una pestaña negra al pasar el ratón o con el teclado. Arriba a la derecha, el nombre del club en un bloque blanco, y a su lado Mi cuenta y Cerrar sesión.
+- **Móvil**: barra superior negra; el menú ocupa toda la pantalla con los nombres en grande.
+- **Portada del club**: pista a pantalla completa con el nombre del club enorme, y una franja blanca con las secciones de la página que se queda fija al bajar. Cuando los clubes puedan subir su portada (fase 9), la foto sustituirá a la pista.

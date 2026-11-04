@@ -4,30 +4,28 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-all active:translate-y-px outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 font-display text-lg leading-none font-bold tracking-[0.01em] whitespace-nowrap uppercase transition-[background-color,color,box-shadow,opacity] outline-none focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-[0_8px_24px_-12px_var(--brand-fill)] hover:brightness-110",
-        destructive:
-          "bg-destructive/15 text-destructive shadow-[inset_0_0_0_1px_rgb(255_99_105_/_0.35)] hover:bg-destructive/25 focus-visible:ring-destructive/40",
-        outline:
-          "bg-white/[0.04] text-foreground shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.14)] hover:bg-white/[0.09]",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost:
-          "text-muted-foreground hover:bg-accent hover:text-foreground",
-        link: "text-brand underline-offset-4 hover:underline",
+        // White block, black text: the one strong action on a screen.
+        default: "bg-white text-black hover:bg-white/80",
+        destructive: "text-destructive shadow-[inset_0_0_0_1px_var(--destructive)] hover:bg-destructive hover:text-black",
+        // Thin white outline that fills on hover.
+        outline: "text-white shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.5)] hover:bg-white hover:text-black",
+        secondary: "bg-white/10 text-white hover:bg-white/20",
+        ghost: "text-white/70 hover:text-white",
+        link: "font-sans text-base font-medium normal-case text-white underline decoration-white/40 underline-offset-4 hover:decoration-white",
       },
       size: {
-        default: "h-11 px-5 py-2 has-[>svg]:px-4",
-        xs: "h-6 gap-1 rounded-md px-2 text-xs has-[>svg]:px-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-8 gap-1.5 rounded-md px-3.5 has-[>svg]:px-2.5",
-        lg: "h-12 rounded-lg px-7 text-base has-[>svg]:px-5",
-        icon: "size-9",
-        "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-8",
-        "icon-lg": "size-10",
+        default: "h-12 px-7 has-[>svg]:px-6",
+        xs: "h-7 gap-1 px-2.5 text-sm [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-9 gap-1.5 px-4 text-base has-[>svg]:px-3.5",
+        lg: "h-14 px-9 text-xl has-[>svg]:px-7",
+        icon: "size-10",
+        "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "size-9",
+        "icon-lg": "size-12",
       },
     },
     defaultVariants: {

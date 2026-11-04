@@ -28,7 +28,7 @@ export function MemberAccess({
         <FormMessage state={statusState} />
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="font-medium">{suspended ? "Acceso suspendido" : "Acceso activo"}</p>
+            <p className="display text-2xl">{suspended ? "Acceso suspendido" : "Acceso activo"}</p>
             <p className="text-sm text-muted-foreground">
               {suspended
                 ? "No puede entrar en el club. Sus datos y roles se conservan."
@@ -46,13 +46,13 @@ export function MemberAccess({
         </div>
       </div>
 
-      <div className="grid gap-3 rounded-lg bg-destructive/[0.06] p-4 shadow-[inset_0_0_0_1px_rgb(255_99_105_/_0.2)]">
+      <div className="grid gap-3 rounded-2xl p-6 shadow-[inset_0_0_0_1px_rgb(255_123_114_/_0.45)]">
         <FormMessage state={removeState} />
         {confirming ? (
           <form action={removeAction} className="grid gap-3">
             <input type="hidden" name="slug" value={slug} />
             <input type="hidden" name="userId" value={userId} />
-            <p className="font-medium">¿Quitar a {name} del club?</p>
+            <p className="display text-3xl">¿Quitar a {name} del club?</p>
             <p className="text-sm text-muted-foreground">
               Perderá todos sus roles y el acceso. Para volver tendría que recibir una invitación nueva. Queda constancia en
               el registro de actividad.
@@ -69,7 +69,7 @@ export function MemberAccess({
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-0">
-              <p className="font-medium">Quitar del club</p>
+              <p className="display text-2xl">Quitar del club</p>
               <p className="text-sm text-muted-foreground">Definitivo: pierde todos sus roles.</p>
             </div>
             <Button type="button" variant="destructive" onClick={() => setConfirming(true)}>

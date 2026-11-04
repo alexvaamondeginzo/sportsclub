@@ -9,23 +9,23 @@ export const metadata: Metadata = { title: "Estado" };
 /** Deployment status: whether this deployment is wired to Supabase. */
 export default function StatusPage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center px-6 py-16 sm:px-8">
-      <header className="flex items-end justify-between gap-6 border-b pb-6">
+    <main className="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center px-6 py-16 sm:px-8">
+      <header className="flex items-end justify-between gap-6 border-b border-white/15 pb-8">
         <div>
-          <h1 className="court-line inline-block pb-2 text-3xl font-semibold">SportsClub</h1>
+          <h1 className="court-line inline-block pb-2 text-6xl">SportsClub</h1>
           <p className="mt-4 max-w-md text-base text-muted-foreground">
             Gestión de clubes deportivos: jugadores, entrenamientos, asistencia y cuotas, cada club con su propia
             marca.
           </p>
         </div>
-        <div className="shrink-0 text-right" aria-label="Fase 4 de 12">
-          <span className="figure block text-[4.5rem] text-brand">04</span>
+        <div className="shrink-0 text-right" aria-label="Fase 5 de 12">
+          <span className="figure block text-[5.5rem]">05</span>
           <span className="text-sm text-muted-foreground">de 12 fases</span>
         </div>
       </header>
 
       <section className="pt-6" aria-labelledby="estado">
-        <h2 id="estado" className="text-lg font-semibold">
+        <h2 id="estado" className="text-3xl">
           Estado de este despliegue
         </h2>
         <Suspense fallback={<ChecksSkeleton />}>
@@ -46,7 +46,7 @@ async function Checks() {
       {checks.map((c) => (
         <li key={c.id} className="flex items-start gap-3 py-3">
           {c.ok ? (
-            <CircleCheck className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
+            <CircleCheck className="mt-0.5 size-5 shrink-0" aria-hidden />
           ) : (
             <CircleX className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden />
           )}

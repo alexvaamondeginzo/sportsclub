@@ -16,9 +16,9 @@ async function Guard({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AppHeader email={user.email}>
-        <span className="rounded-full bg-white/[0.07] px-2.5 py-0.5 text-xs font-medium text-muted-foreground">Plataforma</span>
+        <span className="display bg-white px-2.5 py-1.5 text-base leading-none text-black">Plataforma</span>
       </AppHeader>
-      <main className="mx-auto max-w-6xl px-4 pt-12 pb-20 sm:px-8 sm:pt-16">{children}</main>
+      <main className="mx-auto max-w-[1400px] px-5 pt-14 pb-24 md:px-12 md:pt-20">{children}</main>
     </>
   );
 }

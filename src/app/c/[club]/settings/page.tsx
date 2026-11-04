@@ -19,7 +19,7 @@ async function Settings({ params }: { params: PageProps<"/c/[club]/settings">["p
   const { club } = await params;
   const ctx = await requireClubPermission(club, "club.manage");
   return (
-    <div className="grid gap-10">
+    <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <PageHeader
         title="Ajustes del club"
         description="Nombre, colores y datos de contacto. Los colores se aplican a toda la aplicación de tu club. El logotipo y la portada llegarán más adelante."
