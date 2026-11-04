@@ -6,17 +6,20 @@ import { getSessionUser } from "@/core/auth/session";
 import { clubAssetUrl } from "@/core/branding/assets";
 import { BrandStyleTag } from "@/core/branding/brand-style-tag";
 import { createClient } from "@/core/db/server";
-import { requireTenant } from "@/core/tenant/context";
+import { getTenantContext, requireTenant } from "@/core/tenant/context";
 import { clubMetadata } from "@/modules/branding/metadata";
-import { getPublicClub } from "@/modules/branding/public";
 import { visibleNav } from "@/modules/registry";
 import type { Metadata } from "next";
 
-/** Tab title, icon and installable app in the club's name (only its public brand). */
+/**
+ * Tab title, icon and installable app in the club's name — for members
+ * only. Anyone else gets the same plain 404 as for a club that does not
+ * exist (the public page /club/[slug] is the club's choice to be found).
+ */
 export async function generateMetadata({ params }: LayoutProps<"/c/[club]">): Promise<Metadata> {
   const { club } = await params;
-  const brand = await getPublicClub({ slug: club });
-  return brand ? clubMetadata(brand) : {};
+  const ctx = await getTenantContext(club);
+  return ctx ? clubMetadata({ slug: ctx.slug, displayName: ctx.branding.displayName }) : {};
 }
 
 /**

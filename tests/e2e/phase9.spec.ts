@@ -16,7 +16,9 @@ const PUBLIC = "/club/padel-sur";
 test("the admin uploads the club's logo and it shows in the menu", async ({ page }) => {
   await login(page, USERS.adminB.email, `${CLUB}/settings`);
   await page.locator("#logo-file").setInputFiles(join(__dirname, "assets", "logo.png"));
-  await expect(page.getByRole("status").filter({ hasText: "Logotipo guardado." })).toBeVisible();
+  // Either message, so a failure shows what the person would read.
+  const message = page.getByRole("status").filter({ hasText: "Logotipo" }).or(page.getByRole("alert").filter({ hasText: /imagen|logotipo|permiso/i }));
+  await expect(message).toHaveText("Logotipo guardado.");
   await page.reload();
   const logo = page.getByRole("navigation", { name: "Menú del club" }).locator("img");
   await expect(logo).toBeVisible();
@@ -55,10 +57,14 @@ test("the installable app has the club's name and icon", async ({ request }) => 
   expect((await request.get("/club/no-existe/manifest.webmanifest")).status()).toBe(404);
 });
 
-test("club pages link the club's manifest and icon", async ({ page }) => {
+test("club pages link the club's manifest and icon, for members only", async ({ page }) => {
   await login(page, USERS.adminB.email, CLUB);
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", `${PUBLIC}/manifest.webmanifest`);
   await expect(page).toHaveTitle(/Pádel Sur/);
+  // Another club's address keeps telling nothing, not even in the tab title.
+  await page.goto("/c/club-tenis-norte");
+  await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+  await expect(page).not.toHaveTitle(/Norte/);
 });
 
 test("the platform turns on the premium white-label: our brand disappears", async ({ page }) => {

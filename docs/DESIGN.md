@@ -41,4 +41,4 @@ Se sirven desde el propio proyecto (`@fontsource/*`), subconjunto latino.
 
 - **Escritorio**: barra lateral negra de 104 px con iconos de trazo fino; el nombre de cada sección sale como una pestaña negra al pasar el ratón o con el teclado. Arriba a la derecha, el nombre del club en un bloque blanco, y a su lado Mi cuenta y Cerrar sesión.
 - **Móvil**: barra superior negra; el menú ocupa toda la pantalla con los nombres en grande.
-- **Portada del club**: pista a pantalla completa con el nombre del club enorme, y una franja blanca con las secciones de la página que se queda fija al bajar. Cuando los clubes puedan subir su portada (fase 9), la foto sustituirá a la pista.
+- **Portada del club**: pista a pantalla completa con el nombre del club enorme, y una franja blanca con las secciones de la página que se queda fija al bajar. La foto de portada propia del club queda para más adelante; mientras, la pista con sus colores hace de portada.

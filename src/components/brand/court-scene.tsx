@@ -1,8 +1,7 @@
 /**
  * A court seen from the stands under floodlights: the court in the
  * club's main colour, the area around it in the secondary one.
- * Stands in for the club's cover photo until clubs can upload one
- * (white-label phase). Decorative only.
+ * Stands in for a club cover photo (not uploadable yet). Decorative only.
  */
 export function CourtScene() {
   return (

@@ -10,17 +10,16 @@ import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser } from "@/core/auth/session";
 import { DEFAULT_BRAND } from "@/core/branding/theme";
 import { createClient } from "@/core/db/server";
-import { can, requireTenant, type TenantContext } from "@/core/tenant/context";
+import { can, getTenantContext, requireTenant, type TenantContext } from "@/core/tenant/context";
 import { ageOn } from "@/modules/players/catalog";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
-import { getPublicClub } from "@/modules/branding/public";
 
 // A layout's title template does not apply to the page in its own segment.
 export async function generateMetadata(props: PageProps<"/c/[club]">): Promise<Metadata> {
   const { club } = await props.params;
-  const brand = await getPublicClub({ slug: club });
-  return { title: brand ? { absolute: `Inicio · ${brand.displayName}` } : "Inicio" };
+  const ctx = await getTenantContext(club);
+  return { title: ctx ? { absolute: `Inicio · ${ctx.branding.displayName}` } : "Inicio" };
 }
 
 const MODULES: Record<string, { label: string; description: string }> = {

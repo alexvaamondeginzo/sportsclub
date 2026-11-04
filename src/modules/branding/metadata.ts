@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { publicEnv } from "@/core/env";
 import type { PublicClub } from "./public";
 
+type BrandForMetadata = Pick<PublicClub, "slug" | "displayName">;
+
 /**
  * Browser tab, installed app and link previews in the club's name:
  * its icon, its manifest and its title instead of ours.
  */
-export function clubMetadata(club: PublicClub, opts: { index?: boolean } = {}): Metadata {
+export function clubMetadata(club: BrandForMetadata, opts: { index?: boolean } = {}): Metadata {
   const icon = (size: number) => `/club/${club.slug}/icon?size=${size}`;
   const description = `La app de ${club.displayName}: entrenamientos, avisos y pagos.`;
   return {
