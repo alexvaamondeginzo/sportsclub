@@ -14,6 +14,8 @@ import {
   Settings,
   UserCog,
   UserRound,
+  LayoutGrid,
+  Trophy,
   Users,
   Wallet,
   X,
@@ -33,6 +35,8 @@ const ICONS = {
   wallet: Wallet,
   megaphone: Megaphone,
   settings: Settings,
+  court: LayoutGrid,
+  trophy: Trophy,
 } as const;
 
 export type ClubNavProps = {
@@ -44,7 +48,11 @@ export type ClubNavProps = {
   roleLabel: string;
   nav: NavEntry[];
   multipleClubs: boolean;
+  /** Unread counts by nav entry id (e.g. announcements). */
+  badges?: Record<string, number>;
 };
+
+const badgeLabel = (n: number) => (n > 99 ? "99+" : String(n));
 
 function useActive(slug: string) {
   const pathname = usePathname();
@@ -70,7 +78,7 @@ export function ClubMark({ clubName, logoUrl, className }: { clubName: string; l
   return <span aria-hidden>{initials(clubName)}</span>;
 }
 
-export function ClubRail({ slug, clubName, logoUrl, nav, multipleClubs }: ClubNavProps) {
+export function ClubRail({ slug, clubName, logoUrl, nav, multipleClubs, badges = {} }: ClubNavProps) {
   const resolve = useActive(slug);
   const clubItems = nav.filter((n) => n.section === "club");
   const adminItems = nav.filter((n) => n.section === "admin");
@@ -84,7 +92,7 @@ export function ClubRail({ slug, clubName, logoUrl, nav, multipleClubs }: ClubNa
 
       <ul className="mt-8 grid gap-2">
         {clubItems.map((item) => (
-          <RailLink key={item.id} label={item.label} icon={ICONS[item.icon]} {...resolve(item)} />
+          <RailLink key={item.id} label={item.label} icon={ICONS[item.icon]} badge={badges[item.id]} {...resolve(item)} />
         ))}
       </ul>
       {adminItems.length > 0 ? (
@@ -109,11 +117,13 @@ function RailLink({
   icon: Icon,
   href,
   active,
+  badge,
 }: {
   label: string;
   icon: React.ComponentType<{ className?: string; strokeWidth?: number; "aria-hidden"?: boolean }>;
   href: string;
   active: boolean;
+  badge?: number;
 }) {
   return (
     <li className="group relative">
@@ -127,7 +137,15 @@ function RailLink({
       >
         <Icon aria-hidden className="size-7" strokeWidth={1.25} />
         {active ? <span aria-hidden className="absolute bottom-2 h-[2px] w-7 bg-white" /> : null}
-        <span className="sr-only">{label}</span>
+        {badge ? (
+          <span aria-hidden className="absolute top-2.5 right-2.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-semibold text-black">
+            {badgeLabel(badge)}
+          </span>
+        ) : null}
+        <span className="sr-only">
+          {label}
+          {badge ? ` (${badge} sin leer)` : ""}
+        </span>
       </Link>
       <span
         aria-hidden
@@ -163,7 +181,7 @@ export function ClubCorner({ clubName, userLabel }: { clubName: string; userLabe
 }
 
 /** Phones and small tablets: black top bar; the menu opens full screen with large names. */
-export function ClubMobileBar({ slug, clubName, logoUrl, userLabel, roleLabel, nav, multipleClubs }: ClubNavProps) {
+export function ClubMobileBar({ slug, clubName, logoUrl, userLabel, roleLabel, nav, multipleClubs, badges = {} }: ClubNavProps) {
   const resolve = useActive(slug);
   const [open, setOpen] = useState(false);
   return (
@@ -193,9 +211,15 @@ export function ClubMobileBar({ slug, clubName, logoUrl, userLabel, roleLabel, n
                     href={href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={cn("display block text-5xl", active ? "text-white" : "text-white/60 hover:text-white")}
+                    className={cn("display flex items-center gap-3 text-5xl", active ? "text-white" : "text-white/60 hover:text-white")}
                   >
                     {item.label}
+                    {badges[item.id] ? (
+                      <span className="rounded-full bg-white px-2.5 py-0.5 font-sans text-base font-semibold text-black">
+                        {badgeLabel(badges[item.id])}
+                        <span className="sr-only"> sin leer</span>
+                      </span>
+                    ) : null}
                   </Link>
                 </li>
               );

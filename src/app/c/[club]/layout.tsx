@@ -41,7 +41,10 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/c/[club]"
   const ctx = await requireTenant(club);
   const user = await getSessionUser();
   const supabase = await createClient();
-  const { data: myClubs } = await supabase.rpc("my_clubs");
+  const [{ data: myClubs }, { data: unread }] = await Promise.all([
+    supabase.rpc("my_clubs"),
+    ctx.modules.has("comms") ? supabase.rpc("my_unread_announcements", { p_club: ctx.clubId }) : Promise.resolve({ data: 0 }),
+  ]);
 
   const navProps: ClubNavProps = {
     slug: ctx.slug,
@@ -51,6 +54,7 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/c/[club]"
     roleLabel: ctx.roles.map((r) => ROLE_LABELS[r]).join(" · "),
     nav: visibleNav(ctx),
     multipleClubs: (myClubs?.length ?? 0) > 1,
+    badges: { comms: unread ?? 0 },
   };
 
   return (

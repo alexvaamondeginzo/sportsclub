@@ -14,6 +14,7 @@ import { can, getTenantContext, requireTenant, type TenantContext } from "@/core
 import { ageOn } from "@/modules/players/catalog";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
+import { UnreadAnnouncements } from "@/modules/announcements/components/unread-announcements";
 
 // A layout's title template does not apply to the page in its own segment.
 export async function generateMetadata(props: PageProps<"/c/[club]">): Promise<Metadata> {
@@ -94,6 +95,7 @@ async function Home({ params }: { params: PageProps<"/c/[club]">["params"] }) {
       </nav>
 
       <div className="mx-auto grid w-full max-w-[1400px] grid-cols-[minmax(0,1fr)] gap-24 px-5 py-20 md:gap-32 md:px-12 md:py-28">
+        {ctx.modules.has("comms") ? <UnreadAnnouncements ctx={ctx} /> : null}
         {admin ? <AdminOverview ctx={ctx} /> : <MemberOverview ctx={ctx} />}
 
         <section id="modulos" aria-labelledby="t-modulos" className="scroll-mt-28">

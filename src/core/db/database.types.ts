@@ -9,6 +9,43 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      announcement_reads: {
+        Row: {
+          announcement_id: string;
+          club_id: string;
+          read_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          announcement_id: string;
+          club_id: string;
+          read_at?: string;
+          user_id: string;
+        };
+        Update: {
+          announcement_id?: string;
+          club_id?: string;
+          read_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "announcement_reads_club_id_announcement_id_fkey";
+            columns: ["club_id", "announcement_id"];
+            isOneToOne: false;
+            referencedRelation: "announcements";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "announcement_reads_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       announcement_targets: {
         Row: {
           announcement_id: string;
@@ -76,6 +113,7 @@ export type Database = {
           club_id: string;
           created_at: string;
           id: string;
+          pinned: boolean;
           published_at: string;
           title: string;
         };
@@ -86,6 +124,7 @@ export type Database = {
           club_id: string;
           created_at?: string;
           id?: string;
+          pinned?: boolean;
           published_at?: string;
           title: string;
         };
@@ -95,6 +134,7 @@ export type Database = {
           club_id?: string;
           created_at?: string;
           id?: string;
+          pinned?: boolean;
           published_at?: string;
           title?: string;
         };
@@ -2011,6 +2051,15 @@ export type Database = {
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
       am_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      announcement_readers: {
+        Args: { p_announcement: string };
+        Returns: {
+          email: string;
+          full_name: string;
+          read_at: string;
+          user_id: string;
+        }[];
+      };
       club_activity: {
         Args: { p_before?: number; p_club: string; p_limit?: number };
         Returns: {
@@ -2219,6 +2268,23 @@ export type Database = {
         Returns: string;
       };
       leave_club: { Args: { p_club: string }; Returns: undefined };
+      mark_announcement_read: {
+        Args: { p_announcement: string };
+        Returns: undefined;
+      };
+      my_announcements: {
+        Args: { p_club: string; p_limit?: number };
+        Returns: {
+          author_name: string;
+          body: string;
+          id: string;
+          mine: boolean;
+          pinned: boolean;
+          published_at: string;
+          read_at: string;
+          title: string;
+        }[];
+      };
       my_club_context: { Args: { p_slug: string }; Returns: Json };
       my_clubs: {
         Args: Record<PropertyKey, never>;
@@ -2232,6 +2298,7 @@ export type Database = {
           slug: string;
         }[];
       };
+      my_unread_announcements: { Args: { p_club: string }; Returns: number };
       platform_clubs: {
         Args: Record<PropertyKey, never>;
         Returns: {

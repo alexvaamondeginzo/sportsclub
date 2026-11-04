@@ -26,6 +26,7 @@ const KNOWN_MESSAGES: Array<[RegExp, string]> = [
   [/member is not staff/i, "Esa persona no es del equipo técnico."],
   [/must end after it starts/i, "La hora de fin tiene que ser posterior a la de inicio."],
   [/the range must be/i, "El periodo es demasiado largo."],
+  [/an announcement needs at least one target/i, "Elige a quién va el aviso."],
   [/payment exceeds the amount due/i, "El pago es mayor que lo que queda por pagar de ese cargo."],
   [/cannot register a payment on a/i, "Ese cargo está perdonado o anulado: no admite pagos."],
   [/charge with payments cannot be cancelled/i, "Ese cargo ya tiene pagos: no se puede anular. Puedes perdonar lo que falta."],
