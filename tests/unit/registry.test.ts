@@ -23,7 +23,7 @@ describe("club navigation", () => {
   });
 
   it("never shows screens that are not built yet, even with module and permission", () => {
-    expect(ids([], ["bookings"])).not.toContain("bookings");
+    expect(ids([], ["tournaments"])).not.toContain("tournaments");
   });
 
   it("shows treasury only to who can read it, never to families or coaches by default", () => {

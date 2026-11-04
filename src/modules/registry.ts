@@ -59,7 +59,7 @@ export const NAV: NavEntry[] = [
     section: "club",
   },
   { id: "comms", label: "Avisos", path: "/announcements", icon: "megaphone", module: "comms", built: true, section: "club" },
-  { id: "bookings", label: "Reservas", path: "/bookings", icon: "court", module: "bookings", built: false, section: "club" },
+  { id: "bookings", label: "Reservas", path: "/bookings", icon: "court", module: "bookings", built: true, section: "club" },
   { id: "tournaments", label: "Torneos", path: "/tournaments", icon: "trophy", module: "tournaments", built: false, section: "club" },
   {
     id: "members",

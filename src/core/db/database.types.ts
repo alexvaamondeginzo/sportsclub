@@ -248,6 +248,54 @@ export type Database = {
         };
         Relationships: [];
       };
+      booking_settings: {
+        Row: {
+          cancel_hours: number;
+          close_time: string;
+          club_id: string;
+          days_ahead: number;
+          max_active: number;
+          max_minutes: number;
+          members_can_book: boolean;
+          open_time: string;
+          slot_minutes: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          cancel_hours?: number;
+          close_time?: string;
+          club_id: string;
+          days_ahead?: number;
+          max_active?: number;
+          max_minutes?: number;
+          members_can_book?: boolean;
+          open_time?: string;
+          slot_minutes?: number;
+          updated_at?: string;
+        };
+        Update: {
+          cancel_hours?: number;
+          close_time?: string;
+          club_id?: string;
+          days_ahead?: number;
+          max_active?: number;
+          max_minutes?: number;
+          members_can_book?: boolean;
+          open_time?: string;
+          slot_minutes?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "booking_settings_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: true;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       categories: {
         Row: {
           active: boolean;
@@ -848,6 +896,84 @@ export type Database = {
             columns: ["granted_by"];
             isOneToOne: false;
             referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      court_bookings: {
+        Row: {
+          booked_by: string | null;
+          cancelled_at: string | null;
+          cancelled_by: string | null;
+          club_id: string;
+          court_id: string;
+          created_at: string;
+          ends_at: string;
+          id: string;
+          kind: Database["public"]["Enums"]["booking_kind"];
+          note: string | null;
+          starts_at: string;
+          status: Database["public"]["Enums"]["booking_status"];
+          title: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          booked_by?: string | null;
+          cancelled_at?: string | null;
+          cancelled_by?: string | null;
+          club_id: string;
+          court_id: string;
+          created_at?: string;
+          ends_at: string;
+          id?: string;
+          kind?: Database["public"]["Enums"]["booking_kind"];
+          note?: string | null;
+          starts_at: string;
+          status?: Database["public"]["Enums"]["booking_status"];
+          title?: string | null;
+        };
+        Update: {
+          booked_by?: string | null;
+          cancelled_at?: string | null;
+          cancelled_by?: string | null;
+          club_id?: string;
+          court_id?: string;
+          created_at?: string;
+          ends_at?: string;
+          id?: string;
+          kind?: Database["public"]["Enums"]["booking_kind"];
+          note?: string | null;
+          starts_at?: string;
+          status?: Database["public"]["Enums"]["booking_status"];
+          title?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "court_bookings_booked_by_fkey";
+            columns: ["booked_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "court_bookings_cancelled_by_fkey";
+            columns: ["cancelled_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "court_bookings_club_id_court_id_fkey";
+            columns: ["club_id", "court_id"];
+            isOneToOne: false;
+            referencedRelation: "courts";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "court_bookings_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
             referencedColumns: ["id"];
           },
         ];
@@ -2060,6 +2186,19 @@ export type Database = {
           user_id: string;
         }[];
       };
+      book_court: {
+        Args: {
+          p_club: string;
+          p_court: string;
+          p_kind?: Database["public"]["Enums"]["booking_kind"];
+          p_minutes: number;
+          p_note?: string;
+          p_starts: string;
+          p_title?: string;
+        };
+        Returns: string;
+      };
+      cancel_booking: { Args: { p_booking: string }; Returns: undefined };
       club_activity: {
         Args: { p_before?: number; p_club: string; p_limit?: number };
         Returns: {
@@ -2201,6 +2340,19 @@ export type Database = {
           user_id: string;
         }[];
       };
+      court_day: {
+        Args: { p_club: string; p_day: string };
+        Returns: {
+          booker: string;
+          booking_id: string;
+          court_id: string;
+          ends_at: string;
+          kind: string;
+          label: string;
+          mine: boolean;
+          starts_at: string;
+        }[];
+      };
       create_charges: {
         Args: {
           p_amount: number;
@@ -2283,6 +2435,19 @@ export type Database = {
           published_at: string;
           read_at: string;
           title: string;
+        }[];
+      };
+      my_bookings: {
+        Args: { p_club: string };
+        Returns: {
+          can_cancel: boolean;
+          court_id: string;
+          court_name: string;
+          ends_at: string;
+          id: string;
+          note: string;
+          starts_at: string;
+          venue_name: string;
         }[];
       };
       my_club_context: { Args: { p_slug: string }; Returns: Json };
@@ -2454,6 +2619,8 @@ export type Database = {
     Enums: {
       announcement_target_kind: "club" | "role" | "group" | "player";
       attendance_status: "present" | "absent" | "excused" | "late";
+      booking_kind: "member" | "club" | "block";
+      booking_status: "confirmed" | "cancelled";
       charge_status:
         | "pending"
         | "partially_paid"
@@ -2614,6 +2781,8 @@ export const Constants = {
     Enums: {
       announcement_target_kind: ["club", "role", "group", "player"],
       attendance_status: ["present", "absent", "excused", "late"],
+      booking_kind: ["member", "club", "block"],
+      booking_status: ["confirmed", "cancelled"],
       charge_status: [
         "pending",
         "partially_paid",

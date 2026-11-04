@@ -8,7 +8,7 @@ select tests.seed();
 select tests.login_as('admin_a');
 select throws_ok($$ select public.set_club_module(tests.id('club_a'), 'treasury', false) $$,
   '42501', null, 'a club admin cannot switch modules');
-select throws_ok($$ insert into public.club_modules (club_id, module_key) values (tests.id('club_a'), 'bookings') $$,
+select throws_ok($$ insert into public.club_modules (club_id, module_key) values (tests.id('club_a'), 'inventory') $$,
   '42501', null, 'a club admin cannot add modules directly');
 select tests.logout();
 
@@ -32,12 +32,12 @@ select tests.logout();
 
 select tests.login_as('platform');
 select public.set_club_module(tests.id('club_a'), 'treasury', true);
-select public.set_club_module(tests.id('club_a'), 'bookings', true);
+select public.set_club_module(tests.id('club_a'), 'inventory', true);
 select tests.logout();
 
 select tests.login_as('admin_a');
 select is((select count(*) from public.charges), 2::bigint, 'treasury back on: data is visible again');
-select ok(not private.has_module(tests.id('club_a'), 'bookings'),
+select ok(not private.has_module(tests.id('club_a'), 'inventory'),
   'a module that is not available yet stays off even if enabled');
 select tests.logout();
 

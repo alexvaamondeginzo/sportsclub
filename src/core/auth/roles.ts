@@ -34,6 +34,7 @@ export const PERMISSIONS = [
   "treasury.write",
   "comms.send.all",
   "comms.send.assigned",
+  "bookings.manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 

@@ -55,6 +55,11 @@ export const PERMISSION_GROUPS: ReadonlyArray<{
     ],
   },
   {
+    id: "bookings",
+    label: "Reservas de pistas",
+    items: [{ key: "bookings.manage", label: "Gestionar reservas: normas, bloqueos y reservas de otros" }],
+  },
+  {
     id: "admin",
     label: "Administración (solo administradores)",
     items: [

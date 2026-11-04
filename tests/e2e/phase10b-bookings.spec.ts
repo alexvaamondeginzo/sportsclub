@@ -1,0 +1,70 @@
+import { expect, test } from "@playwright/test";
+import { USERS, login } from "./fixtures";
+
+/**
+ * Phase 10b in club B (Pádel Sur): the platform switches the bookings
+ * module on; the family books a court for tomorrow and sees it; other
+ * members see it only as occupied; the club blocks a court and changes
+ * the rules; the family cancels.
+ */
+test.describe.configure({ mode: "serial" });
+
+const CLUB = "/c/padel-sur";
+const TZ = "Europe/Madrid";
+const local = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+const tomorrow = local(new Date(Date.now() + 86_400_000));
+
+test("the platform switches bookings on for the club", async ({ page }) => {
+  await login(page, USERS.platform.email, "/platform");
+  await page.getByRole("link", { name: "Pádel Sur" }).click();
+  const row = page.getByRole("listitem").filter({ hasText: "Reservas de pistas" });
+  await row.getByRole("button", { name: "Activar" }).click();
+  await expect(row.getByRole("button", { name: "Desactivar" })).toBeVisible();
+});
+
+test("the family books a court for tomorrow", async ({ page }) => {
+  await login(page, USERS.familyB.email, `${CLUB}/bookings?dia=${tomorrow}`);
+  await page.getByRole("link", { name: "Reservar Pista 1 a las 10:00" }).click();
+  await page.getByRole("combobox", { name: "Duración" }).selectOption("60");
+  await page.getByRole("textbox", { name: "Nota (opcional)" }).fill("Con mi hija");
+  await page.getByRole("button", { name: "Reservar" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Reserva hecha." })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Tus reservas" })).toContainText("Con mi hija");
+  await expect(page.getByRole("cell", { name: "Tu reserva" })).toBeVisible();
+});
+
+test("the same slot cannot be booked twice, and others see it only as occupied", async ({ page }) => {
+  await login(page, USERS.coachA.email, `${CLUB}/bookings?dia=${tomorrow}`);
+  await expect(page.getByRole("link", { name: "Reservar Pista 1 a las 10:00" })).toHaveCount(0);
+  await expect(page.getByRole("cell", { name: "Reservada" }).first()).toBeVisible();
+  await expect(page.getByText("Fede Familia")).toHaveCount(0);
+  // Going straight to the form for the taken slot is refused by the database.
+  const court = await page.getByRole("link", { name: "Reservar Pista 1 a las 11:00" }).getAttribute("href");
+  await page.goto((court ?? "").replace("hora=11:00", "hora=10:00"));
+  await page.getByRole("button", { name: "Reservar" }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "Esa pista ya está ocupada" })).toBeVisible();
+});
+
+test("the club sees who booked, blocks a court and changes the rules", async ({ page }) => {
+  await login(page, USERS.adminB.email, `${CLUB}/bookings?dia=${tomorrow}`);
+  await expect(page.getByRole("cell", { name: "Fede Familia" })).toBeVisible();
+  await page.getByRole("link", { name: "Reservar Pista 1 a las 12:00" }).click();
+  await page.getByRole("combobox", { name: "Tipo" }).selectOption("block");
+  await page.getByRole("textbox", { name: "Para qué es" }).fill("Mantenimiento");
+  await page.getByRole("combobox", { name: "Duración" }).selectOption("120");
+  await page.getByRole("button", { name: "Bloquear" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Reserva hecha." })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Mantenimiento" })).toBeVisible();
+
+  await page.getByRole("link", { name: "Normas de reserva" }).click();
+  await page.getByRole("spinbutton", { name: "Anular hasta (horas antes)" }).fill("1");
+  await page.getByRole("button", { name: "Guardar normas" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Normas guardadas." })).toBeVisible();
+});
+
+test("the family cancels their booking", async ({ page }) => {
+  await login(page, USERS.familyB.email, `${CLUB}/bookings?dia=${tomorrow}`);
+  await page.getByRole("region", { name: "Tus reservas" }).getByRole("button", { name: "Anular" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Reserva anulada." })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Reservar Pista 1 a las 10:00" })).toBeVisible();
+});
