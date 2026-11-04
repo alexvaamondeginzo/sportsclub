@@ -60,6 +60,14 @@ export const PERMISSION_GROUPS: ReadonlyArray<{
     items: [{ key: "bookings.manage", label: "Gestionar reservas: normas, bloqueos y reservas de otros" }],
   },
   {
+    id: "tournaments",
+    label: "Torneos",
+    items: [
+      { key: "tournaments.manage", label: "Crear torneos, inscribir, sortear y cerrar" },
+      { key: "tournaments.results", label: "Apuntar resultados de los partidos" },
+    ],
+  },
+  {
     id: "admin",
     label: "Administración (solo administradores)",
     items: [

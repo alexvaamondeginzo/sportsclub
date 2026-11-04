@@ -54,7 +54,7 @@ test("the club sees who booked, blocks a court and changes the rules", async ({ 
   await page.getByRole("combobox", { name: "Duración" }).selectOption("120");
   await page.getByRole("button", { name: "Bloquear" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Reserva hecha." })).toBeVisible();
-  await expect(page.getByRole("cell", { name: "Mantenimiento" })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Mantenimiento" }).first()).toBeVisible(); // two slots long
 
   await page.getByRole("link", { name: "Normas de reserva" }).click();
   await page.getByRole("spinbutton", { name: "Anular hasta (horas antes)" }).fill("1");

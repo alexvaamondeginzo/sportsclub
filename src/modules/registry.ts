@@ -60,7 +60,7 @@ export const NAV: NavEntry[] = [
   },
   { id: "comms", label: "Avisos", path: "/announcements", icon: "megaphone", module: "comms", built: true, section: "club" },
   { id: "bookings", label: "Reservas", path: "/bookings", icon: "court", module: "bookings", built: true, section: "club" },
-  { id: "tournaments", label: "Torneos", path: "/tournaments", icon: "trophy", module: "tournaments", built: false, section: "club" },
+  { id: "tournaments", label: "Torneos", path: "/tournaments", icon: "trophy", module: "tournaments", built: true, section: "club" },
   {
     id: "members",
     label: "Miembros",

@@ -35,6 +35,8 @@ export const PERMISSIONS = [
   "comms.send.all",
   "comms.send.assigned",
   "bookings.manage",
+  "tournaments.manage",
+  "tournaments.results",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 

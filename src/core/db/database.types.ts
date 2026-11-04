@@ -1901,6 +1901,323 @@ export type Database = {
           },
         ];
       };
+      tournament_charges: {
+        Row: {
+          charge_id: string;
+          club_id: string;
+          entry_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          charge_id: string;
+          club_id: string;
+          entry_id: string;
+        };
+        Update: {
+          charge_id?: string;
+          club_id?: string;
+          entry_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tournament_charges_club_id_charge_id_fkey";
+            columns: ["club_id", "charge_id"];
+            isOneToOne: false;
+            referencedRelation: "charges";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "tournament_charges_club_id_entry_id_fkey";
+            columns: ["club_id", "entry_id"];
+            isOneToOne: false;
+            referencedRelation: "tournament_entries";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      tournament_entries: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          group_no: number | null;
+          id: string;
+          note: string | null;
+          partner_id: string | null;
+          player_id: string;
+          registered_by: string | null;
+          seed: number | null;
+          tournament_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          group_no?: number | null;
+          id?: string;
+          note?: string | null;
+          partner_id?: string | null;
+          player_id: string;
+          registered_by?: string | null;
+          seed?: number | null;
+          tournament_id: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          group_no?: number | null;
+          id?: string;
+          note?: string | null;
+          partner_id?: string | null;
+          player_id?: string;
+          registered_by?: string | null;
+          seed?: number | null;
+          tournament_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tournament_entries_club_id_partner_id_fkey";
+            columns: ["club_id", "partner_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "tournament_entries_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "tournament_entries_club_id_tournament_id_fkey";
+            columns: ["club_id", "tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "tournament_entries_registered_by_fkey";
+            columns: ["registered_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      tournament_matches: {
+        Row: {
+          club_id: string;
+          court_id: string | null;
+          entry_a: string | null;
+          entry_b: string | null;
+          games_a: number | null;
+          games_b: number | null;
+          group_no: number | null;
+          id: string;
+          next_match_id: string | null;
+          next_slot: string | null;
+          players_a: string[] | null;
+          players_b: string[] | null;
+          position: number;
+          recorded_at: string | null;
+          recorded_by: string | null;
+          round: number;
+          scheduled_at: string | null;
+          sets: Json | null;
+          stage: Database["public"]["Enums"]["match_stage"];
+          status: Database["public"]["Enums"]["match_status"];
+          tournament_id: string;
+          winner: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          court_id?: string | null;
+          entry_a?: string | null;
+          entry_b?: string | null;
+          games_a?: number | null;
+          games_b?: number | null;
+          group_no?: number | null;
+          id?: string;
+          next_match_id?: string | null;
+          next_slot?: string | null;
+          players_a?: string[] | null;
+          players_b?: string[] | null;
+          position: number;
+          recorded_at?: string | null;
+          recorded_by?: string | null;
+          round: number;
+          scheduled_at?: string | null;
+          sets?: Json | null;
+          stage: Database["public"]["Enums"]["match_stage"];
+          status?: Database["public"]["Enums"]["match_status"];
+          tournament_id: string;
+          winner?: string | null;
+        };
+        Update: {
+          club_id?: string;
+          court_id?: string | null;
+          entry_a?: string | null;
+          entry_b?: string | null;
+          games_a?: number | null;
+          games_b?: number | null;
+          group_no?: number | null;
+          id?: string;
+          next_match_id?: string | null;
+          next_slot?: string | null;
+          players_a?: string[] | null;
+          players_b?: string[] | null;
+          position?: number;
+          recorded_at?: string | null;
+          recorded_by?: string | null;
+          round?: number;
+          scheduled_at?: string | null;
+          sets?: Json | null;
+          stage?: Database["public"]["Enums"]["match_stage"];
+          status?: Database["public"]["Enums"]["match_status"];
+          tournament_id?: string;
+          winner?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tournament_matches_club_id_court_id_fkey";
+            columns: ["club_id", "court_id"];
+            isOneToOne: false;
+            referencedRelation: "courts";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "tournament_matches_club_id_entry_a_fkey";
+            columns: ["club_id", "entry_a"];
+            isOneToOne: false;
+            referencedRelation: "tournament_entries";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "tournament_matches_club_id_entry_b_fkey";
+            columns: ["club_id", "entry_b"];
+            isOneToOne: false;
+            referencedRelation: "tournament_entries";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "tournament_matches_club_id_next_match_id_fkey";
+            columns: ["club_id", "next_match_id"];
+            isOneToOne: false;
+            referencedRelation: "tournament_matches";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "tournament_matches_club_id_tournament_id_fkey";
+            columns: ["club_id", "tournament_id"];
+            isOneToOne: false;
+            referencedRelation: "tournaments";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "tournament_matches_recorded_by_fkey";
+            columns: ["recorded_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      tournaments: {
+        Row: {
+          category_id: string | null;
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          description: string | null;
+          ends_on: string | null;
+          entry_fee_cents: number;
+          families_can_enter: boolean;
+          format: Database["public"]["Enums"]["tournament_format"];
+          groups_count: number | null;
+          id: string;
+          max_entries: number | null;
+          name: string;
+          play: Database["public"]["Enums"]["tournament_play"];
+          points_loss: number;
+          points_win: number;
+          qualifiers_per_group: number | null;
+          registration_closes_at: string | null;
+          starts_on: string | null;
+          status: Database["public"]["Enums"]["tournament_status"];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category_id?: string | null;
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          ends_on?: string | null;
+          entry_fee_cents?: number;
+          families_can_enter?: boolean;
+          format: Database["public"]["Enums"]["tournament_format"];
+          groups_count?: number | null;
+          id?: string;
+          max_entries?: number | null;
+          name: string;
+          play?: Database["public"]["Enums"]["tournament_play"];
+          points_loss?: number;
+          points_win?: number;
+          qualifiers_per_group?: number | null;
+          registration_closes_at?: string | null;
+          starts_on?: string | null;
+          status?: Database["public"]["Enums"]["tournament_status"];
+          updated_at?: string;
+        };
+        Update: {
+          category_id?: string | null;
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          ends_on?: string | null;
+          entry_fee_cents?: number;
+          families_can_enter?: boolean;
+          format?: Database["public"]["Enums"]["tournament_format"];
+          groups_count?: number | null;
+          id?: string;
+          max_entries?: number | null;
+          name?: string;
+          play?: Database["public"]["Enums"]["tournament_play"];
+          points_loss?: number;
+          points_win?: number;
+          qualifiers_per_group?: number | null;
+          registration_closes_at?: string | null;
+          starts_on?: string | null;
+          status?: Database["public"]["Enums"]["tournament_status"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tournaments_club_id_category_id_fkey";
+            columns: ["club_id", "category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "tournaments_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tournaments_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       training_schedules: {
         Row: {
           active: boolean;
@@ -2199,6 +2516,7 @@ export type Database = {
         Returns: string;
       };
       cancel_booking: { Args: { p_booking: string }; Returns: undefined };
+      clear_result: { Args: { p_match: string }; Returns: undefined };
       club_activity: {
         Args: { p_before?: number; p_club: string; p_limit?: number };
         Returns: {
@@ -2395,6 +2713,16 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: number;
       };
+      enter_tournament: {
+        Args: {
+          p_note?: string;
+          p_partner?: string;
+          p_player: string;
+          p_seed?: number;
+          p_tournament: string;
+        };
+        Returns: string;
+      };
       generate_charges: {
         Args: { p_club: string; p_day?: string };
         Returns: number;
@@ -2511,6 +2839,10 @@ export type Database = {
         };
         Returns: string;
       };
+      record_result: {
+        Args: { p_match: string; p_sets: Json; p_walkover?: string };
+        Returns: undefined;
+      };
       regenerate_invitation: {
         Args: { p_invitation: string };
         Returns: string;
@@ -2523,6 +2855,10 @@ export type Database = {
       reset_role_permissions: {
         Args: { p_club: string; p_role: string };
         Returns: undefined;
+      };
+      save_draw: {
+        Args: { p_groups?: Json; p_matches: Json; p_tournament: string };
+        Returns: number;
       };
       save_session: {
         Args: {
@@ -2586,6 +2922,27 @@ export type Database = {
         };
         Returns: undefined;
       };
+      set_tournament_status: {
+        Args: {
+          p_status: Database["public"]["Enums"]["tournament_status"];
+          p_tournament: string;
+        };
+        Returns: undefined;
+      };
+      tournament_entry_list: {
+        Args: { p_tournament: string };
+        Returns: {
+          group_no: number;
+          id: string;
+          mine: boolean;
+          note: string;
+          partner_id: string;
+          partner_name: string;
+          player_id: string;
+          player_name: string;
+          seed: number;
+        }[];
+      };
       treasury_debtors: {
         Args: { p_club: string };
         Returns: {
@@ -2607,6 +2964,15 @@ export type Database = {
           payments: number;
         }[];
       };
+      update_entry: {
+        Args: {
+          p_entry: string;
+          p_group?: number;
+          p_partner: string;
+          p_seed: number;
+        };
+        Returns: undefined;
+      };
       void_charge: {
         Args: {
           p_charge: string;
@@ -2615,6 +2981,7 @@ export type Database = {
         };
         Returns: undefined;
       };
+      withdraw_entry: { Args: { p_entry: string }; Returns: undefined };
     };
     Enums: {
       announcement_target_kind: "club" | "role" | "group" | "player";
@@ -2638,6 +3005,8 @@ export type Database = {
         | "other";
       fee_periodicity: "monthly" | "quarterly" | "yearly" | "one_off";
       guardian_relationship: "mother" | "father" | "legal_guardian" | "other";
+      match_stage: "knockout" | "group" | "league" | "americano";
+      match_status: "pending" | "played" | "walkover" | "bye";
       member_status: "active" | "suspended";
       payment_method:
         | "cash"
@@ -2649,6 +3018,18 @@ export type Database = {
       rsvp_response: "yes" | "no";
       session_status: "scheduled" | "cancelled" | "completed";
       subscription_status: "trialing" | "active" | "past_due" | "canceled";
+      tournament_format:
+        | "knockout"
+        | "league"
+        | "groups_knockout"
+        | "americano";
+      tournament_play: "singles" | "doubles";
+      tournament_status:
+        | "draft"
+        | "registration"
+        | "in_progress"
+        | "finished"
+        | "cancelled";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -2802,6 +3183,8 @@ export const Constants = {
       ],
       fee_periodicity: ["monthly", "quarterly", "yearly", "one_off"],
       guardian_relationship: ["mother", "father", "legal_guardian", "other"],
+      match_stage: ["knockout", "group", "league", "americano"],
+      match_status: ["pending", "played", "walkover", "bye"],
       member_status: ["active", "suspended"],
       payment_method: [
         "cash",
@@ -2814,6 +3197,15 @@ export const Constants = {
       rsvp_response: ["yes", "no"],
       session_status: ["scheduled", "cancelled", "completed"],
       subscription_status: ["trialing", "active", "past_due", "canceled"],
+      tournament_format: ["knockout", "league", "groups_knockout", "americano"],
+      tournament_play: ["singles", "doubles"],
+      tournament_status: [
+        "draft",
+        "registration",
+        "in_progress",
+        "finished",
+        "cancelled",
+      ],
     },
   },
 } as const;

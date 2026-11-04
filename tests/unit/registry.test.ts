@@ -22,8 +22,9 @@ describe("club navigation", () => {
     expect(ids([], [])).toEqual(["home"]);
   });
 
-  it("never shows screens that are not built yet, even with module and permission", () => {
-    expect(ids([], ["tournaments"])).not.toContain("tournaments");
+  it("shows the premium modules to everyone in a club that has them", () => {
+    expect(ids([], ["bookings", "tournaments"])).toEqual(["home", "bookings", "tournaments"]);
+    expect(ids([], [])).toEqual(["home"]);
   });
 
   it("shows treasury only to who can read it, never to families or coaches by default", () => {
