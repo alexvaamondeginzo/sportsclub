@@ -229,7 +229,7 @@ export function ResultForm({
   const [open, setOpen] = useState(false);
   if (!open)
     return (
-      <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(true)} aria-label={`Resultado: ${sideA} contra ${sideB}`}>
+      <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(true)} aria-label={`${current ? "Cambiar resultado" : "Resultado"}: ${sideA} contra ${sideB}`}>
         {current ? "Cambiar" : "Resultado"}
       </Button>
     );
