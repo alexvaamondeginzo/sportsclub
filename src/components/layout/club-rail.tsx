@@ -38,6 +38,8 @@ const ICONS = {
 export type ClubNavProps = {
   slug: string;
   clubName: string;
+  /** Public URL of the club's logo; the initials are used without one. */
+  logoUrl: string | null;
   userLabel: string;
   roleLabel: string;
   nav: NavEntry[];
@@ -58,7 +60,17 @@ function useActive(slug: string) {
  * out as a black tab on hover or keyboard focus; the link text is also
  * there for screen readers. The club's initials sit on top.
  */
-export function ClubRail({ slug, clubName, nav, multipleClubs }: ClubNavProps) {
+/** The club's logo, or its initials when there is none. */
+export function ClubMark({ clubName, logoUrl, className }: { clubName: string; logoUrl: string | null; className?: string }) {
+  if (logoUrl) {
+    // A plain <img>: the logo is small, already resized on upload, and served by Supabase.
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={logoUrl} alt="" className={cn("object-contain", className)} />;
+  }
+  return <span aria-hidden>{initials(clubName)}</span>;
+}
+
+export function ClubRail({ slug, clubName, logoUrl, nav, multipleClubs }: ClubNavProps) {
   const resolve = useActive(slug);
   const clubItems = nav.filter((n) => n.section === "club");
   const adminItems = nav.filter((n) => n.section === "admin");
@@ -66,7 +78,7 @@ export function ClubRail({ slug, clubName, nav, multipleClubs }: ClubNavProps) {
   return (
     <nav aria-label="Menú del club" className="fixed inset-y-0 left-0 z-40 hidden w-[104px] flex-col items-center bg-black py-7 md:flex">
       <Link href={`/c/${slug}`} className="display flex h-16 w-16 items-center justify-center text-[2.5rem]">
-        <span aria-hidden>{initials(clubName)}</span>
+        <ClubMark clubName={clubName} logoUrl={logoUrl} className="max-h-16 max-w-16" />
         <span className="sr-only">{clubName}: portada</span>
       </Link>
 
@@ -151,7 +163,7 @@ export function ClubCorner({ clubName, userLabel }: { clubName: string; userLabe
 }
 
 /** Phones and small tablets: black top bar; the menu opens full screen with large names. */
-export function ClubMobileBar({ slug, clubName, userLabel, roleLabel, nav, multipleClubs }: ClubNavProps) {
+export function ClubMobileBar({ slug, clubName, logoUrl, userLabel, roleLabel, nav, multipleClubs }: ClubNavProps) {
   const resolve = useActive(slug);
   const [open, setOpen] = useState(false);
   return (
@@ -206,8 +218,8 @@ export function ClubMobileBar({ slug, clubName, userLabel, roleLabel, nav, multi
           </div>
         </SheetContent>
       </Sheet>
-      <Link href={`/c/${slug}`} className="display text-3xl" aria-label={`${clubName}: portada`}>
-        {initials(clubName)}
+      <Link href={`/c/${slug}`} className="display flex h-10 items-center text-3xl" aria-label={`${clubName}: portada`}>
+        <ClubMark clubName={clubName} logoUrl={logoUrl} className="max-h-10 max-w-24" />
       </Link>
       <Link href="/account" className="flex size-10 items-center justify-center" aria-label="Mi cuenta">
         <UserRound aria-hidden className="size-6" strokeWidth={1.25} />

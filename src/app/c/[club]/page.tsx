@@ -14,8 +14,14 @@ import { can, requireTenant, type TenantContext } from "@/core/tenant/context";
 import { ageOn } from "@/modules/players/catalog";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
+import { getPublicClub } from "@/modules/branding/public";
 
-export const metadata: Metadata = { title: "Inicio" };
+// A layout's title template does not apply to the page in its own segment.
+export async function generateMetadata(props: PageProps<"/c/[club]">): Promise<Metadata> {
+  const { club } = await props.params;
+  const brand = await getPublicClub({ slug: club });
+  return { title: brand ? { absolute: `Inicio · ${brand.displayName}` } : "Inicio" };
+}
 
 const MODULES: Record<string, { label: string; description: string }> = {
   players: { label: "Jugadores", description: "Fichas, categorías y familias" },

@@ -342,6 +342,7 @@ export type Database = {
           secondary_color: string;
           updated_at: string;
           website: string | null;
+          white_label: boolean;
         };
         ComputedFields: never;
         Insert: {
@@ -358,6 +359,7 @@ export type Database = {
           secondary_color?: string;
           updated_at?: string;
           website?: string | null;
+          white_label?: boolean;
         };
         Update: {
           address?: string | null;
@@ -373,6 +375,7 @@ export type Database = {
           secondary_color?: string;
           updated_at?: string;
           website?: string | null;
+          white_label?: boolean;
         };
         Relationships: [
           {
@@ -2324,6 +2327,10 @@ export type Database = {
           p_club: string;
           p_status: Database["public"]["Enums"]["club_status"];
         };
+        Returns: undefined;
+      };
+      set_club_white_label: {
+        Args: { p_club: string; p_enabled: boolean };
         Returns: undefined;
       };
       set_member_roles: {

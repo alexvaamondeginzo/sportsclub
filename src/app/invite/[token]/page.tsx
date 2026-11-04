@@ -9,6 +9,7 @@ import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser } from "@/core/auth/session";
 import { maskEmail } from "@/lib/text";
 import { AcceptInvitationForm } from "@/modules/invitations/components/accept-form";
+import { getPublicClub } from "@/modules/branding/public";
 import { getInvitationPreview } from "@/modules/invitations/queries";
 
 export const metadata: Metadata = { title: "Invitación", robots: { index: false, follow: false } };
@@ -30,6 +31,7 @@ export default function InvitePage(props: PageProps<"/invite/[token]">) {
 async function Invitation({ params }: { params: PageProps<"/invite/[token]">["params"] }) {
   const { token } = await params;
   const preview = await getInvitationPreview(token);
+  const club = "clubId" in preview ? await getPublicClub({ id: preview.clubId }) : null;
 
   if (preview.state !== "valid") {
     const messages = {
@@ -49,6 +51,7 @@ async function Invitation({ params }: { params: PageProps<"/invite/[token]">["pa
               : `Invitación a ${preview.clubName}`
         }
         description={messages[preview.state]}
+        club={club}
       >
         <Button asChild variant="outline">
           <Link href="/login">Ir a entrar</Link>
@@ -64,7 +67,7 @@ async function Invitation({ params }: { params: PageProps<"/invite/[token]">["pa
 
   if (!user) {
     return (
-      <AuthShell title={title} description={<>Como {role}. La invitación es para {maskEmail(preview.email)}.</>}>
+      <AuthShell title={title} club={club} description={<>Como {role}. La invitación es para {maskEmail(preview.email)}.</>}>
         <div className="grid gap-3 sm:grid-cols-2">
           <Button asChild>
             <Link href={`/signup?next=${encodeURIComponent(next)}&email=${encodeURIComponent(preview.email)}`}>
@@ -89,6 +92,7 @@ async function Invitation({ params }: { params: PageProps<"/invite/[token]">["pa
     return (
       <AuthShell
         title={title}
+        club={club}
         description={
           <>
             Has entrado como {user.email}, pero la invitación es para {maskEmail(preview.email)}. Sal y entra con esa
@@ -102,7 +106,7 @@ async function Invitation({ params }: { params: PageProps<"/invite/[token]">["pa
   }
 
   return (
-    <AuthShell title={title} description={<>Entrarás como {role} con la cuenta {user.email}.</>}>
+    <AuthShell title={title} club={club} description={<>Entrarás como {role} con la cuenta {user.email}.</>}>
       <AcceptInvitationForm token={token} clubName={preview.clubName} />
     </AuthShell>
   );

@@ -58,3 +58,50 @@ grant execute on all functions in schema auth to anon, authenticated, service_ro
 -- The project is created with "Automatically expose new tables" OFF,
 -- so no default privileges on `public` here: migrations must grant what
 -- they need explicitly. 05_auto_expose.sql reproduces the ON setting.
+
+-- ---------------------------------------------------------------------
+-- Storage (phase 9): just enough of Supabase Storage for the bucket row
+-- and the policies on storage.objects to be created and tested.
+-- ---------------------------------------------------------------------
+create schema if not exists storage;
+grant usage on schema storage to anon, authenticated, service_role;
+
+create table if not exists storage.buckets (
+  id                 text primary key,
+  name               text not null unique,
+  owner              uuid,
+  public             boolean default false,
+  file_size_limit    bigint,
+  allowed_mime_types text[],
+  created_at         timestamptz default now(),
+  updated_at         timestamptz default now()
+);
+
+create table if not exists storage.objects (
+  id         uuid primary key default gen_random_uuid(),
+  bucket_id  text references storage.buckets (id),
+  name       text,
+  owner      uuid,
+  metadata   jsonb,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  unique (bucket_id, name)
+);
+alter table storage.objects enable row level security;
+grant select, insert, update, delete on storage.objects to authenticated, service_role;
+grant select on storage.buckets to anon, authenticated, service_role;
+
+-- Same contract as Supabase's: the folders of a path, without the file name.
+create or replace function storage.foldername(name text)
+returns text[]
+language plpgsql
+immutable
+as $$
+declare
+  _parts text[];
+begin
+  select string_to_array(name, '/') into _parts;
+  return _parts[1:array_length(_parts, 1) - 1];
+end;
+$$;
+grant execute on function storage.foldername(text) to anon, authenticated, service_role;

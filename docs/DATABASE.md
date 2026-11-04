@@ -22,6 +22,7 @@ Proyecto independiente: no comparte nada con la app de Auria.
 | `1300_players_crm` (fase 6) | Invitaciones de familia desde la ficha (con parentesco y opciones), consentimientos en la app o en papel (uno activo por tipo), `player_family`, `club_player_list`, `club_staff_members` |
 | `1400_training` (fase 7) | Sesiones automáticas desde el horario (8 semanas), días sin entrenamiento (`club_closures`), plazo de aviso por club (`clubs.rsvp_close_hours`), sesiones cambiadas a mano (`customized`), horas del equipo técnico al pasar lista, lecturas `club_sessions` y `session_roster`, y el trabajo diario |
 | `1500_treasury` (fase 8) | Ajustes de tesorería por club (`treasury_settings`: cargos automáticos, día de vencimiento, inicio de temporada, datos del recibo e IBAN), cargos de cualquier periodicidad, estado del cargo solo mediante pagos o funciones, pagos inmutables y numerados, cargos sueltos en bloque, lecturas para el panel |
+| `1600_branding` (fase 9) | Bucket público `club-assets` para logotipos (PNG, JPG o WebP, máx. 1 MB; sin SVG), escritura solo por la administración de cada club y dentro de su carpeta; el logotipo tiene que estar en la carpeta del club; `white_label` (sin «Con SportsClub»), que solo cambia la plataforma con `set_club_white_label`; `my_club_context` lo incluye |
 
 ## Las cinco reglas de aislamiento
 
@@ -123,7 +124,7 @@ PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
 
 `supabase/test-harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
 
-Resultado actual: **12 ficheros, 267 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
+Resultado actual: **13 ficheros, 282 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
 
 - **Guardas de estructura.** RLS en todo, `club_id` obligatorio, nada para `anon`, funciones seguras.
 - **Aislamiento genérico.** Recorre todas las tablas con `club_id` como cada rol del otro club. Una tabla nueva queda cubierta sin escribir otra prueba.
@@ -136,6 +137,7 @@ Resultado actual: **12 ficheros, 267 pruebas, todas en verde** (PostgreSQL 16 y 
 - **Funciones de lectura de la app** (fase 4): cada una devuelve solo datos de las membresías de quien la llama.
 - **CRM de jugadores** (fase 6): invitaciones de familia (quién puede, vinculación, opciones), un tutor ve solo a sus hijos y no los contactos de otros tutores, consentimientos (quién los da y cómo, uno activo por tipo, nunca se reescriben, historial), un entrenador lista solo los jugadores de sus grupos.
 - **Entrenamientos y asistencia** (fase 7): días sin entrenamiento que cancelan y restauran sesiones, horarios que generan y mueven solo las sesiones no tocadas a mano, sesiones extra solo en los grupos propios, plazo de aviso del club, sesiones completadas solo cuando ya han empezado, horas del entrenador una vez por sesión (y que desaparecen si se cancela), quién ve la lista y que el trabajo diario no lo puede llamar nadie desde la app.
+- **Marca propia** (fase 9): bucket público y sin SVG, subir solo a la carpeta del propio club y sin subcarpetas, entrenadores y otros clubes sin acceso, logotipo solo de la carpeta propia, `white_label` solo desde la plataforma.
 - **Tesorería** (fase 8): ajustes (quién los lee y cambia, IBAN válido), cargos por periodicidad y temporada, que no se dupliquen, que una asignación terminada no se cobre, que nadie marque un cargo como pagado a mano, pagos que no superan lo debido, numeración de recibos, pagos inmutables, perdonar, anular y reabrir, cargos en bloque solo a jugadores del club, y quién ve qué.
 - **Miembros y permisos por club** (fase 5): copia de permisos por club, límites de la personalización, que un cambio afecte solo a ese club, nadie se cambia a sí mismo, el último administrador no puede irse, suspender corta el acceso, quitar deja rastro, nuevo enlace de invitación y registro de actividad solo para administradores.
 

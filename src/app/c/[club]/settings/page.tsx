@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { PageHeader } from "@/components/layout/page-header";
+import { PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireClubPermission } from "@/core/tenant/context";
+import { clubAssetUrl } from "@/core/branding/assets";
 import { BrandingForm } from "@/modules/branding/components/branding-form";
+import { LogoUploader } from "@/modules/branding/components/logo-uploader";
 
 export const metadata: Metadata = { title: "Ajustes del club" };
 
@@ -24,13 +26,26 @@ async function Settings({ params }: { params: PageProps<"/c/[club]/settings">["p
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <PageHeader
         title="Ajustes del club"
-        description="Nombre, colores y datos de contacto. Los colores se aplican a toda la aplicación de tu club. El logotipo y la portada llegarán más adelante."
+        description="Logotipo, nombre, colores y datos de contacto. Se aplican a toda la aplicación de tu club, a su página pública y a la app instalada en el móvil."
       />
       <div className="flex flex-wrap gap-3">
-        <Button asChild variant="outline">
+        <Button asChild variant="outline" className="h-auto min-h-12 max-w-full py-3 whitespace-normal">
           <Link href={`/c/${ctx.slug}/settings/catalog`}>Catálogos: categorías, niveles, sedes y pistas</Link>
         </Button>
+        <Button asChild variant="outline">
+          <Link href={`/club/${ctx.slug}`}>Ver la página pública</Link>
+        </Button>
       </div>
+      <section aria-labelledby="t-logo" className="grid gap-8">
+        <SectionTitle id="t-logo">Logotipo</SectionTitle>
+        <LogoUploader
+          slug={ctx.slug}
+          clubId={ctx.clubId}
+          clubName={ctx.branding.displayName}
+          logoUrl={clubAssetUrl(ctx.branding.logoPath)}
+          primary={ctx.branding.primaryColor}
+        />
+      </section>
       <BrandingForm
         slug={ctx.slug}
         initial={{

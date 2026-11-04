@@ -67,6 +67,14 @@ Usos actuales (revisados):
 - Las horas automáticas del equipo técnico se apuntan una vez por sesión y persona, y se borran si la sesión se cancela. Las añadidas a mano se quedan.
 - **Trabajo diario** (`/api/cron/daily`, Vercel Cron a las 03:00 UTC): solo responde con la cabecera `Authorization: Bearer $CRON_SECRET` (comparación en tiempo constante); sin `CRON_SECRET` configurado responde 401 siempre. Llama a `cron_generate_sessions` y `cron_generate_charges`, que solo puede ejecutar `service_role`. La ruta queda fuera del proxy de sesión.
 
+## Marca propia (fase 9)
+
+- Los logotipos están en un bucket **público** de Supabase Storage (`club-assets`): salen en la página pública, en el icono de la app instalada y en las vistas previas de enlaces. Nunca se guarda ahí nada privado.
+- Solo la administración de cada club (`club.manage`) sube, cambia o borra archivos, y solo dentro de `<id del club>/`. Las políticas están en `storage.objects` y tienen pruebas.
+- No se aceptan SVG (pueden llevar código). El navegador reduce la imagen a 512 px y la vuelve a codificar en PNG, lo que además quita los metadatos de la foto (ubicación, cámara).
+- La página pública `/club/[slug]`, el manifiesto y el icono leen la marca del club con la clave de servidor, porque los visitantes anónimos no tienen ningún acceso a la base de datos (y siguen sin tenerlo). La consulta está fijada a los campos de marca y contacto públicos y a clubes activos o en prueba; nunca devuelve miembros, jugadores ni dinero.
+- Quitar «Con SportsClub» (`white_label`) es una ventaja de plan: solo la cambia la plataforma.
+
 ## Tesorería (fase 8)
 
 - No se procesan tarjetas: el club registra los pagos que recibe. El pago online queda para un módulo posterior.

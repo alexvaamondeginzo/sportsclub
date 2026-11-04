@@ -28,6 +28,8 @@ export type TenantContext = {
     contactPhone: string | null;
     address: string | null;
     website: string | null;
+    /** Premium: hide "con SportsClub". Switched on by the platform only. */
+    whiteLabel: boolean;
   };
 };
 
@@ -53,6 +55,8 @@ const contextSchema = z.object({
     contact_phone: z.string().nullable(),
     address: z.string().nullable(),
     website: z.string().nullable(),
+    // Older databases (before migration 1600) do not send it.
+    white_label: z.boolean().optional().default(false),
   }),
 });
 
@@ -78,6 +82,7 @@ export function parseTenantContext(raw: unknown): TenantContext | null {
       contactPhone: c.branding.contact_phone,
       address: c.branding.address,
       website: c.branding.website,
+      whiteLabel: c.branding.white_label,
     },
   };
 }

@@ -1,5 +1,7 @@
 "use server";
 
+import { z } from "zod";
+
 import { revalidatePath } from "next/cache";
 import { invitationUrl } from "@/core/auth/invitations";
 import { isPlatformAdmin } from "@/core/auth/session";
@@ -75,4 +77,18 @@ export async function inviteClubAdmin(
 
   revalidatePath("/platform");
   return ok("Invitación creada. Las anteriores para ese correo quedan anuladas.", { inviteUrl: invitationUrl(data) });
+}
+
+const whiteLabelSchema = z.object({ clubId: z.uuid(), enabled: z.enum(["true", "false"]).transform((v) => v === "true") });
+
+/** Premium perk: hide "con SportsClub" in a club's app, public page and sign-in screens. */
+export async function setClubWhiteLabel(formData: FormData): Promise<void> {
+  if (!(await isPlatformAdmin())) return;
+  const parsed = parseForm(whiteLabelSchema, formData);
+  if (parsed.error) return;
+  const supabase = await createClient();
+  await supabase.rpc("set_club_white_label", { p_club: parsed.data.clubId, p_enabled: parsed.data.enabled });
+  revalidatePath("/platform");
+  revalidatePath("/c", "layout");
+  revalidatePath("/club", "layout");
 }

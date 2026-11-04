@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { BackLink } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
+import { clubAssetUrl } from "@/core/branding/assets";
 import { createClient } from "@/core/db/server";
 import { can, requireTenant } from "@/core/tenant/context";
 import { formatDate } from "@/lib/dates";
@@ -62,6 +63,10 @@ async function Receipt({ params }: { params: PageProps<"/c/[club]/treasury/recei
       <article className="mx-auto w-full max-w-3xl bg-white p-8 text-black sm:p-12 print:max-w-none print:p-0" aria-label={`Recibo número ${payment.receipt_number}`}>
         <header className="flex flex-wrap items-start justify-between gap-6 border-b-2 border-black pb-6">
           <div className="min-w-0">
+            {b.logoPath ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={clubAssetUrl(b.logoPath) ?? ""} alt="" className="mb-4 max-h-16 max-w-48 object-contain" />
+            ) : null}
             <p className="display text-4xl text-black">{b.displayName}</p>
             <p className="mt-2 text-sm text-black/65">
               {[settings?.legal_name, settings?.tax_id ? `NIF ${settings.tax_id}` : null].filter(Boolean).join(" · ")}

@@ -1,4 +1,9 @@
 import { Wordmark } from "@/components/brand/wordmark";
+import { BrandStyleTag } from "@/core/branding/brand-style-tag";
+import { initials } from "@/lib/text";
+
+/** The club a sign-in screen belongs to, when it comes from a club link. */
+export type AuthClub = { displayName: string; logoUrl: string | null; primaryColor: string; secondaryColor: string; whiteLabel: boolean };
 
 /**
  * Frame for sign-in, sign-up and password screens: the form on the
@@ -10,16 +15,20 @@ export function AuthShell({
   description,
   children,
   footer,
+  club,
 }: {
   title: string;
   description?: React.ReactNode;
   children: React.ReactNode;
   footer?: React.ReactNode;
+  /** Shows the club's logo, name and colours instead of ours. */
+  club?: AuthClub | null;
 }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      {club ? <BrandStyleTag brand={{ primary: club.primaryColor, secondary: club.secondaryColor }} /> : null}
       <main className="flex flex-col px-6 py-8 sm:px-12">
-        <Wordmark />
+        {club ? <ClubHeader club={club} /> : <Wordmark />}
         <div className="flex flex-1 items-center">
           <div className="w-full max-w-md py-10">
             <h1 className="text-[clamp(3rem,6vw,4.75rem)] break-words">{title}</h1>
@@ -28,11 +37,32 @@ export function AuthShell({
             {footer ? <div className="mt-10 text-sm text-muted-foreground">{footer}</div> : null}
           </div>
         </div>
+        {club && !club.whiteLabel ? (
+          <p className="text-xs text-white/35">
+            Con <span className="font-medium text-white/50">SportsClub</span>
+          </p>
+        ) : null}
       </main>
       <aside aria-hidden className="relative hidden overflow-hidden bg-black shadow-[-1px_0_0_rgb(255_255_255_/_0.05)] lg:block">
         <CourtDiagram />
       </aside>
     </div>
+  );
+}
+
+function ClubHeader({ club }: { club: AuthClub }) {
+  return (
+    <p className="flex items-center gap-4">
+      {club.logoUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={club.logoUrl} alt="" className="max-h-12 max-w-28 object-contain" />
+      ) : (
+        <span aria-hidden className="display text-4xl">
+          {initials(club.displayName)}
+        </span>
+      )}
+      <span className="display text-2xl">{club.displayName}</span>
+    </p>
   );
 }
 

@@ -2,25 +2,41 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AuthShell } from "@/components/layout/auth-shell";
+import { Skeleton } from "@/components/ui/skeleton";
 import { safeNext } from "@/core/auth/redirect";
 import { SignInForm } from "@/modules/auth/components/auth-forms";
+import { getPublicClub, slugFromPath } from "@/modules/branding/public";
 
 export const metadata: Metadata = { title: "Entrar" };
 
 export default function LoginPage(props: PageProps<"/login">) {
   return (
-    <AuthShell
-      title="Entrar"
-      description="Accede al espacio de tu club."
-      footer={
-        <Suspense>
-          <SignUpLink searchParams={props.searchParams} />
-        </Suspense>
+    <Suspense
+      fallback={
+        <AuthShell title="Entrar" description="Accede al espacio de tu club.">
+          <Skeleton className="h-48 w-full" />
+        </AuthShell>
       }
     >
-      <Suspense>
-        <Form searchParams={props.searchParams} />
-      </Suspense>
+      <Login searchParams={props.searchParams} />
+    </Suspense>
+  );
+}
+
+/** Coming from a club's link (its page or one of its screens), the screen wears the club's brand. */
+async function Login({ searchParams }: { searchParams: SP }) {
+  const sp = await searchParams;
+  const next = typeof sp.next === "string" ? safeNext(sp.next) : undefined;
+  const slug = slugFromPath(next);
+  const club = slug ? await getPublicClub({ slug }) : null;
+  return (
+    <AuthShell
+      title="Entrar"
+      description={club ? `Accede a ${club.displayName}.` : "Accede al espacio de tu club."}
+      club={club}
+      footer={<SignUpLink searchParams={searchParams} />}
+    >
+      <Form searchParams={searchParams} />
     </AuthShell>
   );
 }

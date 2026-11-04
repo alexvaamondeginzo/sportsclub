@@ -3,10 +3,21 @@ import { ClubCorner, ClubMobileBar, ClubRail, type ClubNavProps } from "@/compon
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser } from "@/core/auth/session";
+import { clubAssetUrl } from "@/core/branding/assets";
 import { BrandStyleTag } from "@/core/branding/brand-style-tag";
 import { createClient } from "@/core/db/server";
 import { requireTenant } from "@/core/tenant/context";
+import { clubMetadata } from "@/modules/branding/metadata";
+import { getPublicClub } from "@/modules/branding/public";
 import { visibleNav } from "@/modules/registry";
+import type { Metadata } from "next";
+
+/** Tab title, icon and installable app in the club's name (only its public brand). */
+export async function generateMetadata({ params }: LayoutProps<"/c/[club]">): Promise<Metadata> {
+  const { club } = await params;
+  const brand = await getPublicClub({ slug: club });
+  return brand ? clubMetadata(brand) : {};
+}
 
 /**
  * Club shell. Membership is verified in the database (my_club_context)
@@ -32,6 +43,7 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/c/[club]"
   const navProps: ClubNavProps = {
     slug: ctx.slug,
     clubName: ctx.branding.displayName,
+    logoUrl: clubAssetUrl(ctx.branding.logoPath),
     userLabel: user?.fullName || user?.email || "",
     roleLabel: ctx.roles.map((r) => ROLE_LABELS[r]).join(" · "),
     nav: visibleNav(ctx),
@@ -50,8 +62,18 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/c/[club]"
           <ClubCorner clubName={navProps.clubName} userLabel={navProps.userLabel} />
         </div>
         <main>{children}</main>
+        {!ctx.branding.whiteLabel ? <PoweredBy /> : null}
       </div>
     </>
+  );
+}
+
+/** Small platform credit at the foot of club pages; premium clubs (white-label) do not show it. */
+function PoweredBy() {
+  return (
+    <p className="px-6 pb-8 text-xs text-white/35 sm:px-10 md:px-12 print:hidden">
+      Con <span className="font-medium text-white/50">SportsClub</span>
+    </p>
   );
 }
 

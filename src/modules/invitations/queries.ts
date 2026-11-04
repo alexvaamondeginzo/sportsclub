@@ -6,8 +6,8 @@ import { createAdminClient } from "@/core/db/admin";
 export type InvitationPreview =
   | { state: "invalid" }
   | { state: "error" }
-  | { state: "expired" | "used" | "revoked"; clubName: string }
-  | { state: "valid"; clubName: string; role: Role; email: string; expiresAt: string };
+  | { state: "expired" | "used" | "revoked"; clubName: string; clubId: string }
+  | { state: "valid"; clubName: string; clubId: string; role: Role; email: string; expiresAt: string };
 
 /**
  * What the invitation page may show BEFORE the visitor signs in: the
@@ -40,10 +40,10 @@ export async function getInvitationPreview(token: string): Promise<InvitationPre
     .maybeSingle();
   const clubName = branding?.display_name ?? "el club";
 
-  if (data.revoked_at) return { state: "revoked", clubName };
-  if (data.accepted_at) return { state: "used", clubName };
-  if (new Date(data.expires_at).getTime() <= Date.now()) return { state: "expired", clubName };
+  if (data.revoked_at) return { state: "revoked", clubName, clubId: data.club_id };
+  if (data.accepted_at) return { state: "used", clubName, clubId: data.club_id };
+  if (new Date(data.expires_at).getTime() <= Date.now()) return { state: "expired", clubName, clubId: data.club_id };
   if (!isRole(data.role)) return { state: "invalid" };
 
-  return { state: "valid", clubName, role: data.role, email: data.email, expiresAt: data.expires_at };
+  return { state: "valid", clubName, clubId: data.club_id, role: data.role, email: data.email, expiresAt: data.expires_at };
 }

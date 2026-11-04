@@ -113,6 +113,13 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 2. **`CRON_SECRET` en Vercel** (para el trabajo diario que mantiene 8 semanas de sesiones): Vercel → proyecto → *Settings → Environment Variables* → *Add* → nombre `CRON_SECRET`, valor una cadena aleatoria de **al menos 32 caracteres** (por ejemplo, la que genera un gestor de contraseñas), entorno *Production* (y *Preview* si quieres). Guarda y vuelve a desplegar. No hace falta que me la pases: Vercel la envía sola al llamar al trabajo.
 3. Comprobación: en Vercel → *Settings → Cron Jobs* aparece `/api/cron/daily` a las 03:00 UTC; puedes pulsar *Run* para probarlo.
 
+## 12. Fase 9
+
+1. Aplica la migración nueva (Actions → *Apply database migrations* → `apply`). Crea el bucket `club-assets` y sus permisos. No hace falta crear nada a mano en Storage.
+2. En la app, con la cuenta de administración del club: Ajustes → Logotipo → *Subir logotipo*. Después, *Ver la página pública*: ese es el enlace para compartir con las familias (`/club/<nombre-del-club>`).
+3. En el móvil, desde esa página o desde la app del club: menú del navegador → «Añadir a pantalla de inicio».
+4. Para quitar «Con SportsClub» a un club (ventaja premium): Plataforma → el club → *Quitar «Con SportsClub»*.
+
 ## 11. Fase 8
 
 1. Aplica la migración nueva (Actions → *Apply database migrations* → `apply`). Crea los ajustes de tesorería de cada club; no cambia cargos ni pagos existentes (los pagos antiguos reciben número de recibo por orden).

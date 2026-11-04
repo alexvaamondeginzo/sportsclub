@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
-import { setClubModule, setClubStatus } from "@/modules/platform/actions";
+import { getPublicClub } from "@/modules/branding/public";
+import { setClubModule, setClubStatus, setClubWhiteLabel } from "@/modules/platform/actions";
 import { BackToPlatform, InviteAdminForm } from "@/modules/platform/components/create-club-form";
 import { ClubStatusBadge } from "@/modules/platform/components/status";
 import { clubIdSchema } from "@/modules/platform/schemas";
@@ -34,6 +35,7 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
   const club = clubs?.find((c) => c.club_id === clubId);
   if (!club) notFound();
   const enabled = new Set(club.modules ?? []);
+  const brand = await getPublicClub({ id: club.club_id }, { anyStatus: true });
 
   return (
     <>
@@ -68,6 +70,24 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
             </form>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="white-label" className="grid gap-4">
+        <h2 id="white-label" className="text-[clamp(2rem,4vw,3rem)]">
+          Marca propia premium
+        </h2>
+        <p className="max-w-2xl text-muted-foreground">
+          {brand?.whiteLabel
+            ? "Activada: el club no muestra «Con SportsClub» en su app, su página pública ni al entrar."
+            : "Todos los clubes ponen su logotipo y colores. Con esta ventaja, además, desaparece «Con SportsClub»."}
+        </p>
+        <form action={setClubWhiteLabel}>
+          <input type="hidden" name="clubId" value={club.club_id} />
+          <input type="hidden" name="enabled" value={brand?.whiteLabel ? "false" : "true"} />
+          <Button type="submit" variant={brand?.whiteLabel ? "outline" : "default"}>
+            {brand?.whiteLabel ? "Volver a mostrar «Con SportsClub»" : "Quitar «Con SportsClub»"}
+          </Button>
+        </form>
       </section>
 
       <section aria-labelledby="modules" className="grid gap-4">
