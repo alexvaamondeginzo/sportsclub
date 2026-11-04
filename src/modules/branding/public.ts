@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { clubAssetUrl } from "@/core/branding/assets";
+import { CLUB_ASSETS_BUCKET, clubAssetUrl } from "@/core/branding/assets";
 import { createAdminClient } from "@/core/db/admin";
 
 export type PublicClub = {
@@ -8,6 +8,8 @@ export type PublicClub = {
   slug: string;
   displayName: string;
   logoUrl: string | null;
+  /** Path in the club-assets bucket (for server-side reads). */
+  logoPath: string | null;
   primaryColor: string;
   secondaryColor: string;
   contactEmail: string | null;
@@ -51,6 +53,7 @@ const load = cache(async (field: "slug" | "id", value: string, anyStatus: boolea
     slug: data.slug,
     displayName: b.display_name,
     logoUrl: clubAssetUrl(b.logo_path),
+    logoPath: b.logo_path,
     primaryColor: b.primary_color,
     secondaryColor: b.secondary_color,
     contactEmail: b.contact_email,
@@ -62,3 +65,12 @@ const load = cache(async (field: "slug" | "id", value: string, anyStatus: boolea
 });
 
 export { slugFromPath } from "./paths";
+
+/** The club's logo as a data URI, read straight from Storage (for generated images). */
+export async function logoDataUri(club: PublicClub): Promise<string | null> {
+  if (!club.logoPath) return null;
+  const { data, error } = await createAdminClient().storage.from(CLUB_ASSETS_BUCKET).download(club.logoPath);
+  if (error || !data || data.size > 1024 * 1024) return null;
+  const type = data.type && data.type.startsWith("image/") ? data.type : "image/png";
+  return `data:${type};base64,${Buffer.from(await data.arrayBuffer()).toString("base64")}`;
+}

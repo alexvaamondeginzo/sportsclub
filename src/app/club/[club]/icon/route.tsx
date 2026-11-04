@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { brandPalette } from "@/core/branding/theme";
 import { initials } from "@/lib/text";
-import { getPublicClub } from "@/modules/branding/public";
+import { getPublicClub, logoDataUri } from "@/modules/branding/public";
 
 // The display face, for clubs without a logo (read once per server instance).
 const barlow = readFile(join(process.cwd(), "assets/fonts/barlow-condensed-700.woff"));
@@ -27,13 +27,15 @@ export async function GET(req: Request, { params }: RouteContext<"/club/[club]/i
   const maskable = url.searchParams.get("maskable") === "1";
   const p = brandPalette({ primary: brand.primaryColor, secondary: brand.secondaryColor });
   const inner = Math.round(size * (maskable ? 0.56 : 0.72));
+  // Read the logo ourselves: the image renderer refuses to fetch private or local addresses.
+  const logo = await logoDataUri(brand);
 
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: p.fill }}>
-        {brand.logoUrl ? (
+        {logo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={brand.logoUrl} alt="" width={inner} height={inner} style={{ objectFit: "contain" }} />
+          <img src={logo} alt="" width={inner} height={inner} style={{ objectFit: "contain" }} />
         ) : (
           <span style={{ fontFamily: "Barlow Condensed", fontWeight: 700, fontSize: inner * 0.62, color: p.fillForeground, letterSpacing: -1 }}>
             {initials(brand.displayName)}
