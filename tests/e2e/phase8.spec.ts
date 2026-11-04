@@ -34,6 +34,7 @@ test("the fee is assigned to Lucía with her own amount and charged at once", as
   await login(page, USERS.adminB.email, `${CLUB}/players`);
   await page.getByRole("link", { name: "Pérez, Lucía" }).click();
   await page.getByRole("link", { name: "Ficha económica" }).click();
+  await expect(page).toHaveURL(/\/treasury\/players\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("heading", { level: 1, name: "Lucía Pérez" })).toBeVisible();
   recordUrl = page.url().replace(/^https?:\/\/[^/]+/, "");
 
