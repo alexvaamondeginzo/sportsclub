@@ -82,9 +82,11 @@ test("the rest of the fee is forgiven", async ({ page }) => {
   await fee.getByRole("button", { name: "Perdonar" }).click();
   await fee.getByRole("textbox", { name: /Motivo para perdonar/ }).fill("Hermana en el club");
   await fee.getByRole("button", { name: "Perdonar" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Cargo perdonado." })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole("region", { name: "Historial" }).getByText(/^Cuota mensual \d\d\/\d{4}$/)).toBeVisible();
+  // The charge leaves "Por pagar" and moves to the history, marked as forgiven.
+  const history = page.getByRole("region", { name: "Historial" });
+  await expect(history.getByText(/^Cuota mensual \d\d\/\d{4}$/)).toBeVisible();
+  await expect(history.getByText(/Perdonado/)).toBeVisible();
+  await expect(history.getByText(/Hermana en el club/)).toBeVisible();
 });
 
 test("the family sees what is pending, how to pay and the receipt", async ({ page }) => {
