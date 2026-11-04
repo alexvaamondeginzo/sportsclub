@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,8 +17,36 @@ type FieldProps = React.ComponentProps<typeof Input> & {
   state?: ActionResult<unknown> | null;
 };
 
+/**
+ * React resets a form after its action runs, even when the action only
+ * returned validation errors, which wipes what the person typed. Fields
+ * that receive the form's `state` keep their value instead, and go back
+ * to their default only after a successful save.
+ */
+function useKeptValue(defaultValue: unknown, state: ActionResult<unknown> | null | undefined) {
+  const initial = defaultValue === undefined || defaultValue === null ? "" : String(defaultValue);
+  const [value, setValue] = useState(initial);
+  const [seen, setSeen] = useState(state);
+  if (state !== seen) {
+    setSeen(state);
+    if (state?.ok) setValue(initial);
+  }
+  return [value, setValue] as const;
+}
+
 /** Label + input + hint + the field's own errors, wired for screen readers. */
-export function TextField({ name, label, hint, state, className, id, ...props }: FieldProps) {
+export function TextField({ name, label, hint, state, className, id, defaultValue, onChange, ...props }: FieldProps) {
+  const keep = state !== undefined && props.value === undefined && props.type !== "file";
+  const [kept, setKept] = useKeptValue(defaultValue, state);
+  const valueProps = keep
+    ? {
+        value: kept,
+        onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+          setKept(e.target.value);
+          onChange?.(e);
+        },
+      }
+    : { defaultValue, onChange };
   // Unique per instance: Next keeps visited pages mounted (hidden), so an
   // id derived from the field name could collide with another page's form.
   const autoId = useId();
@@ -33,6 +61,7 @@ export function TextField({ name, label, hint, state, className, id, ...props }:
         name={name}
         aria-invalid={errors ? true : undefined}
         aria-describedby={describedBy || undefined}
+        {...valueProps}
         {...props}
       />
       {hint && !errors ? (
@@ -57,7 +86,18 @@ type SelectFieldProps = React.ComponentProps<"select"> & {
 };
 
 /** Native select: works without JavaScript and posts with the form. */
-export function SelectField({ name, label, options, state, className, id, ...props }: SelectFieldProps) {
+export function SelectField({ name, label, options, state, className, id, defaultValue, onChange, ...props }: SelectFieldProps) {
+  const keep = state !== undefined && props.value === undefined;
+  const [kept, setKept] = useKeptValue(defaultValue ?? options[0]?.value, state);
+  const valueProps = keep
+    ? {
+        value: kept,
+        onChange: (e: React.ChangeEvent<HTMLSelectElement>) => {
+          setKept(e.target.value);
+          onChange?.(e);
+        },
+      }
+    : { defaultValue, onChange };
   const autoId = useId();
   const selectId = id ?? autoId;
   const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
@@ -69,6 +109,7 @@ export function SelectField({ name, label, options, state, className, id, ...pro
         name={name}
         aria-invalid={errors ? true : undefined}
         className="field h-12 w-full cursor-pointer appearance-none bg-[image:var(--chevron)] bg-[length:18px] bg-[position:right_0_center] bg-no-repeat pr-8 pl-0 text-base text-white"
+        {...valueProps}
         {...props}
       >
         {options.map((o) => (
