@@ -53,7 +53,7 @@ test("the admin enters two more players and makes the draw", async ({ page }) =>
 
   await page.getByRole("button", { name: "Cerrar inscripciones y sortear" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Sorteo hecho." })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Final" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Final", exact: true })).toBeVisible();
   // The top seed has the bye.
   await expect(page.getByText("Pasa directo")).toBeVisible();
 });
