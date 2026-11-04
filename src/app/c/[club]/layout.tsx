@@ -41,10 +41,14 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/c/[club]"
   return (
     <>
       <BrandStyleTag brand={{ primary: ctx.branding.primaryColor, secondary: ctx.branding.secondaryColor }} />
-      <ClubRail {...navProps} />
-      <ClubMobileBar {...navProps} />
-      <div className="relative min-h-dvh md:pl-[104px]">
-        <ClubCorner clubName={navProps.clubName} userLabel={navProps.userLabel} />
+      <div className="print:hidden">
+        <ClubRail {...navProps} />
+        <ClubMobileBar {...navProps} />
+      </div>
+      <div className="relative min-h-dvh md:pl-[104px] print:pl-0">
+        <div className="print:hidden">
+          <ClubCorner clubName={navProps.clubName} userLabel={navProps.userLabel} />
+        </div>
         <main>{children}</main>
       </div>
     </>

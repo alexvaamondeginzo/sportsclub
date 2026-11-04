@@ -18,7 +18,12 @@ describe("club navigation", () => {
   });
 
   it("never shows screens that are not built yet, even with module and permission", () => {
-    expect(ids(["players.read.all", "treasury.read.all"], ["players", "treasury"])).not.toContain("treasury");
+    expect(ids(["comms.send.all"], ["comms"])).not.toContain("comms");
+  });
+
+  it("shows treasury only to who can read it, never to families or coaches by default", () => {
+    expect(ids(["treasury.read.all"], ["treasury"])).toContain("treasury");
+    expect(ids([], ["treasury"])).not.toContain("treasury");
   });
 
   it("has unique ids and paths", () => {

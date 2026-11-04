@@ -111,7 +111,13 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 
 1. Aplica la migración nueva (Actions → *Apply database migrations* → `apply`). Añade tablas y funciones; los horarios que ya existan generarán sus sesiones la próxima vez que se guarden o cuando pase el trabajo diario.
 2. **`CRON_SECRET` en Vercel** (para el trabajo diario que mantiene 8 semanas de sesiones): Vercel → proyecto → *Settings → Environment Variables* → *Add* → nombre `CRON_SECRET`, valor una cadena aleatoria de **al menos 32 caracteres** (por ejemplo, la que genera un gestor de contraseñas), entorno *Production* (y *Preview* si quieres). Guarda y vuelve a desplegar. No hace falta que me la pases: Vercel la envía sola al llamar al trabajo.
-3. Comprobación: en Vercel → *Settings → Cron Jobs* aparece `/api/cron/sessions` a las 03:00 UTC; puedes pulsar *Run* para probarlo.
+3. Comprobación: en Vercel → *Settings → Cron Jobs* aparece `/api/cron/daily` a las 03:00 UTC; puedes pulsar *Run* para probarlo.
+
+## 11. Fase 8
+
+1. Aplica la migración nueva (Actions → *Apply database migrations* → `apply`). Crea los ajustes de tesorería de cada club; no cambia cargos ni pagos existentes (los pagos antiguos reciben número de recibo por orden).
+2. El trabajo diario ahora es `/api/cron/daily` (sesiones y cargos). Usa el mismo `CRON_SECRET`; no hay que añadir nada.
+3. En la app, con la cuenta de administración del club: Tesorería → Ajustes (IBAN, razón social, día de vencimiento), Tesorería → Cuotas, y asignar cuotas desde la ficha económica de cada jugador.
 
 ## Qué queda para más adelante
 

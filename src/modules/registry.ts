@@ -55,7 +55,7 @@ export const NAV: NavEntry[] = [
     icon: "wallet",
     module: "treasury",
     anyPermission: ["treasury.read.all"],
-    built: false,
+    built: true,
     section: "club",
   },
   { id: "comms", label: "Avisos", path: "/announcements", icon: "megaphone", module: "comms", built: false, section: "club" },

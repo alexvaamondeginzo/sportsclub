@@ -224,3 +224,15 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Printing (receipts): white paper, no app chrome. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .page {
+    padding: 0 !important;
+  }
+}

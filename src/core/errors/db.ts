@@ -26,6 +26,13 @@ const KNOWN_MESSAGES: Array<[RegExp, string]> = [
   [/member is not staff/i, "Esa persona no es del equipo técnico."],
   [/must end after it starts/i, "La hora de fin tiene que ser posterior a la de inicio."],
   [/the range must be/i, "El periodo es demasiado largo."],
+  [/payment exceeds the amount due/i, "El pago es mayor que lo que queda por pagar de ese cargo."],
+  [/cannot register a payment on a/i, "Ese cargo está perdonado o anulado: no admite pagos."],
+  [/charge with payments cannot be cancelled/i, "Ese cargo ya tiene pagos: no se puede anular. Puedes perdonar lo que falta."],
+  [/only pending charges can be/i, "Solo se pueden perdonar o anular cargos pendientes."],
+  [/only waived or cancelled charges/i, "Ese cargo no está perdonado ni anulado."],
+  [/players are not in this club/i, "Algún jugador elegido no es de este club."],
+  [/choose between 1 and 1000 players/i, "Elige entre 1 y 1000 jugadores."],
 ];
 
 export function friendlyDbError(error: PgLikeError, fallback = "No se ha podido completar la operación."): string {

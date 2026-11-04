@@ -13,6 +13,7 @@ import { createClient } from "@/core/db/server";
 import { can, requireTenant, type TenantContext } from "@/core/tenant/context";
 import { ageOn } from "@/modules/players/catalog";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
+import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 
 export const metadata: Metadata = { title: "Inicio" };
 
@@ -270,6 +271,11 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
       {mine.length > 0 && ctx.modules.has("training") ? (
         <div className="mt-20">
           <FamilyUpcoming ctx={ctx} />
+        </div>
+      ) : null}
+      {mine.length > 0 && ctx.modules.has("treasury") && !can(ctx, "treasury.read.all") ? (
+        <div className="mt-20">
+          <FamilyPayments ctx={ctx} history={false} />
         </div>
       ) : null}
     </section>

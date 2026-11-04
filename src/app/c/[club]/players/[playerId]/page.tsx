@@ -18,6 +18,8 @@ import { PlayerStatusControl } from "@/modules/players/components/player-status"
 import { getCatalogs } from "@/modules/players/queries";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { PlayerAttendance } from "@/modules/training/components/player-attendance";
+import { FamilyPayments } from "@/modules/treasury/components/family-payments";
+import { PlayerBalance } from "@/modules/treasury/components/player-balance";
 
 export const metadata: Metadata = { title: "Jugador" };
 
@@ -185,6 +187,9 @@ async function Player({
 
       {ctx.modules.has("training") && !staffView && groups.length > 0 ? <FamilyUpcoming ctx={ctx} playerId={p.id} /> : null}
       {ctx.modules.has("training") ? <PlayerAttendance ctx={ctx} playerId={p.id} /> : null}
+      {ctx.modules.has("treasury") ? (
+        can(ctx, "treasury.read.all") ? <PlayerBalance ctx={ctx} playerId={p.id} /> : <FamilyPayments ctx={ctx} playerId={p.id} />
+      ) : null}
 
       <section aria-labelledby="t-familia" className="grid gap-8">
         <SectionTitle id="t-familia">Familia</SectionTitle>

@@ -65,7 +65,16 @@ Usos actuales (revisados):
 - Las familias solo pueden decir «no va» para sus jugadores y hasta el plazo del club (`rsvp_close_hours`); después, la base de datos lo rechaza.
 - Una sesión pasa a «hecha» solo si ya ha empezado (o empieza en menos de una hora), aunque se pase lista antes.
 - Las horas automáticas del equipo técnico se apuntan una vez por sesión y persona, y se borran si la sesión se cancela. Las añadidas a mano se quedan.
-- **Trabajo diario** (`/api/cron/sessions`, Vercel Cron a las 03:00 UTC): solo responde con la cabecera `Authorization: Bearer $CRON_SECRET` (comparación en tiempo constante); sin `CRON_SECRET` configurado responde 401 siempre. Llama a `cron_generate_sessions`, que solo puede ejecutar `service_role`. La ruta queda fuera del proxy de sesión.
+- **Trabajo diario** (`/api/cron/daily`, Vercel Cron a las 03:00 UTC): solo responde con la cabecera `Authorization: Bearer $CRON_SECRET` (comparación en tiempo constante); sin `CRON_SECRET` configurado responde 401 siempre. Llama a `cron_generate_sessions` y `cron_generate_charges`, que solo puede ejecutar `service_role`. La ruta queda fuera del proxy de sesión.
+
+## Tesorería (fase 8)
+
+- No se procesan tarjetas: el club registra los pagos que recibe. El pago online queda para un módulo posterior.
+- Ver tesorería exige `treasury.read.all`; escribir, `treasury.write`. Las familias ven solo los cargos, pagos y recibos de sus jugadores; los entrenadores no ven nada por defecto.
+- El estado de un cargo no se puede escribir: lo calculan los pagos, o lo cambian `void_charge` y `reopen_charge`. Los cargos no se pueden crear ya pagados.
+- Los pagos no se editan (solo se borran, y queda en la auditoría), nunca superan lo pendiente y reciben un número de recibo correlativo por club.
+- El IBAN y los datos del recibo los cambia solo la administración (`club.manage`); los leen los miembros del club, porque salen en las instrucciones de pago.
+- La exportación CSV exige `treasury.read.all` y no se guarda en caché.
 
 ## Cabeceras
 

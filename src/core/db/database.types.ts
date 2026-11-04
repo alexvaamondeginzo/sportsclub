@@ -261,10 +261,12 @@ export type Database = {
           fee_plan_id: string | null;
           id: string;
           kind: Database["public"]["Enums"]["fee_kind"];
+          notes: string | null;
           period: string | null;
           player_id: string;
           status: Database["public"]["Enums"]["charge_status"];
           updated_at: string;
+          voided_reason: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -277,10 +279,12 @@ export type Database = {
           fee_plan_id?: string | null;
           id?: string;
           kind: Database["public"]["Enums"]["fee_kind"];
+          notes?: string | null;
           period?: string | null;
           player_id: string;
           status?: Database["public"]["Enums"]["charge_status"];
           updated_at?: string;
+          voided_reason?: string | null;
         };
         Update: {
           amount_cents?: number;
@@ -292,10 +296,12 @@ export type Database = {
           fee_plan_id?: string | null;
           id?: string;
           kind?: Database["public"]["Enums"]["fee_kind"];
+          notes?: string | null;
           period?: string | null;
           player_id?: string;
           status?: Database["public"]["Enums"]["charge_status"];
           updated_at?: string;
+          voided_reason?: string | null;
         };
         Relationships: [
           {
@@ -1178,6 +1184,7 @@ export type Database = {
           id: string;
           method: Database["public"]["Enums"]["payment_method"];
           paid_on: string;
+          receipt_number: number;
           recorded_by: string | null;
           reference: string | null;
         };
@@ -1190,6 +1197,7 @@ export type Database = {
           id?: string;
           method: Database["public"]["Enums"]["payment_method"];
           paid_on?: string;
+          receipt_number?: number;
           recorded_by?: string | null;
           reference?: string | null;
         };
@@ -1201,6 +1209,7 @@ export type Database = {
           id?: string;
           method?: Database["public"]["Enums"]["payment_method"];
           paid_on?: string;
+          receipt_number?: number;
           recorded_by?: string | null;
           reference?: string | null;
         };
@@ -1892,6 +1901,51 @@ export type Database = {
           },
         ];
       };
+      treasury_settings: {
+        Row: {
+          auto_charges: boolean;
+          club_id: string;
+          due_day: number;
+          iban: string | null;
+          legal_name: string | null;
+          payment_instructions: string | null;
+          season_start_month: number;
+          tax_id: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          auto_charges?: boolean;
+          club_id: string;
+          due_day?: number;
+          iban?: string | null;
+          legal_name?: string | null;
+          payment_instructions?: string | null;
+          season_start_month?: number;
+          tax_id?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          auto_charges?: boolean;
+          club_id?: string;
+          due_day?: number;
+          iban?: string | null;
+          legal_name?: string | null;
+          payment_instructions?: string | null;
+          season_start_month?: number;
+          tax_id?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "treasury_settings_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: true;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       venues: {
         Row: {
           active: boolean;
@@ -1972,6 +2026,24 @@ export type Database = {
           table_name: string;
         }[];
       };
+      club_charges: {
+        Args: { p_club: string; p_from: string; p_to: string };
+        Returns: {
+          amount_cents: number;
+          description: string;
+          due_on: string;
+          fee_plan_id: string;
+          id: string;
+          kind: Database["public"]["Enums"]["fee_kind"];
+          notes: string;
+          paid_cents: number;
+          period: string;
+          player_id: string;
+          player_name: string;
+          status: Database["public"]["Enums"]["charge_status"];
+          voided_reason: string;
+        }[];
+      };
       club_member_detail: {
         Args: { p_club: string; p_user: string };
         Returns: {
@@ -1994,6 +2066,21 @@ export type Database = {
           role: string;
           status: Database["public"]["Enums"]["member_status"];
           user_id: string;
+        }[];
+      };
+      club_payments: {
+        Args: { p_club: string; p_from: string; p_to: string };
+        Returns: {
+          amount_cents: number;
+          charge_id: string;
+          description: string;
+          id: string;
+          method: Database["public"]["Enums"]["payment_method"];
+          paid_on: string;
+          player_id: string;
+          player_name: string;
+          receipt_number: number;
+          reference: string;
         }[];
       };
       club_permission_matrix: {
@@ -2062,6 +2149,18 @@ export type Database = {
           user_id: string;
         }[];
       };
+      create_charges: {
+        Args: {
+          p_amount: number;
+          p_club: string;
+          p_description: string;
+          p_due: string;
+          p_kind: Database["public"]["Enums"]["fee_kind"];
+          p_notes?: string;
+          p_players: string[];
+        };
+        Returns: number;
+      };
       create_club: {
         Args: {
           p_admin_email: string;
@@ -2084,8 +2183,16 @@ export type Database = {
         };
         Returns: string;
       };
+      cron_generate_charges: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       cron_generate_sessions: {
         Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
+      generate_charges: {
+        Args: { p_club: string; p_day?: string };
         Returns: number;
       };
       generate_monthly_charges: {
@@ -2177,6 +2284,7 @@ export type Database = {
         Args: { p_club: string; p_user: string };
         Returns: undefined;
       };
+      reopen_charge: { Args: { p_charge: string }; Returns: undefined };
       reset_role_permissions: {
         Args: { p_club: string; p_role: string };
         Returns: undefined;
@@ -2236,6 +2344,35 @@ export type Database = {
           p_enabled: boolean;
           p_permission: string;
           p_role: string;
+        };
+        Returns: undefined;
+      };
+      treasury_debtors: {
+        Args: { p_club: string };
+        Returns: {
+          charges: number;
+          oldest_due: string;
+          overdue_cents: number;
+          player_id: string;
+          player_name: string;
+        }[];
+      };
+      treasury_summary: {
+        Args: { p_club: string; p_from: string; p_to: string };
+        Returns: {
+          collected_cents: number;
+          due_cents: number;
+          due_paid_cents: number;
+          overdue_cents: number;
+          overdue_players: number;
+          payments: number;
+        }[];
+      };
+      void_charge: {
+        Args: {
+          p_charge: string;
+          p_reason?: string;
+          p_status: Database["public"]["Enums"]["charge_status"];
         };
         Returns: undefined;
       };

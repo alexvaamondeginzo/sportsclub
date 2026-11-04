@@ -48,7 +48,7 @@ values (tests.id('club_a'), tests.id('charge_a1'), 2000, 'bank_transfer', tests.
 select is((select status::text from public.charges where id = tests.id('charge_a1')), 'paid',
   'paying the rest marks it paid');
 
-update public.charges set status = 'cancelled' where id = tests.id('charge_a2');
+select public.void_charge(tests.id('charge_a2'), 'cancelled', 'Duplicado');
 select throws_ok(
   $$ insert into public.payments (club_id, charge_id, amount_cents, method, recorded_by)
      values (tests.id('club_a'), tests.id('charge_a2'), 1500, 'cash', tests.id('admin_a')) $$,
