@@ -26,7 +26,7 @@ test("the family sees it unread, opens it, and it is no longer unread", async ({
   await expect(unread.getByText("Pistas cerradas el sábado")).toBeVisible();
   await unread.getByRole("link", { name: /Pistas cerradas el sábado/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Pistas cerradas el sábado" })).toBeVisible();
-  await expect(page.getByText("El domingo, horario normal.", { exact: false })).toBeVisible();
+  await expect(page.getByRole("article").getByText("El domingo, horario normal.", { exact: false })).toBeVisible();
   // Families never see who else read it.
   await expect(page.getByRole("heading", { name: "Quién lo ha leído" })).toHaveCount(0);
   await expect(async () => {
