@@ -32,11 +32,17 @@ jobs:
         with:
           category: "/language:javascript-typescript"
           upload: never
+          upload-database: false
           output: codeql-results
       - name: Fail on findings
         run: |
           f=$(ls codeql-results/*.sarif)
           jq -r '.runs[] as $r | $r.results[] | "\(.level // "warning")\t\(.ruleId)\t\(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)\t\(.message.text)"' "$f" | tee findings.tsv
-          n=$(awk -F'\t' '$1=="error" || $1=="warning"' findings.tsv | wc -l)
-          echo "CodeQL: $n error/warning finding(s)"
+          # Findings reviewed by hand (rule + file) are listed, with the reason, in .github/codeql-reviewed.tsv.
+          awk -F'\t' 'NR==FNR { if ($0 !~ /^#/) ok[$1"\t"$2]=1; next }
+                       ($1=="error" || $1=="warning") { split($3, loc, ":"); if (!ok[$2"\t"loc[1]]) print }' \
+            .github/codeql-reviewed.tsv findings.tsv > open.tsv
+          n=$(wc -l < open.tsv)
+          echo "CodeQL: $n error/warning finding(s) not reviewed"
+          cat open.tsv
           test "$n" -eq 0
