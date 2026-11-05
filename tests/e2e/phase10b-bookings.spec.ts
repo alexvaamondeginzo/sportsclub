@@ -24,7 +24,7 @@ test("the platform switches bookings on for the club", async ({ page }) => {
 
 test("the family books a court for tomorrow", async ({ page }) => {
   await login(page, USERS.familyB.email, `${CLUB}/bookings?dia=${tomorrow}`);
-  await page.getByRole("link", { name: "Reservar Pista 1 a las 10:00" }).click();
+  await page.getByRole("link", { name: "Libre: reservar Pista 1 a las 10:00" }).click();
   await page.getByRole("combobox", { name: "Duración" }).selectOption("60");
   await page.getByRole("textbox", { name: "Nota (opcional)" }).fill("Con mi hija");
   await page.getByRole("button", { name: "Reservar" }).click();
@@ -35,11 +35,11 @@ test("the family books a court for tomorrow", async ({ page }) => {
 
 test("the same slot cannot be booked twice, and others see it only as occupied", async ({ page }) => {
   await login(page, USERS.coachA.email, `${CLUB}/bookings?dia=${tomorrow}`);
-  await expect(page.getByRole("link", { name: "Reservar Pista 1 a las 10:00" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Libre: reservar Pista 1 a las 10:00" })).toHaveCount(0);
   await expect(page.getByRole("cell", { name: "Reservada" }).first()).toBeVisible();
   await expect(page.getByText("Fede Familia")).toHaveCount(0);
   // Going straight to the form for the taken slot is refused by the database.
-  const court = await page.getByRole("link", { name: "Reservar Pista 1 a las 11:00" }).getAttribute("href");
+  const court = await page.getByRole("link", { name: "Libre: reservar Pista 1 a las 11:00" }).getAttribute("href");
   await page.goto((court ?? "").replace("hora=11:00", "hora=10:00"));
   await page.getByRole("button", { name: "Reservar" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "Esa pista ya está ocupada" })).toBeVisible();
@@ -48,7 +48,7 @@ test("the same slot cannot be booked twice, and others see it only as occupied",
 test("the club sees who booked, blocks a court and changes the rules", async ({ page }) => {
   await login(page, USERS.adminB.email, `${CLUB}/bookings?dia=${tomorrow}`);
   await expect(page.getByRole("cell", { name: "Fede Familia" })).toBeVisible();
-  await page.getByRole("link", { name: "Reservar Pista 1 a las 12:00" }).click();
+  await page.getByRole("link", { name: "Libre: reservar Pista 1 a las 12:00" }).click();
   await page.getByRole("combobox", { name: "Tipo" }).selectOption("block");
   await page.getByRole("textbox", { name: "Para qué es" }).fill("Mantenimiento");
   await page.getByRole("combobox", { name: "Duración" }).selectOption("120");
@@ -66,5 +66,5 @@ test("the family cancels their booking", async ({ page }) => {
   await login(page, USERS.familyB.email, `${CLUB}/bookings?dia=${tomorrow}`);
   await page.getByRole("region", { name: "Tus reservas" }).getByRole("button", { name: "Anular" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Reserva anulada." })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Reservar Pista 1 a las 10:00" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Libre: reservar Pista 1 a las 10:00" })).toBeVisible();
 });

@@ -1,11 +1,11 @@
 -- Phase 9: white-label (migration 1600).
 begin;
 set search_path = public, tap;
-select plan(15);
+select plan(17);
 select tests.seed();
 
 create temp table t_paths as
-select tests.id('club_a')::text || '/logo-1.png' as a, tests.id('club_b')::text || '/logo-1.png' as b;
+select tests.id('club_a')::text || '/logo-1730000000000.png' as a, tests.id('club_b')::text || '/logo-1730000000000.png' as b;
 grant select on t_paths to authenticated;
 
 -- ---------------------------------------------------------------- bucket
@@ -45,6 +45,10 @@ select throws_ok($$ update public.club_branding set logo_path = (select b from t
                  '23514', null, 'a club cannot point its logo at another club''s file');
 select lives_ok($$ update public.club_branding set logo_path = (select a from t_paths) where club_id = tests.id('club_a') $$,
                 'only at its own');
+select throws_ok($$ update public.club_branding set logo_path = club_id::text || '/%2e%2e/%2e%2e/other-bucket/x.png' where club_id = tests.id('club_a') $$,
+                 '23514', null, 'encoded ../ in the logo path is refused');
+select throws_ok($$ update public.club_branding set logo_path = club_id::text || '/logo-1730000000000.svg' where club_id = tests.id('club_a') $$,
+                 '23514', null, 'and so is any other shape than logo-<time>.<png|webp|jpg>');
 select throws_ok($$ update public.club_branding set white_label = true where club_id = tests.id('club_a') $$,
                  '42501', null, 'a club cannot remove the platform brand by itself');
 select throws_ok($$ select public.set_club_white_label(tests.id('club_a'), true) $$, '42501', null, 'nor through the function');

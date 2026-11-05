@@ -1,5 +1,7 @@
 "use server";
 
+import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -17,6 +19,7 @@ export async function bookCourt(_prev: ActionResult | null, formData: FormData):
   const d = parsed.data;
   const ctx = await authorizeClubAction(d.slug, { module: "bookings" });
   if (!ctx) return fail("No puedes reservar en este club.");
+  if (!(await allowAction("book"))) return fail(TOO_MANY);
   const supabase = await createClient();
   const { error } = await supabase.rpc("book_court", {
     p_club: ctx.clubId,

@@ -111,7 +111,7 @@ async function PublicClub({ params }: { params: PageProps<"/club/[club]">["param
       </main>
 
       {!brand.whiteLabel ? (
-        <footer className="px-5 pb-10 text-xs text-white/35 md:px-12">
+        <footer className="px-5 pb-10 text-xs text-white/60 md:px-12">
           Con <span className="font-medium text-white/50">SportsClub</span>
         </footer>
       ) : null}

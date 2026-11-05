@@ -49,9 +49,10 @@ select lives_ok(
   $$ update public.players set first_name = 'Hackeado' where id = tests.id('kid_a1') $$,
   'admin B update on a club A player runs…'
 );
-select lives_ok(
+select throws_ok(
   $$ delete from public.charges where club_id = tests.id('club_a') $$,
-  'admin B delete on club A charges runs…'
+  '42501', null,
+  'charges are never deleted, in any club (they are cancelled)'
 );
 select throws_ok(
   $$ select public.create_invitation(tests.id('club_a'), 'x@test.local', 'admin') $$,

@@ -102,7 +102,7 @@ async function Announcement({
               {(readers ?? []).map((r) => (
                 <li key={r.user_id} className="flex items-center justify-between gap-4 border-b border-white/15 py-3">
                   <span className="min-w-0 truncate">{r.full_name || r.email}</span>
-                  <span className={cn("shrink-0 text-sm", r.read_at ? "text-white" : "text-white/45")}>
+                  <span className={cn("shrink-0 text-sm", r.read_at ? "text-white" : "text-white/60")}>
                     {r.read_at ? `Leído · ${whenLabel(r.read_at, ctx.timezone)}` : "Sin leer"}
                   </span>
                 </li>

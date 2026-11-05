@@ -3,7 +3,7 @@
 import { useActionState, useState } from "react";
 import { FormMessage, SubmitButton, TextField } from "@/components/forms/form-controls";
 import { Button } from "@/components/ui/button";
-import { changePassword, leaveClub, updateProfile } from "../actions";
+import { changePassword, leaveClub, updateProfile, deleteAccount } from "../actions";
 
 export function ProfileForm({ fullName, email }: { fullName: string; email: string }) {
   const [state, action] = useActionState(updateProfile, null);
@@ -76,5 +76,42 @@ export function LeaveClub({ clubId, clubName }: { clubId: string; clubName: stri
         </div>
       )}
     </div>
+  );
+}
+
+export function DeleteAccount({ blocked }: { blocked: string | null }) {
+  const [state, action] = useActionState(deleteAccount, null);
+  const [open, setOpen] = useState(false);
+  if (blocked) return <p className="max-w-2xl text-muted-foreground">{blocked}</p>;
+  if (!open)
+    return (
+      <div>
+        <Button type="button" variant="outline" onClick={() => setOpen(true)}>
+          Quiero borrar mi cuenta
+        </Button>
+      </div>
+    );
+  return (
+    <form action={action} className="grid max-w-xl gap-6 rounded-2xl p-6 ring-1 ring-destructive/60" noValidate>
+      <p>
+        Se borran tu cuenta, tu nombre y tu correo, tus clubes y tus vínculos con jugadores, y se anulan tus reservas futuras.{" "}
+        <strong>No se puede deshacer.</strong>
+      </p>
+      <p className="text-sm text-muted-foreground">
+        Los datos que son del club (fichas de jugadores, asistencia, cargos y recibos) se quedan en el club, sin relación contigo; los recibos y
+        pagos se guardan porque la ley obliga a conservarlos. Para borrar la ficha de un jugador, pídeselo al club.
+      </p>
+      <TextField name="password" label="Tu contraseña" type="password" autoComplete="current-password" required state={state} />
+      <TextField name="confirm" label="Escribe BORRAR para confirmar" autoComplete="off" required state={state} />
+      <div className="flex flex-wrap items-center gap-4">
+        <SubmitButton variant="destructive" pendingLabel="Borrando…">
+          Borrar mi cuenta
+        </SubmitButton>
+        <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
+          Cancelar
+        </Button>
+      </div>
+      <FormMessage state={state} />
+    </form>
   );
 }

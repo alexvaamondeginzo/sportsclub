@@ -18,3 +18,8 @@ export const changePasswordSchema = z
   .refine((v) => v.password !== v.current, { error: "La nueva contraseña tiene que ser distinta de la actual.", path: ["password"] });
 
 export const leaveClubSchema = z.object({ clubId: z.uuid() });
+
+export const deleteAccountSchema = z.object({
+  password: z.string({ error: "Escribe tu contraseña." }).min(1, { error: "Escribe tu contraseña." }),
+  confirm: z.string().refine((v) => v.trim().toUpperCase() === "BORRAR", { error: "Escribe BORRAR para confirmar." }),
+});

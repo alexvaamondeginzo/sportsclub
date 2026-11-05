@@ -38,7 +38,7 @@ export function AuthShell({
           </div>
         </div>
         {club && !club.whiteLabel ? (
-          <p className="text-xs text-white/35">
+          <p className="text-xs text-white/60">
             Con <span className="font-medium text-white/50">SportsClub</span>
           </p>
         ) : null}

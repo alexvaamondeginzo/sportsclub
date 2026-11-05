@@ -1,5 +1,7 @@
 "use server";
 
+import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { invitationUrl } from "@/core/auth/invitations";
@@ -20,6 +22,7 @@ export async function inviteMember(
   if (parsed.error) return parsed.error;
   const ctx = await authorizeClubAction(parsed.data.slug, { permission: "members.manage" });
   if (!ctx) return fail(NOT_ALLOWED);
+  if (!(await allowAction("invite"))) return fail(TOO_MANY);
 
   const supabase = await createClient();
   const { data: token, error } = await supabase.rpc("create_invitation", {
@@ -59,6 +62,7 @@ export async function regenerateInvitation(
   if (parsed.error) return parsed.error;
   const ctx = await authorizeClubAction(parsed.data.slug, { permission: "members.manage" });
   if (!ctx) return fail(NOT_ALLOWED);
+  if (!(await allowAction("invite"))) return fail(TOO_MANY);
 
   const supabase = await createClient();
   const { data: token, error } = await supabase.rpc("regenerate_invitation", { p_invitation: parsed.data.invitationId });

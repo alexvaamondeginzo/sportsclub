@@ -137,7 +137,7 @@ async function Tournament({
             ) : done ? (
               <span className="figure text-xl">{scoreText(m.sets)}</span>
             ) : (
-              <span className="text-sm text-white/40">Pendiente</span>
+              <span className="text-sm text-white/60">Pendiente</span>
             )}
           </div>
         </div>
@@ -259,7 +259,7 @@ async function Tournament({
 
       <section aria-labelledby="t-entries" className="grid gap-6">
         <SectionTitle id="t-entries">
-          {doubles ? "Parejas" : "Inscritos"} <span className="ml-3 text-white/40">{list.length}</span>
+          {doubles ? "Parejas" : "Inscritos"} <span className="ml-3 text-white/60">{list.length}</span>
           {t.max_entries ? <span className="text-white/40">/{t.max_entries}</span> : null}
         </SectionTitle>
         {status === "registration" && t.registration_closes_at ? (

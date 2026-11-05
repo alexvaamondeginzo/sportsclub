@@ -75,7 +75,7 @@ async function PlayerTreasury({ params }: { params: PageProps<"/c/[club]/treasur
       <li key={c.id} className="grid gap-4 border-b border-white/15 py-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4">
           <div className="min-w-0">
-            <p className={cn("display text-2xl", !isOpen(c.status) && c.status !== "paid" && "text-white/45 line-through")}>{c.description}</p>
+            <p className={cn("display text-2xl", !isOpen(c.status) && c.status !== "paid" && "text-white/60 line-through")}>{c.description}</p>
             <p className="text-sm text-muted-foreground">
               Vence el {formatDate(`${c.due_on}T12:00:00Z`, ctx.timezone)}
               {" · "}
@@ -108,7 +108,7 @@ async function PlayerTreasury({ params }: { params: PageProps<"/c/[club]/treasur
                     <input type="hidden" name="slug" value={hidden.slug} />
                     <input type="hidden" name="playerId" value={hidden.playerId} />
                     <input type="hidden" name="paymentId" value={p.id} />
-                    <Button type="submit" variant="ghost" size="sm" aria-label={`Borrar el pago del recibo ${p.receipt_number}`}>
+                    <Button type="submit" variant="ghost" size="sm" aria-label={`Borrar pago del recibo ${p.receipt_number}`}>
                       Borrar pago
                     </Button>
                   </form>
@@ -180,7 +180,7 @@ async function PlayerTreasury({ params }: { params: PageProps<"/c/[club]/treasur
               return (
                 <li key={a.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-white/15 py-5">
                   <span className="min-w-0 flex-1">
-                    <span className={cn("display block text-2xl", ended && "text-white/45")}>{p?.name ?? "Cuota"}</span>
+                    <span className={cn("display block text-2xl", ended && "text-white/60")}>{p?.name ?? "Cuota"}</span>
                     <span className="text-sm text-muted-foreground">
                       desde el {formatDate(`${a.starts_on}T12:00:00Z`, ctx.timezone)}
                       {a.ends_on ? ` hasta el ${formatDate(`${a.ends_on}T12:00:00Z`, ctx.timezone)}` : ""}

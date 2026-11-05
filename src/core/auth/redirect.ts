@@ -11,7 +11,10 @@ export function safeNext(next: unknown, fallback = "/clubs"): string {
   try {
     const url = new URL(next, "https://example.invalid");
     if (url.origin !== "https://example.invalid") return fallback;
-    return url.pathname + url.search + url.hash;
+    const out = url.pathname + url.search + url.hash;
+    // Normalising can turn "/.//evil.com" into "//evil.com": check the result too.
+    if (!out.startsWith("/") || out.startsWith("//") || out.startsWith("/\\")) return fallback;
+    return out;
   } catch {
     return fallback;
   }

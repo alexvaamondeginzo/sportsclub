@@ -190,7 +190,7 @@ async function AdminOverview({ ctx }: { ctx: TenantContext }) {
                 <span className="figure w-12 shrink-0 text-5xl text-white/40" aria-hidden>
                   {s.done ? <Check className="size-9 text-white" strokeWidth={1.5} /> : i + 1}
                 </span>
-                <span className={s.done ? "display flex-1 text-3xl text-white/45 line-through decoration-2" : "display flex-1 text-3xl"}>
+                <span className={s.done ? "display flex-1 text-3xl text-white/60 line-through decoration-2" : "display flex-1 text-3xl"}>
                   {s.label}
                 </span>
                 <span className="sr-only">{s.done ? "(hecho)" : "(pendiente)"}</span>

@@ -61,7 +61,7 @@ test("the family says Lucía will not come", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
 });
 
-test("the coach sees the answer, takes attendance and gets the hours", async ({ page }) => {
+test("the coach sees the answer and takes attendance; hours only count once the session starts", async ({ page }) => {
   await login(page, USERS.coachA.email, sessionUrl);
   await expect(page.getByText("La familia avisó de que no venía")).toBeVisible();
   await page.getByRole("group", { name: "Asistencia de Lucía Pérez" }).getByRole("button", { name: "Justificado" }).click();
@@ -70,8 +70,8 @@ test("the coach sees the answer, takes attendance and gets the hours", async ({ 
 
   await page.goto(`${CLUB}/training/hours?mes=${tomorrow.slice(0, 7)}`);
   await expect(page.getByRole("heading", { level: 1, name: "Mis horas" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Entrenamiento", exact: true })).toBeVisible();
-  await expect(page.getByText("1 h 30 min").first()).toBeVisible();
+  // The session is tomorrow: taking the list early credits nothing yet.
+  await expect(page.getByText("No hay horas este mes.")).toBeVisible();
 });
 
 test("the admin sees attendance and closes the day: the session is cancelled", async ({ page }) => {

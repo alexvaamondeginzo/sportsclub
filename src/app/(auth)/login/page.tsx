@@ -47,7 +47,12 @@ async function Form({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
   const next = typeof sp.next === "string" ? safeNext(sp.next) : undefined;
   const email = typeof sp.email === "string" ? sp.email : undefined;
-  const notice = sp.error === "link" ? "El enlace no es válido o ha caducado. Vuelve a intentarlo." : undefined;
+  const notice =
+    sp.error === "link"
+      ? "El enlace no es válido o ha caducado. Vuelve a intentarlo."
+      : sp.cuenta === "borrada"
+        ? "Tu cuenta se ha borrado. Gracias por haber usado la app."
+        : undefined;
   return <SignInForm next={next} email={email} notice={notice} />;
 }
 

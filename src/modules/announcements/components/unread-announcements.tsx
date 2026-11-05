@@ -21,7 +21,7 @@ export async function UnreadAnnouncements({ ctx }: { ctx: TenantContext }) {
           </Link>
         }
       >
-        Avisos sin leer <span className="ml-3 text-white/40">{unread.length}</span>
+        Avisos sin leer <span className="ml-3 text-white/60">{unread.length}</span>
       </SectionTitle>
       <ul className="grid gap-4 md:grid-cols-3">
         {unread.slice(0, 3).map((a) => (

@@ -1,5 +1,7 @@
 "use server";
 
+import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -108,6 +110,7 @@ export async function addEntry(_prev: ActionResult | null, formData: FormData): 
   const d = parsed.data;
   const ctx = await authorizeClubAction(d.slug, { module: "tournaments" });
   if (!ctx) return fail(NOT_ALLOWED);
+  if (!(await allowAction("enterTournament"))) return fail(TOO_MANY);
   const supabase = await createClient();
   const { error } = await supabase.rpc("enter_tournament", {
     p_tournament: d.tournamentId,
@@ -269,6 +272,7 @@ export async function enterMyPlayer(formData: FormData): Promise<void> {
   if (!parsed.success) return;
   const ctx = await authorizeClubAction(parsed.data.slug, { module: "tournaments" });
   if (!ctx) return;
+  if (!(await allowAction("enterTournament"))) redirect(`${page(ctx.slug, parsed.data.tournamentId)}?error=${encodeURIComponent(TOO_MANY)}`);
   const supabase = await createClient();
   const { error } = await supabase.rpc("enter_tournament", { p_tournament: parsed.data.tournamentId, p_player: parsed.data.playerId });
   revalidatePath(page(ctx.slug, parsed.data.tournamentId));

@@ -8,7 +8,8 @@ import { requireUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { brandStyle } from "@/core/branding/theme";
 import { initials } from "@/lib/text";
-import { LeaveClub, PasswordForm, ProfileForm } from "@/modules/account/components/account-forms";
+import { Button } from "@/components/ui/button";
+import { DeleteAccount, LeaveClub, PasswordForm, ProfileForm } from "@/modules/account/components/account-forms";
 
 export const metadata: Metadata = { title: "Mi cuenta" };
 
@@ -24,7 +25,13 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
   const user = await requireUser("/account");
   const { left } = await searchParams;
   const supabase = await createClient();
-  const { data: clubs } = await supabase.rpc("my_clubs");
+  const [{ data: clubs }, { data: blockers }] = await Promise.all([supabase.rpc("my_clubs"), supabase.rpc("account_deletion_blockers")]);
+  const soleAdminOf = (blockers ?? []).filter((b) => b.kind === "sole_admin").map((b) => b.club_name);
+  const blockedMessage = soleAdminOf.length
+    ? `Eres la única persona que administra ${soleAdminOf.join(", ")}. Antes de borrar tu cuenta, nombra a otra persona administradora desde Miembros.`
+    : (blockers ?? []).length
+      ? "Eres la única persona que administra la plataforma: no puedes borrar tu cuenta."
+      : null;
 
   return (
     <>
@@ -55,6 +62,23 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
           <PasswordForm />
         </section>
 
+        <section aria-labelledby="privacy" className="grid max-w-3xl gap-8">
+          <h2 id="privacy" className="text-[clamp(2.25rem,5vw,3.75rem)]">
+            Tus datos personales
+          </h2>
+          <p className="text-muted-foreground">
+            Descarga en un archivo todo lo que guardamos sobre ti y sobre los jugadores de los que eres familia: cuenta, clubes, fichas, autorizaciones,
+            asistencia, pagos, reservas y torneos.
+          </p>
+          <div>
+            <Button asChild variant="outline">
+              <a href="/account/export" download>
+                Descargar mis datos
+              </a>
+            </Button>
+          </div>
+        </section>
+
         <section aria-labelledby="clubs" className="grid gap-8">
           <h2 id="clubs" className="text-[clamp(2.25rem,5vw,3.75rem)]">
             Tus clubes
@@ -83,6 +107,12 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
           ) : (
             <p className="text-muted-foreground">No perteneces a ningún club.</p>
           )}
+        </section>
+        <section aria-labelledby="delete" className="grid gap-8">
+          <h2 id="delete" className="text-[clamp(2.25rem,5vw,3.75rem)]">
+            Borrar mi cuenta
+          </h2>
+          <DeleteAccount blocked={blockedMessage} />
         </section>
       </main>
     </>

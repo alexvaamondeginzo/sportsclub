@@ -78,8 +78,8 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/c/[club]"
 /** Small platform credit at the foot of club pages; premium clubs (white-label) do not show it. */
 function PoweredBy() {
   return (
-    <p className="px-6 pb-8 text-xs text-white/35 sm:px-10 md:px-12 print:hidden">
-      Con <span className="font-medium text-white/50">SportsClub</span>
+    <p className="px-6 pb-8 text-xs text-white/60 sm:px-10 md:px-12 print:hidden">
+      Con <span className="font-medium text-white/80">SportsClub</span>
     </p>
   );
 }

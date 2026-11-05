@@ -1,5 +1,7 @@
 "use server";
 
+import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -23,6 +25,7 @@ export async function postAnnouncement(_prev: ActionResult | null, formData: For
   const d = parsed.data;
   const ctx = await authorizeClubAction(d.slug, { module: "comms" });
   if (!ctx || !(can(ctx, "comms.send.all") || can(ctx, "comms.send.assigned"))) return fail("No tienes permiso para enviar avisos en este club.");
+  if (!(await allowAction("announce"))) return fail(TOO_MANY);
   if ((d.audience === "club" || d.roles.length > 0) && !can(ctx, "comms.send.all")) {
     return fail("Solo puedes enviar avisos a tus grupos y a sus jugadores.");
   }

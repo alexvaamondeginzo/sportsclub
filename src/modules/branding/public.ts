@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { CLUB_ASSETS_BUCKET, clubAssetUrl } from "@/core/branding/assets";
+import { clubAssetUrl, isClubLogoPath, LOGO_MAX_BYTES, LOGO_TYPES } from "@/core/branding/assets";
 import { createAdminClient } from "@/core/db/admin";
 
 export type PublicClub = {
@@ -66,11 +66,24 @@ const load = cache(async (field: "slug" | "id", value: string, anyStatus: boolea
 
 export { slugFromPath } from "./paths";
 
-/** The club's logo as a data URI, read straight from Storage (for generated images). */
+/**
+ * The club's logo as a data URI, for generated images. Read from the
+ * public URL (never with the service key), and only for a path with the
+ * exact logo shape, so a crafted path cannot reach other files.
+ */
 export async function logoDataUri(club: PublicClub): Promise<string | null> {
-  if (!club.logoPath) return null;
-  const { data, error } = await createAdminClient().storage.from(CLUB_ASSETS_BUCKET).download(club.logoPath);
-  if (error || !data || data.size > 1024 * 1024) return null;
-  const type = data.type && data.type.startsWith("image/") ? data.type : "image/png";
-  return `data:${type};base64,${Buffer.from(await data.arrayBuffer()).toString("base64")}`;
+  if (!club.logoPath || !isClubLogoPath(club.clubId, club.logoPath)) return null;
+  const url = clubAssetUrl(club.logoPath);
+  if (!url) return null;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return null;
+    const type = res.headers.get("content-type") ?? "";
+    if (!LOGO_TYPES.includes(type as (typeof LOGO_TYPES)[number])) return null;
+    const body = await res.arrayBuffer();
+    if (body.byteLength > LOGO_MAX_BYTES) return null;
+    return `data:${type};base64,${Buffer.from(body).toString("base64")}`;
+  } catch {
+    return null;
+  }
 }

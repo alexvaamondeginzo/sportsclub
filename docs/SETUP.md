@@ -134,6 +134,13 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 2. El trabajo diario ahora es `/api/cron/daily` (sesiones y cargos). Usa el mismo `CRON_SECRET`; no hay que añadir nada.
 3. En la app, con la cuenta de administración del club: Tesorería → Ajustes (IBAN, razón social, día de vencimiento), Tesorería → Cuotas, y asignar cuotas desde la ficha económica de cada jugador.
 
+## 14. Fase 11
+
+1. Aplica las dos migraciones nuevas (Actions → *Apply database migrations* → `apply`). Añaden los límites de uso, «descargar mis datos», «borrar mi cuenta» y las correcciones de la revisión de seguridad. Si algún club tuviera un logotipo con una ruta antigua o extraña, se quita (se vuelve a subir desde Ajustes).
+2. No hay variables nuevas. Sentry queda para la fase 12.
+3. En GitHub → *Security → Code scanning* aparecerán los análisis de CodeQL tras la primera subida.
+4. Para probar: Mi cuenta → *Descargar mis datos*; y con una cuenta de prueba sin clubes, *Quiero borrar mi cuenta*.
+
 ## Qué queda para más adelante
 
 - Proyecto de producción separado (`sportsclub-prod`) y paso a los planes de pago: antes del primer club real.

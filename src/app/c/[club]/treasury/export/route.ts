@@ -1,13 +1,12 @@
+import { csvCell } from "@/lib/csv";
+import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
 import { getSessionUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { can, getTenantContext } from "@/core/tenant/context";
 import { CHARGE_STATUS_LABELS, FEE_KIND_LABELS, PAYMENT_METHOD_LABELS, type ChargeStatus, type FeeKind, type PaymentMethod } from "@/modules/treasury/money";
 import { isIsoDate, localDate } from "@/modules/training/time";
 
-const cell = (v: unknown) => {
-  const s = v === null || v === undefined ? "" : String(v);
-  return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
+const cell = csvCell;
 /** 2550 → "25,50" (Excel in Spanish reads it as a number). */
 const euros = (cents: number | bigint) => (Number(cents) / 100).toFixed(2).replace(".", ",");
 
@@ -17,6 +16,7 @@ export async function GET(req: Request, { params }: RouteContext<"/c/[club]/trea
   const user = await getSessionUser();
   const ctx = user ? await getTenantContext(club) : null;
   if (!ctx || !ctx.modules.has("treasury") || !can(ctx, "treasury.read.all")) return new Response("No encontrado", { status: 404 });
+  if (!(await allowAction("export"))) return new Response(TOO_MANY, { status: 429, headers: { "Retry-After": "600" } });
 
   const url = new URL(req.url);
   const today = localDate(new Date(), ctx.timezone);

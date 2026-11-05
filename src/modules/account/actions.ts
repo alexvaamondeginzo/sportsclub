@@ -1,5 +1,7 @@
 "use server";
 
+import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/core/auth/session";
@@ -7,7 +9,8 @@ import { createClient } from "@/core/db/server";
 import { friendlyAuthError, friendlyDbError } from "@/core/errors/db";
 import { fail, ok, type ActionResult } from "@/core/errors/result";
 import { parseForm } from "@/lib/forms";
-import { changePasswordSchema, leaveClubSchema, profileSchema } from "./schemas";
+import { createAdminClient } from "@/core/db/admin";
+import { changePasswordSchema, deleteAccountSchema, leaveClubSchema, profileSchema } from "./schemas";
 
 const SIGNED_OUT = "Tu sesión ha caducado. Vuelve a entrar.";
 
@@ -39,6 +42,7 @@ export async function changePassword(_prev: ActionResult | null, formData: FormD
   const user = await getSessionUser();
   if (!user) return fail(SIGNED_OUT);
 
+  if (!(await allowAction("passwordCheck"))) return fail(TOO_MANY);
   const supabase = await createClient();
   const { error: checkError } = await supabase.auth.signInWithPassword({ email: user.email, password: parsed.data.current });
   if (checkError) return fail("La contraseña actual no es correcta.", { current: ["La contraseña actual no es correcta."] });
@@ -65,4 +69,43 @@ export async function leaveClub(_prev: ActionResult | null, formData: FormData):
   }
   revalidatePath("/", "layout");
   redirect("/account?left=1");
+}
+
+/**
+ * GDPR art. 17. Checks the password (an open session alone is not
+ * enough), refuses while the person is the only admin of a club or of the
+ * platform, clears what is only theirs, and removes the login, which
+ * removes the profile, memberships and family links. The club keeps its
+ * own records (players, payments, attendance), no longer linked to them.
+ */
+export async function deleteAccount(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(deleteAccountSchema, formData);
+  if (parsed.error) return parsed.error;
+  const user = await getSessionUser();
+  if (!user) return fail(SIGNED_OUT);
+  if (!(await allowAction("deleteAccount"))) return fail(TOO_MANY);
+
+  const supabase = await createClient();
+  const { error: checkError } = await supabase.auth.signInWithPassword({ email: user.email, password: parsed.data.password });
+  if (checkError) return fail("La contraseña no es correcta.", { password: ["La contraseña no es correcta."] });
+
+  const { data: blockers } = await supabase.rpc("account_deletion_blockers");
+  if ((blockers ?? []).length > 0) {
+    const clubs = (blockers ?? []).filter((b) => b.kind === "sole_admin").map((b) => b.club_name);
+    return fail(
+      clubs.length > 0
+        ? `Eres la única persona que administra ${clubs.join(", ")}. Nombra antes a otra persona administradora.`
+        : "Eres la única persona que administra la plataforma.",
+    );
+  }
+  const { error: prepError } = await supabase.rpc("prepare_account_deletion");
+  if (prepError) return fail(friendlyDbError(prepError));
+
+  const { error: deleteError } = await createAdminClient().auth.admin.deleteUser(user.id);
+  if (deleteError) {
+    console.error("[account/delete]", deleteError.status);
+    return fail("No hemos podido borrar la cuenta. Vuelve a intentarlo o escríbenos.");
+  }
+  await supabase.auth.signOut();
+  redirect("/login?cuenta=borrada");
 }

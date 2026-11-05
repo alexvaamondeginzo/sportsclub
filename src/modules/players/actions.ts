@@ -1,5 +1,7 @@
 "use server";
 
+import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -114,6 +116,7 @@ export async function inviteFamily(
   const d = parsed.data;
   const ctx = await authorizeClubAction(d.slug, writer);
   if (!ctx) return fail(NOT_ALLOWED);
+  if (!(await allowAction("invite"))) return fail(TOO_MANY);
 
   const supabase = await createClient();
   const { data: token, error } = await supabase.rpc("invite_family", {
@@ -138,6 +141,7 @@ export async function renewFamilyInvitation(
   if (parsed.error) return parsed.error;
   const ctx = await authorizeClubAction(parsed.data.slug, writer);
   if (!ctx) return fail(NOT_ALLOWED);
+  if (!(await allowAction("invite"))) return fail(TOO_MANY);
   const supabase = await createClient();
   const { data: token, error } = await supabase.rpc("regenerate_invitation", { p_invitation: parsed.data.invitationId });
   if (error || typeof token !== "string") return fail(friendlyDbError(error));
@@ -257,6 +261,7 @@ export async function importPlayers(input: unknown): Promise<ActionResult<{ coun
   if (!parsed.success) return fail("Hay filas con datos no válidos. Vuelve a cargar el archivo.");
   const ctx = await authorizeClubAction(parsed.data.slug, writer);
   if (!ctx) return fail(NOT_ALLOWED);
+  if (!(await allowAction("importPlayers"))) return fail(TOO_MANY);
 
   const supabase = await createClient();
   const { error, count } = await supabase

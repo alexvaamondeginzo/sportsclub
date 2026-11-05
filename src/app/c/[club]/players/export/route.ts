@@ -1,12 +1,11 @@
+import { csvCell } from "@/lib/csv";
+import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
 import { getSessionUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { can, getTenantContext } from "@/core/tenant/context";
 import { PLAYER_STATUS_LABELS } from "@/modules/players/catalog";
 
-const cell = (v: unknown) => {
-  const s = v === null || v === undefined ? "" : String(v);
-  return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
+const cell = csvCell;
 
 /** CSV of the club's players (players.read.all only). Semicolon-separated with BOM, so Excel opens it in Spanish locales. */
 export async function GET(_req: Request, { params }: RouteContext<"/c/[club]/players/export">) {
@@ -16,6 +15,7 @@ export async function GET(_req: Request, { params }: RouteContext<"/c/[club]/pla
   if (!ctx || !ctx.modules.has("players") || !can(ctx, "players.read.all")) {
     return new Response("No encontrado", { status: 404 });
   }
+  if (!(await allowAction("export"))) return new Response(TOO_MANY, { status: 429, headers: { "Retry-After": "600" } });
 
   const supabase = await createClient();
   const [{ data: players }, { data: cats }, { data: levels }] = await Promise.all([

@@ -79,6 +79,7 @@ Usos actuales (revisados):
 - Los logotipos están en un bucket **público** de Supabase Storage (`club-assets`): salen en la página pública, en el icono de la app instalada y en las vistas previas de enlaces. Nunca se guarda ahí nada privado.
 - Solo la administración de cada club (`club.manage`) sube, cambia o borra archivos, y solo dentro de `<id del club>/`. Las políticas están en `storage.objects` y tienen pruebas.
 - No se aceptan SVG (pueden llevar código). El navegador reduce la imagen a 512 px y la vuelve a codificar en PNG, lo que además quita los metadatos de la foto (ubicación, cámara).
+- El logotipo solo puede tener la forma `<id del club>/logo-<hora>.<png|webp|jpg>` (lo comprueba la base de datos y la app), y el icono lo lee de la URL pública, nunca con la clave de servidor.
 - La página pública `/club/[slug]`, el manifiesto y el icono leen la marca del club con la clave de servidor, porque los visitantes anónimos no tienen ningún acceso a la base de datos (y siguen sin tenerlo). La consulta está fijada a los campos de marca y contacto públicos y a clubes activos o en prueba; nunca devuelve miembros, jugadores ni dinero.
 - Quitar «Con SportsClub» (`white_label`) es una ventaja de plan: solo la cambia la plataforma.
 
@@ -87,13 +88,25 @@ Usos actuales (revisados):
 - No se procesan tarjetas: el club registra los pagos que recibe. El pago online queda para un módulo posterior.
 - Ver tesorería exige `treasury.read.all`; escribir, `treasury.write`. Las familias ven solo los cargos, pagos y recibos de sus jugadores; los entrenadores no ven nada por defecto.
 - El estado de un cargo no se puede escribir: lo calculan los pagos, o lo cambian `void_charge` y `reopen_charge`. Los cargos no se pueden crear ya pagados.
-- Los pagos no se editan (solo se borran, y queda en la auditoría), nunca superan lo pendiente y reciben un número de recibo correlativo por club.
+- Los pagos no se editan (solo se borran, y queda en la auditoría), nunca superan lo pendiente y reciben un número de recibo correlativo por club. Un número no se reutiliza nunca: si se borra un pago, queda el hueco (contador propio en `private.receipt_counters`).
+- Los cargos no se borran (ni desde la API): se perdonan o se anulan.
 - El IBAN y los datos del recibo los cambia solo la administración (`club.manage`); los leen los miembros del club, porque salen en las instrucciones de pago.
 - La exportación CSV exige `treasury.read.all` y no se guarda en caché.
 
+## Seguridad y privacidad (fase 11)
+
+- **Content Security Policy** (`next.config.ts`): todo desde el propio dominio salvo Supabase (imágenes, API y tiempo real). Sin iframes, sin `object`, formularios solo al propio sitio y la página no se puede incrustar en otras (`frame-ancestors 'none'`). Los scripts necesitan `'unsafe-inline'` porque la prerenderización parcial de Next no admite nonces; el riesgo lo cubren React (escapa todo el texto) y que no haya HTML de usuario en ningún sitio. Además `Cross-Origin-Opener-Policy: same-origin`.
+- **Límites de uso** por persona y acción (`rate_limit`, contadores en el esquema privado): invitar, enviar avisos, reservar, inscribir en torneos, importar, exportar, descargar mis datos, borrar la cuenta y comprobar contraseñas. Los límites de la app dan un mensaje claro; además la base de datos tiene límites más amplios en invitaciones, avisos, reservas e inscripciones para quien llame a la API sin pasar por la app. Solo se cuentan acciones conocidas. El trabajo diario borra los contadores viejos.
+- **Exportaciones CSV**: las celdas que empiezan por `= + - @`, tabulador o retorno se escriben con `'` delante, para que Excel no las ejecute como fórmulas.
+- **Descargar mis datos** (Mi cuenta): un JSON con la cuenta, los clubes, las fichas de los jugadores de los que la persona es familia (con autorizaciones, asistencia, cargos, pagos y torneos), reservas y avisos. Solo mientras el vínculo sigue activo: a quien sale de un club ya no se le entregan sus fichas.
+- **Borrar mi cuenta**: pide la contraseña y escribir BORRAR. No se puede si la persona es la única que administra un club o la plataforma. Borra la cuenta, el perfil, las membresías, los vínculos con jugadores y las invitaciones a su correo, y anula sus reservas futuras. Lo que es del club (fichas, asistencia, cargos, recibos) se queda en el club sin relación con la persona.
+- **Revisión independiente** (otro agente, sin ver el desarrollo): 11 hallazgos, todos corregidos con prueba (`017_security_privacy`). Ver DATABASE.md.
+- **Accesibilidad**: axe revisa las pantallas principales en cada subida (WCAG 2.1 A y AA); un fallo grave o crítico para el CI.
+- **CI**: `npm audit --omit=dev` y CodeQL (análisis de seguridad del código, también semanal).
+
 ## Cabeceras
 
-`next.config.ts` envía `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS. La Content Security Policy completa llega en la fase 11.
+`next.config.ts` envía la Content Security Policy, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` y HSTS.
 
 ## Dependencias
 

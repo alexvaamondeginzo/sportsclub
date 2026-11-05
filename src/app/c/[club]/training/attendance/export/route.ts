@@ -1,13 +1,12 @@
+import { csvCell } from "@/lib/csv";
+import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
 import { getSessionUser } from "@/core/auth/session";
 import { can, getTenantContext } from "@/core/tenant/context";
 import { ATTENDANCE_LABELS, ATTENDANCE_STATUSES } from "@/modules/training/catalog";
 import { attendanceRange, loadAttendance } from "@/modules/training/stats";
 import { localDate } from "@/modules/training/time";
 
-const cell = (v: unknown) => {
-  const s = v === null || v === undefined ? "" : String(v);
-  return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
+const cell = csvCell;
 
 /** CSV of attendance per player in a date range, for the staff who can see it. */
 export async function GET(req: Request, { params }: RouteContext<"/c/[club]/training/attendance/export">) {
@@ -20,6 +19,7 @@ export async function GET(req: Request, { params }: RouteContext<"/c/[club]/trai
       can(ctx, p as Parameters<typeof can>[1]),
     );
   if (!ctx || !ctx.modules.has("training") || !staff) return new Response("No encontrado", { status: 404 });
+  if (!(await allowAction("export"))) return new Response(TOO_MANY, { status: 429, headers: { "Retry-After": "600" } });
 
   const sp = Object.fromEntries(new URL(req.url).searchParams);
   const range = attendanceRange(sp, localDate(new Date(), ctx.timezone));

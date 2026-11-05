@@ -2493,6 +2493,13 @@ export type Database = {
     };
     Functions: {
       accept_invitation: { Args: { p_token: string }; Returns: string };
+      account_deletion_blockers: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          club_name: string;
+          kind: string;
+        }[];
+      };
       am_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       announcement_readers: {
         Args: { p_announcement: string };
@@ -2705,6 +2712,7 @@ export type Database = {
         };
         Returns: string;
       };
+      cron_cleanup: { Args: Record<PropertyKey, never>; Returns: number };
       cron_generate_charges: {
         Args: Record<PropertyKey, never>;
         Returns: number;
@@ -2723,6 +2731,7 @@ export type Database = {
         };
         Returns: string;
       };
+      export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
       generate_charges: {
         Args: { p_club: string; p_day?: string };
         Returns: number;
@@ -2838,6 +2847,14 @@ export type Database = {
           p_title: string;
         };
         Returns: string;
+      };
+      prepare_account_deletion: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      rate_limit: {
+        Args: { p_action: string; p_max: number; p_window: number };
+        Returns: boolean;
       };
       record_result: {
         Args: { p_match: string; p_sets: Json; p_walkover?: string };

@@ -61,6 +61,13 @@ const KNOWN_MESSAGES: Array<[RegExp, string]> = [
   [/only waived or cancelled charges/i, "Ese cargo no está perdonado ni anulado."],
   [/players are not in this club/i, "Algún jugador elegido no es de este club."],
   [/choose between 1 and 1000 players/i, "Elige entre 1 y 1000 jugadores."],
+  [/rate limited/i, "Has hecho esto demasiadas veces seguidas. Espera un rato y vuelve a intentarlo."],
+  [/only treasury managers can set an entry fee/i, "Solo quien gestiona la tesorería puede poner un precio de inscripción. Deja el precio en 0 o pídeselo."],
+  [/only club-wide senders can pin/i, "Solo quien envía avisos a todo el club puede fijarlos."],
+  [/you cannot invite yourself/i, "No puedes invitarte a ti mismo como familiar. Pídeselo a un administrador."],
+  [/membership of this club is suspended/i, "Tu acceso a este club está suspendido. Habla con el club."],
+  [/a revocation cannot be undone/i, "Una retirada no se puede deshacer: crea uno nuevo."],
+  [/the account is the only admin/i, "Eres la única persona que administra un club: nombra antes a otro administrador."],
 ];
 
 export function friendlyDbError(error: PgLikeError, fallback = "No se ha podido completar la operación."): string {

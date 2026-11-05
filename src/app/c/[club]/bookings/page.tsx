@@ -83,7 +83,7 @@ async function Bookings({
           <Link
             href={`${base}/new?pista=${courtId}&dia=${day}&hora=${slot}`}
             className="flex h-full w-full items-center px-3 text-sm text-white/60 hover:bg-white/[0.06] hover:text-white"
-            aria-label={`Reservar ${courts.find((c) => c.id === courtId)?.name ?? "pista"} a las ${slot}`}
+            aria-label={`Libre: reservar ${courts.find((c) => c.id === courtId)?.name ?? "pista"} a las ${slot}`}
           >
             Libre
           </Link>
@@ -137,7 +137,7 @@ async function Bookings({
                     </Button>
                   </form>
                 ) : (
-                  <span className="text-sm text-white/45 max-sm:order-2">Ya no se puede anular</span>
+                  <span className="text-sm text-white/60 max-sm:order-2">Ya no se puede anular</span>
                 )}
               </li>
             ))}

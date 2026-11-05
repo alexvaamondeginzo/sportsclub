@@ -127,7 +127,7 @@ PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
 
 `supabase/test-harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
 
-Resultado actual: **16 ficheros, 355 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
+Resultado actual: **17 ficheros, 392 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
 
 - **Guardas de estructura.** RLS en todo, `club_id` obligatorio, nada para `anon`, funciones seguras.
 - **Aislamiento genérico.** Recorre todas las tablas con `club_id` como cada rol del otro club. Una tabla nueva queda cubierta sin escribir otra prueba.
@@ -145,6 +145,7 @@ Resultado actual: **16 ficheros, 355 pruebas, todas en verde** (PostgreSQL 16 y 
 - **Torneos** (fase 10): borradores invisibles, inscripción de familias solo de sus jugadores y una vez, cuota en Tesorería y su anulación al darse de baja, nombres cortos, sorteo solo con inscripciones del torneo y una sola vez, resultados solo del club y entrenadores, ganador que avanza, partidos anteriores protegidos, torneo cerrado.
 - **Marca propia** (fase 9): bucket público y sin SVG, subir solo a la carpeta del propio club y sin subcarpetas, entrenadores y otros clubes sin acceso, logotipo solo de la carpeta propia, `white_label` solo desde la plataforma.
 - **Tesorería** (fase 8): ajustes (quién los lee y cambia, IBAN válido), cargos por periodicidad y temporada, que no se dupliquen, que una asignación terminada no se cobre, que nadie marque un cargo como pagado a mano, pagos que no superan lo debido, numeración de recibos, pagos inmutables, perdonar, anular y reabrir, cargos en bloque solo a jugadores del club, y quién ve qué.
+- **Seguridad y privacidad** (fase 11): límites de uso (máximo, por persona y acción, solo acciones conocidas), descargar mis datos (lo propio y nada de otras familias, y nada tras salir del club), borrar la cuenta (bloqueos de único administrador, invitaciones borradas) y cada hallazgo de la revisión independiente.
 - **Miembros y permisos por club** (fase 5): copia de permisos por club, límites de la personalización, que un cambio afecte solo a ese club, nadie se cambia a sí mismo, el último administrador no puede irse, suspender corta el acceso, quitar deja rastro, nuevo enlace de invitación y registro de actividad solo para administradores.
 
 ## Fallos que encontraron las pruebas (ya corregidos)
@@ -156,6 +157,22 @@ Encontrados en la revisión manual posterior (con prueba añadida):
 
 3. `accept_invitation` aceptaba correos sin confirmar.
 4. El superadmin podía leer en la auditoría datos de miembros y pagos de los clubes.
+
+Encontrados en la revisión independiente de la fase 11 (otro agente, sobre una copia de la base de datos; todos con prueba en `017`):
+
+5. *(Alto)* «Descargar mis datos» entregaba la ficha de un niño a un tutor ya quitado del club. Ahora solo con vínculo activo, y al salir de un club se borran los vínculos de tutor y de cuenta propia.
+6. Redirección abierta tras el login con rutas como `/.//otro-sitio` (la ruta normalizada se vuelve a comprobar).
+7. Un logotipo con `%2e%2e` en la ruta podía hacer leer otros archivos de Storage con la clave de servidor. Ruta con forma exacta y lectura por URL pública.
+8. Un entrenador podía cambiar sus horas o hacerlas pasar por automáticas, y pasar lista de una sesión futura le sumaba horas. Ahora solo añade las suyas, y las automáticas llegan cuando la sesión ha empezado.
+9. Con `tournaments.manage` se podían crear cargos de cualquier importe. Poner precio de inscripción exige `treasury.write`; el autor del torneo es siempre quien lo crea.
+10. Con `players.write` alguien podía invitarse a sí mismo como tutor y ver la tesorería de esa familia. Ya no hay autoinvitaciones de familia.
+11. Borrar un pago reutilizaba su número de recibo, y los cargos se podían borrar. Contador que solo sube; los cargos no se borran.
+12. Un consentimiento o una invitación retirados se podían reactivar. La retirada es definitiva.
+13. Un miembro suspendido podía volver aceptando una invitación pendiente. Suspender anula sus invitaciones y nadie levanta su propia suspensión.
+14. Un entrenador podía fijar avisos o fecharlos a su gusto al crearlos. Fecha del servidor y fijar solo con `comms.send.all`.
+15. Los límites de uso solo estaban en la app. Ahora también en la base de datos.
+
+Índices añadidos en la fase 11 tras revisar las claves foráneas y las consultas de cada pantalla: asistencia y respuestas por jugador, inscripciones por jugador y pareja, cargos por cuota, horarios por grupo, sesiones por entrenador, avisos por autor y destinatarios por grupo y jugador.
 
 ## Pendiente para fases siguientes
 
