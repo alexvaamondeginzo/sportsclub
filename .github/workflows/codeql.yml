@@ -1,8 +1,9 @@
 name: CodeQL
 
 # Static analysis of the TypeScript code for security issues
-# (injection, unsafe redirects, XSS sinks…). Results appear in
-# GitHub → Security → Code scanning.
+# (injection, unsafe redirects, XSS sinks…). The repository is private
+# without GitHub Code Security, so results are not uploaded: the job
+# prints them and fails if there is any error or warning.
 on:
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   security-events: write
 
 jobs:
@@ -29,3 +31,12 @@ jobs:
       - uses: github/codeql-action/analyze@v3
         with:
           category: "/language:javascript-typescript"
+          upload: never
+          output: codeql-results
+      - name: Fail on findings
+        run: |
+          f=$(ls codeql-results/*.sarif)
+          jq -r '.runs[] as $r | $r.results[] | "\(.level // "warning")\t\(.ruleId)\t\(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)\t\(.message.text)"' "$f" | tee findings.tsv
+          n=$(awk -F'\t' '$1=="error" || $1=="warning"' findings.tsv | wc -l)
+          echo "CodeQL: $n error/warning finding(s)"
+          test "$n" -eq 0

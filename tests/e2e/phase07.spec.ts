@@ -54,8 +54,8 @@ test("a weekly schedule creates the sessions by itself", async ({ page }) => {
 test("the family says Lucía will not come", async ({ page }) => {
   await login(page, USERS.familyB.email, `${CLUB}/training`);
   await expect(page.getByRole("heading", { name: "Próximos entrenamientos" })).toBeVisible();
-  await page.getByRole("button", { name: "Lucía no va" }).first().click();
-  await expect(page.getByRole("button", { name: "Lucía sí va" }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Avisar que no va: Lucía" }).first().click();
+  await expect(page.getByRole("button", { name: "Sí va: Lucía" }).first()).toBeVisible();
   // Families never see the staff screens.
   await page.goto(`${CLUB}/training/attendance`);
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();

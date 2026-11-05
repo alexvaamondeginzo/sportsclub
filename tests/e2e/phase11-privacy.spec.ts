@@ -41,6 +41,8 @@ test("someone deletes their account and cannot sign in again", async ({ page }) 
   await expect(page).toHaveURL(/\/login\?cuenta=borrada/);
   await expect(page.getByText("Tu cuenta se ha borrado.")).toBeVisible();
 
+  // A fresh page: Next keeps the previous screen mounted (hidden) for "back".
+  await page.goto("/login");
   await page.getByRole("textbox", { name: "Correo electrónico" }).fill(USERS.leaver.email);
   await page.getByLabel("Contraseña").fill(PASSWORD);
   await page.getByRole("button", { name: "Entrar" }).click();

@@ -30,7 +30,7 @@ export function RsvpButton({
           <input type="hidden" name="sessionId" value={sessionId} />
           <input type="hidden" name="playerId" value={playerId} />
           <input type="hidden" name="attending" value={attending ? "false" : "true"} />
-          <SubmitButton variant={attending ? "outline" : "default"} size="sm" pendingLabel="Guardando…" aria-label={attending ? `${playerName} no va` : `${playerName} sí va`}>
+          <SubmitButton variant={attending ? "outline" : "default"} size="sm" pendingLabel="Guardando…" aria-label={attending ? `Avisar que no va: ${playerName}` : `Sí va: ${playerName}`}>
             {attending ? "Avisar que no va" : "Sí va"}
           </SubmitButton>
         </form>
