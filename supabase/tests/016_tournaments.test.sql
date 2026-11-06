@@ -8,6 +8,8 @@ create temp table t (k text primary key, v uuid);
 grant all on t to authenticated;
 
 -- ---------------------------------------------------------------- module and creation
+-- The plan includes it; switched off by hand to test the module gate.
+delete from public.club_modules where club_id = tests.id('club_a') and module_key = 'tournaments';
 select tests.login_as('admin_a');
 select throws_ok($$ insert into public.tournaments (club_id, name, format) values (tests.id('club_a'), 'Torneo', 'knockout') $$,
                  '42501', null, 'without the module nothing can be created');

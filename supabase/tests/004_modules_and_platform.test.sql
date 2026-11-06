@@ -1,7 +1,7 @@
 -- Modules gate data in the database; the platform console works through RPCs.
 begin;
 set search_path = public, tap;
-select plan(18);
+select plan(20);
 select tests.seed();
 
 -- ------------------------------------------------------------- modules
@@ -64,7 +64,10 @@ select throws_ok($$ select * from public.create_club('Mal', 'mal-tz', 'x@test.lo
 select tests.logout();
 
 select is((select count(*) from public.club_modules cm join public.clubs c on c.id = cm.club_id where c.slug = 'club-nuevo'),
-  5::bigint, 'the new club gets the modules of its plan');
+  7::bigint, 'the new club gets the modules of its plan (everything that is built)');
+
+select is((select monthly_price_cents from public.plans where key = 'base'), 4900, 'one plan: 49 € a month, VAT included');
+select ok((select max_players is null and is_public from public.plans where key = 'base'), 'with no player limit, and public');
 
 select tests.create_user('boss');
 select tests.login_as('boss');

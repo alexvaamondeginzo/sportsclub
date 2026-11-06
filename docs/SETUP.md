@@ -143,14 +143,13 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 
 ## 15. Fase 12
 
-1. Aplica la migración nueva (Actions → *Apply database migrations* → *target* `development`, `apply`). Añade la lista de destinatarios de los avisos por correo.
+1. Aplica las migraciones nuevas (Actions → *Apply database migrations* → *target* `development`, `apply`): la lista de destinatarios de los avisos por correo y el precio (plan único de 49 € con IVA, con reservas y torneos incluidos, también en los clubes que ya existen).
 2. Sin variables nuevas, todo sigue como antes. Las nuevas (`RESEND_API_KEY`, `EMAIL_FROM`, `SENTRY_DSN`, `LEGAL_*`) están en `.env.example` y se ponen al lanzar.
 3. El lanzamiento a producción, paso a paso, está en [LAUNCH.md](LAUNCH.md).
 
 ## Qué queda para más adelante
 
 - Lanzamiento: [LAUNCH.md](LAUNCH.md) (producción en Pro, dominio, Resend, Sentry, textos legales), cuando haya un primer club.
-- Precios y planes en la base de datos, cuando estén decididos.
 
 ## Entorno actual (desarrollo)
 
@@ -159,6 +158,6 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 | Repositorio | `github.com/alexvaamondeginzo/sportsclub` (privado) |
 | Supabase | proyecto `sportsclub-dev`, ref `lfjfxghadombegwwvagh`, región `eu-west-1` (Irlanda), organización `SportsClub` |
 | Vercel | proyecto `sportsclub` en el team Hobby existente, funciones en `dub1`; URL `https://sportsclub-swart.vercel.app` |
-| Migraciones aplicadas | `20261102000100` a `20261112000200` (6 nov 2026, workflow manual). Pendiente: `20261113000100` (fase 12) |
+| Migraciones aplicadas | `20261102000100` a `20261112000200` (6 nov 2026, workflow manual). Pendientes: `20261113000100` y `20261113000200` (fase 12) |
 
 El proyecto de Vercel comparte team con otro proyecto ajeno a SportsClub. Son independientes (variables, dominios y despliegues propios); solo comparten los límites del plan Hobby. Antes del primer club de pago: team Pro propio y transferir el proyecto.

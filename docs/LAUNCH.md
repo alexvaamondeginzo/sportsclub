@@ -6,7 +6,7 @@ El proyecto de Auria (`badminton` en Vercel) **no se toca** en ningún paso. Spo
 
 ## 0. Antes de empezar (decisiones)
 
-- [ ] Precios decididos (propuesta en el documento «SportsClub · Propuesta de precios»). Al decidirlos, se crean los planes en la base de datos con una migración.
+- [x] Precio decidido: plan único de 49 €/mes con IVA incluido, todo incluido y sin límite de jugadores; sin la marca SportsClub, +25 €; 50 % el primer año para los 5 primeros clubes (en la factura). Ya está en la base de datos.
 - [ ] Dominio comprado (p. ej. en Vercel → *Domains*, o en otro registrador).
 - [ ] Datos del titular: nombre o razón social, NIF, domicilio y correo de contacto.
 - [ ] Textos legales revisados por un abogado: `/legal/privacidad`, `/legal/terminos`, `/legal/aviso-legal` y el «Contrato de encargado del tratamiento (borrador)».

@@ -127,7 +127,7 @@ PGHOST=... PGPORT=... PGUSER=... scripts/test-db.sh
 
 `supabase/test-harness/` contiene un sustituto mínimo de lo que Supabase ya trae (roles, `auth.users`, `auth.uid()`), solo para ejecutar las pruebas fuera de Supabase. No es una migración.
 
-Resultado actual: **18 ficheros, 400 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
+Resultado actual: **18 ficheros, 402 pruebas, todas en verde** (PostgreSQL 16 y 17, en CI). Cubren:
 
 - **Guardas de estructura.** RLS en todo, `club_id` obligatorio, nada para `anon`, funciones seguras.
 - **Aislamiento genérico.** Recorre todas las tablas con `club_id` como cada rol del otro club. Una tabla nueva queda cubierta sin escribir otra prueba.
@@ -180,4 +180,4 @@ Encontrados en la revisión independiente de la fase 11 (otro agente, sobre una 
 - Aplicar las migraciones con la Supabase CLI a un proyecto nuevo en la UE (fase 3).
 - Políticas de Storage (logos públicos por `club_id/`, documentos privados).
 - Fuera del MVP: `player_history`, `coach_availability`, reservas, torneos, inventario.
-- Precios de los planes: `plans.monthly_price_cents` está vacío a propósito (decisión de negocio).
+- Precio (decidido en la fase 12): un único plan `base` («SportsClub»), 49 €/mes con IVA incluido, todos los módulos construidos y sin límite de jugadores. Quitar la marca SportsClub es un extra de +25 € que activa la plataforma; el descuento de los clubes fundadores va en la factura.

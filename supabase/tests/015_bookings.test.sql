@@ -17,6 +17,8 @@ grant all on t to authenticated;
 grant execute on function pg_temp.at(integer, text) to authenticated;
 
 -- ---------------------------------------------------------------- module
+-- The plan includes it; switched off by hand to test the module gate.
+delete from public.club_modules where club_id = tests.id('club_a') and module_key = 'bookings';
 select tests.login_as('guardian_a');
 select throws_ok($$ select public.book_court(tests.id('club_a'), (select v from t where k = 'c1'), pg_temp.at(1, '10:00'), 60) $$,
                  '42501', null, 'without the module nobody can book');

@@ -26,7 +26,7 @@ export default function PlatformPage() {
           Dar de alta un club
         </h2>
         <p className="mt-4 text-lg text-muted-foreground">
-          Se crea con el plan Base y 30 días de prueba, y se genera la invitación para su primer administrador.
+          Se crea con el plan SportsClub (49 €/mes, IVA incluido, todo incluido) y 30 días de prueba, y se genera la invitación para su primer administrador.
         </p>
         <div className="mt-10">
           <CreateClubForm />
