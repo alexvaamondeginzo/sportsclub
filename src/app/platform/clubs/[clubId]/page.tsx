@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/forms/form-controls";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { getPublicClub } from "@/modules/branding/public";
@@ -59,14 +59,14 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
             <form key={status} action={setClubStatus}>
               <input type="hidden" name="clubId" value={club.club_id} />
               <input type="hidden" name="status" value={status} />
-              <Button
+              <SubmitButton
                 type="submit"
                 variant={club.status === status ? "secondary" : status === "suspended" ? "destructive" : "outline"}
                 disabled={club.status === status}
                 size="sm"
               >
                 {status === "active" ? "Activar" : status === "trial" ? "Pasar a prueba" : "Suspender"}
-              </Button>
+              </SubmitButton>
             </form>
           ))}
         </div>
@@ -84,9 +84,9 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
         <form action={setClubWhiteLabel}>
           <input type="hidden" name="clubId" value={club.club_id} />
           <input type="hidden" name="enabled" value={brand?.whiteLabel ? "false" : "true"} />
-          <Button type="submit" variant={brand?.whiteLabel ? "outline" : "default"}>
+          <SubmitButton variant={brand?.whiteLabel ? "outline" : "default"}>
             {brand?.whiteLabel ? "Volver a mostrar «Con SportsClub»" : "Quitar «Con SportsClub»"}
-          </Button>
+          </SubmitButton>
         </form>
       </section>
 
@@ -113,9 +113,9 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
                   <input type="hidden" name="clubId" value={club.club_id} />
                   <input type="hidden" name="module" value={m.key} />
                   <input type="hidden" name="enabled" value={on ? "false" : "true"} />
-                  <Button type="submit" size="sm" variant={on ? "outline" : "default"} disabled={!m.is_available && !on}>
+                  <SubmitButton size="sm" variant={on ? "outline" : "default"} disabled={!m.is_available && !on}>
                     {on ? "Desactivar" : "Activar"}
-                  </Button>
+                  </SubmitButton>
                 </form>
               </li>
             );

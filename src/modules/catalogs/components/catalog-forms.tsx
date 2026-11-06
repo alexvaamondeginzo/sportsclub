@@ -2,7 +2,6 @@
 
 import { useActionState } from "react";
 import { FormMessage, SubmitButton, TextField } from "@/components/forms/form-controls";
-import { Button } from "@/components/ui/button";
 import { saveCategory, saveLevel, setCatalogActive } from "../actions";
 
 export function CategoryForm({
@@ -39,9 +38,9 @@ export function CategoryForm({
           <input type="hidden" name="kind" value="category" />
           <input type="hidden" name="active" value={category.active ? "false" : "true"} />
           {!category.active ? <span className="text-sm text-muted-foreground">Archivada: no se ofrece en las fichas nuevas.</span> : null}
-          <Button type="submit" variant="ghost" size="sm">
+          <SubmitButton variant="ghost" size="sm">
             {category.active ? "Archivar" : "Recuperar"}
-          </Button>
+          </SubmitButton>
         </form>
       ) : null}
       <FormMessage state={state} />
@@ -68,9 +67,9 @@ export function LevelForm({ slug, level }: { slug: string; level?: { id: string;
           <input type="hidden" name="kind" value="level" />
           <input type="hidden" name="active" value={level.active ? "false" : "true"} />
           {!level.active ? <span className="text-sm text-muted-foreground">Archivado.</span> : null}
-          <Button type="submit" variant="ghost" size="sm">
+          <SubmitButton variant="ghost" size="sm">
             {level.active ? "Archivar" : "Recuperar"}
-          </Button>
+          </SubmitButton>
         </form>
       ) : null}
       <FormMessage state={state} />

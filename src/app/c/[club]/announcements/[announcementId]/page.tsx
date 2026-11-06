@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { z } from "zod";
 import { BackLink, SectionTitle } from "@/components/layout/page-header";
+import { SubmitButton } from "@/components/forms/form-controls";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS, isRole } from "@/core/auth/roles";
@@ -115,9 +116,9 @@ async function Announcement({
                 <input type="hidden" name="slug" value={hidden.slug} />
                 <input type="hidden" name="announcementId" value={hidden.announcementId} />
                 <input type="hidden" name="pinned" value={a.pinned ? "false" : "true"} />
-                <Button type="submit" variant="outline">
+                <SubmitButton variant="outline">
                   {a.pinned ? "Dejar de fijar" : "Fijar arriba"}
-                </Button>
+                </SubmitButton>
               </form>
             ) : null}
             <form action={deleteAnnouncement}>

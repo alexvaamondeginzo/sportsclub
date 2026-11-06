@@ -130,12 +130,20 @@ export function SubmitButton({
   ...props
 }: React.ComponentProps<typeof Button> & { pendingLabel?: string }) {
   const { pending } = useFormStatus();
+  // Disabled while the form is saving: a second click during the update
+  // would otherwise submit the old value (toggles that flip back).
   return (
-    <Button type="submit" disabled={pending || props.disabled} className={className} {...props}>
+    <Button type="submit" className={className} {...props} disabled={pending || props.disabled}>
       {pending ? <Spinner /> : null}
       {pending && pendingLabel ? pendingLabel : children}
     </Button>
   );
+}
+
+/** An unstyled submit button that is disabled while its form saves (for icon buttons). */
+export function PendingButton(props: React.ComponentProps<"button">) {
+  const { pending } = useFormStatus();
+  return <button type="submit" {...props} disabled={pending || props.disabled} aria-busy={pending || undefined} />;
 }
 
 /** Form-level result: success message or the general error. Announced to screen readers. */

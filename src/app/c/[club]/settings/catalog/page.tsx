@@ -6,7 +6,7 @@ import { requireClubPermission } from "@/core/tenant/context";
 import { setPlaceActive } from "@/modules/catalogs/actions";
 import { CategoryForm, LevelForm } from "@/modules/catalogs/components/catalog-forms";
 import { CourtForm, VenueForm } from "@/modules/catalogs/components/place-forms";
-import { Button } from "@/components/ui/button";
+import { PendingButton, SubmitButton } from "@/components/forms/form-controls";
 import { getCatalogs, getPlaces } from "@/modules/players/queries";
 
 export const metadata: Metadata = { title: "Categorías y niveles" };
@@ -70,9 +70,9 @@ async function Catalog({ params }: { params: PageProps<"/c/[club]/settings/catal
                   <input type="hidden" name="id" value={v.id} />
                   <input type="hidden" name="kind" value="venue" />
                   <input type="hidden" name="active" value={v.active ? "false" : "true"} />
-                  <Button type="submit" variant="ghost" size="sm">
+                  <SubmitButton variant="ghost" size="sm">
                     {v.active ? "Archivar sede" : "Recuperar sede"}
-                  </Button>
+                  </SubmitButton>
                 </form>
               </div>
               <ul className="flex flex-wrap gap-2">
@@ -86,9 +86,9 @@ async function Catalog({ params }: { params: PageProps<"/c/[club]/settings/catal
                         <input type="hidden" name="kind" value="court" />
                         <input type="hidden" name="active" value={c.active ? "false" : "true"} />
                         <span className={c.active ? "" : "text-white/50 line-through"}>{c.name}</span>
-                        <button type="submit" className="ml-2 text-sm text-white/60 hover:text-white" aria-label={c.active ? `Archivar ${c.name}` : `Recuperar ${c.name}`}>
+                        <PendingButton className="ml-2 text-sm text-white/60 hover:text-white" aria-label={c.active ? `Archivar ${c.name}` : `Recuperar ${c.name}`}>
                           {c.active ? "×" : "↺"}
-                        </button>
+                        </PendingButton>
                       </form>
                     </li>
                   ))}

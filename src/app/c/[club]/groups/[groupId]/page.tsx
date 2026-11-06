@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
+import { SubmitButton } from "@/components/forms/form-controls";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS, isRole } from "@/core/auth/roles";
@@ -231,9 +232,9 @@ async function Group({ params }: { params: PageProps<"/c/[club]/groups/[groupId]
             <input type="hidden" name="slug" value={hidden.slug} />
             <input type="hidden" name="groupId" value={hidden.groupId} />
             <input type="hidden" name="active" value={group.active ? "false" : "true"} />
-            <Button type="submit" variant="outline">
+            <SubmitButton variant="outline">
               {group.active ? "Archivar grupo" : "Recuperar grupo"}
-            </Button>
+            </SubmitButton>
           </form>
         </section>
       ) : null}

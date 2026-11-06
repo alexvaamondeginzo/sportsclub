@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/forms/form-controls";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { setFeePlanActive } from "@/modules/treasury/actions";
@@ -72,9 +72,9 @@ async function Fees({ params }: { params: PageProps<"/c/[club]/treasury/fees">["
                         <input type="hidden" name="slug" value={ctx.slug} />
                         <input type="hidden" name="feePlanId" value={p.id} />
                         <input type="hidden" name="active" value={p.active ? "false" : "true"} />
-                        <Button type="submit" variant="ghost" size="sm">
+                        <SubmitButton variant="ghost" size="sm">
                           {p.active ? "Archivar (deja de cobrarse)" : "Recuperar"}
-                        </Button>
+                        </SubmitButton>
                       </form>
                     </div>
                   </details>
