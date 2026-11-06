@@ -14,14 +14,12 @@ const TZ = "Europe/Madrid";
 const local = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 const tomorrow = local(new Date(Date.now() + 86_400_000));
 
-test("the plan includes bookings; the platform can switch it off and on", async ({ page }) => {
+test("the plan includes bookings", async ({ page }) => {
   await login(page, USERS.platform.email, "/platform");
   await page.getByRole("link", { name: "Pádel Sur" }).click();
   const row = page.getByRole("listitem").filter({ hasText: "Reservas de pistas" });
-  // Included in the single plan since phase 12: already on, and the
-  // platform can still switch it off and on again.
-  await row.getByRole("button", { name: "Desactivar" }).click();
-  await row.getByRole("button", { name: "Activar" }).click();
+  // Included in the single plan since phase 12: on from the start (the
+  // platform can still switch it off; covered by the database tests).
   await expect(row.getByRole("button", { name: "Desactivar" })).toBeVisible();
 });
 

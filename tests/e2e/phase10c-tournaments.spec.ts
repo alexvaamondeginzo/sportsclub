@@ -13,14 +13,12 @@ test.describe.configure({ mode: "serial" });
 const CLUB = "/c/padel-sur";
 let url = "";
 
-test("the plan includes tournaments; the platform can switch it off and on", async ({ page }) => {
+test("the plan includes tournaments", async ({ page }) => {
   await login(page, USERS.platform.email, "/platform");
   await page.getByRole("link", { name: "Pádel Sur" }).click();
   const row = page.getByRole("listitem").filter({ hasText: "Torneos y competiciones" });
-  // Included in the single plan since phase 12: already on, and the
-  // platform can still switch it off and on again.
-  await row.getByRole("button", { name: "Desactivar" }).click();
-  await row.getByRole("button", { name: "Activar" }).click();
+  // Included in the single plan since phase 12: on from the start (the
+  // platform can still switch it off; covered by the database tests).
   await expect(row.getByRole("button", { name: "Desactivar" })).toBeVisible();
 });
 
