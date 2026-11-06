@@ -5,6 +5,7 @@ import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { invitationUrl } from "@/core/auth/invitations";
+import { emailInvitation, emailRenewedInvitation } from "@/core/email/notify";
 import { createClient } from "@/core/db/server";
 import { friendlyDbError } from "@/core/errors/db";
 import { fail, ok, type ActionResult } from "@/core/errors/result";
@@ -33,7 +34,9 @@ export async function inviteMember(
   if (error || typeof token !== "string") return fail(friendlyDbError(error));
 
   revalidatePath(`/c/${ctx.slug}/members`);
-  return ok(`Invitación creada para ${parsed.data.email}.`, { inviteUrl: invitationUrl(token) });
+  const url = invitationUrl(token);
+  const mailed = await emailInvitation({ email: parsed.data.email, clubName: ctx.branding.displayName, role: parsed.data.role, url });
+  return ok(mailed ? `Invitación enviada por correo a ${parsed.data.email}.` : `Invitación creada para ${parsed.data.email}.`, { inviteUrl: url });
 }
 
 export async function revokeInvitation(formData: FormData): Promise<void> {
@@ -67,8 +70,9 @@ export async function regenerateInvitation(
   const supabase = await createClient();
   const { data: token, error } = await supabase.rpc("regenerate_invitation", { p_invitation: parsed.data.invitationId });
   if (error || typeof token !== "string") return fail(friendlyDbError(error));
-  // No revalidation here: it would re-render the list and lose the link shown once.
-  return ok("Enlace nuevo creado. El anterior ya no funciona.", { inviteUrl: invitationUrl(token) });
+  const url = invitationUrl(token);
+  const mailed = await emailRenewedInvitation({ invitationId: parsed.data.invitationId, clubName: ctx.branding.displayName, url });
+  return ok(mailed ? "Enlace nuevo enviado por correo. El anterior ya no funciona." : "Enlace nuevo creado. El anterior ya no funciona.", { inviteUrl: url });
 }
 
 export async function setMemberRoles(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {

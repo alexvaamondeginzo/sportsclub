@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { invitationUrl } from "@/core/auth/invitations";
+import { emailInvitation, emailRenewedInvitation } from "@/core/email/notify";
 import { getSessionUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { friendlyDbError } from "@/core/errors/db";
@@ -130,7 +131,9 @@ export async function inviteFamily(
   });
   if (error || typeof token !== "string") return fail(friendlyDbError(error));
   revalidatePath(path(ctx.slug, d.playerId));
-  return ok(`Invitación creada para ${d.email}.`, { inviteUrl: invitationUrl(token), email: d.email });
+  const url = invitationUrl(token);
+  const mailed = await emailInvitation({ email: d.email, clubName: ctx.branding.displayName, role: d.role, url });
+  return ok(mailed ? `Invitación enviada por correo a ${d.email}.` : `Invitación creada para ${d.email}.`, { inviteUrl: url, email: d.email });
 }
 
 export async function renewFamilyInvitation(
@@ -145,7 +148,9 @@ export async function renewFamilyInvitation(
   const supabase = await createClient();
   const { data: token, error } = await supabase.rpc("regenerate_invitation", { p_invitation: parsed.data.invitationId });
   if (error || typeof token !== "string") return fail(friendlyDbError(error));
-  return ok("Enlace nuevo creado. El anterior ya no funciona.", { inviteUrl: invitationUrl(token) });
+  const url = invitationUrl(token);
+  const mailed = await emailRenewedInvitation({ invitationId: parsed.data.invitationId, clubName: ctx.branding.displayName, url });
+  return ok(mailed ? "Enlace nuevo enviado por correo. El anterior ya no funciona." : "Enlace nuevo creado. El anterior ya no funciona.", { inviteUrl: url });
 }
 
 export async function cancelFamilyInvitation(formData: FormData): Promise<void> {

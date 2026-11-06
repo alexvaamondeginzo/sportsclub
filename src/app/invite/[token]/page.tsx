@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { SignOutButton } from "@/components/layout/app-header";
 import { AuthShell } from "@/components/layout/auth-shell";
@@ -30,6 +31,9 @@ export default function InvitePage(props: PageProps<"/invite/[token]">) {
 
 async function Invitation({ params }: { params: PageProps<"/invite/[token]">["params"] }) {
   const { token } = await params;
+  // Request-time only: the lookup must never run while Next prerenders
+  // (its fetch would be cut off) and the result depends on the clock.
+  await connection();
   const preview = await getInvitationPreview(token);
   const club = "clubId" in preview ? await getPublicClub({ id: preview.clubId }) : null;
 

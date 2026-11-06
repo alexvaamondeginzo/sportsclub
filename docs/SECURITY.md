@@ -104,6 +104,14 @@ Usos actuales (revisados):
 - **Accesibilidad**: axe revisa las pantallas principales en cada subida (WCAG 2.1 A y AA); un fallo grave o crítico para el CI.
 - **CI**: `npm audit --omit=dev` y CodeQL (análisis de seguridad del código, también semanal).
 
+## Producción (fase 12)
+
+- **Correo** (Resend, opcional): invitaciones y avisos. Solo se envía si existen `RESEND_API_KEY` y un `EMAIL_FROM` válido; sin ellos, la app funciona igual. Cada correo va a una sola dirección (nadie ve las de otros). La lista de destinatarios de un aviso la calcula la base de datos con las mismas reglas que deciden quién lo ve en la app, y solo la puede pedir el servidor. Las familias que no quieren comunicaciones quedan fuera. Los registros nunca incluyen direcciones ni contenido.
+- **Errores** (Sentry, opcional, región UE): sin el SDK de Sentry, que traía dependencias con avisos de seguridad. `src/instrumentation.ts` envía cada error del servidor con el mensaje depurado (sin correos, números largos, IBAN ni parámetros de la URL), la ruta genérica y la versión. Nunca cookies, cabeceras, formularios, usuarios ni la URL real.
+- **Textos legales** en `/legal/*`, con los datos del titular desde variables de entorno. Mientras falten, se ve un aviso.
+- **Migraciones a producción** por entorno de GitHub con aprobación obligatoria. El flujo se niega si el entorno no está configurado, para no caer por error en los secretos de desarrollo.
+- Guía de lanzamiento, copias, vuelta atrás y brechas: [LAUNCH.md](LAUNCH.md).
+
 ## Cabeceras
 
 `next.config.ts` envía la Content Security Policy, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` y HSTS.

@@ -1,5 +1,9 @@
 "use server";
 
+import { after } from "next/server";
+import { emailAnnouncement } from "@/core/email/notify";
+import { emailConfigured } from "@/core/email/send";
+
 import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
 
 import { revalidatePath } from "next/cache";
@@ -41,6 +45,11 @@ export async function postAnnouncement(_prev: ActionResult | null, formData: For
     return fail(error ? friendlyDbError(error) : "No se ha podido enviar el aviso. Vuelve a intentarlo.");
   }
   revalidatePath(`/c/${ctx.slug}`, "layout");
+  // E-mail copies go out after the response, so posting stays instant.
+  if (emailConfigured()) {
+    const announcementId = data;
+    after(() => emailAnnouncement({ announcementId, slug: ctx.slug, clubName: ctx.branding.displayName }));
+  }
   redirect(`/c/${ctx.slug}/announcements/${data}?enviado=1`);
 }
 

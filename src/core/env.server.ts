@@ -8,6 +8,9 @@ import { z } from "zod";
 const serverSchema = z.object({
   SUPABASE_SECRET_KEY: z.string().min(20),
   RESEND_API_KEY: z.string().min(10).optional(),
+  // "SportsClub <avisos@tu-dominio.es>": a sender on a domain verified in
+  // Resend. Checked where it is used, so a typo only turns e-mail off.
+  EMAIL_FROM: z.string().optional(),
   CRON_SECRET: z.string().min(32).optional(),
 });
 
@@ -28,6 +31,7 @@ export function serverEnv(): ServerEnv {
   cached ??= parseServerEnv({
     SUPABASE_SECRET_KEY: process.env.SUPABASE_SECRET_KEY,
     RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
+    EMAIL_FROM: process.env.EMAIL_FROM || undefined,
     CRON_SECRET: process.env.CRON_SECRET || undefined,
   });
   return cached;

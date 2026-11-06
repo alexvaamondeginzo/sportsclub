@@ -68,7 +68,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
           </h2>
           <p className="text-muted-foreground">
             Descarga en un archivo todo lo que guardamos sobre ti y sobre los jugadores de los que eres familia: cuenta, clubes, fichas, autorizaciones,
-            asistencia, pagos, reservas y torneos.
+            asistencia, pagos, reservas y torneos. Cómo los tratamos: <Link href="/legal/privacidad" className="underline underline-offset-4">política de privacidad</Link>.
           </p>
           <div>
             <Button asChild variant="outline">

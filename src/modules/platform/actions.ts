@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { revalidatePath } from "next/cache";
 import { invitationUrl } from "@/core/auth/invitations";
+import { emailInvitation } from "@/core/email/notify";
 import { isPlatformAdmin } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { friendlyDbError } from "@/core/errors/db";
@@ -35,7 +36,9 @@ export async function createClub(
   if (error || !row) return fail(friendlyDbError(error));
 
   revalidatePath("/platform");
-  return ok(`Club «${name}» creado.`, { inviteUrl: invitationUrl(row.invitation_token), slug });
+  const url = invitationUrl(row.invitation_token);
+  const mailed = await emailInvitation({ email: adminEmail, clubName: name, role: "admin", url });
+  return ok(mailed ? `Club «${name}» creado. Invitación enviada a ${adminEmail}.` : `Club «${name}» creado.`, { inviteUrl: url, slug });
 }
 
 export async function setClubStatus(formData: FormData): Promise<void> {
@@ -76,7 +79,13 @@ export async function inviteClubAdmin(
   if (error || typeof data !== "string") return fail(friendlyDbError(error));
 
   revalidatePath("/platform");
-  return ok("Invitación creada. Las anteriores para ese correo quedan anuladas.", { inviteUrl: invitationUrl(data) });
+  const url = invitationUrl(data);
+  const { data: club } = await supabase.from("club_branding").select("display_name").eq("club_id", parsed.data.clubId).maybeSingle();
+  const mailed = await emailInvitation({ email: parsed.data.email, clubName: club?.display_name ?? "tu club", role: "admin", url });
+  return ok(
+    mailed ? "Invitación enviada por correo. Las anteriores para ese correo quedan anuladas." : "Invitación creada. Las anteriores para ese correo quedan anuladas.",
+    { inviteUrl: url },
+  );
 }
 
 const whiteLabelSchema = z.object({ clubId: z.uuid(), enabled: z.enum(["true", "false"]).transform((v) => v === "true") });

@@ -2501,6 +2501,14 @@ export type Database = {
         }[];
       };
       am_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
+      announcement_email_recipients: {
+        Args: { p_announcement: string };
+        Returns: {
+          email: string;
+          full_name: string;
+          user_id: string;
+        }[];
+      };
       announcement_readers: {
         Args: { p_announcement: string };
         Returns: {

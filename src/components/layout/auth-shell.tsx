@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
 import { BrandStyleTag } from "@/core/branding/brand-style-tag";
 import { initials } from "@/lib/text";
@@ -37,11 +38,20 @@ export function AuthShell({
             {footer ? <div className="mt-10 text-sm text-muted-foreground">{footer}</div> : null}
           </div>
         </div>
-        {club && !club.whiteLabel ? (
-          <p className="text-xs text-white/60">
-            Con <span className="font-medium text-white/50">SportsClub</span>
-          </p>
-        ) : null}
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-white/60">
+          {club && !club.whiteLabel ? (
+            <p>
+              Con <span className="font-medium text-white/80">SportsClub</span>
+            </p>
+          ) : (
+            <span />
+          )}
+          <nav aria-label="Textos legales" className="flex gap-4">
+            <Link href="/legal/privacidad" className="hover:text-white">Privacidad</Link>
+            <Link href="/legal/terminos" className="hover:text-white">Términos</Link>
+            <Link href="/legal/aviso-legal" className="hover:text-white">Aviso legal</Link>
+          </nav>
+        </div>
       </main>
       <aside aria-hidden className="relative hidden overflow-hidden bg-black shadow-[-1px_0_0_rgb(255_255_255_/_0.05)] lg:block">
         <CourtDiagram />

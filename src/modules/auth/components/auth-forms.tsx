@@ -65,6 +65,10 @@ export function SignUpForm({ next, email }: { next?: string; email?: string }) {
         required
         state={state}
       />
+      <p className="text-sm text-muted-foreground">
+        Al crear la cuenta aceptas los <Link href="/legal/terminos" className="underline underline-offset-4">términos de uso</Link> y la{" "}
+        <Link href="/legal/privacidad" className="underline underline-offset-4">política de privacidad</Link>.
+      </p>
       <SubmitButton pendingLabel="Creando cuenta…">Crear cuenta</SubmitButton>
     </form>
   );
