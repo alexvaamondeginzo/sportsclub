@@ -2,7 +2,7 @@
 
 Plataforma SaaS multi-tenant para la gestión de clubes deportivos (pádel, tenis, bádminton…).
 
-Estado: **fase 12 (despliegue y lanzamiento)** en revisión. Producción lista para activar con el primer club ([docs/LAUNCH.md](docs/LAUNCH.md)). Desplegado en https://sportsclub-swart.vercel.app.
+Estado: fases 1–12 terminadas; producción lista para activar con el primer club ([docs/LAUNCH.md](docs/LAUNCH.md)). En curso, **webs de club**: fase W2 (web pública: portada, escuela con plazas y prueba gratis, noticias, patrocinadores, español e inglés) en revisión. Desplegado en https://sportsclub-swart.vercel.app.
 
 ## Stack
 
@@ -23,13 +23,14 @@ Next.js 16 (App Router, Cache Components) · React 19 · TypeScript estricto · 
 
 ```text
 src/
-  app/            páginas y rutas (Next.js): (auth), clubs, invite, platform, c/[club]
+  app/            páginas y rutas (Next.js): (auth), clubs, invite, platform, c/[club] (app), club/[club] (web pública)
   core/           env, sesión, contexto del club y permisos, clientes de base de datos, marca blanca, errores
-  modules/        un directorio por área: auth, account, platform, invitations, members, permissions, branding, players, groups, catalogs; registry.ts = menú
+  modules/        un directorio por área: auth, account, platform, invitations, members, permissions, branding, players, groups, catalogs, site (web pública del club); registry.ts = menú
   components/ui/  componentes shadcn/ui
   hooks/
 supabase/
   migrations/     SQL versionado
+  seed-demo.sql   clubes de demostración inventados (solo desarrollo)
   tests/          pruebas pgTAP
   test-harness/   sustituto de Supabase para ejecutar las pruebas fuera de él
 tests/unit/       pruebas Vitest

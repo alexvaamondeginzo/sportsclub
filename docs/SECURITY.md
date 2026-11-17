@@ -112,6 +112,13 @@ Usos actuales (revisados):
 - **Migraciones a producción** por entorno de GitHub con aprobación obligatoria. El flujo se niega si el entorno no está configurado, para no caer por error en los secretos de desarrollo.
 - Guía de lanzamiento, copias, vuelta atrás y brechas: [LAUNCH.md](LAUNCH.md).
 
+## Web pública de los clubes (fase W2)
+
+- Las páginas públicas (`/club/[club]/…`) leen con la clave de servidor solo lo publicable de ese club: marca, ajustes de la web, noticias publicadas, patrocinadores, grupos marcados para la web (nombre, horario, plazas libres: nunca nombres de jugadores) y recuentos. Sin publicar, solo existe la página sencilla de contacto; el resto da 404.
+- **Solicitud de prueba** sin cuenta: consentimiento obligatorio con enlace a la privacidad del club (el club es el responsable; SportsClub, el encargado), campo trampa para robots (respuesta falsa de éxito), límites por IP y por club en la base de datos. La IP nunca se guarda: solo un HMAC con la clave secreta. El aviso al club por correo no lleva los datos de la familia.
+- Gestionar la web exige `site.manage`, comprobado en cada página y acción; las fotos y logotipos solo se aceptan si su ruta está en la carpeta del club.
+- El texto de noticias y «quiénes somos» se muestra como texto (sin HTML), así que no se puede inyectar código.
+
 ## Cabeceras
 
 `next.config.ts` envía la Content Security Policy, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` y HSTS.
@@ -120,4 +127,4 @@ Usos actuales (revisados):
 
 - Versiones exactas en `package.json`, publicadas al menos dos semanas antes de añadirse.
 - Dependabot propone actualizaciones mensuales; se aceptan con el CI en verde.
-- `npm audit --omit=dev` debe dar 0 vulnerabilidades (fase 3: 0).
+- `npm audit --omit=dev` debe dar 0 vulnerabilidades (fase 3: 0). Fase W2: Next.js 16.4.2 → 16.4.5 por un aviso moderado (GHSA-mfr8-8qww-v76h, `unstable_cache` con `"use cache"`, que la app no usa).

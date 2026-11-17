@@ -143,6 +143,67 @@
   }
 }
 
+/*
+ * Public club websites: light and elegant (white cards with soft
+ * shadows on a very light warm grey, dark brand blocks). Everything
+ * inside .site gets the light tokens, so shared components (buttons,
+ * inputs) follow. The brand comes in as --site-brand (readable on white,
+ * carries white text) and --site-brand-deep (end of gradients).
+ */
+html:has(.site),
+body:has(.site) {
+  background: #f4f4f2;
+}
+.site {
+  color-scheme: light;
+  --background: #f4f4f2;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #ecece8;
+  --secondary-foreground: #111111;
+  --muted: #ecece8;
+  --muted-foreground: #5c5c5c;
+  --accent: #ecece8;
+  --accent-foreground: #111111;
+  --destructive: #b42318;
+  --border: #e3e3df;
+  --input: #cfcfca;
+  --ring: #111111;
+  background: var(--background);
+  color: var(--foreground);
+}
+.site ::selection {
+  background: var(--site-brand, #111);
+  color: #fff;
+}
+.site-card {
+  background: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 14px 34px -16px rgb(0 0 0 / 0.18);
+}
+.site-hero {
+  color: #fff;
+  background: linear-gradient(140deg, var(--site-brand, #0f6e5c) 0%, var(--site-brand-deep, #0c1714) 80%);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55);
+}
+.site-eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #5c5c5c;
+}
+.site-glass {
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.24);
+}
+
 @layer components {
   /* Legal texts: readable measure and spacing without a typography plugin. */
   .legal h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); }

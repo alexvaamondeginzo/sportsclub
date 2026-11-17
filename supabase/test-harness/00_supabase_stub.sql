@@ -105,3 +105,18 @@ begin
 end;
 $$;
 grant execute on function storage.foldername(text) to anon, authenticated, service_role;
+
+-- Same contract as Supabase's: the last segment of a path.
+create or replace function storage.filename(name text)
+returns text
+language plpgsql
+immutable
+as $$
+declare
+  _parts text[];
+begin
+  select string_to_array(name, '/') into _parts;
+  return _parts[array_length(_parts, 1)];
+end;
+$$;
+grant execute on function storage.filename(text) to anon, authenticated, service_role;

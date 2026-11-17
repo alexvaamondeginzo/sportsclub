@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { adaptForDark, FILL_TARGET, isHexColor, readableOnFill } from "./contrast";
+import { adaptForDark, adaptForLight, deepShade, FILL_TARGET, isHexColor, readableOnFill } from "./contrast";
 
 export const DEFAULT_BRAND = {
   primary: "#0f6e5c",
@@ -50,4 +50,15 @@ export function brandStyle(brand: Partial<BrandColors> | null | undefined): CSSP
     "--brand-secondary": p.secondary,
     "--brand-secondary-foreground": p.secondaryForeground,
   } as CSSProperties;
+}
+
+/**
+ * The brand on the light public website: --site-brand reads as text on
+ * white and carries white text when filled (both at least 4.5:1);
+ * --site-brand-deep closes the hero gradients.
+ */
+export function siteBrandVars(brand: Partial<BrandColors> | null | undefined): Record<string, string> {
+  const primary = brand?.primary && isHexColor(brand.primary) ? brand.primary : DEFAULT_BRAND.primary;
+  const strong = adaptForLight(primary);
+  return { "--site-brand": strong, "--site-brand-deep": deepShade(strong) };
 }

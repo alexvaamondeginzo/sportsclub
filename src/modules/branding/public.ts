@@ -7,6 +7,7 @@ export type PublicClub = {
   clubId: string;
   slug: string;
   displayName: string;
+  legalName: string | null;
   logoUrl: string | null;
   /** Path in the club-assets bucket (for server-side reads). */
   logoPath: string | null;
@@ -40,7 +41,7 @@ const load = cache(async (field: "slug" | "id", value: string, anyStatus: boolea
   let q = admin
     .from("clubs")
     .select(
-      "id, slug, status, club_branding(display_name, logo_path, primary_color, secondary_color, contact_email, contact_phone, address, website, white_label)",
+      "id, slug, status, club_branding(display_name, legal_name, logo_path, primary_color, secondary_color, contact_email, contact_phone, address, website, white_label)",
     )
     .eq(field, value);
   if (!anyStatus) q = q.in("status", ["trial", "active"]);
@@ -52,6 +53,7 @@ const load = cache(async (field: "slug" | "id", value: string, anyStatus: boolea
     clubId: data.id,
     slug: data.slug,
     displayName: b.display_name,
+    legalName: b.legal_name,
     logoUrl: clubAssetUrl(b.logo_path),
     logoPath: b.logo_path,
     primaryColor: b.primary_color,

@@ -10,7 +10,7 @@ export type NavEntry = {
   id: string;
   label: string;
   path: string; // relative to /c/[club]
-  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy";
+  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy" | "globe";
   module?: ModuleKey;
   anyPermission?: Permission[];
   built: boolean;
@@ -61,6 +61,15 @@ export const NAV: NavEntry[] = [
   { id: "comms", label: "Avisos", path: "/announcements", icon: "megaphone", module: "comms", built: true, section: "club" },
   { id: "bookings", label: "Reservas", path: "/bookings", icon: "court", module: "bookings", built: true, section: "club" },
   { id: "tournaments", label: "Torneos", path: "/tournaments", icon: "trophy", module: "tournaments", built: true, section: "club" },
+  {
+    id: "site",
+    label: "Web del club",
+    path: "/web",
+    icon: "globe",
+    anyPermission: ["site.manage"],
+    built: true,
+    section: "admin",
+  },
   {
     id: "members",
     label: "Miembros",

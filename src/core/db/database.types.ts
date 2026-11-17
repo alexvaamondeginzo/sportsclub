@@ -661,6 +661,72 @@ export type Database = {
           },
         ];
       };
+      club_sites: {
+        Row: {
+          about: string | null;
+          about_en: string | null;
+          club_id: string;
+          english: boolean;
+          facebook: string | null;
+          founded_year: number | null;
+          hero_subtitle: string | null;
+          hero_title: string | null;
+          instagram: string | null;
+          published: boolean;
+          sections: string[];
+          tagline: string | null;
+          tiktok: string | null;
+          trials_enabled: boolean;
+          updated_at: string;
+          youtube: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          about?: string | null;
+          about_en?: string | null;
+          club_id: string;
+          english?: boolean;
+          facebook?: string | null;
+          founded_year?: number | null;
+          hero_subtitle?: string | null;
+          hero_title?: string | null;
+          instagram?: string | null;
+          published?: boolean;
+          sections?: string[];
+          tagline?: string | null;
+          tiktok?: string | null;
+          trials_enabled?: boolean;
+          updated_at?: string;
+          youtube?: string | null;
+        };
+        Update: {
+          about?: string | null;
+          about_en?: string | null;
+          club_id?: string;
+          english?: boolean;
+          facebook?: string | null;
+          founded_year?: number | null;
+          hero_subtitle?: string | null;
+          hero_title?: string | null;
+          instagram?: string | null;
+          published?: boolean;
+          sections?: string[];
+          tagline?: string | null;
+          tiktok?: string | null;
+          trials_enabled?: boolean;
+          updated_at?: string;
+          youtube?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "club_sites_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: true;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       club_subscriptions: {
         Row: {
           cancel_at: string | null;
@@ -1143,31 +1209,37 @@ export type Database = {
       groups: {
         Row: {
           active: boolean;
+          capacity: number | null;
           category_id: string | null;
           club_id: string;
           created_at: string;
           id: string;
           name: string;
           season_id: string | null;
+          show_on_site: boolean;
         };
         ComputedFields: never;
         Insert: {
           active?: boolean;
+          capacity?: number | null;
           category_id?: string | null;
           club_id: string;
           created_at?: string;
           id?: string;
           name: string;
           season_id?: string | null;
+          show_on_site?: boolean;
         };
         Update: {
           active?: boolean;
+          capacity?: number | null;
           category_id?: string | null;
           club_id?: string;
           created_at?: string;
           id?: string;
           name?: string;
           season_id?: string | null;
+          show_on_site?: boolean;
         };
         Relationships: [
           {
@@ -1901,6 +1973,115 @@ export type Database = {
           },
         ];
       };
+      site_posts: {
+        Row: {
+          author_id: string | null;
+          body: string;
+          body_en: string | null;
+          club_id: string;
+          cover_path: string | null;
+          created_at: string;
+          excerpt: string | null;
+          id: string;
+          published_at: string | null;
+          slug: string;
+          title: string;
+          title_en: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          body: string;
+          body_en?: string | null;
+          club_id: string;
+          cover_path?: string | null;
+          created_at?: string;
+          excerpt?: string | null;
+          id?: string;
+          published_at?: string | null;
+          slug: string;
+          title: string;
+          title_en?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          author_id?: string | null;
+          body?: string;
+          body_en?: string | null;
+          club_id?: string;
+          cover_path?: string | null;
+          created_at?: string;
+          excerpt?: string | null;
+          id?: string;
+          published_at?: string | null;
+          slug?: string;
+          title?: string;
+          title_en?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "site_posts_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "site_posts_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sponsors: {
+        Row: {
+          active: boolean;
+          club_id: string;
+          created_at: string;
+          id: string;
+          logo_path: string | null;
+          name: string;
+          sort: number;
+          tier: Database["public"]["Enums"]["sponsor_tier"];
+          url: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          logo_path?: string | null;
+          name: string;
+          sort?: number;
+          tier?: Database["public"]["Enums"]["sponsor_tier"];
+          url?: string | null;
+        };
+        Update: {
+          active?: boolean;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          logo_path?: string | null;
+          name?: string;
+          sort?: number;
+          tier?: Database["public"]["Enums"]["sponsor_tier"];
+          url?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sponsors_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       tournament_charges: {
         Row: {
           charge_id: string;
@@ -2432,6 +2613,73 @@ export type Database = {
           },
         ];
       };
+      trial_requests: {
+        Row: {
+          birth_year: number | null;
+          club_id: string;
+          created_at: string;
+          email: string;
+          group_id: string | null;
+          guardian_name: string | null;
+          id: string;
+          lang: string;
+          message: string | null;
+          notes: string | null;
+          phone: string | null;
+          player_name: string;
+          status: Database["public"]["Enums"]["trial_status"];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          birth_year?: number | null;
+          club_id: string;
+          created_at?: string;
+          email: string;
+          group_id?: string | null;
+          guardian_name?: string | null;
+          id?: string;
+          lang?: string;
+          message?: string | null;
+          notes?: string | null;
+          phone?: string | null;
+          player_name: string;
+          status?: Database["public"]["Enums"]["trial_status"];
+          updated_at?: string;
+        };
+        Update: {
+          birth_year?: number | null;
+          club_id?: string;
+          created_at?: string;
+          email?: string;
+          group_id?: string | null;
+          guardian_name?: string | null;
+          id?: string;
+          lang?: string;
+          message?: string | null;
+          notes?: string | null;
+          phone?: string | null;
+          player_name?: string;
+          status?: Database["public"]["Enums"]["trial_status"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "trial_requests_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "trial_requests_club_id_group_id_fkey";
+            columns: ["club_id", "group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
       venues: {
         Row: {
           active: boolean;
@@ -2954,6 +3202,24 @@ export type Database = {
         };
         Returns: undefined;
       };
+      submit_trial_request: {
+        Args: {
+          p_birth_year: number;
+          p_email: string;
+          p_group: string;
+          p_guardian_name: string;
+          p_ip_hash: string;
+          p_lang: string;
+          p_message: string;
+          p_phone: string;
+          p_player_name: string;
+          p_slug: string;
+        };
+        Returns: {
+          request_id: string;
+          waitlisted: boolean;
+        }[];
+      };
       tournament_entry_list: {
         Args: { p_tournament: string };
         Returns: {
@@ -3042,6 +3308,7 @@ export type Database = {
       player_status: "active" | "inactive" | "left";
       rsvp_response: "yes" | "no";
       session_status: "scheduled" | "cancelled" | "completed";
+      sponsor_tier: "main" | "gold" | "partner";
       subscription_status: "trialing" | "active" | "past_due" | "canceled";
       tournament_format:
         | "knockout"
@@ -3055,6 +3322,13 @@ export type Database = {
         | "in_progress"
         | "finished"
         | "cancelled";
+      trial_status:
+        | "new"
+        | "contacted"
+        | "trial_scheduled"
+        | "joined"
+        | "waitlist"
+        | "declined";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -3221,6 +3495,7 @@ export const Constants = {
       player_status: ["active", "inactive", "left"],
       rsvp_response: ["yes", "no"],
       session_status: ["scheduled", "cancelled", "completed"],
+      sponsor_tier: ["main", "gold", "partner"],
       subscription_status: ["trialing", "active", "past_due", "canceled"],
       tournament_format: ["knockout", "league", "groups_knockout", "americano"],
       tournament_play: ["singles", "doubles"],
@@ -3230,6 +3505,14 @@ export const Constants = {
         "in_progress",
         "finished",
         "cancelled",
+      ],
+      trial_status: [
+        "new",
+        "contacted",
+        "trial_scheduled",
+        "joined",
+        "waitlist",
+        "declined",
       ],
     },
   },

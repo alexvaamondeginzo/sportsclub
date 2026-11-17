@@ -132,3 +132,28 @@ export function readableOnFill(background: string): Foreground {
   const ratio = Math.max(onWhite, onBlack);
   return { color, ratio, meetsAA: ratio >= WCAG_AA_NORMAL };
 }
+
+/*
+ * Light theme (public websites). The page is near-white, so a pale brand
+ * colour (yellow, sky blue) would vanish and white text on it would not
+ * read. Same hue and saturation, darkened just enough to reach AA against
+ * white, which also makes white text on it readable.
+ */
+export const LIGHT_CANVAS = "#ffffff";
+
+export function adaptForLight(hex: string, target: number = WCAG_AA_NORMAL): string {
+  const base = hex.toLowerCase();
+  if (contrastRatio(base, LIGHT_CANVAS) >= target) return base;
+  const [h, s, l] = toHsl(parse(base));
+  for (let drop = l - 0.01; drop >= 0; drop -= 0.01) {
+    const shade = fromHsl([h, s, drop]);
+    if (contrastRatio(shade, LIGHT_CANVAS) >= target) return shade;
+  }
+  return "#000000";
+}
+
+/** A very dark version of the colour, for the far end of brand gradients. */
+export function deepShade(hex: string): string {
+  const [h, s] = toHsl(parse(hex.toLowerCase()));
+  return fromHsl([h, Math.min(s, 0.45), 0.07]);
+}

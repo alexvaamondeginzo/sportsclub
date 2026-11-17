@@ -68,6 +68,11 @@ export const PERMISSION_GROUPS: ReadonlyArray<{
     ],
   },
   {
+    id: "site",
+    label: "Web del club",
+    items: [{ key: "site.manage", label: "Web pública: textos, noticias, patrocinadores y solicitudes de prueba" }],
+  },
+  {
     id: "admin",
     label: "Administración (solo administradores)",
     items: [

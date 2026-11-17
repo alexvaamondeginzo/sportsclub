@@ -1,0 +1,347 @@
+"use client";
+
+import { useActionState, useRef, useState, useTransition } from "react";
+import { ImageUp } from "lucide-react";
+import { FormMessage, SelectField, SubmitButton, TextField } from "@/components/forms/form-controls";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Spinner } from "@/components/ui/spinner";
+import { Textarea } from "@/components/ui/textarea";
+import { CLUB_ASSETS_BUCKET, LOGO_MAX_BYTES, LOGO_TYPES } from "@/core/branding/assets";
+import { createClient } from "@/core/db/browser";
+import { resizeImage } from "@/modules/branding/resize";
+import { savePost, saveGroupPlaces, saveSiteSettings, saveSponsor, setRequestStatus } from "../actions";
+import { TRIAL_STATUS_LABELS, TRIAL_STATUSES } from "../schemas";
+import { SECTION_KEYS, SECTION_LABELS, type SectionKey } from "../sections";
+
+function Check({ name, label, hint, defaultChecked, value }: { name: string; label: string; hint?: string; defaultChecked?: boolean; value?: string }) {
+  return (
+    <label className="flex items-start gap-4">
+      <input type="checkbox" name={name} value={value} defaultChecked={defaultChecked} className="mt-1 size-5 shrink-0 accent-white" />
+      <span>
+        <span className="block text-lg">{label}</span>
+        {hint ? <span className="block text-sm text-muted-foreground">{hint}</span> : null}
+      </span>
+    </label>
+  );
+}
+
+function Area({ name, label, defaultValue, rows = 5, maxLength, hint }: { name: string; label: string; defaultValue?: string | null; rows?: number; maxLength: number; hint?: string }) {
+  return (
+    <div className="grid gap-1">
+      <Label htmlFor={`f-${name}`}>{label}</Label>
+      <Textarea id={`f-${name}`} name={name} rows={rows} maxLength={maxLength} defaultValue={defaultValue ?? ""} />
+      {hint ? <p className="text-sm text-muted-foreground">{hint}</p> : null}
+    </div>
+  );
+}
+
+export type SiteFormInitial = {
+  published: boolean;
+  tagline: string | null;
+  heroTitle: string | null;
+  heroSubtitle: string | null;
+  about: string | null;
+  aboutEn: string | null;
+  foundedYear: number | null;
+  sections: SectionKey[];
+  instagram: string | null;
+  tiktok: string | null;
+  facebook: string | null;
+  youtube: string | null;
+  english: boolean;
+  trialsEnabled: boolean;
+};
+
+export function SiteSettingsForm({ slug, initial }: { slug: string; initial: SiteFormInitial }) {
+  const [state, action] = useActionState(saveSiteSettings, null);
+  return (
+    <form action={action} className="grid max-w-4xl gap-12" noValidate>
+      <input type="hidden" name="slug" value={slug} />
+      <fieldset className="grid gap-5">
+        <legend className="display mb-4 text-3xl">Publicación</legend>
+        <Check name="published" label="Web publicada" hint="Mientras no esté publicada, la dirección muestra una página sencilla con el contacto del club." defaultChecked={initial.published} />
+        <Check name="trialsEnabled" label="Recibir solicitudes de prueba gratis" hint="Formulario en la página de escuela; llegan a «Solicitudes»." defaultChecked={initial.trialsEnabled} />
+        <Check name="english" label="Mostrar también en inglés" hint="Los textos fijos ya están traducidos; las noticias, si escribes su versión en inglés." defaultChecked={initial.english} />
+      </fieldset>
+
+      <fieldset className="grid gap-6">
+        <legend className="display mb-4 text-3xl">Portada</legend>
+        <TextField name="heroTitle" label="Título grande" placeholder="Si lo dejas vacío, el nombre del club" defaultValue={initial.heroTitle ?? ""} maxLength={90} state={state} />
+        <TextField name="heroSubtitle" label="Texto de la portada" placeholder="Fútbol base en el norte de la isla desde 1994" defaultValue={initial.heroSubtitle ?? ""} maxLength={240} state={state} />
+        <div className="grid gap-6 sm:grid-cols-2">
+          <TextField name="tagline" label="Lema corto" placeholder="Escuela y equipos federados" defaultValue={initial.tagline ?? ""} maxLength={120} state={state} />
+          <TextField name="foundedYear" label="Año de fundación" inputMode="numeric" maxLength={4} defaultValue={initial.foundedYear ?? ""} state={state} />
+        </div>
+      </fieldset>
+
+      <fieldset className="grid gap-4">
+        <legend className="display mb-4 text-3xl">Secciones de la portada</legend>
+        <p className="-mt-2 text-muted-foreground">Las que marques salen en este orden. Las secciones sin contenido (por ejemplo, sin patrocinadores) no se muestran.</p>
+        {SECTION_KEYS.map((k) => (
+          <Check key={k} name="sections" value={k} label={SECTION_LABELS[k]} defaultChecked={initial.sections.includes(k)} />
+        ))}
+      </fieldset>
+
+      <fieldset className="grid gap-6">
+        <legend className="display mb-4 text-3xl">El club</legend>
+        <Area name="about" label="Quiénes somos" defaultValue={initial.about} maxLength={4000} rows={6} hint="Deja una línea en blanco entre párrafos." />
+        <Area name="aboutEn" label="Quiénes somos, en inglés (opcional)" defaultValue={initial.aboutEn} maxLength={4000} rows={4} />
+      </fieldset>
+
+      <fieldset className="grid gap-6">
+        <legend className="display mb-4 text-3xl">Redes sociales</legend>
+        <div className="grid gap-6 sm:grid-cols-2">
+          <TextField name="instagram" label="Instagram (usuario)" placeholder="club.ejemplo" defaultValue={initial.instagram ?? ""} state={state} />
+          <TextField name="tiktok" label="TikTok (usuario)" placeholder="club.ejemplo" defaultValue={initial.tiktok ?? ""} state={state} />
+          <TextField name="facebook" label="Facebook (enlace)" placeholder="https://www.facebook.com/…" defaultValue={initial.facebook ?? ""} state={state} />
+          <TextField name="youtube" label="YouTube (enlace)" placeholder="https://www.youtube.com/@…" defaultValue={initial.youtube ?? ""} state={state} />
+        </div>
+      </fieldset>
+
+      <div className="flex flex-wrap items-center gap-4">
+        <SubmitButton size="lg" pendingLabel="Guardando…">
+          Guardar la web
+        </SubmitButton>
+        <FormMessage state={state} />
+      </div>
+    </form>
+  );
+}
+
+/** Uploads an image to the club's folder and keeps its path in a hidden input. */
+export function ImageField({
+  clubId,
+  name,
+  prefix,
+  label,
+  initialPath,
+  initialUrl,
+  max,
+  type,
+}: {
+  clubId: string;
+  name: string;
+  prefix: "news" | "sponsor";
+  label: string;
+  initialPath: string | null;
+  initialUrl: string | null;
+  max: number;
+  type: "image/webp" | "image/png";
+}) {
+  const input = useRef<HTMLInputElement>(null);
+  const [path, setPath] = useState(initialPath ?? "");
+  const [preview, setPreview] = useState(initialUrl);
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  const inputId = `file-${name}`;
+
+  function choose(file: File | undefined) {
+    if (!file) return;
+    setError(null);
+    if (!(LOGO_TYPES as readonly string[]).includes(file.type)) {
+      setError("Usa una imagen PNG, JPG o WebP.");
+      return;
+    }
+    start(async () => {
+      try {
+        const blob = await resizeImage(file, max, type, 0.82);
+        if (blob.size > LOGO_MAX_BYTES) {
+          setError("La imagen sigue pesando demasiado. Prueba con otra.");
+          return;
+        }
+        const ext = type === "image/webp" ? "webp" : "png";
+        const newPath = `${clubId}/${prefix}-${Date.now()}.${ext}`;
+        const { error: upErr } = await createClient().storage.from(CLUB_ASSETS_BUCKET).upload(newPath, blob, { contentType: type, cacheControl: "31536000", upsert: false });
+        if (upErr) {
+          setError("No se ha podido subir la imagen. Vuelve a intentarlo.");
+          return;
+        }
+        setPath(newPath);
+        setPreview(URL.createObjectURL(blob));
+      } catch {
+        setError("No hemos podido leer esa imagen. Prueba con otra.");
+      } finally {
+        if (input.current) input.current.value = "";
+      }
+    });
+  }
+
+  return (
+    <div className="grid gap-3">
+      <span className="text-sm font-medium">{label}</span>
+      <input type="hidden" name={name} value={path} />
+      {preview ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={preview} alt="" className="max-h-48 w-auto max-w-full rounded-xl object-contain ring-1 ring-white/15" />
+      ) : null}
+      <div className="flex flex-wrap items-center gap-3">
+        <input ref={input} id={inputId} type="file" accept={LOGO_TYPES.join(",")} className="sr-only" onChange={(e) => choose(e.target.files?.[0])} disabled={pending} />
+        <label htmlFor={inputId} className="sr-only">
+          {label}
+        </label>
+        <Button type="button" variant="outline" onClick={() => input.current?.click()} disabled={pending}>
+          {pending ? <Spinner /> : <ImageUp className="size-4" aria-hidden />}
+          {pending ? "Subiendo…" : preview ? "Cambiar imagen" : "Subir imagen"}
+        </Button>
+        {preview ? (
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => {
+              setPath("");
+              setPreview(null);
+            }}
+          >
+            Quitar
+          </Button>
+        ) : null}
+      </div>
+      {error ? (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export type PostInitial = {
+  id: string;
+  title: string;
+  excerpt: string | null;
+  body: string;
+  titleEn: string | null;
+  bodyEn: string | null;
+  coverPath: string | null;
+  coverUrl: string | null;
+  published: boolean;
+};
+
+export function PostForm({ slug, clubId, initial }: { slug: string; clubId: string; initial?: PostInitial }) {
+  const [state, action] = useActionState(savePost, null);
+  const postId = state?.ok ? state.data?.postId : initial?.id;
+  return (
+    <form action={action} className="grid max-w-4xl gap-8" noValidate>
+      <input type="hidden" name="slug" value={slug} />
+      {postId ? <input type="hidden" name="postId" value={postId} /> : null}
+      <TextField name="title" label="Título" defaultValue={initial?.title} required maxLength={140} state={state} />
+      <TextField name="excerpt" label="Entradilla (opcional)" hint="Una o dos frases que salen en la portada y al compartir el enlace." defaultValue={initial?.excerpt ?? ""} maxLength={300} state={state} />
+      <Area name="body" label="Texto" defaultValue={initial?.body} maxLength={20000} rows={12} hint="Deja una línea en blanco entre párrafos. Nunca pongas datos personales de menores sin autorización de su familia." />
+      <ImageField clubId={clubId} name="coverPath" prefix="news" label="Foto de portada (opcional)" initialPath={initial?.coverPath ?? null} initialUrl={initial?.coverUrl ?? null} max={1600} type="image/webp" />
+      <details className="grid gap-6">
+        <summary className="cursor-pointer text-lg font-medium">Versión en inglés (opcional)</summary>
+        <div className="mt-6 grid gap-6">
+          <TextField name="titleEn" label="Título en inglés" defaultValue={initial?.titleEn ?? ""} maxLength={140} state={state} />
+          <Area name="bodyEn" label="Texto en inglés" defaultValue={initial?.bodyEn} maxLength={20000} rows={8} />
+        </div>
+      </details>
+      <fieldset className="grid gap-3">
+        <legend className="mb-2 text-lg font-medium">Estado</legend>
+        <label className="flex items-center gap-3">
+          <input type="radio" name="publish" value="now" defaultChecked={initial ? initial.published : true} className="size-5 accent-white" />
+          Publicada en la web
+        </label>
+        <label className="flex items-center gap-3">
+          <input type="radio" name="publish" value="draft" defaultChecked={initial ? !initial.published : false} className="size-5 accent-white" />
+          Borrador (solo la ve el club)
+        </label>
+      </fieldset>
+      <div className="flex flex-wrap items-center gap-4">
+        <SubmitButton size="lg" pendingLabel="Guardando…">
+          Guardar noticia
+        </SubmitButton>
+        <FormMessage state={state} />
+      </div>
+    </form>
+  );
+}
+
+const TIERS = [
+  { value: "main", label: "Principal" },
+  { value: "gold", label: "Oro" },
+  { value: "partner", label: "Colaborador" },
+];
+
+export function SponsorForm({
+  slug,
+  clubId,
+  initial,
+}: {
+  slug: string;
+  clubId: string;
+  initial?: { id: string; name: string; url: string | null; tier: string; logoPath: string | null; logoUrl: string | null };
+}) {
+  const [state, action] = useActionState(saveSponsor, null);
+  return (
+    <form action={action} className="grid gap-6" noValidate>
+      <input type="hidden" name="slug" value={slug} />
+      {initial ? <input type="hidden" name="sponsorId" value={initial.id} /> : null}
+      <div className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_minmax(0,1fr)]">
+        <TextField name="name" label="Nombre" defaultValue={initial?.name} required maxLength={80} state={state} />
+        <TextField name="url" label="Web (opcional)" placeholder="https://…" defaultValue={initial?.url ?? ""} state={state} />
+        <SelectField name="tier" label="Nivel" defaultValue={initial?.tier ?? "partner"} options={TIERS} state={state} />
+      </div>
+      <ImageField
+        clubId={clubId}
+        name="logoPath"
+        prefix="sponsor"
+        label="Logotipo (opcional)"
+        initialPath={initial?.logoPath ?? null}
+        initialUrl={initial?.logoUrl ?? null}
+        max={480}
+        type="image/png"
+      />
+      <div className="flex flex-wrap items-center gap-4">
+        <SubmitButton pendingLabel="Guardando…">{initial ? "Guardar" : "Añadir patrocinador"}</SubmitButton>
+        <FormMessage state={state} />
+      </div>
+    </form>
+  );
+}
+
+export function RequestStatusForm({ slug, requestId, status, notes }: { slug: string; requestId: string; status: string; notes: string | null }) {
+  const [state, action] = useActionState(setRequestStatus, null);
+  return (
+    <form action={action} className="grid gap-4 md:grid-cols-[14rem_minmax(0,1fr)_auto] md:items-end">
+      <input type="hidden" name="slug" value={slug} />
+      <input type="hidden" name="requestId" value={requestId} />
+      <SelectField name="status" label="Estado" defaultValue={status} options={TRIAL_STATUSES.map((s) => ({ value: s, label: TRIAL_STATUS_LABELS[s] }))} />
+      <TextField name="notes" label="Notas internas" defaultValue={notes ?? ""} maxLength={2000} state={state} />
+      <SubmitButton variant="outline" pendingLabel="Guardando…">
+        Guardar
+      </SubmitButton>
+      <div className="md:col-span-3">
+        <FormMessage state={state} />
+      </div>
+    </form>
+  );
+}
+
+export function GroupPlacesForm({ slug, groupId, capacity, showOnSite, enrolled }: { slug: string; groupId: string; capacity: number | null; showOnSite: boolean; enrolled: number }) {
+  const [state, action] = useActionState(saveGroupPlaces, null);
+  return (
+    <form action={action} className="grid max-w-3xl gap-6" noValidate>
+      <input type="hidden" name="slug" value={slug} />
+      <input type="hidden" name="groupId" value={groupId} />
+      <div className="grid gap-6 sm:grid-cols-2 sm:items-end">
+        <TextField
+          name="capacity"
+          label="Plazas del grupo"
+          inputMode="numeric"
+          maxLength={3}
+          defaultValue={capacity ?? ""}
+          hint={`Ahora hay ${enrolled} ${enrolled === 1 ? "jugador" : "jugadores"}. Vacío = sin límite.`}
+          state={state}
+        />
+        <Check name="showOnSite" label="Mostrar en la web del club" defaultChecked={showOnSite} />
+      </div>
+      <div className="flex flex-wrap items-center gap-4">
+        <SubmitButton variant="outline" pendingLabel="Guardando…">
+          Guardar plazas
+        </SubmitButton>
+        <FormMessage state={state} />
+      </div>
+    </form>
+  );
+}

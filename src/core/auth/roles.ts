@@ -37,6 +37,7 @@ export const PERMISSIONS = [
   "bookings.manage",
   "tournaments.manage",
   "tournaments.results",
+  "site.manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 

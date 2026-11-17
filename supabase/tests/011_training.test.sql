@@ -4,10 +4,12 @@ set search_path = public, tap;
 select plan(25);
 select tests.seed();
 
--- next Tuesday's generated session of sched_a1 (18:00 Madrid)
+-- the next generated session of sched_a1 (Tuesdays 18:00 Madrid) that is
+-- more than a day away (on a Tuesday afternoon, today's would already
+-- count as started)
 create temp table t_next as
   select id, starts_at from public.training_sessions
-   where schedule_id = tests.id('sched_a1') order by starts_at limit 1;
+   where schedule_id = tests.id('sched_a1') and starts_at > now() + interval '1 day' order by starts_at limit 1;
 grant select on t_next to authenticated;
 
 -- ---------------------------------------------------------------- closures

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   CalendarDays,
+  Globe,
   Home,
   Layers,
   LogOut,
@@ -37,6 +38,7 @@ const ICONS = {
   settings: Settings,
   court: LayoutGrid,
   trophy: Trophy,
+  globe: Globe,
 } as const;
 
 export type ClubNavProps = {

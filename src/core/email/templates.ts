@@ -66,3 +66,20 @@ ${button(url, "Ver el aviso")}`,
   );
   return { subject, html, text };
 }
+
+export function trialRequestEmail(input: { clubName: string; playerName: string; waitlisted: boolean; url: string }): Rendered {
+  const { clubName, playerName, waitlisted, url } = input;
+  const subject = oneLine(`${clubName}: nueva solicitud de prueba${waitlisted ? " (lista de espera)" : ""}`);
+  const lead = waitlisted
+    ? `${playerName} ha pedido una prueba en un grupo completo y está en la lista de espera.`
+    : `${playerName} ha pedido un entrenamiento de prueba desde la web del club.`;
+  const text = [lead, "", `Ver y responder: ${url}`].join("\n");
+  const html = layout(
+    clubName,
+    `<h1 style="margin:0 0 12px;font-size:24px">Nueva solicitud de prueba</h1>
+<p style="margin:0;font-size:16px;line-height:1.5">${escapeHtml(lead)}</p>
+${button(url, "Ver la solicitud")}`,
+    "Recibes este correo porque gestionas la web del club en SportsClub.",
+  );
+  return { subject, html, text };
+}

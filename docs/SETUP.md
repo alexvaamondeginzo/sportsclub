@@ -147,6 +147,12 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 2. Sin variables nuevas, todo sigue como antes. Las nuevas (`RESEND_API_KEY`, `EMAIL_FROM`, `SENTRY_DSN`, `LEGAL_*`) están en `.env.example` y se ponen al lanzar.
 3. El lanzamiento a producción, paso a paso, está en [LAUNCH.md](LAUNCH.md).
 
+## 16. Fase W2: la web de cada club
+
+1. Aplica la migración nueva (Actions → *Apply database migrations* → *target* `development`, `apply`): `20261118000100_club_site`. Cada club existente recibe su web **sin publicar**; nada cambia hasta que su administración la publique en *Web del club*.
+2. Sin variables nuevas.
+3. Opcional, para ver tres webs de ejemplo en desarrollo: en el editor SQL del proyecto **de desarrollo**, pega `set sportsclub.allow_demo = 'yes';` y debajo el contenido de `supabase/seed-demo.sql`. Quedan en `/club/demo-atlantico`, `/club/demo-malpais` y `/club/demo-jable`. Para entrar en su panel, invítate como administrador desde la consola de plataforma.
+
 ## Qué queda para más adelante
 
 - Lanzamiento: [LAUNCH.md](LAUNCH.md) (producción en Pro, dominio, Resend, Sentry, textos legales), cuando haya un primer club.
@@ -158,6 +164,6 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 | Repositorio | `github.com/alexvaamondeginzo/sportsclub` (privado) |
 | Supabase | proyecto `sportsclub-dev`, ref `lfjfxghadombegwwvagh`, región `eu-west-1` (Irlanda), organización `SportsClub` |
 | Vercel | proyecto `sportsclub` en el team Hobby existente, funciones en `dub1`; URL `https://sportsclub-swart.vercel.app` |
-| Migraciones aplicadas | `20261102000100` a `20261112000200` (6 nov 2026, workflow manual). Pendientes: `20261113000100` y `20261113000200` (fase 12) |
+| Migraciones aplicadas | `20261102000100` a `20261112000200` (6 nov 2026, workflow manual). Pendientes: `20261113000100` y `20261113000200` (fase 12) y `20261118000100` (fase W2) |
 
 El proyecto de Vercel comparte team con otro proyecto ajeno a SportsClub. Son independientes (variables, dominios y despliegues propios); solo comparten los límites del plan Hobby. Antes del primer club de pago: team Pro propio y transferir el proyecto.
