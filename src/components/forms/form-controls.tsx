@@ -23,7 +23,7 @@ type FieldProps = React.ComponentProps<typeof Input> & {
  * that receive the form's `state` keep their value instead, and go back
  * to their default only after a successful save.
  */
-function useKeptValue(defaultValue: unknown, state: ActionResult<unknown> | null | undefined) {
+export function useKeptValue(defaultValue: unknown, state: ActionResult<unknown> | null | undefined) {
   const initial = defaultValue === undefined || defaultValue === null ? "" : String(defaultValue);
   const [value, setValue] = useState(initial);
   const [seen, setSeen] = useState(state);

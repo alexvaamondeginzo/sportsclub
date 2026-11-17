@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
-import { useFormStatus } from "react-dom";
+import { startTransition, useActionState, useState } from "react";
 import { submitTrialRequest } from "../actions";
 import { dict, withLang, type Lang } from "../i18n";
 
@@ -13,7 +12,16 @@ const input = "min-h-12 w-full rounded-xl border border-[#cfcfca] bg-[#fafaf9] p
 /** "Try a free session": works without an account. */
 export function TrialForm({ slug, lang, groups, preselect }: { slug: string; lang: Lang; groups: GroupOption[]; preselect?: string }) {
   const t = dict(lang);
-  const [state, action] = useActionState(submitTrialRequest, null);
+  const [state, action, pending] = useActionState(submitTrialRequest, null);
+  // React clears a form after every submit; keeping the values here means a
+  // family that forgot a field does not have to type everything again.
+  const [values, setValues] = useState<Record<string, string>>({ groupId: preselect ?? "" });
+  const [consent, setConsent] = useState(false);
+  const field = (name: string) => ({
+    name,
+    value: values[name] ?? "",
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setValues((v) => ({ ...v, [name]: e.target.value })),
+  });
   const errors = state && !state.ok ? state.fieldErrors : undefined;
   if (state?.ok) {
     return (
@@ -32,7 +40,16 @@ export function TrialForm({ slug, lang, groups, preselect }: { slug: string; lan
   const described = (k: string) => (errors?.[k]?.[0] ? `trial-${k}-error` : undefined);
 
   return (
-    <form action={action} className="grid gap-4" noValidate>
+    <form
+      className="grid gap-4"
+      noValidate
+      onSubmit={(e) => {
+        // Submitting by hand skips React's automatic reset of the form.
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+    >
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="lang" value={lang} />
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -44,19 +61,19 @@ export function TrialForm({ slug, lang, groups, preselect }: { slug: string; lan
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-semibold">
           {t.formPlayer}
-          <input name="playerName" required autoComplete="off" className={input} aria-invalid={!!errors?.playerName} aria-describedby={described("playerName")} />
+          <input {...field("playerName")} required autoComplete="off" className={input} aria-invalid={!!errors?.playerName} aria-describedby={described("playerName")} />
           {err("playerName")}
         </label>
         <label className="grid gap-1.5 text-sm font-semibold">
           {t.formBirthYear}
-          <input name="birthYear" inputMode="numeric" maxLength={4} placeholder="2017" className={input} aria-invalid={!!errors?.birthYear} aria-describedby={described("birthYear")} />
+          <input {...field("birthYear")} inputMode="numeric" maxLength={4} placeholder="2017" className={input} aria-invalid={!!errors?.birthYear} aria-describedby={described("birthYear")} />
           {err("birthYear")}
         </label>
       </div>
       {groups.length > 0 ? (
         <label className="grid gap-1.5 text-sm font-semibold">
           {t.formGroup}
-          <select name="groupId" defaultValue={preselect ?? ""} className={input}>
+          <select {...field("groupId")} className={input}>
             <option value="">{t.formAnyGroup}</option>
             {groups.map((g) => (
               <option key={g.id} value={g.id}>
@@ -68,26 +85,26 @@ export function TrialForm({ slug, lang, groups, preselect }: { slug: string; lan
       ) : null}
       <label className="grid gap-1.5 text-sm font-semibold">
         {t.formGuardian}
-        <input name="guardianName" autoComplete="name" className={input} />
+        <input {...field("guardianName")} autoComplete="name" className={input} />
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-semibold">
           {t.formEmail}
-          <input name="email" type="email" required autoComplete="email" className={input} aria-invalid={!!errors?.email} aria-describedby={described("email")} />
+          <input {...field("email")} type="email" required autoComplete="email" className={input} aria-invalid={!!errors?.email} aria-describedby={described("email")} />
           {err("email")}
         </label>
         <label className="grid gap-1.5 text-sm font-semibold">
           {t.formPhone}
-          <input name="phone" type="tel" autoComplete="tel" className={input} aria-invalid={!!errors?.phone} aria-describedby={described("phone")} />
+          <input {...field("phone")} type="tel" autoComplete="tel" className={input} aria-invalid={!!errors?.phone} aria-describedby={described("phone")} />
           {err("phone")}
         </label>
       </div>
       <label className="grid gap-1.5 text-sm font-semibold">
         {t.formMessage}
-        <textarea name="message" rows={3} maxLength={1000} className={`${input} py-3`} />
+        <textarea {...field("message")} rows={3} maxLength={1000} className={`${input} py-3`} />
       </label>
       <label className="flex items-start gap-3 text-sm">
-        <input type="checkbox" name="consent" className="mt-0.5 size-5 shrink-0 accent-[#111]" aria-invalid={!!errors?.consent} aria-describedby={described("consent")} />
+        <input type="checkbox" name="consent" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[#111]" aria-invalid={!!errors?.consent} aria-describedby={described("consent")} />
         <span>
           {t.formConsent}{" "}
           <Link href={withLang(`/club/${slug}/privacidad`, lang)} className="font-semibold underline underline-offset-4">
@@ -101,20 +118,19 @@ export function TrialForm({ slug, lang, groups, preselect }: { slug: string; lan
           {state.error}
         </p>
       ) : null}
-      <Submit label={t.formSend} pending={t.formSending} />
+      <Submit label={t.formSend} pendingLabel={t.formSending} pending={pending} />
     </form>
   );
 }
 
-function Submit({ label, pending }: { label: string; pending: string }) {
-  const s = useFormStatus();
+function Submit({ label, pendingLabel, pending }: { label: string; pendingLabel: string; pending: boolean }) {
   return (
     <button
       type="submit"
-      disabled={s.pending}
+      disabled={pending}
       className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-[var(--site-brand)] px-7 font-semibold text-white shadow-[0_12px_24px_-12px_var(--site-brand)] hover:brightness-110 disabled:opacity-60"
     >
-      {s.pending ? pending : label}
+      {pending ? pendingLabel : label}
     </button>
   );
 }

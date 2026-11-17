@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useRef, useState, useTransition } from "react";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { ImageUp } from "lucide-react";
-import { FormMessage, SelectField, SubmitButton, TextField } from "@/components/forms/form-controls";
+import { FormMessage, SelectField, SubmitButton, TextField, useKeptValue } from "@/components/forms/form-controls";
+import type { ActionResult } from "@/core/errors/result";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
@@ -14,10 +15,19 @@ import { savePost, saveGroupPlaces, saveSiteSettings, saveSponsor, setRequestSta
 import { TRIAL_STATUS_LABELS, TRIAL_STATUSES } from "../schemas";
 import { SECTION_KEYS, SECTION_LABELS, type SectionKey } from "../sections";
 
-function Check({ name, label, hint, defaultChecked, value }: { name: string; label: string; hint?: string; defaultChecked?: boolean; value?: string }) {
+type State = ActionResult<unknown> | null;
+
+/** Checkbox that keeps what the person chose when the save fails (React resets forms after each submit). */
+function Check({ name, label, hint, defaultChecked, value, state }: { name: string; label: string; hint?: string; defaultChecked?: boolean; value?: string; state: State }) {
+  const [kept, setKept] = useKeptValue(defaultChecked ? "1" : "", state);
+  const box = useRef<HTMLInputElement>(null);
+  // React's form reset changes the box in the page without a re-render; put it back.
+  useEffect(() => {
+    if (box.current) box.current.checked = kept === "1";
+  }, [state, kept]);
   return (
     <label className="flex items-start gap-4">
-      <input type="checkbox" name={name} value={value} defaultChecked={defaultChecked} className="mt-1 size-5 shrink-0 accent-white" />
+      <input ref={box} type="checkbox" name={name} value={value} checked={kept === "1"} onChange={(e) => setKept(e.target.checked ? "1" : "")} className="mt-1 size-5 shrink-0 accent-white" />
       <span>
         <span className="block text-lg">{label}</span>
         {hint ? <span className="block text-sm text-muted-foreground">{hint}</span> : null}
@@ -26,12 +36,28 @@ function Check({ name, label, hint, defaultChecked, value }: { name: string; lab
   );
 }
 
-function Area({ name, label, defaultValue, rows = 5, maxLength, hint }: { name: string; label: string; defaultValue?: string | null; rows?: number; maxLength: number; hint?: string }) {
+function Area({ name, label, defaultValue, rows = 5, maxLength, hint, state }: { name: string; label: string; defaultValue?: string | null; rows?: number; maxLength: number; hint?: string; state: State }) {
+  const [kept, setKept] = useKeptValue(defaultValue, state);
+  const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
   return (
     <div className="grid gap-1">
       <Label htmlFor={`f-${name}`}>{label}</Label>
-      <Textarea id={`f-${name}`} name={name} rows={rows} maxLength={maxLength} defaultValue={defaultValue ?? ""} />
+      <Textarea
+        id={`f-${name}`}
+        name={name}
+        rows={rows}
+        maxLength={maxLength}
+        value={kept}
+        onChange={(e) => setKept(e.target.value)}
+        aria-invalid={errors ? true : undefined}
+        aria-describedby={errors ? `f-${name}-error` : undefined}
+      />
       {hint ? <p className="text-sm text-muted-foreground">{hint}</p> : null}
+      {errors ? (
+        <p id={`f-${name}-error`} className="text-sm text-destructive">
+          {errors[0]}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -60,9 +86,9 @@ export function SiteSettingsForm({ slug, initial }: { slug: string; initial: Sit
       <input type="hidden" name="slug" value={slug} />
       <fieldset className="grid gap-5">
         <legend className="display mb-4 text-3xl">Publicación</legend>
-        <Check name="published" label="Web publicada" hint="Mientras no esté publicada, la dirección muestra una página sencilla con el contacto del club." defaultChecked={initial.published} />
-        <Check name="trialsEnabled" label="Recibir solicitudes de prueba gratis" hint="Formulario en la página de escuela; llegan a «Solicitudes»." defaultChecked={initial.trialsEnabled} />
-        <Check name="english" label="Mostrar también en inglés" hint="Los textos fijos ya están traducidos; las noticias, si escribes su versión en inglés." defaultChecked={initial.english} />
+        <Check state={state} name="published" label="Web publicada" hint="Mientras no esté publicada, la dirección muestra una página sencilla con el contacto del club." defaultChecked={initial.published} />
+        <Check state={state} name="trialsEnabled" label="Recibir solicitudes de prueba gratis" hint="Formulario en la página de escuela; llegan a «Solicitudes»." defaultChecked={initial.trialsEnabled} />
+        <Check state={state} name="english" label="Mostrar también en inglés" hint="Los textos fijos ya están traducidos; las noticias, si escribes su versión en inglés." defaultChecked={initial.english} />
       </fieldset>
 
       <fieldset className="grid gap-6">
@@ -79,14 +105,14 @@ export function SiteSettingsForm({ slug, initial }: { slug: string; initial: Sit
         <legend className="display mb-4 text-3xl">Secciones de la portada</legend>
         <p className="-mt-2 text-muted-foreground">Las que marques salen en este orden. Las secciones sin contenido (por ejemplo, sin patrocinadores) no se muestran.</p>
         {SECTION_KEYS.map((k) => (
-          <Check key={k} name="sections" value={k} label={SECTION_LABELS[k]} defaultChecked={initial.sections.includes(k)} />
+          <Check state={state} key={k} name="sections" value={k} label={SECTION_LABELS[k]} defaultChecked={initial.sections.includes(k)} />
         ))}
       </fieldset>
 
       <fieldset className="grid gap-6">
         <legend className="display mb-4 text-3xl">El club</legend>
-        <Area name="about" label="Quiénes somos" defaultValue={initial.about} maxLength={4000} rows={6} hint="Deja una línea en blanco entre párrafos." />
-        <Area name="aboutEn" label="Quiénes somos, en inglés (opcional)" defaultValue={initial.aboutEn} maxLength={4000} rows={4} />
+        <Area state={state} name="about" label="Quiénes somos" defaultValue={initial.about} maxLength={4000} rows={6} hint="Deja una línea en blanco entre párrafos." />
+        <Area state={state} name="aboutEn" label="Quiénes somos, en inglés (opcional)" defaultValue={initial.aboutEn} maxLength={4000} rows={4} />
       </fieldset>
 
       <fieldset className="grid gap-6">
@@ -220,30 +246,36 @@ export type PostInitial = {
 
 export function PostForm({ slug, clubId, initial }: { slug: string; clubId: string; initial?: PostInitial }) {
   const [state, action] = useActionState(savePost, null);
-  const postId = state?.ok ? state.data?.postId : initial?.id;
+  // A new post's form clears after saving, ready for the next one; the saved post is in the list.
+  const postId = initial?.id;
+  const [publish, setPublish] = useKeptValue(initial && !initial.published ? "draft" : "now", state);
+  const radios = useRef<HTMLFieldSetElement>(null);
+  useEffect(() => {
+    radios.current?.querySelectorAll<HTMLInputElement>("input[type=radio]").forEach((r) => (r.checked = r.value === publish));
+  }, [state, publish]);
   return (
     <form action={action} className="grid max-w-4xl gap-8" noValidate>
       <input type="hidden" name="slug" value={slug} />
       {postId ? <input type="hidden" name="postId" value={postId} /> : null}
       <TextField name="title" label="Título" defaultValue={initial?.title} required maxLength={140} state={state} />
       <TextField name="excerpt" label="Entradilla (opcional)" hint="Una o dos frases que salen en la portada y al compartir el enlace." defaultValue={initial?.excerpt ?? ""} maxLength={300} state={state} />
-      <Area name="body" label="Texto" defaultValue={initial?.body} maxLength={20000} rows={12} hint="Deja una línea en blanco entre párrafos. Nunca pongas datos personales de menores sin autorización de su familia." />
+      <Area state={state} name="body" label="Texto" defaultValue={initial?.body} maxLength={20000} rows={12} hint="Deja una línea en blanco entre párrafos. Nunca pongas datos personales de menores sin autorización de su familia." />
       <ImageField clubId={clubId} name="coverPath" prefix="news" label="Foto de portada (opcional)" initialPath={initial?.coverPath ?? null} initialUrl={initial?.coverUrl ?? null} max={1600} type="image/webp" />
       <details className="grid gap-6">
         <summary className="cursor-pointer text-lg font-medium">Versión en inglés (opcional)</summary>
         <div className="mt-6 grid gap-6">
           <TextField name="titleEn" label="Título en inglés" defaultValue={initial?.titleEn ?? ""} maxLength={140} state={state} />
-          <Area name="bodyEn" label="Texto en inglés" defaultValue={initial?.bodyEn} maxLength={20000} rows={8} />
+          <Area state={state} name="bodyEn" label="Texto en inglés" defaultValue={initial?.bodyEn} maxLength={20000} rows={8} />
         </div>
       </details>
-      <fieldset className="grid gap-3">
+      <fieldset ref={radios} className="grid gap-3">
         <legend className="mb-2 text-lg font-medium">Estado</legend>
         <label className="flex items-center gap-3">
-          <input type="radio" name="publish" value="now" defaultChecked={initial ? initial.published : true} className="size-5 accent-white" />
+          <input type="radio" name="publish" value="now" checked={publish === "now"} onChange={() => setPublish("now")} className="size-5 accent-white" />
           Publicada en la web
         </label>
         <label className="flex items-center gap-3">
-          <input type="radio" name="publish" value="draft" defaultChecked={initial ? !initial.published : false} className="size-5 accent-white" />
+          <input type="radio" name="publish" value="draft" checked={publish === "draft"} onChange={() => setPublish("draft")} className="size-5 accent-white" />
           Borrador (solo la ve el club)
         </label>
       </fieldset>
@@ -334,7 +366,7 @@ export function GroupPlacesForm({ slug, groupId, capacity, showOnSite, enrolled 
           hint={`Ahora hay ${enrolled} ${enrolled === 1 ? "jugador" : "jugadores"}. Vacío = sin límite.`}
           state={state}
         />
-        <Check name="showOnSite" label="Mostrar en la web del club" defaultChecked={showOnSite} />
+        <Check state={state} name="showOnSite" label="Mostrar en la web del club" defaultChecked={showOnSite} />
       </div>
       <div className="flex flex-wrap items-center gap-4">
         <SubmitButton variant="outline" pendingLabel="Guardando…">
