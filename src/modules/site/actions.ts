@@ -99,6 +99,7 @@ export async function saveSiteSettings(_prev: ActionResult | null, formData: For
   const d = parsed.data;
   const ctx = await manager(d.slug);
   if (!ctx) return fail(NO_PERMISSION);
+  if (d.heroPath && !new RegExp(`^${ctx.clubId}/hero-\\d{10,16}\\.(png|webp|jpg)$`).test(d.heroPath)) return fail("La foto de portada no es válida.");
   const supabase = await createClient();
   const { error } = await supabase
     .from("club_sites")
@@ -117,6 +118,7 @@ export async function saveSiteSettings(_prev: ActionResult | null, formData: For
       youtube: d.youtube,
       english: d.english,
       trials_enabled: d.trialsEnabled,
+      hero_path: d.heroPath,
     })
     .eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));

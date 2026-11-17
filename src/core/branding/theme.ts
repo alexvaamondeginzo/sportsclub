@@ -60,5 +60,6 @@ export function brandStyle(brand: Partial<BrandColors> | null | undefined): CSSP
 export function siteBrandVars(brand: Partial<BrandColors> | null | undefined): Record<string, string> {
   const primary = brand?.primary && isHexColor(brand.primary) ? brand.primary : DEFAULT_BRAND.primary;
   const strong = adaptForLight(primary);
-  return { "--site-brand": strong, "--site-brand-deep": deepShade(strong) };
+  // --site-brand-light: the same colour, readable on the website's dark bands.
+  return { "--site-brand": strong, "--site-brand-deep": deepShade(strong), "--site-brand-light": adaptForDark(primary, "#0b0d10") };
 }

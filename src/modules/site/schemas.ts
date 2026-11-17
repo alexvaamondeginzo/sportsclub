@@ -83,6 +83,10 @@ export const siteSettingsSchema = z.object({
     .pipe(z.string().regex(/^https:\/\/(www\.)?youtube\.com\/\S+$/, "Pega el enlace completo de YouTube.").nullable()),
   english: z.boolean(),
   trialsEnabled: z.boolean(),
+  heroPath: z
+    .string()
+    .optional()
+    .transform((v) => (v ? v : null)),
 });
 
 export const postSchema = z.object({

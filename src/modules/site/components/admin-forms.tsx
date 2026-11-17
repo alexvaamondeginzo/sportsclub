@@ -77,9 +77,11 @@ export type SiteFormInitial = {
   youtube: string | null;
   english: boolean;
   trialsEnabled: boolean;
+  heroPath: string | null;
+  heroUrl: string | null;
 };
 
-export function SiteSettingsForm({ slug, initial }: { slug: string; initial: SiteFormInitial }) {
+export function SiteSettingsForm({ slug, clubId, initial }: { slug: string; clubId: string; initial: SiteFormInitial }) {
   const [state, action] = useActionState(saveSiteSettings, null);
   return (
     <form action={action} className="grid max-w-4xl gap-12" noValidate>
@@ -93,6 +95,17 @@ export function SiteSettingsForm({ slug, initial }: { slug: string; initial: Sit
 
       <fieldset className="grid gap-6">
         <legend className="display mb-4 text-3xl">Portada</legend>
+        <ImageField
+          clubId={clubId}
+          name="heroPath"
+          prefix="hero"
+          label="Foto de portada"
+          hint="Una foto horizontal de vuestro deporte en acción, a ser posible de más de 2000 px de ancho. Sin foto, la portada usa el color del club. Usad solo fotos vuestras y con permiso de quien sale."
+          initialPath={initial.heroPath}
+          initialUrl={initial.heroUrl}
+          max={2400}
+          type="image/webp"
+        />
         <TextField name="heroTitle" label="Título grande" placeholder="Si lo dejas vacío, el nombre del club" defaultValue={initial.heroTitle ?? ""} maxLength={90} state={state} />
         <TextField name="heroSubtitle" label="Texto de la portada" placeholder="Fútbol base en el norte de la isla desde 1994" defaultValue={initial.heroSubtitle ?? ""} maxLength={240} state={state} />
         <div className="grid gap-6 sm:grid-cols-2">
@@ -141,6 +154,7 @@ export function ImageField({
   name,
   prefix,
   label,
+  hint,
   initialPath,
   initialUrl,
   max,
@@ -148,8 +162,9 @@ export function ImageField({
 }: {
   clubId: string;
   name: string;
-  prefix: "news" | "sponsor";
+  prefix: "news" | "sponsor" | "hero";
   label: string;
+  hint?: string;
   initialPath: string | null;
   initialUrl: string | null;
   max: number;
@@ -171,7 +186,12 @@ export function ImageField({
     }
     start(async () => {
       try {
-        const blob = await resizeImage(file, max, type, 0.82);
+        // Storage takes files up to 1 MB: lower the quality, then the size, until it fits.
+        let blob = await resizeImage(file, max, type, 0.82);
+        for (const [size, quality] of [[max, 0.7], [Math.round(max * 0.8), 0.7], [Math.round(max * 0.65), 0.65]] as const) {
+          if (blob.size <= LOGO_MAX_BYTES) break;
+          blob = await resizeImage(file, size, type, quality);
+        }
         if (blob.size > LOGO_MAX_BYTES) {
           setError("La imagen sigue pesando demasiado. Prueba con otra.");
           return;
@@ -196,6 +216,7 @@ export function ImageField({
   return (
     <div className="grid gap-3">
       <span className="text-sm font-medium">{label}</span>
+      {hint ? <span className="-mt-2 text-sm text-muted-foreground">{hint}</span> : null}
       <input type="hidden" name={name} value={path} />
       {preview ? (
         // eslint-disable-next-line @next/next/no-img-element

@@ -669,6 +669,7 @@ export type Database = {
           english: boolean;
           facebook: string | null;
           founded_year: number | null;
+          hero_path: string | null;
           hero_subtitle: string | null;
           hero_title: string | null;
           instagram: string | null;
@@ -688,6 +689,7 @@ export type Database = {
           english?: boolean;
           facebook?: string | null;
           founded_year?: number | null;
+          hero_path?: string | null;
           hero_subtitle?: string | null;
           hero_title?: string | null;
           instagram?: string | null;
@@ -706,6 +708,7 @@ export type Database = {
           english?: boolean;
           facebook?: string | null;
           founded_year?: number | null;
+          hero_path?: string | null;
           hero_subtitle?: string | null;
           hero_title?: string | null;
           instagram?: string | null;

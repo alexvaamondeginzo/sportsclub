@@ -204,6 +204,74 @@ body:has(.site) {
   border: 1px solid rgb(255 255 255 / 0.24);
 }
 
+/* Full-width hero: a photo (or the brand art) under layered shading so
+   white text stays readable on any picture. */
+.site-stage {
+  background: #0b0d10;
+  color: #fff;
+}
+.site-shade {
+  background:
+    linear-gradient(180deg, rgb(6 8 10 / 0.6) 0%, transparent 24%),
+    linear-gradient(90deg, rgb(6 8 10 / 0.9) 0%, rgb(6 8 10 / 0.66) 36%, rgb(6 8 10 / 0.12) 72%, transparent 100%),
+    linear-gradient(0deg, rgb(6 8 10 / 0.88) 0%, transparent 46%);
+}
+/* Without a photo: light from the brand colour, fine diagonal lines and grain. */
+.site-art {
+  background:
+    radial-gradient(70% 85% at 82% 18%, color-mix(in srgb, var(--site-brand, #0f6e5c) 92%, #fff) 0%, transparent 62%),
+    radial-gradient(55% 70% at 8% 100%, var(--site-brand-deep, #0c1714) 0%, transparent 72%),
+    linear-gradient(160deg, color-mix(in srgb, var(--site-brand, #0f6e5c) 40%, #0b0d10) 0%, #0b0d10 70%);
+}
+.site-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 56px);
+  mask-image: linear-gradient(100deg, transparent 20%, #000 70%);
+}
+.site-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* The last word of the big titles, drawn as an outline. */
+.site-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke-width: 2px;
+  -webkit-text-stroke-color: #fff;
+}
+@media (min-width: 768px) {
+  .site-outline {
+    -webkit-text-stroke-width: 3px;
+  }
+}
+.site-rise {
+  animation: site-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes site-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-rise {
+    animation: none;
+  }
+}
+.site-lift {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s;
+}
+.site-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.05), 0 28px 50px -24px rgb(0 0 0 / 0.35);
+}
+
 @layer components {
   /* Legal texts: readable measure and spacing without a typography plugin. */
   .legal h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); }

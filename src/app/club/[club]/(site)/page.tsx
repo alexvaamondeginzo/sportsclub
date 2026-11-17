@@ -9,7 +9,9 @@ import { ClubMark, SiteFrame } from "@/modules/site/components/site-frame";
 import {
   ContactSection,
   EventsSection,
+  BrandArt,
   HeroSection,
+  HighlightsSection,
   NewsSection,
   SchoolSection,
   SponsorsSection,
@@ -55,7 +57,7 @@ async function ClubHome({ params, searchParams }: Pick<PageProps<"/club/[club]">
   await connection();
   const { brand, site, lang } = ctx;
   const [posts, groups, stats, events, sponsors] = await Promise.all([
-    site.sections.includes("news") ? getPublishedPosts(brand.clubId, 3) : Promise.resolve([]),
+    getPublishedPosts(brand.clubId, 3),
     getSchoolGroups(brand.clubId),
     getSiteStats(brand.clubId),
     getUpcomingEvents(brand.clubId),
@@ -64,10 +66,13 @@ async function ClubHome({ params, searchParams }: Pick<PageProps<"/club/[club]">
   const now = new Date().getTime();
 
   return (
-    <SiteFrame brand={brand} site={site} lang={lang} current="home" path={`/club/${brand.slug}`} signedIn={ctx.signedIn}>
+    <SiteFrame brand={brand} site={site} lang={lang} current="home" path={`/club/${brand.slug}`} signedIn={ctx.signedIn} overlay={site.sections.includes("hero")}>
       <main>
         {site.sections.includes("hero") ? (
-          <HeroSection brand={brand} site={site} lang={lang} event={events[0] ?? null} stats={stats} hasSchool={groups.length > 0} now={now} />
+          <>
+            <HeroSection brand={brand} site={site} lang={lang} event={events[0] ?? null} hasSchool={groups.length > 0} now={now} />
+            <HighlightsSection slug={brand.slug} site={site} lang={lang} groups={site.sections.includes("school") ? groups : []} post={posts[0] ?? null} />
+          </>
         ) : (
           <h1 className="sr-only">{brand.displayName}</h1>
         )}
@@ -85,7 +90,7 @@ async function ClubHome({ params, searchParams }: Pick<PageProps<"/club/[club]">
               return <SponsorsSection key={key} sponsors={sponsors} lang={lang} />;
             case "contact":
               return (
-                <div key={key} className="pt-12">
+                <div key={key} className="pt-20">
                   <ContactSection brand={brand} site={site} lang={lang} />
                 </div>
               );
@@ -104,25 +109,31 @@ function ComingSoon({ ctx }: { ctx: SiteContext }) {
   const appHref = `/c/${brand.slug}`;
   const enter = ctx.signedIn ? appHref : `/login?next=${encodeURIComponent(appHref)}`;
   return (
-    <SiteFrame brand={brand} site={ctx.site} lang={lang} current="home" path={`/club/${brand.slug}`} signedIn={ctx.signedIn}>
-      <main className="mx-auto max-w-[1240px] px-5 pt-8 md:px-8">
-        <section className="site-hero relative isolate overflow-hidden rounded-[28px] px-6 pt-16 pb-14 md:px-14">
-          <div className="flex items-center gap-4">
-            <span className="rounded-2xl bg-white p-2">
-              <ClubMark brand={brand} size={56} />
+    <SiteFrame brand={brand} site={ctx.site} lang={lang} current="home" path={`/club/${brand.slug}`} signedIn={ctx.signedIn} overlay>
+      <main>
+        <section className="site-stage relative isolate flex min-h-[min(80svh,760px)] items-end overflow-hidden">
+          {ctx.site?.heroUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={ctx.site.heroUrl} alt="" className="absolute inset-0 -z-20 size-full object-cover" />
+          ) : (
+            <BrandArt className="-z-20" />
+          )}
+          <div aria-hidden className="site-shade absolute inset-0 -z-10" />
+          <div className="site-rise mx-auto w-full max-w-[1240px] px-5 pt-60 pb-28 md:px-8 md:pt-44">
+            <span className="inline-flex rounded-2xl bg-white p-2.5 shadow-lg">
+              <ClubMark brand={brand} size={64} />
             </span>
-          </div>
-          <h1 className="mt-8 text-[clamp(3.2rem,9vw,7.5rem)] leading-[0.86] break-words">{brand.displayName}</h1>
-          <p className="mt-5 max-w-2xl text-xl text-white/90">{t.comingSoon}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={enter} className="inline-flex min-h-12 items-center rounded-full bg-white px-6 font-semibold text-[#111]">
+            <h1 className="mt-8 text-[clamp(3.4rem,9.5vw,8.5rem)] leading-[0.84] break-words uppercase">{brand.displayName}</h1>
+            <p className="mt-6 max-w-xl text-xl text-white/85">{t.comingSoon}</p>
+            <Link href={enter} className="mt-9 inline-flex min-h-14 items-center rounded-full bg-white px-7 font-semibold text-[#111] transition hover:bg-white/90">
               {ctx.signedIn ? t.goToApp : t.enter}
             </Link>
           </div>
         </section>
-        <section className="flex flex-wrap gap-6 py-10">
-          <div className="site-card grid min-w-0 flex-[1_1_320px] content-start gap-3 p-8">
-            <h2 className="text-[2rem] leading-none">{t.contact}</h2>
+        <section className="relative z-10 mx-auto -mt-14 grid max-w-[1240px] grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-4 px-5 pb-16 md:px-8">
+          <div className="site-card grid content-start gap-3 p-8">
+            <p className="site-eyebrow">{t.contact}</p>
+            <h2 className="text-[2rem] leading-none uppercase">{t.findUs}</h2>
             {brand.address ? <p className="text-lg">{brand.address}</p> : null}
             {brand.contactEmail ? (
               <a href={`mailto:${brand.contactEmail}`} className="text-lg underline-offset-4 hover:underline">
@@ -132,9 +143,10 @@ function ComingSoon({ ctx }: { ctx: SiteContext }) {
             {brand.contactPhone ? <p className="text-lg">{brand.contactPhone}</p> : null}
             {!brand.address && !brand.contactEmail && !brand.contactPhone ? <p className="text-[#5c5c5c]">{t.noContact}</p> : null}
           </div>
-          <div className="site-card grid min-w-0 flex-[1_1_320px] content-start gap-3 p-8">
-            <p className="display text-[1.8rem] leading-none">{t.familyQuestion}</p>
-            <p className="text-[#3d3d3d]">{t.familyHelp}</p>
+          <div className="site-card grid content-start gap-3 p-8">
+            <p className="site-eyebrow">{t.members}</p>
+            <h2 className="text-[2rem] leading-none uppercase">{t.familyQuestion}</h2>
+            <p className="text-lg text-[#3d3d3d]">{t.familyHelp}</p>
           </div>
         </section>
       </main>

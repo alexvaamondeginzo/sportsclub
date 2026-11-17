@@ -85,9 +85,15 @@ const es = {
     "El club te envía una invitación por correo. Ábrela, crea tu cuenta y ya podrás ver los entrenamientos, avisar si no vas y consultar tus pagos.",
   noContact: "El club todavía no ha publicado sus datos de contacto.",
   weekdays: ["", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+  freeTotal: (n: number) => (n === 1 ? "plaza libre en la escuela" : "plazas libres en la escuela"),
+  seeGroups: "Ver grupos y horarios",
+  trialCardText: "Ven a probar sin compromiso: el club te escribe para proponerte un día.",
+  readNews: "Leer noticia",
+  discover: "Descubre el club",
+  occupancy: (enrolled: number, capacity: number) => `${enrolled} de ${capacity} plazas ocupadas`,
 } as const;
 
-type Dict = { [K in keyof typeof es]: (typeof es)[K] extends (n: number) => string ? (n: number) => string : (typeof es)[K] extends readonly string[] ? readonly string[] : string };
+type Dict = { [K in keyof typeof es]: (typeof es)[K] extends (...args: infer A) => string ? (...args: A) => string : (typeof es)[K] extends readonly string[] ? readonly string[] : string };
 
 const en: Dict = {
   menu: "Club menu",
@@ -155,6 +161,12 @@ const en: Dict = {
   familyHelp: "The club sends you an invitation by e-mail. Open it, create your account and you will see training sessions, payments and news.",
   noContact: "The club has not published its contact details yet.",
   weekdays: ["", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  freeTotal: (n: number) => (n === 1 ? "place left in the academy" : "places left in the academy"),
+  seeGroups: "See groups and times",
+  trialCardText: "Come and try it, no strings attached: the club will write to suggest a day.",
+  readNews: "Read",
+  discover: "Discover the club",
+  occupancy: (enrolled: number, capacity: number) => `${enrolled} of ${capacity} places taken`,
 };
 
 export function dict(lang: Lang): Dict {

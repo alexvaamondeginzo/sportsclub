@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
+import { clubAssetUrl } from "@/core/branding/assets";
 import { requireSite } from "@/modules/site/access";
 import { SiteSettingsForm } from "@/modules/site/components/admin-forms";
 import { WebTabs } from "@/modules/site/components/web-tabs";
@@ -27,6 +28,7 @@ async function Web({ params }: { params: PageProps<"/c/[club]/web">["params"] })
       <WebTabs slug={ctx.slug} current="settings" published={!!s?.published} newRequests={newRequests} />
       <SiteSettingsForm
         slug={ctx.slug}
+        clubId={ctx.clubId}
         initial={{
           published: s?.published ?? false,
           tagline: s?.tagline ?? null,
@@ -42,6 +44,8 @@ async function Web({ params }: { params: PageProps<"/c/[club]/web">["params"] })
           youtube: s?.youtube ?? null,
           english: s?.english ?? false,
           trialsEnabled: s?.trials_enabled ?? true,
+          heroPath: s?.hero_path ?? null,
+          heroUrl: clubAssetUrl(s?.hero_path),
         }}
       />
     </div>

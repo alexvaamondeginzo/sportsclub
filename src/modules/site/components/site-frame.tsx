@@ -16,6 +16,7 @@ export function SiteFrame({
   current,
   path,
   signedIn,
+  overlay = false,
   children,
 }: {
   brand: PublicClub;
@@ -25,6 +26,8 @@ export function SiteFrame({
   /** This page's path without the language, for the language switch. */
   path: string;
   signedIn: boolean;
+  /** Header drawn over the page's hero photo, in white. */
+  overlay?: boolean;
   children: ReactNode;
 }) {
   const t = dict(lang);
@@ -42,40 +45,59 @@ export function SiteFrame({
 
   return (
     <div lang={lang} className="site min-h-dvh" style={siteBrandVars({ primary: brand.primaryColor }) as CSSProperties}>
-      <header className="border-b border-[#e3e3df] bg-white">
-        <div className="mx-auto flex min-h-20 max-w-[1240px] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3 md:px-8">
+      <header className={overlay ? "absolute inset-x-0 top-0 z-30 text-white" : "border-b border-[#e3e3df] bg-white"}>
+        <div className="mx-auto flex min-h-20 max-w-[1240px] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4 md:px-8">
           <Link href={withLang(base, lang)} className="flex min-w-0 items-center gap-3">
-            <ClubMark brand={brand} />
+            <span className={overlay && brand.logoUrl ? "rounded-xl bg-white p-1.5" : undefined}>
+              <ClubMark brand={brand} />
+            </span>
             <span className="grid min-w-0">
-              <span className="display truncate text-[1.6rem] leading-none">{brand.displayName}</span>
-              {site?.tagline ? <span className="truncate text-sm text-[#5c5c5c]">{site.tagline}</span> : null}
+              <span className="display truncate text-[1.6rem] leading-none uppercase">{brand.displayName}</span>
+              {site?.tagline ? <span className={`truncate text-sm ${overlay ? "text-white/75" : "text-[#5c5c5c]"}`}>{site.tagline}</span> : null}
             </span>
           </Link>
           {nav.length > 0 ? (
-            <nav aria-label={t.menu} className="display flex flex-1 gap-x-6 text-[1.05rem] tracking-[0.06em] max-md:order-last max-md:basis-full max-md:justify-around max-md:border-t max-md:border-[#eeeeea] max-md:pt-2 md:justify-center">
-              {nav.map((n) => (
-                <Link
-                  key={n.key}
-                  href={withLang(n.href, lang)}
-                  aria-current={current === n.key ? "page" : undefined}
-                  className={`border-b-2 py-1 ${current === n.key ? "border-[var(--site-brand)]" : "border-transparent text-[#5c5c5c] hover:text-[#111]"}`}
-                >
-                  {n.label}
-                </Link>
-              ))}
+            <nav
+              aria-label={t.menu}
+              className={`display flex flex-1 gap-x-7 text-[1.05rem] tracking-[0.08em] uppercase max-md:order-last max-md:basis-full max-md:justify-around max-md:border-t max-md:pt-2 md:justify-center ${overlay ? "max-md:border-white/15" : "max-md:border-[#eeeeea]"}`}
+            >
+              {nav.map((n) => {
+                const active = current === n.key;
+                return (
+                  <Link
+                    key={n.key}
+                    href={withLang(n.href, lang)}
+                    aria-current={active ? "page" : undefined}
+                    className={`border-b-2 py-1 ${
+                      active
+                        ? overlay
+                          ? "border-white"
+                          : "border-[var(--site-brand)]"
+                        : overlay
+                          ? "border-transparent text-white/75 hover:text-white"
+                          : "border-transparent text-[#5c5c5c] hover:text-[#111]"
+                    }`}
+                  >
+                    {n.label}
+                  </Link>
+                );
+              })}
             </nav>
           ) : (
             <span className="flex-1" />
           )}
           <div className="flex items-center gap-2 max-md:ml-auto">
-            {site?.english ? <LangSwitch lang={lang} path={path} label={t.language} /> : null}
-            <Link href={enter} className="inline-flex min-h-11 items-center rounded-full border border-[#cfcfca] px-4 text-[0.95rem] font-semibold hover:bg-[#f4f4f2]">
+            {site?.english ? <LangSwitch lang={lang} path={path} label={t.language} dark={overlay} /> : null}
+            <Link
+              href={enter}
+              className={`inline-flex min-h-11 items-center rounded-full border px-4 text-[0.95rem] font-semibold ${overlay ? "border-white/35 hover:bg-white/10" : "border-[#cfcfca] hover:bg-[#f4f4f2]"}`}
+            >
               {signedIn ? t.goToApp : t.enter}
             </Link>
             {published && site?.trialsEnabled ? (
               <Link
                 href={withLang(`${base}/escuela#prueba`, lang)}
-                className="inline-flex min-h-11 items-center rounded-full bg-[#111] px-5 text-[0.95rem] font-semibold text-white hover:bg-[#2a2a2a] max-sm:hidden"
+                className="inline-flex min-h-11 items-center rounded-full bg-[var(--site-brand)] px-5 text-[0.95rem] font-semibold text-white hover:brightness-110 max-sm:hidden"
               >
                 {t.freeTrial}
               </Link>
@@ -143,9 +165,9 @@ export function ClubMark({ brand, size = 48 }: { brand: PublicClub; size?: numbe
   );
 }
 
-function LangSwitch({ lang, path, label }: { lang: Lang; path: string; label: string }) {
+function LangSwitch({ lang, path, label, dark }: { lang: Lang; path: string; label: string; dark?: boolean }) {
   return (
-    <div role="group" aria-label={label} className="flex rounded-full bg-[#f4f4f2] p-1 text-sm font-semibold">
+    <div role="group" aria-label={label} className={`flex rounded-full p-1 text-sm font-semibold ${dark ? "bg-white/12 backdrop-blur-sm" : "bg-[#f4f4f2]"}`}>
       {(["es", "en"] as const).map((l) => (
         <Link
           key={l}
@@ -153,7 +175,7 @@ function LangSwitch({ lang, path, label }: { lang: Lang; path: string; label: st
           hrefLang={l}
           lang={l}
           aria-current={lang === l ? "true" : undefined}
-          className={`flex min-h-9 min-w-10 items-center justify-center rounded-full px-2 uppercase ${lang === l ? "bg-[#111] text-white" : "text-[#5c5c5c] hover:text-[#111]"}`}
+          className={`flex min-h-9 min-w-10 items-center justify-center rounded-full px-2 uppercase ${lang === l ? (dark ? "bg-white text-[#111]" : "bg-[#111] text-white") : dark ? "text-white/80 hover:text-white" : "text-[#5c5c5c] hover:text-[#111]"}`}
         >
           {l}
         </Link>

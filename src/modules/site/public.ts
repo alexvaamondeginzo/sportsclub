@@ -26,6 +26,8 @@ export type SiteSettings = {
   tiktok: string | null;
   english: boolean;
   trialsEnabled: boolean;
+  /** Cover photo for the top of the home page, if the club uploaded one. */
+  heroUrl: string | null;
 };
 
 export const getSiteSettings = cache(async (clubId: string): Promise<SiteSettings | null> => {
@@ -45,6 +47,7 @@ export const getSiteSettings = cache(async (clubId: string): Promise<SiteSetting
     youtube: data.youtube,
     tiktok: data.tiktok,
     english: data.english,
+    heroUrl: clubAssetUrl(data.hero_path),
     trialsEnabled: data.trials_enabled,
   };
 });
