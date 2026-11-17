@@ -218,6 +218,7 @@ export function ImageField({
       <span className="text-sm font-medium">{label}</span>
       {hint ? <span className="-mt-2 text-sm text-muted-foreground">{hint}</span> : null}
       <input type="hidden" name={name} value={path} />
+      <input type="hidden" name={`${name}Initial`} value={initialPath ?? ""} />
       {preview ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={preview} alt="" className="max-h-48 w-auto max-w-full rounded-xl object-contain ring-1 ring-white/15" />

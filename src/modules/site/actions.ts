@@ -118,7 +118,8 @@ export async function saveSiteSettings(_prev: ActionResult | null, formData: For
       youtube: d.youtube,
       english: d.english,
       trials_enabled: d.trialsEnabled,
-      hero_path: d.heroPath,
+      // Only when it changed, so saving works before the cover-photo migration is applied.
+      ...((raw.heroPathInitial ?? "") !== (raw.heroPath ?? "") ? { hero_path: d.heroPath } : {}),
     })
     .eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
