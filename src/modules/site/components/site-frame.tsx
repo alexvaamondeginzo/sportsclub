@@ -41,7 +41,7 @@ export function SiteFrame({
     : [];
 
   return (
-    <div className="site min-h-dvh" style={siteBrandVars({ primary: brand.primaryColor }) as CSSProperties}>
+    <div lang={lang} className="site min-h-dvh" style={siteBrandVars({ primary: brand.primaryColor }) as CSSProperties}>
       <header className="border-b border-[#e3e3df] bg-white">
         <div className="mx-auto flex min-h-20 max-w-[1240px] flex-wrap items-center gap-x-8 gap-y-3 px-5 py-3 md:px-8">
           <Link href={withLang(base, lang)} className="flex min-w-0 items-center gap-3">

@@ -83,9 +83,13 @@ test("a visitor sees the website, reads the post and the school", async ({ page 
   expect(axe.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 });
 
-test("with English off, ?lang=en stays in Spanish", async ({ page }) => {
+test("the English version translates the fixed texts and keeps the language", async ({ page }) => {
+  // English is on by default: the fixed texts come translated.
   await page.goto(`${SITE}/escuela?lang=en`);
-  await expect(page.getByRole("heading", { name: "Tu primer entrenamiento, gratis" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your first session, free" })).toBeVisible();
+  await expect(page.locator(".site")).toHaveAttribute("lang", "en");
+  await page.getByRole("link", { name: "News", exact: true }).click();
+  await expect(page).toHaveURL(/\/noticias\?lang=en$/);
 });
 
 test("a visitor asks for a trial; the consent is required", async ({ page }) => {
