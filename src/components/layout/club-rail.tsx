@@ -65,11 +65,6 @@ function useActive(slug: string) {
   };
 }
 
-/**
- * Desktop navigation: a black rail of thin icons. Each icon's name slides
- * out as a black tab on hover or keyboard focus; the link text is also
- * there for screen readers. The club's initials sit on top.
- */
 /** The club's logo, or its initials when there is none. */
 export function ClubMark({ clubName, logoUrl, className }: { clubName: string; logoUrl: string | null; className?: string }) {
   if (logoUrl) {
@@ -80,25 +75,32 @@ export function ClubMark({ clubName, logoUrl, className }: { clubName: string; l
   return <span aria-hidden>{initials(clubName)}</span>;
 }
 
+/**
+ * Desktop navigation: a black rail of thin icons. On screens under about
+ * 1040 px tall the icons get smaller so the whole menu (admin included)
+ * still fits; on very short screens the rail scrolls. Each icon's name slides
+ * out as a black tab on hover or keyboard focus; the link text is also
+ * there for screen readers. The club's initials sit on top.
+ */
 export function ClubRail({ slug, clubName, logoUrl, nav, multipleClubs, badges = {} }: ClubNavProps) {
   const resolve = useActive(slug);
   const clubItems = nav.filter((n) => n.section === "club");
   const adminItems = nav.filter((n) => n.section === "admin");
 
   return (
-    <nav aria-label="Menú del club" className="fixed inset-y-0 left-0 z-40 hidden w-[104px] flex-col items-center bg-black py-7 md:flex">
-      <Link href={`/c/${slug}`} className="display flex h-16 w-16 items-center justify-center text-[2.5rem]">
-        <ClubMark clubName={clubName} logoUrl={logoUrl} className="max-h-16 max-w-16" />
+    <nav aria-label="Menú del club" className="fixed inset-y-0 left-0 z-40 hidden w-[104px] flex-col items-center bg-black py-7 md:flex [@media(max-height:1040px)]:py-4 [@media(max-height:760px)]:overflow-y-auto">
+      <Link href={`/c/${slug}`} className="display flex h-16 w-16 shrink-0 items-center justify-center text-[2.5rem] [@media(max-height:1040px)]:h-12 [@media(max-height:1040px)]:w-12 [@media(max-height:1040px)]:text-[2rem]">
+        <ClubMark clubName={clubName} logoUrl={logoUrl} className="max-h-16 max-w-16 [@media(max-height:1040px)]:max-h-12 [@media(max-height:1040px)]:max-w-12" />
         <span className="sr-only">{clubName}: portada</span>
       </Link>
 
-      <ul className="mt-8 grid gap-2">
+      <ul className="mt-8 grid gap-2 [@media(max-height:1040px)]:mt-4 [@media(max-height:1040px)]:gap-0.5">
         {clubItems.map((item) => (
           <RailLink key={item.id} label={item.label} icon={ICONS[item.icon]} badge={badges[item.id]} {...resolve(item)} />
         ))}
       </ul>
       {adminItems.length > 0 ? (
-        <ul className="mt-6 grid gap-2 border-t border-white/15 pt-6" aria-label="Administración">
+        <ul className="mt-6 grid gap-2 border-t border-white/15 pt-6 [@media(max-height:1040px)]:mt-3 [@media(max-height:1040px)]:gap-0.5 [@media(max-height:1040px)]:pt-3" aria-label="Administración">
           {adminItems.map((item) => (
             <RailLink key={item.id} label={item.label} icon={ICONS[item.icon]} {...resolve(item)} />
           ))}
@@ -133,14 +135,14 @@ function RailLink({
         href={href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "relative flex size-16 items-center justify-center transition-colors",
+          "relative flex size-16 items-center justify-center transition-colors [@media(max-height:1040px)]:size-12",
           active ? "text-white" : "text-white/65 hover:text-white",
         )}
       >
-        <Icon aria-hidden className="size-7" strokeWidth={1.25} />
-        {active ? <span aria-hidden className="absolute bottom-2 h-[2px] w-7 bg-white" /> : null}
+        <Icon aria-hidden className="size-7 [@media(max-height:1040px)]:size-6" strokeWidth={1.25} />
+        {active ? <span aria-hidden className="absolute bottom-2 h-[2px] w-7 bg-white [@media(max-height:1040px)]:bottom-1" /> : null}
         {badge ? (
-          <span aria-hidden className="absolute top-2.5 right-2.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-semibold text-black">
+          <span aria-hidden className="absolute top-2.5 right-2.5 [@media(max-height:1040px)]:top-0.5 [@media(max-height:1040px)]:right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] font-semibold text-black">
             {badgeLabel(badge)}
           </span>
         ) : null}
@@ -151,7 +153,7 @@ function RailLink({
       </Link>
       <span
         aria-hidden
-        className="display pointer-events-none absolute top-0 left-full z-50 flex h-16 -translate-x-2 items-center bg-black pr-7 pl-1 text-2xl whitespace-nowrap opacity-0 transition-[opacity,transform] duration-200 group-focus-within:translate-x-0 group-focus-within:opacity-100 group-hover:translate-x-0 group-hover:opacity-100"
+        className="display pointer-events-none absolute top-0 left-full z-50 flex h-16 [@media(max-height:1040px)]:h-12 [@media(max-height:1040px)]:text-xl -translate-x-2 items-center bg-black pr-7 pl-1 text-2xl whitespace-nowrap opacity-0 transition-[opacity,transform] duration-200 group-focus-within:translate-x-0 group-focus-within:opacity-100 group-hover:translate-x-0 group-hover:opacity-100"
       >
         {label}
       </span>

@@ -164,6 +164,6 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 | Repositorio | `github.com/alexvaamondeginzo/sportsclub` (privado) |
 | Supabase | proyecto `sportsclub-dev`, ref `lfjfxghadombegwwvagh`, región `eu-west-1` (Irlanda), organización `SportsClub` |
 | Vercel | proyecto `sportsclub` en el team Hobby existente, funciones en `dub1`; URL `https://sportsclub-swart.vercel.app` |
-| Migraciones aplicadas | `20261102000100` a `20261112000200` (6 nov 2026, workflow manual). Pendientes: `20261113000100` y `20261113000200` (fase 12) y `20261118000100` (fase W2) |
+| Migraciones aplicadas | Todas, de `20261102000100` a `20261118000100` (fase W2), con el workflow manual (17 nov 2026) |
 
 El proyecto de Vercel comparte team con otro proyecto ajeno a SportsClub. Son independientes (variables, dominios y despliegues propios); solo comparten los límites del plan Hobby. Antes del primer club de pago: team Pro propio y transferir el proyecto.

@@ -15,6 +15,7 @@ import { ageOn } from "@/modules/players/catalog";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 import { UnreadAnnouncements } from "@/modules/announcements/components/unread-announcements";
+import { visibleNav } from "@/modules/registry";
 
 // A layout's title template does not apply to the page in its own segment.
 export async function generateMetadata(props: PageProps<"/c/[club]">): Promise<Metadata> {
@@ -29,6 +30,8 @@ const MODULES: Record<string, { label: string; description: string }> = {
   training: { label: "Entrenamientos", description: "Calendario, convocatorias y asistencia" },
   treasury: { label: "Tesorería", description: "Cuotas, cobros y pagos" },
   comms: { label: "Avisos", description: "Comunicados a grupos y familias" },
+  bookings: { label: "Reservas", description: "Pistas, horarios y normas del club" },
+  tournaments: { label: "Torneos", description: "Inscripciones, cuadros y resultados" },
 };
 
 export default function ClubHome(props: PageProps<"/c/[club]">) {
@@ -45,6 +48,7 @@ async function Home({ params }: { params: PageProps<"/c/[club]">["params"] }) {
   const user = await getSessionUser();
   const firstName = user?.fullName.split(" ")[0];
   const admin = can(ctx, "members.manage");
+  const nav = visibleNav(ctx);
   const family = ctx.roles.includes("guardian") || ctx.roles.includes("player");
   const sections = [
     ...(admin ? [["resumen", "Resumen"], ["primeros-pasos", "Primeros pasos"]] : []),
@@ -103,11 +107,10 @@ async function Home({ params }: { params: PageProps<"/c/[club]">["params"] }) {
           <ul className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
             {[...ctx.modules].map((m, i) => {
               const mod = MODULES[m];
-              return (
-                <li
-                  key={m}
-                  className="relative isolate flex aspect-[16/9] max-w-full flex-col justify-end overflow-hidden rounded-2xl p-7 ring-1 ring-white/15"
-                >
+              // The card opens the module's section when this person can see it.
+              const entry = nav.find((n) => n.module === m);
+              const body = (
+                <>
                   <span
                     aria-hidden
                     className="absolute inset-0 -z-10"
@@ -121,8 +124,20 @@ async function Home({ params }: { params: PageProps<"/c/[club]">["params"] }) {
                   <span className="display min-w-0 text-[clamp(2.25rem,5vw,4rem)] break-words">{mod?.label ?? m}</span>
                   <span className="mt-2 flex flex-wrap items-center justify-between gap-2 text-white/80">
                     {mod?.description}
-                    <span className="display text-lg text-white/60">En preparación</span>
+                    {entry ? <ArrowRight aria-hidden className="size-6 transition-transform group-hover:translate-x-1" strokeWidth={1.5} /> : null}
                   </span>
+                </>
+              );
+              const card = "relative isolate flex aspect-[16/9] max-w-full flex-col justify-end overflow-hidden rounded-2xl p-7 ring-1 ring-white/15";
+              return (
+                <li key={m}>
+                  {entry ? (
+                    <Link href={`/c/${ctx.slug}${entry.path}`} className={`group ${card} hover:ring-white/40`}>
+                      {body}
+                    </Link>
+                  ) : (
+                    <div className={card}>{body}</div>
+                  )}
                 </li>
               );
             })}
