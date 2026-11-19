@@ -10,7 +10,6 @@ import { USERS, login } from "./fixtures";
 test.describe.configure({ mode: "serial" });
 
 const APP = "/club/padel-sur";
-const CLUB = `${APP}/mi-zona`;
 const TZ = "Europe/Madrid";
 const local = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 const tomorrow = local(new Date(Date.now() + 86_400_000));

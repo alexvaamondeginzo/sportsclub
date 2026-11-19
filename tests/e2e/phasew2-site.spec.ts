@@ -14,7 +14,6 @@ import { USERS, login } from "./fixtures";
 test.describe.configure({ mode: "serial" });
 
 const APP = "/club/padel-sur";
-const CLUB = `${APP}/mi-zona`;
 const SITE = "/club/padel-sur";
 
 test("before publishing, only the simple page exists", async ({ page }) => {

@@ -10,7 +10,6 @@ import { USERS, login, logout } from "./fixtures";
 test.describe.configure({ mode: "serial" });
 
 const APP = "/club/padel-sur";
-const CLUB = `${APP}/mi-zona`;
 const TZ = "Europe/Madrid";
 
 // Tomorrow in the club's timezone: its session is in the future and inside the family's two-week view.
@@ -49,7 +48,7 @@ test("a weekly schedule creates the sessions by itself", async ({ page }) => {
   const link = page.getByRole("link", { name: /18:00.*Infantil A/ });
   await expect(link).toBeVisible();
   sessionUrl = (await link.getAttribute("href")) ?? "";
-  expect(sessionUrl).toMatch(/\/training\/[0-9a-f-]{36}$/);
+  expect(sessionUrl).toMatch(/\/entrenamientos\/[0-9a-f-]{36}$/);
 });
 
 test("the family says Lucía will not come", async ({ page }) => {
