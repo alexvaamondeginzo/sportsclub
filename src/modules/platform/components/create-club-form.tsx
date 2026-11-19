@@ -7,7 +7,7 @@ import { FormMessage, SelectField, SubmitButton, TextField } from "@/components/
 import { Button } from "@/components/ui/button";
 import { slugify } from "@/lib/text";
 import { createClub, inviteClubAdmin } from "../actions";
-import { TIMEZONES } from "../schemas";
+import { TIMEZONES } from "../timezones";
 
 export function CreateClubForm() {
   const [state, action] = useActionState(createClub, null);

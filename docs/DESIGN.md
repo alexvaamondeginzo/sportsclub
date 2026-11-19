@@ -47,3 +47,11 @@ Se sirven desde el propio proyecto (`@fontsource/*`), subconjunto latino.
 - **Escritorio**: barra lateral negra de 104 px con iconos de trazo fino; el nombre de cada sección sale como una pestaña negra al pasar el ratón o con el teclado. Arriba a la derecha, el nombre del club en un bloque blanco, y a su lado Mi cuenta y Cerrar sesión.
 - **Móvil**: barra superior negra; el menú ocupa toda la pantalla con los nombres en grande.
 - **Portada del club**: pista a pantalla completa con el nombre del club enorme, y una franja blanca con las secciones de la página que se queda fija al bajar. La foto de portada propia del club queda para más adelante; mientras, la pista con sus colores hace de portada.
+
+## Rendimiento
+
+- Todas las páginas usan Partial Prerendering: el armazón llega al instante y lo que depende de la sesión se transmite después, dentro de `Suspense`.
+- Los datos públicos del club van cacheados con `"use cache"` y etiquetas por club (ver `docs/SECURITY.md`).
+- Las fotos de portada y noticias se sirven con `next/image` (AVIF/WebP, tamaño según la pantalla; la portada con `preload`). Las fotos subidas tienen nombre único, así que se cachean 30 días sin riesgo de ver una versión antigua.
+- Nada de librerías pesadas en el navegador sin necesidad: el cliente de Supabase se carga solo al subir una imagen y zod no llega a las páginas (constantes compartidas en `statuses.ts`, `audience.ts`, `timezones.ts`; `src/core/env.ts` valida a mano).
+- Medición: Moto G4 con la CPU 4× más lenta, compilación de producción (ver el informe de la fase).

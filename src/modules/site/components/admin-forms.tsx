@@ -9,10 +9,9 @@ import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { CLUB_ASSETS_BUCKET, LOGO_MAX_BYTES, LOGO_TYPES } from "@/core/branding/assets";
-import { createClient } from "@/core/db/browser";
 import { resizeImage } from "@/modules/branding/resize";
 import { savePost, saveGroupPlaces, saveSiteSettings, saveSponsor, setRequestStatus } from "../actions";
-import { TRIAL_STATUS_LABELS, TRIAL_STATUSES } from "../schemas";
+import { TRIAL_STATUS_LABELS, TRIAL_STATUSES } from "../statuses";
 import { SECTION_KEYS, SECTION_LABELS, type SectionKey } from "../sections";
 
 type State = ActionResult<unknown> | null;
@@ -198,7 +197,7 @@ export function ImageField({
         }
         const ext = type === "image/webp" ? "webp" : "png";
         const newPath = `${clubId}/${prefix}-${Date.now()}.${ext}`;
-        const { error: upErr } = await createClient().storage.from(CLUB_ASSETS_BUCKET).upload(newPath, blob, { contentType: type, cacheControl: "31536000", upsert: false });
+        const { error: upErr } = await (await import("@/core/db/browser")).createClient().storage.from(CLUB_ASSETS_BUCKET).upload(newPath, blob, { contentType: type, cacheControl: "31536000", upsert: false });
         if (upErr) {
           setError("No se ha podido subir la imagen. Vuelve a intentarlo.");
           return;

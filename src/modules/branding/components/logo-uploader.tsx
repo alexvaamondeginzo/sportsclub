@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { CLUB_ASSETS_BUCKET, LOGO_MAX_BYTES, LOGO_TYPES } from "@/core/branding/assets";
 import { brandPalette } from "@/core/branding/theme";
-import { createClient } from "@/core/db/browser";
 import { initials } from "@/lib/text";
 import { removeLogo, setLogo } from "../actions";
 import { resizeImage } from "../resize";
@@ -52,7 +51,7 @@ export function LogoUploader({
           return;
         }
         const path = `${clubId}/logo-${Date.now()}.png`;
-        const supabase = createClient();
+        const supabase = (await import("@/core/db/browser")).createClient();
         const { error } = await supabase.storage.from(CLUB_ASSETS_BUCKET).upload(path, blob, { contentType: "image/png", cacheControl: "31536000", upsert: false });
         if (error) {
           setMessage({ ok: false, text: "No se ha podido subir la imagen. Vuelve a intentarlo." });

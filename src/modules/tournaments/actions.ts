@@ -2,7 +2,8 @@
 
 import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { clubTag } from "@/modules/site/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/core/db/server";
@@ -61,6 +62,7 @@ export async function saveTournament(_prev: ActionResult | null, formData: FormD
     const { error } = await supabase.from("tournaments").update(row).eq("id", d.tournamentId).eq("club_id", ctx.clubId);
     if (error) return fail(friendlyDbError(error));
     revalidatePath(`/club/${ctx.slug}/torneos`, "layout");
+    updateTag(clubTag(ctx.clubId));
     return ok("Torneo guardado.");
   }
   const { data, error } = await supabase
@@ -70,6 +72,7 @@ export async function saveTournament(_prev: ActionResult | null, formData: FormD
     .single();
   if (error || !data) return fail(error ? friendlyDbError(error) : "No se ha podido crear el torneo.");
   revalidatePath(`/club/${ctx.slug}/torneos`, "layout");
+  updateTag(clubTag(ctx.clubId));
   redirect(`${page(ctx.slug, data.id)}?creado=1`);
 }
 
@@ -87,6 +90,7 @@ export async function setTournamentStatus(formData: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase.rpc("set_tournament_status", { p_tournament: parsed.data.tournamentId, p_status: parsed.data.status });
   revalidatePath(`/club/${ctx.slug}/torneos`, "layout");
+  updateTag(clubTag(ctx.clubId));
 }
 
 const refSchema = z.object({ slug: z.string(), tournamentId: z.uuid() });
@@ -99,6 +103,7 @@ export async function deleteTournament(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.from("tournaments").delete().eq("id", parsed.data.tournamentId).eq("club_id", ctx.clubId);
   revalidatePath(`/club/${ctx.slug}/torneos`, "layout");
+  updateTag(clubTag(ctx.clubId));
   if (!error) redirect(`/club/${ctx.slug}/torneos`);
 }
 
@@ -121,6 +126,7 @@ export async function addEntry(_prev: ActionResult | null, formData: FormData): 
   });
   if (error) return fail(friendlyDbError(error));
   revalidatePath(page(ctx.slug, d.tournamentId));
+  updateTag(clubTag(ctx.clubId));
   return ok("Inscripción hecha.");
 }
 
@@ -150,6 +156,7 @@ export async function updateEntry(_prev: ActionResult | null, formData: FormData
   });
   if (error) return fail(friendlyDbError(error));
   revalidatePath(page(ctx.slug, d.tournamentId));
+  updateTag(clubTag(ctx.clubId));
   return ok("Guardado.");
 }
 
@@ -161,6 +168,7 @@ export async function withdrawEntry(formData: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase.rpc("withdraw_entry", { p_entry: parsed.data.entryId });
   revalidatePath(page(ctx.slug, parsed.data.tournamentId));
+  updateTag(clubTag(ctx.clubId));
 }
 
 // ------------------------------------------------------------------ draw
@@ -231,6 +239,7 @@ export async function makeDraw(_prev: ActionResult | null, formData: FormData): 
   });
   if (error) return fail(friendlyDbError(error));
   revalidatePath(page(ctx.slug, t.id));
+  updateTag(clubTag(ctx.clubId));
   // The draw button goes away once play starts, so the message travels with the page.
   redirect(`${page(ctx.slug, t.id)}?sorteo=${(existing ?? []).length > 0 ? "final" : "1"}`);
 }
@@ -253,6 +262,7 @@ export async function recordResult(_prev: ActionResult | null, formData: FormDat
   });
   if (error) return fail(friendlyDbError(error));
   revalidatePath(page(ctx.slug, d.tournamentId));
+  updateTag(clubTag(ctx.clubId));
   return ok("Resultado guardado.");
 }
 
@@ -264,6 +274,7 @@ export async function clearResult(formData: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase.rpc("clear_result", { p_match: parsed.data.matchId });
   revalidatePath(page(ctx.slug, parsed.data.tournamentId));
+  updateTag(clubTag(ctx.clubId));
 }
 
 /** Families: enter one of their own players (the database checks it is theirs and that registration is open). */
@@ -276,5 +287,6 @@ export async function enterMyPlayer(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("enter_tournament", { p_tournament: parsed.data.tournamentId, p_player: parsed.data.playerId });
   revalidatePath(page(ctx.slug, parsed.data.tournamentId));
+  updateTag(clubTag(ctx.clubId));
   redirect(`${page(ctx.slug, parsed.data.tournamentId)}?${error ? `error=${encodeURIComponent(friendlyDbError(error))}` : "apuntado=1"}`);
 }

@@ -1,7 +1,8 @@
 "use server";
 
 import { createHmac } from "node:crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { clubTag } from "@/modules/site/cache";
 import { headers } from "next/headers";
 import { after } from "next/server";
 import { z } from "zod";
@@ -19,7 +20,9 @@ import { capacitySchema, postSchema, requestStatusSchema, siteSettingsSchema, sp
 import { SECTION_KEYS, slugify } from "./sections";
 
 const fieldErrors = (e: z.ZodError) => z.flattenError(e).fieldErrors as Record<string, string[]>;
-const sitePaths = (slug: string) => {
+const sitePaths = (ctx: { slug: string; clubId: string }) => {
+  const { slug } = ctx;
+  updateTag(clubTag(ctx.clubId));
   revalidatePath(`/club/${slug}`, "layout");
   revalidatePath(`/club/${slug}/gestion/web`, "layout");
 };
@@ -123,7 +126,7 @@ export async function saveSiteSettings(_prev: ActionResult | null, formData: For
     })
     .eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
-  sitePaths(ctx.slug);
+  sitePaths(ctx);
   return ok(d.published ? "Web guardada y publicada." : "Web guardada. Todavía no es pública.");
 }
 
@@ -149,7 +152,7 @@ export async function savePost(_prev: ActionResult<{ postId: string }> | null, f
     const published_at = d.publish === "now" ? (current.published_at ?? new Date().toISOString()) : null;
     const { error } = await supabase.from("site_posts").update({ ...fields, published_at }).eq("id", d.postId).eq("club_id", ctx.clubId);
     if (error) return fail(friendlyDbError(error));
-    sitePaths(ctx.slug);
+    sitePaths(ctx);
     return ok(published_at ? "Noticia guardada y publicada." : "Borrador guardado.", { postId: d.postId });
   }
   // A unique address from the title: "gran-victoria", "gran-victoria-2"…
@@ -164,7 +167,7 @@ export async function savePost(_prev: ActionResult<{ postId: string }> | null, f
     .select("id")
     .single();
   if (error || !data) return fail(friendlyDbError(error));
-  sitePaths(ctx.slug);
+  sitePaths(ctx);
   return ok(d.publish === "now" ? "Noticia publicada." : "Borrador guardado.", { postId: data.id });
 }
 
@@ -175,7 +178,7 @@ export async function deletePost(formData: FormData): Promise<void> {
   if (!ctx || !postId.success) return;
   const supabase = await createClient();
   await supabase.from("site_posts").delete().eq("id", postId.data).eq("club_id", ctx.clubId);
-  sitePaths(ctx.slug);
+  sitePaths(ctx);
 }
 
 export async function saveSponsor(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -191,7 +194,7 @@ export async function saveSponsor(_prev: ActionResult | null, formData: FormData
     ? await supabase.from("sponsors").update(fields).eq("id", d.sponsorId).eq("club_id", ctx.clubId)
     : await supabase.from("sponsors").insert({ ...fields, club_id: ctx.clubId });
   if (error) return fail(friendlyDbError(error));
-  sitePaths(ctx.slug);
+  sitePaths(ctx);
   return ok(d.sponsorId ? "Patrocinador guardado." : "Patrocinador añadido.");
 }
 
@@ -201,7 +204,7 @@ export async function deleteSponsor(formData: FormData): Promise<void> {
   if (!ctx || !id.success) return;
   const supabase = await createClient();
   await supabase.from("sponsors").delete().eq("id", id.data).eq("club_id", ctx.clubId);
-  sitePaths(ctx.slug);
+  sitePaths(ctx);
 }
 
 export async function setRequestStatus(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -214,6 +217,7 @@ export async function setRequestStatus(_prev: ActionResult | null, formData: For
   const { error } = await supabase.from("trial_requests").update({ status: d.status, notes: d.notes }).eq("id", d.requestId).eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}/gestion/web/solicitudes`);
+  updateTag(clubTag(ctx.clubId));
   return ok("Solicitud actualizada.");
 }
 
@@ -224,6 +228,7 @@ export async function deleteRequest(formData: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase.from("trial_requests").delete().eq("id", id.data).eq("club_id", ctx.clubId);
   revalidatePath(`/club/${ctx.slug}/gestion/web/solicitudes`);
+  updateTag(clubTag(ctx.clubId));
 }
 
 export async function saveGroupPlaces(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -242,7 +247,8 @@ export async function saveGroupPlaces(_prev: ActionResult | null, formData: Form
     .select("id");
   if (error) return fail(friendlyDbError(error));
   if (!data?.length) return fail("No tienes permiso para cambiar este grupo.");
-  sitePaths(ctx.slug);
+  sitePaths(ctx);
   revalidatePath(`/club/${ctx.slug}/gestion/grupos/${d.groupId}`);
+  updateTag(clubTag(ctx.clubId));
   return ok("Plazas guardadas.");
 }

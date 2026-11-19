@@ -127,4 +127,10 @@ Usos actuales (revisados):
 
 - Versiones exactas en `package.json`, publicadas al menos dos semanas antes de añadirse.
 - Dependabot propone actualizaciones mensuales; se aceptan con el CI en verde.
-- `npm audit --omit=dev` debe dar 0 vulnerabilidades (fase 3: 0). Fase W2: Next.js 16.4.2 → 16.4.5 por un aviso moderado (GHSA-mfr8-8qww-v76h, `unstable_cache` con `"use cache"`, que la app no usa).
+- `npm audit --omit=dev` debe dar 0 vulnerabilidades (fase 3: 0). Fase W2: Next.js 16.4.2 → 16.4.5 por un aviso moderado (GHSA-mfr8-8qww-v76h, `unstable_cache` con `"use cache"`; la app usa `"use cache"` desde la fase de rendimiento, pero no `unstable_cache`, y ya está en la versión corregida).
+
+## Caché de datos públicos (fase de rendimiento)
+
+- Solo se guardan en la caché del servidor las lecturas **públicas** de la web del club (`src/modules/branding/public.ts` y `src/modules/site/public.ts`): marca, ajustes de la web, grupos con plazas, noticias publicadas, patrocinadores, eventos y recuentos. Son las mismas columnas que ya ve cualquier visitante; nada de jugadores, familias, miembros ni dinero.
+- Nada que dependa de la sesión entra en la caché: las funciones cacheadas no leen cookies ni el usuario, y su clave es solo el id o el slug del club.
+- Cada entrada lleva la etiqueta `club:<id>` (y `club-slug:<slug>` al buscar por slug). Las acciones que cambian esos datos llaman a `updateTag`, así el club ve su cambio en la siguiente carga; si no, se refresca solo en 5 minutos como máximo. Una lectura fallida se guarda solo unos segundos.

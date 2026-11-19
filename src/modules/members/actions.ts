@@ -2,7 +2,8 @@
 
 import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { clubTag } from "@/modules/site/cache";
 import { redirect } from "next/navigation";
 import { invitationUrl } from "@/core/auth/invitations";
 import { emailInvitation, emailRenewedInvitation } from "@/core/email/notify";
@@ -34,6 +35,7 @@ export async function inviteMember(
   if (error || typeof token !== "string") return fail(friendlyDbError(error));
 
   revalidatePath(`/club/${ctx.slug}/gestion/miembros`);
+  updateTag(clubTag(ctx.clubId));
   const url = invitationUrl(token);
   const mailed = await emailInvitation({ email: parsed.data.email, clubName: ctx.branding.displayName, role: parsed.data.role, url });
   return ok(mailed ? `Invitación enviada por correo a ${parsed.data.email}.` : `Invitación creada para ${parsed.data.email}.`, { inviteUrl: url });
@@ -54,6 +56,7 @@ export async function revokeInvitation(formData: FormData): Promise<void> {
     .is("accepted_at", null);
 
   revalidatePath(`/club/${ctx.slug}/gestion/miembros`);
+  updateTag(clubTag(ctx.clubId));
 }
 
 /** A new link for a pending invitation; the old link stops working. */
@@ -90,6 +93,7 @@ export async function setMemberRoles(_prev: ActionResult | null, formData: FormD
   });
   if (error) return fail(friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}/gestion/miembros`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok("Roles guardados.");
 }
 
@@ -107,6 +111,7 @@ export async function setMemberStatus(_prev: ActionResult | null, formData: Form
   });
   if (error) return fail(friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}/gestion/miembros`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok(parsed.data.status === "suspended" ? "Acceso suspendido." : "Acceso reactivado.");
 }
 
@@ -120,5 +125,6 @@ export async function removeMember(_prev: ActionResult | null, formData: FormDat
   const { error } = await supabase.rpc("remove_member", { p_club: ctx.clubId, p_user: parsed.data.userId });
   if (error) return fail(friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}/gestion/miembros`, "layout");
+  updateTag(clubTag(ctx.clubId));
   redirect(`/club/${ctx.slug}/gestion/miembros?removed=1`);
 }

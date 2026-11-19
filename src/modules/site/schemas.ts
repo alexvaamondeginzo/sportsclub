@@ -123,15 +123,8 @@ export const sponsorSchema = z.object({
   logoPath: optionalText(200),
 });
 
-export const TRIAL_STATUSES = ["new", "contacted", "trial_scheduled", "joined", "waitlist", "declined"] as const;
-export const TRIAL_STATUS_LABELS: Record<(typeof TRIAL_STATUSES)[number], string> = {
-  new: "Nueva",
-  contacted: "Contactada",
-  trial_scheduled: "Prueba fijada",
-  joined: "Se ha apuntado",
-  waitlist: "Lista de espera",
-  declined: "Descartada",
-};
+export { TRIAL_STATUS_LABELS, TRIAL_STATUSES } from "./statuses";
+import { TRIAL_STATUSES } from "./statuses";
 
 export const requestStatusSchema = z.object({
   slug: z.string().min(1),

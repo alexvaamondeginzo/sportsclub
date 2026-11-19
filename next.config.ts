@@ -51,8 +51,34 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
+/**
+ * Photos uploaded by clubs (covers, news) live in Supabase Storage; next/image
+ * serves them resized for each screen in AVIF/WebP, so a phone downloads a
+ * fraction of the original. Only the public bucket path of our own project.
+ */
+function imageConfig(): NextConfig["images"] {
+  const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
+  if (!supabase) return { unoptimized: true };
+  const local = ["localhost", "127.0.0.1"].includes(supabase.hostname);
+  return {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    remotePatterns: [
+      {
+        protocol: supabase.protocol.replace(":", "") as "http" | "https",
+        hostname: supabase.hostname,
+        port: supabase.port,
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
+    // Only for a local Supabase (tests); never true against a real project.
+    dangerouslyAllowLocalIP: local,
+  };
+}
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  images: imageConfig(),
   partialPrefetching: true,
   poweredByHeader: false,
   turbopack: {

@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { postAnnouncement } from "../actions";
-import { AUDIENCE_ROLE_LABELS, AUDIENCE_ROLES } from "../schemas";
+import { AUDIENCE_ROLE_LABELS, AUDIENCE_ROLES } from "../audience";
 
 type Option = { id: string; name: string };
 

@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 /**
  * Environment variables, validated once.
  *
@@ -9,23 +7,42 @@ import { z } from "zod";
  *
  * Secrets live in `serverEnv()` (src/core/env.server.ts), which can only
  * be imported from server code.
+ *
+ * This file reaches the browser (upload helpers, the Supabase browser
+ * client), so it checks by hand instead of pulling a validation library
+ * into every page that uploads a picture.
  */
 
-const publicSchema = z.object({
-  NEXT_PUBLIC_SUPABASE_URL: z.url({ protocol: /^https?$/ }),
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
-  NEXT_PUBLIC_SITE_URL: z.url({ protocol: /^https?$/ }).default("http://localhost:3000"),
-});
+export type PublicEnv = {
+  NEXT_PUBLIC_SUPABASE_URL: string;
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: string;
+  NEXT_PUBLIC_SITE_URL: string;
+};
 
-export type PublicEnv = z.infer<typeof publicSchema>;
+function isHttpUrl(value: string | undefined): value is string {
+  if (!value) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
 
 export function parsePublicEnv(raw: Record<string, string | undefined>): PublicEnv {
-  const result = publicSchema.safeParse(raw);
-  if (!result.success) {
-    const fields = result.error.issues.map((i) => i.path.join(".")).join(", ");
-    throw new Error(`Missing or invalid environment variables: ${fields}. See .env.example.`);
+  const site = raw.NEXT_PUBLIC_SITE_URL || undefined;
+  const bad: string[] = [];
+  if (!isHttpUrl(raw.NEXT_PUBLIC_SUPABASE_URL)) bad.push("NEXT_PUBLIC_SUPABASE_URL");
+  if ((raw.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "").length < 20) bad.push("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY");
+  if (site !== undefined && !isHttpUrl(site)) bad.push("NEXT_PUBLIC_SITE_URL");
+  if (bad.length > 0) {
+    throw new Error(`Missing or invalid environment variables: ${bad.join(", ")}. See .env.example.`);
   }
-  return result.data;
+  return {
+    NEXT_PUBLIC_SUPABASE_URL: raw.NEXT_PUBLIC_SUPABASE_URL as string,
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: raw.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY as string,
+    NEXT_PUBLIC_SITE_URL: site ?? "http://localhost:3000",
+  };
 }
 
 let cached: PublicEnv | undefined;

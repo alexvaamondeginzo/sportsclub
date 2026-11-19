@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { clubTag } from "@/modules/site/cache";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
@@ -61,6 +62,7 @@ export async function saveSchedule(_prev: ActionResult | null, formData: FormDat
     : await supabase.from("training_schedules").insert({ club_id: ctx.clubId, group_id: d.groupId, ...row });
   if (error) return fail(denied(error) ?? friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok(d.scheduleId ? "Horario guardado. Las próximas sesiones se han actualizado." : "Horario creado. Ya están las sesiones de las próximas 8 semanas.");
 }
 
@@ -72,6 +74,7 @@ export async function deleteSchedule(formData: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase.from("training_schedules").delete().eq("id", parsed.data.scheduleId).eq("club_id", ctx.clubId);
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
 }
 
 // ------------------------------------------------------------------ sessions
@@ -98,6 +101,7 @@ export async function saveSession(_prev: ActionResult | null, formData: FormData
   });
   if (error || !id) return fail(denied(error) ?? friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   if (!d.sessionId) redirect(`/club/${ctx.slug}/entrenamientos/${id}?created=1`);
   return ok("Sesión guardada.");
 }
@@ -117,6 +121,7 @@ export async function cancelSession(_prev: ActionResult | null, formData: FormDa
   if (error) return fail(denied(error) ?? friendlyDbError(error));
   if (!count) return fail(NOT_ALLOWED);
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok("Sesión cancelada.");
 }
 
@@ -135,6 +140,7 @@ export async function restoreSession(_prev: ActionResult | null, formData: FormD
   if (error) return fail(denied(error) ?? friendlyDbError(error));
   if (!count) return fail(NOT_ALLOWED);
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok("Sesión recuperada.");
 }
 
@@ -153,6 +159,7 @@ export async function deleteSession(_prev: ActionResult | null, formData: FormDa
   if (error) return fail(denied(error) ?? friendlyDbError(error));
   if (!count) return fail("Solo se borran las sesiones extra. Las del horario se cancelan.");
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   redirect(`/club/${ctx.slug}/entrenamientos`);
 }
 
@@ -179,6 +186,7 @@ export async function saveAttendance(input: unknown): Promise<ActionResult> {
   );
   if (error) return fail(error.code === "42501" ? "No puedes pasar lista en esta sesión." : friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok("Lista guardada.");
 }
 
@@ -207,6 +215,7 @@ export async function answerSession(_prev: ActionResult | null, formData: FormDa
       );
   if (error) return fail(error.code === "42501" ? "El plazo para responder a esta sesión ya se ha cerrado." : friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok(parsed.data.attending ? "Apuntado: va." : "Avisado: no va.");
 }
 
@@ -228,6 +237,7 @@ export async function addClosure(_prev: ActionResult | null, formData: FormData)
   });
   if (error) return fail(friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok("Guardado. Las sesiones de esos días se han cancelado.");
 }
 
@@ -239,6 +249,7 @@ export async function removeClosure(formData: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase.from("club_closures").delete().eq("id", parsed.data.closureId).eq("club_id", ctx.clubId);
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
 }
 
 export async function setRsvpDeadline(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -250,6 +261,7 @@ export async function setRsvpDeadline(_prev: ActionResult | null, formData: Form
   const { error } = await supabase.from("clubs").update({ rsvp_close_hours: parsed.data.hours }).eq("id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok("Plazo guardado.");
 }
 
@@ -272,6 +284,7 @@ export async function addHours(_prev: ActionResult | null, formData: FormData): 
   });
   if (error) return fail(error.code === "42501" ? "Solo puedes registrar tus propias horas." : friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok("Horas registradas.");
 }
 
@@ -284,6 +297,7 @@ export async function editHours(_prev: ActionResult | null, formData: FormData):
   const { error } = await supabase.from("coach_hours").update({ minutes: parsed.data.minutes }).eq("id", parsed.data.hoursId).eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok("Corregido.");
 }
 
@@ -295,4 +309,5 @@ export async function deleteHours(formData: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase.from("coach_hours").delete().eq("id", parsed.data.hoursId).eq("club_id", ctx.clubId);
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
 }

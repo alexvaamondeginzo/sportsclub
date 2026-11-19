@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, Check } from "lucide-react";
@@ -62,8 +63,7 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
       {/* Same stage as the club's website: its cover photo, or the brand colour. */}
       <section className="site-stage relative isolate overflow-hidden">
         {site?.heroUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={site.heroUrl} alt="" className="absolute inset-0 -z-20 size-full object-cover" />
+          <Image src={site.heroUrl} alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
         ) : (
           <BrandArt className="-z-20" />
         )}

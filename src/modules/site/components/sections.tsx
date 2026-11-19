@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { PublicClub } from "@/modules/branding/public";
 import { dict, withLang, type Lang } from "../i18n";
@@ -62,8 +63,7 @@ export function HeroSection({
   return (
     <section aria-labelledby="hero-title" className="site-stage relative isolate flex min-h-[min(94svh,920px)] items-end overflow-hidden">
       {site.heroUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={site.heroUrl} alt="" fetchPriority="high" className="absolute inset-0 -z-20 size-full object-cover" />
+        <Image src={site.heroUrl} alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
       ) : (
         <BrandArt className="-z-20" />
       )}
@@ -169,8 +169,7 @@ export function HighlightsSection({
           <li className="site-card site-lift group relative flex gap-5 overflow-hidden p-4">
             <div className="relative aspect-square w-[40%] shrink-0 self-center overflow-hidden rounded-[14px]">
               {post.coverUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={post.coverUrl} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src={post.coverUrl} alt="" fill sizes="(min-width: 1024px) 220px, 40vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               ) : (
                 <BrandArt />
               )}
@@ -309,8 +308,7 @@ function PostCard({ slug, post, lang }: { slug: string; post: PostSummary; lang:
     <article className="site-card site-lift group relative flex h-full min-w-0 flex-col overflow-hidden">
       <div className="relative aspect-[16/10] overflow-hidden">
         {post.coverUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.coverUrl} alt="" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <Image src={post.coverUrl} alt="" fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
           <BrandArt />
         )}

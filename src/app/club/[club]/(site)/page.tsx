@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -113,8 +114,7 @@ function ComingSoon({ ctx }: { ctx: SiteContext }) {
       <main>
         <section className="site-stage relative isolate flex min-h-[min(80svh,760px)] items-end overflow-hidden">
           {ctx.site?.heroUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={ctx.site.heroUrl} alt="" className="absolute inset-0 -z-20 size-full object-cover" />
+            <Image src={ctx.site.heroUrl} alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
           ) : (
             <BrandArt className="-z-20" />
           )}

@@ -2,12 +2,8 @@ import { z } from "zod";
 import { MODULES } from "@/core/auth/roles";
 import { emailSchema } from "@/modules/auth/schemas";
 
-export const TIMEZONES = [
-  { value: "Europe/Madrid", label: "España peninsular y Baleares" },
-  { value: "Atlantic/Canary", label: "Canarias" },
-  { value: "Europe/Lisbon", label: "Portugal" },
-  { value: "Europe/Warsaw", label: "Polonia" },
-] as const;
+export { TIMEZONES } from "./timezones";
+import { TIMEZONES } from "./timezones";
 
 export const slugSchema = z
   .string({ error: "Escribe la dirección del club." })

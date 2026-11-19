@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -61,8 +62,9 @@ async function PostView({ params, searchParams }: Pick<PageProps<"/club/[club]/n
         </Link>
         <article className="site-card mt-6 overflow-hidden">
           {post.coverUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={post.coverUrl} alt="" className="max-h-[440px] w-full object-cover" />
+            <div className="relative h-[clamp(220px,45vw,440px)]">
+              <Image src={post.coverUrl} alt="" fill preload sizes="(min-width: 1240px) 1100px, 100vw" className="object-cover" />
+            </div>
           ) : null}
           <div className="grid gap-5 p-7 md:p-12">
             <time dateTime={post.publishedAt} className="site-eyebrow">

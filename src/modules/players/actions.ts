@@ -2,7 +2,8 @@
 
 import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { clubTag } from "@/modules/site/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { invitationUrl } from "@/core/auth/invitations";
@@ -58,6 +59,7 @@ export async function savePlayer(_prev: ActionResult | null, formData: FormData)
     const { error } = await supabase.from("players").update(columns(fields)).eq("id", playerId).eq("club_id", ctx.clubId);
     if (error) return fail(friendlyDbError(error));
     revalidatePath(path(ctx.slug), "layout");
+    updateTag(clubTag(ctx.clubId));
     return ok("Ficha guardada.");
   }
   const { data, error } = await supabase
@@ -67,6 +69,7 @@ export async function savePlayer(_prev: ActionResult | null, formData: FormData)
     .single();
   if (error || !data) return fail(friendlyDbError(error));
   revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
   redirect(`${path(ctx.slug, data.id)}?created=1`);
 }
 
@@ -85,6 +88,7 @@ export async function setPlayerStatus(_prev: ActionResult | null, formData: Form
     .eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
   revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok(parsed.data.status === "left" ? "Jugador dado de baja." : "Estado guardado.");
 }
 
@@ -103,6 +107,7 @@ export async function deletePlayer(_prev: ActionResult | null, formData: FormDat
   if (error) return fail(friendlyDbError(error));
   if (!count) return fail("No se ha encontrado el jugador.");
   revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
   redirect(`${path(ctx.slug)}?deleted=1`);
 }
 
@@ -131,6 +136,7 @@ export async function inviteFamily(
   });
   if (error || typeof token !== "string") return fail(friendlyDbError(error));
   revalidatePath(path(ctx.slug, d.playerId));
+  updateTag(clubTag(ctx.clubId));
   const url = invitationUrl(token);
   const mailed = await emailInvitation({ email: d.email, clubName: ctx.branding.displayName, role: d.role, url });
   return ok(mailed ? `Invitación enviada por correo a ${d.email}.` : `Invitación creada para ${d.email}.`, { inviteUrl: url, email: d.email });
@@ -167,6 +173,7 @@ export async function cancelFamilyInvitation(formData: FormData): Promise<void> 
     .in("role", ["guardian", "player"])
     .is("accepted_at", null);
   revalidatePath(path(ctx.slug, parsed.data.playerId));
+  updateTag(clubTag(ctx.clubId));
 }
 
 export async function updateGuardian(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -183,6 +190,7 @@ export async function updateGuardian(_prev: ActionResult | null, formData: FormD
     .eq("user_id", parsed.data.userId);
   if (error) return fail(friendlyDbError(error));
   revalidatePath(path(ctx.slug, parsed.data.playerId));
+  updateTag(clubTag(ctx.clubId));
   return ok("Guardado.");
 }
 
@@ -200,6 +208,7 @@ export async function unlinkGuardian(_prev: ActionResult | null, formData: FormD
     .eq("user_id", parsed.data.userId);
   if (error) return fail(friendlyDbError(error));
   revalidatePath(path(ctx.slug, parsed.data.playerId));
+  updateTag(clubTag(ctx.clubId));
   return ok("Tutor desvinculado de este jugador.");
 }
 
@@ -232,6 +241,7 @@ export async function grantConsent(_prev: ActionResult | null, formData: FormDat
     return fail(friendlyDbError(error));
   }
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok(parsed.data.method === "paper" ? "Consentimiento en papel registrado." : "Consentimiento aceptado.");
 }
 
@@ -250,6 +260,7 @@ export async function revokeConsent(_prev: ActionResult | null, formData: FormDa
   if (error) return fail(friendlyDbError(error));
   if (!count) return fail("No puedes retirar este consentimiento.");
   revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok("Consentimiento retirado.");
 }
 
@@ -274,5 +285,6 @@ export async function importPlayers(input: unknown): Promise<ActionResult<{ coun
     .insert(parsed.data.players.map((p) => ({ club_id: ctx.clubId, ...columns(p) })), { count: "exact" });
   if (error) return fail(friendlyDbError(error, "No se ha importado ningún jugador. Revisa el archivo y vuelve a intentarlo."));
   revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok(`${count ?? parsed.data.players.length} jugadores importados.`, { count: count ?? parsed.data.players.length });
 }

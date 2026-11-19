@@ -1,7 +1,8 @@
 import "server-only";
-import { cache } from "react";
+import { cacheLife, cacheTag } from "next/cache";
 import { clubAssetUrl } from "@/core/branding/assets";
 import { createAdminClient } from "@/core/db/admin";
+import { clubTag, PUBLIC_CACHE } from "./cache";
 import { SECTION_KEYS, type SectionKey } from "./sections";
 
 /*
@@ -30,7 +31,10 @@ export type SiteSettings = {
   heroUrl: string | null;
 };
 
-export const getSiteSettings = cache(async (clubId: string): Promise<SiteSettings | null> => {
+export const getSiteSettings = async (clubId: string): Promise<SiteSettings | null> => {
+  "use cache";
+  cacheLife(PUBLIC_CACHE);
+  cacheTag(clubTag(clubId));
   const { data } = await createAdminClient().from("club_sites").select("*").eq("club_id", clubId).maybeSingle();
   if (!data) return null;
   return {
@@ -50,7 +54,7 @@ export const getSiteSettings = cache(async (clubId: string): Promise<SiteSetting
     heroUrl: clubAssetUrl(data.hero_path),
     trialsEnabled: data.trials_enabled,
   };
-});
+};
 
 export type PostSummary = {
   id: string;
@@ -64,7 +68,10 @@ export type PostSummary = {
 
 export type Post = PostSummary & { body: string; bodyEn: string | null };
 
-export const getPublishedPosts = cache(async (clubId: string, limit: number): Promise<PostSummary[]> => {
+export const getPublishedPosts = async (clubId: string, limit: number): Promise<PostSummary[]> => {
+  "use cache";
+  cacheLife(PUBLIC_CACHE);
+  cacheTag(clubTag(clubId));
   const { data } = await createAdminClient()
     .from("site_posts")
     .select("id, slug, title, title_en, excerpt, published_at, cover_path")
@@ -82,9 +89,12 @@ export const getPublishedPosts = cache(async (clubId: string, limit: number): Pr
     publishedAt: p.published_at!,
     coverUrl: clubAssetUrl(p.cover_path),
   }));
-});
+};
 
-export const getPost = cache(async (clubId: string, slug: string): Promise<Post | null> => {
+export const getPost = async (clubId: string, slug: string): Promise<Post | null> => {
+  "use cache";
+  cacheLife(PUBLIC_CACHE);
+  cacheTag(clubTag(clubId));
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 90) return null;
   const { data: p } = await createAdminClient()
     .from("site_posts")
@@ -106,11 +116,14 @@ export const getPost = cache(async (clubId: string, slug: string): Promise<Post 
     publishedAt: p.published_at!,
     coverUrl: clubAssetUrl(p.cover_path),
   };
-});
+};
 
 export type Sponsor = { id: string; name: string; url: string | null; logoUrl: string | null; tier: "main" | "gold" | "partner" };
 
-export const getSponsors = cache(async (clubId: string): Promise<Sponsor[]> => {
+export const getSponsors = async (clubId: string): Promise<Sponsor[]> => {
+  "use cache";
+  cacheLife(PUBLIC_CACHE);
+  cacheTag(clubTag(clubId));
   const { data } = await createAdminClient()
     .from("sponsors")
     .select("id, name, url, logo_path, tier, sort")
@@ -122,7 +135,7 @@ export const getSponsors = cache(async (clubId: string): Promise<Sponsor[]> => {
   return (data ?? [])
     .map((s) => ({ id: s.id, name: s.name, url: s.url, logoUrl: clubAssetUrl(s.logo_path), tier: s.tier }))
     .sort((a, b) => rank[a.tier] - rank[b.tier]);
-});
+};
 
 export type SchoolGroup = {
   id: string;
@@ -135,7 +148,10 @@ export type SchoolGroup = {
   schedule: { weekday: number; start: string; end: string; venue: string | null }[];
 };
 
-export const getSchoolGroups = cache(async (clubId: string): Promise<SchoolGroup[]> => {
+export const getSchoolGroups = async (clubId: string): Promise<SchoolGroup[]> => {
+  "use cache";
+  cacheLife(PUBLIC_CACHE);
+  cacheTag(clubTag(clubId));
   const admin = createAdminClient();
   const today = new Date().toISOString().slice(0, 10);
   const [{ data: groups }, { data: members }] = await Promise.all([
@@ -170,11 +186,14 @@ export const getSchoolGroups = cache(async (clubId: string): Promise<SchoolGroup
       schedule,
     };
   });
-});
+};
 
 export type SiteStats = { players: number; groups: number; coaches: number };
 
-export const getSiteStats = cache(async (clubId: string): Promise<SiteStats> => {
+export const getSiteStats = async (clubId: string): Promise<SiteStats> => {
+  "use cache";
+  cacheLife(PUBLIC_CACHE);
+  cacheTag(clubTag(clubId));
   const admin = createAdminClient();
   const [players, groups, coaches] = await Promise.all([
     admin.from("players").select("id", { count: "exact", head: true }).eq("club_id", clubId).eq("status", "active"),
@@ -182,12 +201,15 @@ export const getSiteStats = cache(async (clubId: string): Promise<SiteStats> => 
     admin.from("club_members").select("user_id", { count: "exact", head: true }).eq("club_id", clubId).eq("status", "active").in("role", ["coach", "assistant"]),
   ]);
   return { players: players.count ?? 0, groups: groups.count ?? 0, coaches: coaches.count ?? 0 };
-});
+};
 
 export type SiteEvent = { id: string; kind: "tournament"; title: string; startsOn: string; endsOn: string | null };
 
 /** Upcoming public events: open or running tournaments for now (matches arrive with the leagues package). */
-export const getUpcomingEvents = cache(async (clubId: string): Promise<SiteEvent[]> => {
+export const getUpcomingEvents = async (clubId: string): Promise<SiteEvent[]> => {
+  "use cache";
+  cacheLife(PUBLIC_CACHE);
+  cacheTag(clubTag(clubId));
   const admin = createAdminClient();
   const today = new Date().toISOString().slice(0, 10);
   const { data: mod } = await admin.from("club_modules").select("enabled").eq("club_id", clubId).eq("module_key", "tournaments").maybeSingle();
@@ -201,4 +223,4 @@ export const getUpcomingEvents = cache(async (clubId: string): Promise<SiteEvent
     .order("starts_on")
     .limit(3);
   return (data ?? []).map((t) => ({ id: t.id, kind: "tournament" as const, title: t.name, startsOn: t.starts_on!, endsOn: t.ends_on }));
-});
+};

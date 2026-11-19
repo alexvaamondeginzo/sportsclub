@@ -2,7 +2,8 @@
 
 import { z } from "zod";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { clubSlugTag, clubTag } from "@/modules/site/cache";
 import { invitationUrl } from "@/core/auth/invitations";
 import { emailInvitation } from "@/core/email/notify";
 import { isPlatformAdmin } from "@/core/auth/session";
@@ -35,6 +36,7 @@ export async function createClub(
   const row = Array.isArray(data) ? data[0] : null;
   if (error || !row) return fail(friendlyDbError(error));
 
+  updateTag(clubSlugTag(slug));
   revalidatePath("/platform");
   const url = invitationUrl(row.invitation_token);
   const mailed = await emailInvitation({ email: adminEmail, clubName: name, role: "admin", url });
@@ -47,6 +49,7 @@ export async function setClubStatus(formData: FormData): Promise<void> {
   if (parsed.error) return;
   const supabase = await createClient();
   await supabase.rpc("set_club_status", { p_club: parsed.data.clubId, p_status: parsed.data.status });
+  updateTag(clubTag(parsed.data.clubId));
   revalidatePath("/platform");
 }
 
@@ -60,6 +63,7 @@ export async function setClubModule(formData: FormData): Promise<void> {
     p_module: parsed.data.module,
     p_enabled: parsed.data.enabled,
   });
+  updateTag(clubTag(parsed.data.clubId));
   revalidatePath("/platform");
 }
 
@@ -97,7 +101,7 @@ export async function setClubWhiteLabel(formData: FormData): Promise<void> {
   if (parsed.error) return;
   const supabase = await createClient();
   await supabase.rpc("set_club_white_label", { p_club: parsed.data.clubId, p_enabled: parsed.data.enabled });
+  updateTag(clubTag(parsed.data.clubId));
   revalidatePath("/platform");
-  revalidatePath("/club", "layout");
   revalidatePath("/club", "layout");
 }

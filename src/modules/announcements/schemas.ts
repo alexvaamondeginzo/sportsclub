@@ -1,13 +1,7 @@
 import { z } from "zod";
 
-export const AUDIENCE_ROLES = ["guardian", "player", "coach", "assistant", "admin"] as const;
-export const AUDIENCE_ROLE_LABELS: Record<(typeof AUDIENCE_ROLES)[number], string> = {
-  guardian: "Familias",
-  player: "Jugadores con cuenta",
-  coach: "Entrenadores",
-  assistant: "Ayudantes",
-  admin: "Administración",
-};
+export { AUDIENCE_ROLE_LABELS, AUDIENCE_ROLES } from "./audience";
+import { AUDIENCE_ROLES } from "./audience";
 
 export const announcementSchema = z
   .object({

@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { clubTag } from "@/modules/site/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/core/db/server";
 import { friendlyDbError } from "@/core/errors/db";
@@ -24,11 +25,13 @@ export async function saveGroup(_prev: ActionResult | null, formData: FormData):
     const { error } = await supabase.from("groups").update(row).eq("id", parsed.data.groupId).eq("club_id", ctx.clubId);
     if (error) return fail(friendlyDbError(error));
     revalidatePath(path(ctx.slug), "layout");
+    updateTag(clubTag(ctx.clubId));
     return ok("Grupo guardado.");
   }
   const { data, error } = await supabase.from("groups").insert({ club_id: ctx.clubId, ...row }).select("id").single();
   if (error || !data) return fail(friendlyDbError(error));
   revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
   redirect(path(ctx.slug, data.id));
 }
 
@@ -40,6 +43,7 @@ export async function setGroupActive(formData: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase.from("groups").update({ active: parsed.data.active }).eq("id", parsed.data.groupId).eq("club_id", ctx.clubId);
   revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
 }
 
 /** Roster changes: group managers, or the group's own coaches with groups.roster.assigned (RLS decides). */
@@ -57,6 +61,7 @@ export async function addToRoster(_prev: ActionResult | null, formData: FormData
     );
   if (error) return fail(error.code === "42501" ? NOT_ALLOWED : friendlyDbError(error));
   revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
   const n = parsed.data.playerIds.length;
   return ok(n === 1 ? "Jugador añadido al grupo." : `${n} jugadores añadidos al grupo.`);
 }
@@ -74,6 +79,7 @@ export async function removeFromRoster(formData: FormData): Promise<void> {
     .eq("group_id", parsed.data.groupId)
     .eq("player_id", parsed.data.playerId);
   revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
 }
 
 export async function addCoach(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -90,6 +96,7 @@ export async function addCoach(_prev: ActionResult | null, formData: FormData): 
     );
   if (error) return fail(friendlyDbError(error));
   revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
   return ok("Equipo técnico del grupo actualizado.");
 }
 
@@ -106,4 +113,5 @@ export async function removeCoach(formData: FormData): Promise<void> {
     .eq("group_id", parsed.data.groupId)
     .eq("member_id", parsed.data.memberId);
   revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
 }

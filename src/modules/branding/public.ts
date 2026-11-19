@@ -1,7 +1,8 @@
 import "server-only";
-import { cache } from "react";
+import { cacheLife, cacheTag } from "next/cache";
 import { clubAssetUrl, isClubLogoPath, LOGO_MAX_BYTES, LOGO_TYPES } from "@/core/branding/assets";
 import { createAdminClient } from "@/core/db/admin";
+import { clubSlugTag, clubTag, PUBLIC_CACHE } from "@/modules/site/cache";
 
 export type PublicClub = {
   clubId: string;
@@ -34,9 +35,14 @@ export function getPublicClub(by: { slug: string } | { id: string }, opts?: { an
   return "slug" in by ? load("slug", by.slug, !!opts?.anyStatus) : load("id", by.id, !!opts?.anyStatus);
 }
 
-// Primitive arguments, so React's per-request cache shares one query between layout, metadata and page.
-const load = cache(async (field: "slug" | "id", value: string, anyStatus: boolean): Promise<PublicClub | null> => {
-  if (field === "slug" ? !SLUG.test(value) : !UUID.test(value)) return null;
+// Primitive arguments, so one cached entry serves layout, metadata and page, and every visitor.
+async function load(field: "slug" | "id", value: string, anyStatus: boolean): Promise<PublicClub | null> {
+  "use cache";
+  if (field === "slug") cacheTag(clubSlugTag(value));
+  if (field === "slug" ? !SLUG.test(value) : !UUID.test(value)) {
+    cacheLife(PUBLIC_CACHE);
+    return null;
+  }
   const admin = createAdminClient();
   let q = admin
     .from("clubs")
@@ -46,7 +52,11 @@ const load = cache(async (field: "slug" | "id", value: string, anyStatus: boolea
     .eq(field, value);
   if (!anyStatus) q = q.in("status", ["trial", "active"]);
   const { data, error } = await q.maybeSingle();
+  // A failed read is kept for seconds only, so a hiccup never shows "not found" for minutes.
+  if (error) cacheLife("seconds");
+  else cacheLife(PUBLIC_CACHE);
   if (error || !data) return null;
+  cacheTag(clubTag(data.id));
   const b = Array.isArray(data.club_branding) ? data.club_branding[0] : data.club_branding;
   if (!b) return null;
   return {
@@ -64,7 +74,7 @@ const load = cache(async (field: "slug" | "id", value: string, anyStatus: boolea
     website: b.website,
     whiteLabel: b.white_label,
   };
-});
+}
 
 export { slugFromPath } from "./paths";
 
