@@ -10,4 +10,4 @@ export async function requireTreasury(slug: string) {
 }
 
 export const statusTone = (status: string) =>
-  status === "paid" ? "text-white" : status === "waived" || status === "cancelled" ? "text-white/60" : "text-destructive";
+  status === "paid" ? "text-foreground" : status === "waived" || status === "cancelled" ? "text-muted-foreground" : "text-destructive";

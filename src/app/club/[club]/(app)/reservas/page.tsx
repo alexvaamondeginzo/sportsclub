@@ -195,7 +195,7 @@ async function Bookings({
               <tbody>
                 {slots.map((s) => (
                   <tr key={s}>
-                    <th scope="row" className="figure sticky left-0 z-10 border-b border-border bg-black pr-3 text-xl font-normal">
+                    <th scope="row" className="figure sticky left-0 z-10 border-b border-border bg-background pr-3 text-xl font-normal">
                       {s}
                     </th>
                     {courts.map((c) => cell(c.id, s))}
