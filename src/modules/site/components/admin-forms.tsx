@@ -27,7 +27,7 @@ function Check({ name, label, hint, defaultChecked, value, state }: { name: stri
   }, [state, kept]);
   return (
     <label className="flex items-start gap-4">
-      <input ref={box} type="checkbox" name={name} value={value} checked={kept === "1"} onChange={(e) => setKept(e.target.checked ? "1" : "")} className="mt-1 size-5 shrink-0 accent-white" />
+      <input ref={box} type="checkbox" name={name} value={value} checked={kept === "1"} onChange={(e) => setKept(e.target.checked ? "1" : "")} className="mt-1 size-5 shrink-0 accent-foreground" />
       <span>
         <span className="block text-lg">{label}</span>
         {hint ? <span className="block text-sm text-muted-foreground">{hint}</span> : null}
@@ -221,7 +221,7 @@ export function ImageField({
       <input type="hidden" name={`${name}Initial`} value={initialPath ?? ""} />
       {preview ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={preview} alt="" className="max-h-48 w-auto max-w-full rounded-xl object-contain ring-1 ring-white/15" />
+        <img src={preview} alt="" className="max-h-48 w-auto max-w-full rounded-xl object-contain ring-1 ring-border" />
       ) : null}
       <div className="flex flex-wrap items-center gap-3">
         <input ref={input} id={inputId} type="file" accept={LOGO_TYPES.join(",")} className="sr-only" onChange={(e) => choose(e.target.files?.[0])} disabled={pending} />
@@ -293,11 +293,11 @@ export function PostForm({ slug, clubId, initial }: { slug: string; clubId: stri
       <fieldset ref={radios} className="grid gap-3">
         <legend className="mb-2 text-lg font-medium">Estado</legend>
         <label className="flex items-center gap-3">
-          <input type="radio" name="publish" value="now" checked={publish === "now"} onChange={() => setPublish("now")} className="size-5 accent-white" />
+          <input type="radio" name="publish" value="now" checked={publish === "now"} onChange={() => setPublish("now")} className="size-5 accent-foreground" />
           Publicada en la web
         </label>
         <label className="flex items-center gap-3">
-          <input type="radio" name="publish" value="draft" checked={publish === "draft"} onChange={() => setPublish("draft")} className="size-5 accent-white" />
+          <input type="radio" name="publish" value="draft" checked={publish === "draft"} onChange={() => setPublish("draft")} className="size-5 accent-foreground" />
           Borrador (solo la ve el club)
         </label>
       </fieldset>

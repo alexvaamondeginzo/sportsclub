@@ -83,11 +83,11 @@ export function ImportPlayers({ slug, catalogs, existing }: { slug: string; cata
           type="file"
           accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
           onChange={(e) => onFile(e.target.files?.[0])}
-          className="text-base file:mr-5 file:cursor-pointer file:border-0 file:bg-white file:px-6 file:py-3 file:font-display file:text-lg file:font-bold file:text-black file:uppercase hover:file:bg-white/80"
+          className="text-base file:mr-5 file:cursor-pointer file:border-0 file:bg-foreground file:px-6 file:py-3 file:font-display file:text-lg file:font-bold file:text-background file:uppercase hover:file:bg-foreground/85"
         />
         <p className="text-sm text-muted-foreground">
           Excel (.xlsx) o CSV. Primera fila con los títulos de la plantilla; solo Nombre y Apellidos son obligatorios.{" "}
-          <a href={`/club/${slug}/gestion/jugadores/import/template`} download className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+          <a href={`/club/${slug}/gestion/jugadores/import/template`} download className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
             Descargar plantilla
           </a>
         </p>
@@ -132,7 +132,7 @@ export function ImportPlayers({ slug, catalogs, existing }: { slug: string; cata
           <div className="relative overflow-x-auto">
             <table className="w-full min-w-[640px] text-[15px]">
               <thead>
-                <tr className="border-b border-white/40">
+                <tr className="border-b border-input">
                   <th className="display px-3 pb-2 text-left text-base text-muted-foreground">Fila</th>
                   <th className="display px-3 pb-2 text-left text-base text-muted-foreground">Jugador</th>
                   <th className="display px-3 pb-2 text-left text-base text-muted-foreground">Resultado</th>
@@ -140,7 +140,7 @@ export function ImportPlayers({ slug, catalogs, existing }: { slug: string; cata
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.line} className="border-b border-white/15 align-top">
+                  <tr key={r.line} className="border-b border-border align-top">
                     <td className="px-3 py-4 tabular-nums text-muted-foreground">{r.line}</td>
                     <td className="px-3 py-4 font-medium">{r.label}</td>
                     <td className="px-3 py-4">

@@ -52,14 +52,14 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/club/[clu
   return (
     <>
       <BrandStyleTag brand={{ primary: ctx.branding.primaryColor, secondary: ctx.branding.secondaryColor }} />
-      <div className="min-h-dvh max-md:pb-16 print:pb-0" style={siteBrandVars({ primary: ctx.branding.primaryColor }) as CSSProperties}>
-        {/* Same header as the club's public website; the members' area turns light in phase U3. */}
+      <div className="site min-h-dvh max-md:pb-16 print:pb-0" style={siteBrandVars({ primary: ctx.branding.primaryColor }) as CSSProperties}>
+        {/* Same header and light look as the club's public website. */}
         <ClubHeader
           slug={ctx.slug}
           clubName={ctx.branding.displayName}
           logoUrl={clubAssetUrl(ctx.branding.logoPath)}
           tagline={site?.tagline}
-          tone="dark"
+          tone="light"
           publicNav={publicNav}
           enterHref={`${base}/mi-zona`}
           enterLabel="Mi zona"
@@ -75,8 +75,8 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/club/[clu
 /** Small platform credit at the foot of club pages; premium clubs (white-label) do not show it. */
 function PoweredBy() {
   return (
-    <p className="px-6 pb-8 text-xs text-white/60 sm:px-10 md:px-12 print:hidden">
-      Con <span className="font-medium text-white/80">SportsClub</span>
+    <p className="mx-auto max-w-[1240px] px-5 pb-8 text-xs text-muted-foreground md:px-8 print:hidden">
+      Con <span className="font-medium text-foreground/80">SportsClub</span>
     </p>
   );
 }
@@ -84,7 +84,7 @@ function PoweredBy() {
 function ShellSkeleton() {
   return (
     <div className="min-h-dvh" aria-busy="true">
-      <div className="flex h-20 items-center gap-3 bg-black px-5 md:px-8">
+      <div className="flex h-20 items-center gap-3 border-b border-[#e3e3df] bg-white px-5 md:px-8">
         <Skeleton className="size-11" />
         <Skeleton className="h-7 w-48" />
       </div>

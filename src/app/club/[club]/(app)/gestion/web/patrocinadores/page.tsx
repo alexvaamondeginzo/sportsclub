@@ -39,7 +39,7 @@ async function Sponsors({ params }: { params: PageProps<"/club/[club]/gestion/we
           <SectionTitle id="t-list">Patrocinadores actuales</SectionTitle>
           <ul className="grid gap-6">
             {sponsors.map((s) => (
-              <li key={s.id} className="grid gap-4 rounded-2xl border border-white/10 p-6">
+              <li key={s.id} className="grid gap-4 rounded-2xl border border-border p-6">
                 <details>
                   <summary className="flex cursor-pointer flex-wrap items-center gap-4">
                     <span className="text-xl font-medium">{s.name}</span>
@@ -57,7 +57,7 @@ async function Sponsors({ params }: { params: PageProps<"/club/[club]/gestion/we
                 <form action={deleteSponsor}>
                   <input type="hidden" name="slug" value={ctx.slug} />
                   <input type="hidden" name="sponsorId" value={s.id} />
-                  <PendingButton type="submit" className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline" aria-label={`Quitar ${s.name}`}>
+                  <PendingButton type="submit" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" aria-label={`Quitar ${s.name}`}>
                     Quitar
                   </PendingButton>
                 </form>

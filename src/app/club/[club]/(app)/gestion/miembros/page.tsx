@@ -91,7 +91,7 @@ async function Members({
           <h2 id="pending" className="text-[clamp(2rem,4vw,3rem)]">
             Invitaciones pendientes
           </h2>
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {invitations.map((inv) => (
               <PendingInvitation
                 key={inv.id}
@@ -107,7 +107,7 @@ async function Members({
 
       <section aria-labelledby="list" className="grid gap-4">
         <h2 id="list" className="text-[clamp(2rem,4vw,3rem)]">
-          Con acceso <span className="ml-3 text-white/40">{people.length}</span>
+          Con acceso <span className="ml-3 text-muted-foreground">{people.length}</span>
         </h2>
         <Table>
           <TableHeader>
@@ -125,7 +125,7 @@ async function Members({
               <TableRow key={p.userId} className="relative">
                 <TableCell>
                   <span className="flex items-center gap-3">
-                    <span aria-hidden className="display flex size-11 shrink-0 items-center justify-center rounded-full ring-1 ring-white/30 text-lg">
+                    <span aria-hidden className="display flex size-11 shrink-0 items-center justify-center rounded-full ring-1 ring-input text-lg">
                       {initials(p.fullName || p.email)}
                     </span>
                     <span className="min-w-0">

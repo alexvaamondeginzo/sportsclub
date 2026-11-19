@@ -34,7 +34,7 @@ async function Catalog({ params }: { params: PageProps<"/club/[club]/gestion/aju
       </div>
       <section aria-labelledby="t-cat" className="grid gap-8">
         <SectionTitle id="t-cat">Categorías</SectionTitle>
-        <div className="max-w-4xl border-t border-white/15">
+        <div className="max-w-4xl border-t border-border">
           {categories.map((c) => (
             <CategoryForm key={c.id} slug={ctx.slug} category={c} />
           ))}
@@ -45,7 +45,7 @@ async function Catalog({ params }: { params: PageProps<"/club/[club]/gestion/aju
       </section>
       <section aria-labelledby="t-lvl" className="grid gap-8">
         <SectionTitle id="t-lvl">Niveles</SectionTitle>
-        <div className="max-w-2xl border-t border-white/15">
+        <div className="max-w-2xl border-t border-border">
           {levels.map((l) => (
             <LevelForm key={l.id} slug={ctx.slug} level={l} />
           ))}
@@ -57,11 +57,11 @@ async function Catalog({ params }: { params: PageProps<"/club/[club]/gestion/aju
       <section aria-labelledby="t-places" className="grid gap-8">
         <SectionTitle id="t-places">Sedes y pistas</SectionTitle>
         {places.venues.length === 0 ? <p className="text-muted-foreground">Todavía no hay sedes.</p> : null}
-        <ul className="max-w-4xl border-t border-white/15">
+        <ul className="max-w-4xl border-t border-border">
           {places.venues.map((v) => (
-            <li key={v.id} className="grid gap-3 border-b border-white/15 py-5">
+            <li key={v.id} className="grid gap-3 border-b border-border py-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className={v.active ? "display text-3xl" : "display text-3xl text-white/50"}>
+                <p className={v.active ? "display text-3xl" : "display text-3xl text-muted-foreground"}>
                   {v.name}
                   {v.address ? <span className="ml-3 font-sans text-base font-normal normal-case text-muted-foreground">{v.address}</span> : null}
                 </p>
@@ -80,13 +80,13 @@ async function Catalog({ params }: { params: PageProps<"/club/[club]/gestion/aju
                   .filter((c) => c.venue_id === v.id)
                   .map((c) => (
                     <li key={c.id}>
-                      <form action={setPlaceActive} className="flex items-center gap-1 px-3 py-1 ring-1 ring-white/25">
+                      <form action={setPlaceActive} className="flex items-center gap-1 px-3 py-1 ring-1 ring-border">
                         <input type="hidden" name="slug" value={ctx.slug} />
                         <input type="hidden" name="id" value={c.id} />
                         <input type="hidden" name="kind" value="court" />
                         <input type="hidden" name="active" value={c.active ? "false" : "true"} />
-                        <span className={c.active ? "" : "text-white/50 line-through"}>{c.name}</span>
-                        <PendingButton className="ml-2 text-sm text-white/60 hover:text-white" aria-label={c.active ? `Archivar ${c.name}` : `Recuperar ${c.name}`}>
+                        <span className={c.active ? "" : "text-muted-foreground line-through"}>{c.name}</span>
+                        <PendingButton className="ml-2 text-sm text-muted-foreground hover:text-foreground" aria-label={c.active ? `Archivar ${c.name}` : `Recuperar ${c.name}`}>
                           {c.active ? "×" : "↺"}
                         </PendingButton>
                       </form>

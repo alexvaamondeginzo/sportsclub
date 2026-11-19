@@ -38,9 +38,9 @@ export async function FamilyPayments({ ctx, playerId, history = true }: { ctx: T
         <p className="text-lg text-muted-foreground">Estáis al día. No hay nada pendiente.</p>
       ) : (
         <>
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {open.map((c) => (
-              <li key={c.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-white/15 py-4">
+              <li key={c.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border py-4">
                 <span className="min-w-0">
                   <span className="display block truncate text-2xl">{c.description}</span>
                   <span className={cn("text-sm", c.due_on < today ? "text-destructive" : "text-muted-foreground")}>
@@ -72,10 +72,10 @@ export async function FamilyPayments({ ctx, playerId, history = true }: { ctx: T
       )}
       {history && (payments ?? []).length > 0 ? (
         <div className="grid gap-3">
-          <h3 className="display text-2xl text-white/70">Pagado</h3>
-          <ul className="border-t border-white/15">
+          <h3 className="display text-2xl text-muted-foreground">Pagado</h3>
+          <ul className="border-t border-border">
             {(payments ?? []).slice(0, 12).map((p) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-white/15 py-3">
+              <li key={p.id} className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border py-3">
                 <span className="min-w-0 flex-1 truncate">{desc.get(p.charge_id)?.description}</span>
                 <span className="text-muted-foreground">{formatDate(`${p.paid_on}T12:00:00Z`, ctx.timezone)}</span>
                 <span className="figure text-2xl">{formatEuros(p.amount_cents)}</span>

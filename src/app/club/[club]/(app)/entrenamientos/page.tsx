@@ -97,24 +97,24 @@ async function Training({
       <section aria-labelledby="t-week" className="grid gap-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex items-center gap-2">
-            <Link href={q(addDays(monday, -7))} className="flex size-12 items-center justify-center rounded-full border border-white/50 hover:bg-white hover:text-black" aria-label="Semana anterior">
+            <Link href={q(addDays(monday, -7))} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Semana anterior">
               <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
             </Link>
             <h2 id="t-week" className="px-3 text-[clamp(2rem,4vw,3rem)]">
               {weekLabel(monday)}
             </h2>
-            <Link href={q(addDays(monday, 7))} className="flex size-12 items-center justify-center rounded-full border border-white/50 hover:bg-white hover:text-black" aria-label="Semana siguiente">
+            <Link href={q(addDays(monday, 7))} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Semana siguiente">
               <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
             </Link>
             {monday !== mondayOf(today) ? (
-              <Link href={q(mondayOf(today))} className="display ml-2 text-lg text-white/70 hover:text-white">
+              <Link href={q(mondayOf(today))} className="display ml-2 text-lg text-muted-foreground hover:text-foreground">
                 Hoy
               </Link>
             ) : null}
           </div>
           {groups.length > 1 ? (
             <nav aria-label="Filtrar por grupo" className="flex flex-wrap gap-2">
-              <Link href={q(monday, "")} className={cn("display px-3 py-1.5 text-lg", !group ? "bg-white text-black" : "text-white/70 ring-1 ring-white/30 hover:text-white")}>
+              <Link href={q(monday, "")} className={cn("display px-3 py-1.5 text-lg", !group ? "bg-foreground text-background" : "text-muted-foreground ring-1 ring-input hover:text-foreground")}>
                 Todos
               </Link>
               {groups.map((g) => (
@@ -122,7 +122,7 @@ async function Training({
                   key={g.id}
                   href={q(monday, g.id)}
                   aria-current={group === g.id ? "true" : undefined}
-                  className={cn("display px-3 py-1.5 text-lg", group === g.id ? "bg-white text-black" : "text-white/70 ring-1 ring-white/30 hover:text-white")}
+                  className={cn("display px-3 py-1.5 text-lg", group === g.id ? "bg-foreground text-background" : "text-muted-foreground ring-1 ring-input hover:text-foreground")}
                 >
                   {g.name}
                 </Link>
@@ -137,13 +137,13 @@ async function Training({
             {canAdd ? " Los horarios de cada grupo se configuran en su página de Grupos; las sesiones se crean solas." : ""}
           </p>
         ) : (
-          <ol className="border-t border-white/15">
+          <ol className="border-t border-border">
             {days.map((d) => {
               const list = sessions.filter((s) => s.day === d);
               if (list.length === 0) return null;
               return (
-                <li key={d} className="grid gap-2 border-b border-white/15 py-6 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
-                  <p className={cn("display text-2xl capitalize", d === today ? "text-white" : "text-white/60")}>
+                <li key={d} className="grid gap-2 border-b border-border py-6 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
+                  <p className={cn("display text-2xl capitalize", d === today ? "text-foreground" : "text-muted-foreground")}>
                     {d === today ? "Hoy · " : ""}
                     {dayLabel(d)}
                   </p>
@@ -155,11 +155,11 @@ async function Training({
                         <li key={s.id} className="relative">
                           <Link
                             href={`${base}/${s.id}`}
-                            className="group grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-4 py-3 transition-colors hover:bg-white/[0.03]"
+                            className="group grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-4 py-3 transition-colors hover:bg-muted/60"
                           >
-                            <span className={cn("figure text-4xl", cancelled && "text-white/40 line-through")}>{localTime(s.starts_at, ctx.timezone)}</span>
+                            <span className={cn("figure text-4xl", cancelled && "text-muted-foreground line-through")}>{localTime(s.starts_at, ctx.timezone)}</span>
                             <span className="min-w-0">
-                              <span className={cn("display block truncate text-3xl", cancelled && "text-white/40 line-through")}>{s.group_name}</span>
+                              <span className={cn("display block truncate text-3xl", cancelled && "text-muted-foreground line-through")}>{s.group_name}</span>
                               <span className="block truncate text-sm text-muted-foreground">
                                 {cancelled
                                   ? `Cancelada${s.cancelled_reason ? `: ${s.cancelled_reason}` : ""}`
@@ -188,7 +188,7 @@ async function Training({
                                   </span>
                                 )
                               ) : null}
-                              <ChevronRight className="size-5 text-white/50 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                              <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
                             </span>
                           </Link>
                         </li>

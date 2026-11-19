@@ -87,7 +87,7 @@ async function Players({
         <label className="grid gap-1">
           <span className="text-sm text-muted-foreground">Buscar</span>
           <span className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-0 size-4 -translate-y-1/2 text-white/50" aria-hidden />
+            <Search className="pointer-events-none absolute top-1/2 left-0 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
             <input name="q" defaultValue={filters.q} placeholder="Nombre o apellidos" className="field h-11 w-full pl-6 text-base" />
           </span>
         </label>
@@ -152,7 +152,7 @@ async function Players({
         <h2 id="t-list" className="sr-only">
           Resultados
         </h2>
-        <p className="display mb-4 text-2xl text-white/60" aria-live="polite">
+        <p className="display mb-4 text-2xl text-muted-foreground" aria-live="polite">
           {rows.length === 1 ? "1 jugador" : `${rows.length} jugadores`}
           {filtered ? ` de ${all.length}` : ""}
         </p>

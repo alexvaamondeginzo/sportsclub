@@ -55,16 +55,16 @@ async function Activity({
           {cursor ? "No hay actividad más antigua." : "Todavía no hay actividad registrada en el club."}
         </p>
       ) : (
-        <ol className="border-t border-white/15">
+        <ol className="border-t border-border">
           {rows.map((a) => {
             const d = describeActivity(a);
             return (
               <li
                 key={a.id}
-                className="grid gap-1 border-b border-white/15 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
+                className="grid gap-1 border-b border-border py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
               >
                 <p className="min-w-0">
-                  <span className="text-lg"><span className="font-semibold">{d.actor}</span> <span className="text-white/80">{d.text}</span></span>
+                  <span className="text-lg"><span className="font-semibold">{d.actor}</span> <span className="text-foreground/80">{d.text}</span></span>
                 </p>
                 <time dateTime={a.occurred_at} className="text-sm text-muted-foreground tabular-nums">
                   {formatDateTime(a.occurred_at, ctx.timezone)}

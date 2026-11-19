@@ -23,7 +23,7 @@ export function ScheduleForm({
 }) {
   const [state, action] = useActionState(saveSchedule, null);
   return (
-    <div className={schedule ? "grid gap-3 border-b border-white/15 py-5" : "grid gap-3"}>
+    <div className={schedule ? "grid gap-3 border-b border-border py-5" : "grid gap-3"}>
       <form action={action} className="grid gap-6 md:grid-cols-[minmax(0,1.2fr)_repeat(2,minmax(0,0.8fr))_minmax(0,1.6fr)] md:items-end" noValidate>
         <input type="hidden" name="slug" value={slug} />
         <input type="hidden" name="groupId" value={groupId} />

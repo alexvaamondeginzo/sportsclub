@@ -72,8 +72,8 @@ export function PlayerForm({
           />
           {suggestion ? (
             <p className="text-sm text-muted-foreground">
-              Por edad le corresponde <strong className="text-white">{suggestion.name}</strong>.{" "}
-              <button type="button" className="underline decoration-white/40 underline-offset-4 hover:decoration-white" onClick={() => setCategory(suggestion.id)}>
+              Por edad le corresponde <strong className="text-foreground">{suggestion.name}</strong>.{" "}
+              <button type="button" className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground" onClick={() => setCategory(suggestion.id)}>
                 Usar esta
               </button>
             </p>

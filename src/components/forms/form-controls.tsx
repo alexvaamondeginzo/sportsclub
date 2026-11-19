@@ -108,7 +108,7 @@ export function SelectField({ name, label, options, state, className, id, defaul
         id={selectId}
         name={name}
         aria-invalid={errors ? true : undefined}
-        className="field h-12 w-full cursor-pointer appearance-none bg-[image:var(--chevron)] bg-[length:18px] bg-[position:right_0_center] bg-no-repeat pr-8 pl-0 text-base text-white"
+        className="field h-12 w-full cursor-pointer appearance-none bg-[image:var(--chevron)] bg-[length:18px] bg-[position:right_0_center] bg-no-repeat pr-8 pl-0 text-base text-foreground"
         {...valueProps}
         {...props}
       >
@@ -156,7 +156,7 @@ export function FormMessage({ state }: { state: ActionResult<unknown> | null }) 
       role={state.ok ? "status" : "alert"}
       className={cn(
         "flex items-start gap-2 px-4 py-3 text-sm",
-        state.ok ? "text-white shadow-[inset_2px_0_0_#fff]" : "text-destructive shadow-[inset_2px_0_0_var(--destructive)]",
+        state.ok ? "text-foreground shadow-[inset_2px_0_0_#fff]" : "text-destructive shadow-[inset_2px_0_0_var(--destructive)]",
       )}
     >
       {state.ok ? (

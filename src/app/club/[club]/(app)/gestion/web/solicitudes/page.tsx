@@ -36,7 +36,7 @@ async function Requests({ params }: { params: PageProps<"/club/[club]/gestion/we
   const closed = all.filter((r) => !OPEN.includes(r.status));
 
   const card = (r: (typeof all)[number]) => (
-    <li key={r.id} className="grid gap-5 rounded-2xl border border-white/10 p-6">
+    <li key={r.id} className="grid gap-5 rounded-2xl border border-border p-6">
       <div className="flex flex-wrap items-start gap-x-6 gap-y-2">
         <div className="min-w-0 flex-1">
           <h3 className="text-2xl font-medium">
@@ -76,12 +76,12 @@ async function Requests({ params }: { params: PageProps<"/club/[club]/gestion/we
           </div>
         ) : null}
       </dl>
-      {r.message ? <p className="whitespace-pre-line rounded-xl bg-white/5 p-4">{r.message}</p> : null}
+      {r.message ? <p className="whitespace-pre-line rounded-xl bg-muted/60 p-4">{r.message}</p> : null}
       <RequestStatusForm slug={ctx.slug} requestId={r.id} status={r.status} notes={r.notes} />
       <form action={deleteRequest}>
         <input type="hidden" name="slug" value={ctx.slug} />
         <input type="hidden" name="requestId" value={r.id} />
-        <PendingButton type="submit" className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline" aria-label={`Borrar la solicitud de ${r.player_name}`}>
+        <PendingButton type="submit" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" aria-label={`Borrar solicitud de ${r.player_name}`}>
           Borrar solicitud
         </PendingButton>
       </form>

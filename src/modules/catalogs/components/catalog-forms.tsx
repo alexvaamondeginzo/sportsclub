@@ -13,7 +13,7 @@ export function CategoryForm({
 }) {
   const [state, action] = useActionState(saveCategory, null);
   return (
-    <div className={category ? "grid gap-3 border-b border-white/15 py-5" : "grid gap-3"}>
+    <div className={category ? "grid gap-3 border-b border-border py-5" : "grid gap-3"}>
       <form
         action={action}
         className="grid gap-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end"
@@ -51,7 +51,7 @@ export function CategoryForm({
 export function LevelForm({ slug, level }: { slug: string; level?: { id: string; name: string; active: boolean } }) {
   const [state, action] = useActionState(saveLevel, null);
   return (
-    <div className={level ? "grid gap-3 border-b border-white/15 py-5" : "grid gap-3"}>
+    <div className={level ? "grid gap-3 border-b border-border py-5" : "grid gap-3"}>
       <form action={action} className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end" noValidate key={level ? `${level.id}-${level.name}` : undefined}>
         <input type="hidden" name="slug" value={slug} />
         {level ? <input type="hidden" name="id" value={level.id} /> : null}

@@ -72,10 +72,10 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
     const outstanding = c.amount_cents - paid;
     const overdue = isOpen(c.status) && c.due_on < today;
     return (
-      <li key={c.id} className="grid gap-4 border-b border-white/15 py-6">
+      <li key={c.id} className="grid gap-4 border-b border-border py-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4">
           <div className="min-w-0">
-            <p className={cn("display text-2xl", !isOpen(c.status) && c.status !== "paid" && "text-white/60 line-through")}>{c.description}</p>
+            <p className={cn("display text-2xl", !isOpen(c.status) && c.status !== "paid" && "text-muted-foreground line-through")}>{c.description}</p>
             <p className="text-sm text-muted-foreground">
               Vence el {formatDate(`${c.due_on}T12:00:00Z`, ctx.timezone)}
               {" · "}
@@ -100,7 +100,7 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
                   Pagado {formatEuros(p.amount_cents)} el {formatDate(`${p.paid_on}T12:00:00Z`, ctx.timezone)} · {PAYMENT_METHOD_LABELS[p.method as PaymentMethod]}
                   {p.reference ? ` · ${p.reference}` : ""}
                 </span>
-                <Link href={`${base}/receipts/${p.id}`} className="text-white underline-offset-4 hover:underline">
+                <Link href={`${base}/receipts/${p.id}`} className="text-foreground underline-offset-4 hover:underline">
                   Recibo nº {p.receipt_number}
                 </Link>
                 {canWrite ? (
@@ -155,13 +155,13 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
         </PageHeader>
       </div>
 
-      <dl className="grid grid-cols-3 border-y border-white/15">
+      <dl className="grid grid-cols-3 border-y border-border">
         {[
           ["Pendiente", formatEuros(balance?.balance_cents ?? 0), (balance?.balance_cents ?? 0) > 0 ? "text-destructive" : ""],
           ["Pagado en total", formatEuros(balance?.paid_cents ?? 0), ""],
           ["Cargos vencidos", String(balance?.overdue_charges ?? 0), (balance?.overdue_charges ?? 0) > 0 ? "text-destructive" : ""],
         ].map(([k, v, tone]) => (
-          <div key={k} className="grid gap-1 border-r border-white/15 py-6 pr-4 last:border-r-0 [&:not(:first-child)]:pl-4 sm:[&:not(:first-child)]:pl-8">
+          <div key={k} className="grid gap-1 border-r border-border py-6 pr-4 last:border-r-0 [&:not(:first-child)]:pl-4 sm:[&:not(:first-child)]:pl-8">
             <dt className="text-sm text-muted-foreground">{k}</dt>
             <dd className={cn("figure text-[clamp(1.5rem,3.5vw,3rem)]", tone)}>{v}</dd>
           </div>
@@ -173,14 +173,14 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
         {(assignments ?? []).length === 0 ? (
           <p className="text-muted-foreground">No tiene ninguna cuota asignada.</p>
         ) : (
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {(assignments ?? []).map((a) => {
               const p = plan.get(a.fee_plan_id);
               const ended = !!a.ends_on && a.ends_on < today;
               return (
-                <li key={a.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-white/15 py-5">
+                <li key={a.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border py-5">
                   <span className="min-w-0 flex-1">
-                    <span className={cn("display block text-2xl", ended && "text-white/60")}>{p?.name ?? "Cuota"}</span>
+                    <span className={cn("display block text-2xl", ended && "text-muted-foreground")}>{p?.name ?? "Cuota"}</span>
                     <span className="text-sm text-muted-foreground">
                       desde el {formatDate(`${a.starts_on}T12:00:00Z`, ctx.timezone)}
                       {a.ends_on ? ` hasta el ${formatDate(`${a.ends_on}T12:00:00Z`, ctx.timezone)}` : ""}
@@ -220,14 +220,14 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
 
       <section aria-labelledby="t-open" className="grid gap-6">
         <SectionTitle id="t-open">
-          Por pagar <span className="ml-3 text-white/40">{open.length}</span>
+          Por pagar <span className="ml-3 text-muted-foreground">{open.length}</span>
         </SectionTitle>
-        {open.length === 0 ? <p className="text-muted-foreground">Está al día.</p> : <ul className="border-t border-white/15">{open.map(chargeRow)}</ul>}
+        {open.length === 0 ? <p className="text-muted-foreground">Está al día.</p> : <ul className="border-t border-border">{open.map(chargeRow)}</ul>}
       </section>
 
       <section aria-labelledby="t-history" className="grid gap-6">
         <SectionTitle id="t-history">Historial</SectionTitle>
-        {rest.length === 0 ? <p className="text-muted-foreground">Todavía no hay cargos pagados.</p> : <ul className="border-t border-white/15">{rest.map(chargeRow)}</ul>}
+        {rest.length === 0 ? <p className="text-muted-foreground">Todavía no hay cargos pagados.</p> : <ul className="border-t border-border">{rest.map(chargeRow)}</ul>}
       </section>
     </div>
   );

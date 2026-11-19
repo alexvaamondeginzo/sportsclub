@@ -38,18 +38,18 @@ export function AuthShell({
             {footer ? <div className="mt-10 text-sm text-muted-foreground">{footer}</div> : null}
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-white/60">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-muted-foreground">
           {club && !club.whiteLabel ? (
             <p>
-              Con <span className="font-medium text-white/80">SportsClub</span>
+              Con <span className="font-medium text-foreground/80">SportsClub</span>
             </p>
           ) : (
             <span />
           )}
           <nav aria-label="Textos legales" className="flex gap-4">
-            <Link href="/legal/privacidad" className="hover:text-white">Privacidad</Link>
-            <Link href="/legal/terminos" className="hover:text-white">Términos</Link>
-            <Link href="/legal/aviso-legal" className="hover:text-white">Aviso legal</Link>
+            <Link href="/legal/privacidad" className="hover:text-foreground">Privacidad</Link>
+            <Link href="/legal/terminos" className="hover:text-foreground">Términos</Link>
+            <Link href="/legal/aviso-legal" className="hover:text-foreground">Aviso legal</Link>
           </nav>
         </div>
       </main>

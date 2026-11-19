@@ -101,7 +101,7 @@ export function TournamentForm({ slug, categories, initial }: { slug: string; ca
           <SelectField name="categoryId" label="Categoría (opcional)" defaultValue={initial?.category_id ?? ""} options={[{ value: "", label: "Todas" }, ...categories]} />
         </div>
         <label className="flex items-start gap-4">
-          <input type="checkbox" name="familiesCanEnter" defaultChecked={initial?.families_can_enter ?? true} className="mt-1 size-5 accent-white" />
+          <input type="checkbox" name="familiesCanEnter" defaultChecked={initial?.families_can_enter ?? true} className="mt-1 size-5 accent-foreground" />
           <span>
             <span className="block text-lg">Las familias pueden apuntar a sus jugadores</span>
             <span className="block text-sm text-muted-foreground">
@@ -234,7 +234,7 @@ export function ResultForm({
       </Button>
     );
   return (
-    <form action={action} className="grid w-full gap-3 rounded-xl p-4 ring-1 ring-white/20 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
+    <form action={action} className="grid w-full gap-3 rounded-xl p-4 ring-1 ring-border sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="tournamentId" value={tournamentId} />
       <input type="hidden" name="matchId" value={matchId} />

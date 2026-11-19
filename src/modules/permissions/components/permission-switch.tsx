@@ -50,14 +50,14 @@ export function PermissionSwitch({
         disabled={pending}
         className={cn(
           "relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:opacity-60",
-          optimistic ? "bg-white" : "bg-white/[0.16]",
+          optimistic ? "bg-foreground" : "bg-secondary",
         )}
       >
         <span
           aria-hidden
           className={cn(
             "absolute top-0.5 left-0.5 size-5 rounded-full transition-transform",
-            optimistic ? "bg-black" : "bg-white",
+            optimistic ? "bg-background" : "bg-white shadow",
             optimistic && "translate-x-5",
           )}
         />
@@ -75,7 +75,7 @@ export function PermissionSwitch({
 export function LockedCell({ on, label }: { on: boolean; label: string }) {
   return (
     <span className="inline-flex items-center justify-center text-muted-foreground" title="No se puede cambiar">
-      {on ? <Check className="size-5 text-white" aria-hidden strokeWidth={1.75} /> : <Lock className="size-4" aria-hidden strokeWidth={1.5} />}
+      {on ? <Check className="size-5 text-foreground" aria-hidden strokeWidth={1.75} /> : <Lock className="size-4" aria-hidden strokeWidth={1.5} />}
       <span className="sr-only">{`${label}: ${on ? "sí" : "no"}, no se puede cambiar`}</span>
     </span>
   );

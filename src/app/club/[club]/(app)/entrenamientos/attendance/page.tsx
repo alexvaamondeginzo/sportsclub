@@ -68,13 +68,13 @@ async function Attendance({
         </Button>
       </form>
 
-      <dl className="grid grid-cols-3 border-y border-white/15">
+      <dl className="grid grid-cols-3 border-y border-border">
         {[
           ["Sesiones", String(stats.sessions)],
           ["Con lista pasada", String(stats.recorded)],
           ["Asistencia", pct(stats.rate)],
         ].map(([k, v]) => (
-          <div key={k} className="grid gap-1 border-r border-white/15 py-6 pr-4 last:border-r-0 [&:not(:first-child)]:pl-4 sm:[&:not(:first-child)]:pl-8">
+          <div key={k} className="grid gap-1 border-r border-border py-6 pr-4 last:border-r-0 [&:not(:first-child)]:pl-4 sm:[&:not(:first-child)]:pl-8">
             <dt className="text-sm text-muted-foreground">{k}</dt>
             <dd className="figure text-5xl">{v}</dd>
           </div>
@@ -86,9 +86,9 @@ async function Attendance({
         {stats.groups.length === 0 ? (
           <p className="text-muted-foreground">No hubo sesiones en estas fechas.</p>
         ) : (
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {stats.groups.map((g) => (
-              <li key={g.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-white/15 py-5">
+              <li key={g.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border py-5">
                 <span className="min-w-0">
                   <Link href={`/club/${ctx.slug}/gestion/grupos/${g.id}`} className="display block truncate text-3xl hover:underline">
                     {g.name}

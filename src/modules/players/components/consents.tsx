@@ -46,16 +46,16 @@ export function ConsentRow({
   );
 
   return (
-    <li className="grid gap-4 border-b border-white/15 py-6">
+    <li className="grid gap-4 border-b border-border py-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 max-w-2xl">
           <p className="display text-3xl">
             {c.title}
-            {c.required ? <span className="ml-3 align-middle text-base text-white/50">Necesario</span> : null}
+            {c.required ? <span className="ml-3 align-middle text-base text-muted-foreground">Necesario</span> : null}
           </p>
           <p className="mt-1 text-muted-foreground">{c.summary}</p>
         </div>
-        <p className={current ? "display text-xl" : "display text-xl text-white/50"}>
+        <p className={current ? "display text-xl" : "display text-xl text-muted-foreground"}>
           {current ? (current.method === "paper" ? "Firmado en papel" : "Aceptado en la app") : "Pendiente"}
         </p>
       </div>
@@ -67,8 +67,8 @@ export function ConsentRow({
         </p>
       ) : null}
 
-      <details className="group max-w-3xl text-sm text-white/80">
-        <summary className="cursor-pointer text-muted-foreground hover:text-white">Leer el texto completo</summary>
+      <details className="group max-w-3xl text-sm text-foreground/80">
+        <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Leer el texto completo</summary>
         <p className="mt-3 leading-relaxed">{c.text}</p>
         <p className="mt-2 text-muted-foreground">Versión {CONSENT_VERSION}</p>
       </details>

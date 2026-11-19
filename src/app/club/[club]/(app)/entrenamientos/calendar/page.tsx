@@ -47,9 +47,9 @@ async function Calendar({ params }: { params: PageProps<"/club/[club]/entrenamie
           vuelven.
         </p>
         {(closures ?? []).length > 0 ? (
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {(closures ?? []).map((c) => (
-              <li key={c.id} className="flex flex-wrap items-center gap-4 border-b border-white/15 py-5">
+              <li key={c.id} className="flex flex-wrap items-center gap-4 border-b border-border py-5">
                 <span className="display min-w-0 flex-1 text-3xl">{c.reason}</span>
                 <span className="text-muted-foreground">{c.starts_on === c.ends_on ? d(c.starts_on) : `${d(c.starts_on)} – ${d(c.ends_on)}`}</span>
                 <form action={removeClosure}>

@@ -77,11 +77,11 @@ async function Charges({
       <div className="grid gap-6">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-2">
-            <Link href={href(shiftMonth(month, -1))} className="flex size-12 items-center justify-center rounded-full border border-white/50 hover:bg-white hover:text-black" aria-label="Mes anterior">
+            <Link href={href(shiftMonth(month, -1))} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes anterior">
               <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
             </Link>
             <h2 className="px-3 text-[clamp(2rem,4vw,3rem)]">{monthLabel(month)}</h2>
-            <Link href={href(shiftMonth(month, 1))} className="flex size-12 items-center justify-center rounded-full border border-white/50 hover:bg-white hover:text-black" aria-label="Mes siguiente">
+            <Link href={href(shiftMonth(month, 1))} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes siguiente">
               <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
             </Link>
           </div>
@@ -103,7 +103,7 @@ async function Charges({
               key={k}
               href={href(month, k)}
               aria-current={filter === k ? "true" : undefined}
-              className={cn("display px-3 py-1.5 text-lg", filter === k ? "bg-white text-black" : "text-white/70 ring-1 ring-white/30 hover:text-white")}
+              className={cn("display px-3 py-1.5 text-lg", filter === k ? "bg-foreground text-background" : "text-muted-foreground ring-1 ring-input hover:text-foreground")}
             >
               {label}
             </Link>

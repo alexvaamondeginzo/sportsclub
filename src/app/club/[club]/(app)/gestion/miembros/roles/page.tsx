@@ -58,7 +58,7 @@ async function Roles({ params }: { params: PageProps<"/club/[club]/gestion/miemb
                 </th>
               </tr>
               {group.items.map((item) => (
-                <tr key={item.key} className="border-b border-white/15 transition-colors hover:bg-white/[0.03]">
+                <tr key={item.key} className="border-b border-border transition-colors hover:bg-muted/60">
                   <th scope="row" className="px-4 py-4 text-left font-normal">
                     {item.label}
                   </th>

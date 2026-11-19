@@ -21,13 +21,13 @@ export async function UnreadAnnouncements({ ctx }: { ctx: TenantContext }) {
           </Link>
         }
       >
-        Avisos sin leer <span className="ml-3 text-white/60">{unread.length}</span>
+        Avisos sin leer <span className="ml-3 text-muted-foreground">{unread.length}</span>
       </SectionTitle>
       <ul className="grid gap-4 md:grid-cols-3">
         {unread.slice(0, 3).map((a) => (
           <li key={a.id}>
-            <Link href={`${base}/${a.id}`} className="panel grid h-full content-start gap-3 p-6 hover:bg-white/[0.03]">
-              <span className="text-sm text-white/50">
+            <Link href={`${base}/${a.id}`} className="panel grid h-full content-start gap-3 p-6 hover:bg-muted/60">
+              <span className="text-sm text-muted-foreground">
                 {a.author_name} · {whenLabel(a.published_at, ctx.timezone)}
               </span>
               <span className="display text-3xl">{a.title}</span>

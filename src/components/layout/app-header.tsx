@@ -11,7 +11,7 @@ export function AppHeader({ email, children }: { email?: string; children?: Reac
         <Wordmark href="/clubs" />
         <nav className="flex flex-1 items-center gap-4">{children}</nav>
         {email ? (
-          <Link href="/account" className="hidden items-center gap-2 text-white/80 hover:text-white sm:flex">
+          <Link href="/account" className="hidden items-center gap-2 text-foreground/80 hover:text-foreground sm:flex">
             <UserRound className="size-5" aria-hidden strokeWidth={1.25} />
             {email}
           </Link>
@@ -30,8 +30,8 @@ export function SignOutButton({ compact = false }: { compact?: boolean }) {
         aria-label="Cerrar sesión"
         className={
           compact
-            ? "flex size-10 items-center justify-center text-white/80 hover:text-white"
-            : "display inline-flex h-12 items-center gap-2 px-7 text-lg text-white shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.5)] hover:bg-white hover:text-black"
+            ? "flex size-10 items-center justify-center text-foreground/80 hover:text-foreground"
+            : "display inline-flex h-12 items-center gap-2 px-7 text-lg text-foreground shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.5)] hover:bg-foreground hover:text-background"
         }
       >
         <LogOut aria-hidden className={compact ? "size-6" : "size-4"} strokeWidth={1.25} />

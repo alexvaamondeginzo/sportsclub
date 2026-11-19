@@ -20,7 +20,7 @@ export function PendingInvitation({
 }) {
   const [state, action] = useActionState(regenerateInvitation, null);
   return (
-    <li className="grid gap-3 border-b border-white/15 py-5">
+    <li className="grid gap-3 border-b border-border py-5">
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-lg font-medium">{email}</p>

@@ -154,7 +154,10 @@ html:has(.site),
 body:has(.site) {
   background: #f4f4f2;
 }
-.site {
+/* Menus and dialogs are drawn at the end of <body>, outside .site: on a
+   club page they take the same light tokens. */
+.site,
+body:has(.site) {
   color-scheme: light;
   --background: #f4f4f2;
   --foreground: #111111;
@@ -176,6 +179,36 @@ body:has(.site) {
   --ring: #111111;
   background: var(--background);
   color: var(--foreground);
+}
+/* The members' area and «Gestión» share the website's light look: the
+   shared utilities below were drawn for black, so they get light values here. */
+.site {
+  --brand-primary: var(--site-brand, #0f6e5c);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.site .panel {
+  background: #fff;
+  box-shadow: 0 0 0 1px #e3e3df, 0 10px 28px -18px rgb(0 0 0 / 0.18);
+}
+.site .court-line {
+  background-image: linear-gradient(#111, #111);
+}
+.site .field:hover {
+  border-bottom-color: #8a8a85;
+}
+.site .field:focus-visible {
+  border-bottom-color: #111;
+  box-shadow: 0 1px 0 0 #111;
+}
+.site select.field option {
+  background: #fff;
+  color: #111;
+}
+.site a:focus-visible,
+.site button:focus-visible,
+.site [tabindex]:focus-visible,
+.site summary:focus-visible {
+  outline-color: #111;
 }
 .site ::selection {
   background: var(--site-brand, #111);
@@ -335,7 +368,6 @@ body:has(.site) {
     background: #0d0d0d;
     color: #fff;
   }
-  /* Content area of a page: room for the brand block on the top right. */
   /* Same width and side margins as the club header, so content lines up under it. */
   .page {
     margin-inline: auto;

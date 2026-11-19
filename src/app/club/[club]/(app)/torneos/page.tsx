@@ -37,7 +37,7 @@ async function Tournaments({ params }: { params: PageProps<"/club/[club]/torneos
 
   const row = (t: NonNullable<typeof list>[number]) => (
     <li key={t.id}>
-      <Link href={`/club/${ctx.slug}/torneos/${t.id}`} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-white/15 py-6 hover:bg-white/[0.03]">
+      <Link href={`/club/${ctx.slug}/torneos/${t.id}`} className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border py-6 hover:bg-muted/60">
         <span className="min-w-0">
           <span className="display block truncate text-3xl">{t.name}</span>
           <span className="mt-1 block text-sm text-muted-foreground">
@@ -47,8 +47,8 @@ async function Tournaments({ params }: { params: PageProps<"/club/[club]/torneos
           </span>
         </span>
         <span className="flex items-center gap-4">
-          <span className={cn("display text-lg", t.status === "registration" ? "text-white" : "text-white/55")}>{STATUS_LABELS[t.status as TournamentStatus]}</span>
-          <ChevronRight className="size-5 text-white/50 transition-transform group-hover:translate-x-0.5" aria-hidden />
+          <span className={cn("display text-lg", t.status === "registration" ? "text-foreground" : "text-muted-foreground")}>{STATUS_LABELS[t.status as TournamentStatus]}</span>
+          <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
         </span>
       </Link>
     </li>
@@ -66,13 +66,13 @@ async function Tournaments({ params }: { params: PageProps<"/club/[club]/torneos
       {active.length === 0 && past.length === 0 ? (
         <p className="panel p-8 text-lg text-muted-foreground">Todavía no hay torneos.</p>
       ) : null}
-      {active.length > 0 ? <ul className="border-t border-white/15">{active.map(row)}</ul> : null}
+      {active.length > 0 ? <ul className="border-t border-border">{active.map(row)}</ul> : null}
       {past.length > 0 ? (
         <section aria-labelledby="t-past" className="grid gap-4">
-          <h2 id="t-past" className="display text-3xl text-white/70">
+          <h2 id="t-past" className="display text-3xl text-muted-foreground">
             Anteriores
           </h2>
-          <ul className="border-t border-white/15">{past.map(row)}</ul>
+          <ul className="border-t border-border">{past.map(row)}</ul>
         </section>
       ) : null}
     </div>

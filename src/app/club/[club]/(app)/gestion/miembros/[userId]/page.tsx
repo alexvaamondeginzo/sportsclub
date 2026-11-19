@@ -70,7 +70,7 @@ async function Member({ params }: { params: PageProps<"/club/[club]/gestion/miem
       {self ? (
         <p className="panel p-5 text-muted-foreground">
           Esta es tu propia ficha. Tus roles y tu acceso solo los puede cambiar otro administrador. Para salir del club, ve a{" "}
-          <Link href="/account" className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+          <Link href="/account" className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
             Mi cuenta
           </Link>
           .
@@ -84,7 +84,7 @@ async function Member({ params }: { params: PageProps<"/club/[club]/gestion/miem
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Puede tener varios a la vez. Lo que puede hacer cada rol se ajusta en{" "}
-            <Link href={`/club/${ctx.slug}/gestion/miembros/roles`} className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+            <Link href={`/club/${ctx.slug}/gestion/miembros/roles`} className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
               Roles y permisos
             </Link>
             .

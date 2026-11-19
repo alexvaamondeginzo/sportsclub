@@ -77,7 +77,7 @@ async function Session({
           </div>
         </PageHeader>
         {s.status === "cancelled" && s.cancelled_reason ? <p className="text-xl">Motivo: {s.cancelled_reason}</p> : null}
-        {s.notes && (canManage || canRecord) ? <p className="max-w-3xl text-lg text-white/85">Nota: {s.notes}</p> : null}
+        {s.notes && (canManage || canRecord) ? <p className="max-w-3xl text-lg text-foreground/85">Nota: {s.notes}</p> : null}
       </div>
 
       {canRecord && s.status !== "cancelled" ? (
@@ -90,9 +90,9 @@ async function Session({
       {!canRecord && canManage && roster ? (
         <section aria-labelledby="t-roster" className="grid gap-8">
           <SectionTitle id="t-roster">Convocados</SectionTitle>
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {roster.map((r) => (
-              <li key={r.player_id} className="flex justify-between border-b border-white/15 py-4">
+              <li key={r.player_id} className="flex justify-between border-b border-border py-4">
                 <span className="display text-2xl">
                   {r.last_name}, {r.first_name}
                 </span>

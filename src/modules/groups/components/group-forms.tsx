@@ -76,16 +76,16 @@ export function AddPlayers({
         </label>
         {groupCategoryId ? (
           <label className="flex items-center gap-3 pb-3">
-            <input type="checkbox" checked={onlyCategory} onChange={(e) => setOnlyCategory(e.target.checked)} className="size-5 accent-white" />
+            <input type="checkbox" checked={onlyCategory} onChange={(e) => setOnlyCategory(e.target.checked)} className="size-5 accent-foreground" />
             Solo de la categoría del grupo
           </label>
         ) : null}
       </div>
-      <ul className="grid max-h-96 overflow-y-auto border-t border-white/15 sm:grid-cols-2">
+      <ul className="grid max-h-96 overflow-y-auto border-t border-border sm:grid-cols-2">
         {list.map((c) => (
-          <li key={c.id} className="border-b border-white/15">
-            <label className="flex cursor-pointer items-center gap-4 py-3 pr-4 hover:bg-white/[0.03]">
-              <input type="checkbox" name="playerIds" value={c.id} className="size-5 accent-white" />
+          <li key={c.id} className="border-b border-border">
+            <label className="flex cursor-pointer items-center gap-4 py-3 pr-4 hover:bg-muted/60">
+              <input type="checkbox" name="playerIds" value={c.id} className="size-5 accent-foreground" />
               <span className="min-w-0">
                 <span className="block truncate">{c.name}</span>
                 <span className="block text-sm text-muted-foreground">{c.categoryName ?? "Sin categoría"}</span>
@@ -112,7 +112,7 @@ export function AddCoach({ slug, groupId, staff }: { slug: string; groupId: stri
       <input type="hidden" name="groupId" value={groupId} />
       <SelectField name="memberId" label="Persona del equipo técnico" options={staff.map((s) => ({ value: s.memberId, label: s.label }))} />
       <label className="flex items-center gap-3 pb-3">
-        <input type="checkbox" name="lead" value="true" className="size-5 accent-white" />
+        <input type="checkbox" name="lead" value="true" className="size-5 accent-foreground" />
         Responsable del grupo
       </label>
       <SubmitButton variant="outline" pendingLabel="Añadiendo…">

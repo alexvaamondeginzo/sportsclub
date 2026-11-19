@@ -73,7 +73,7 @@ export function BookingSettingsForm({ slug, settings }: { slug: string; settings
     <form action={action} className="grid max-w-4xl gap-10" noValidate>
       <input type="hidden" name="slug" value={slug} />
       <label className="flex items-start gap-4">
-        <input type="checkbox" name="membersCanBook" defaultChecked={settings.members_can_book} className="mt-1 size-5 accent-white" />
+        <input type="checkbox" name="membersCanBook" defaultChecked={settings.members_can_book} className="mt-1 size-5 accent-foreground" />
         <span>
           <span className="block text-lg">Socios y familias reservan desde la app</span>
           <span className="block text-sm text-muted-foreground">Si lo quitas, solo el club apunta reservas; los demás ven la ocupación.</span>

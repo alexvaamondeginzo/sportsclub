@@ -145,7 +145,7 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
                 Al guardar, se crean solas las sesiones de las próximas 8 semanas (saltando los días sin entrenamiento). Cambiar un horario mueve las
                 sesiones futuras que no se hayan tocado a mano.
               </p>
-              <div className="border-t border-white/15">
+              <div className="border-t border-border">
                 {(schedules ?? []).map((sc) => (
                   <ScheduleForm key={sc.id} slug={ctx.slug} groupId={group.id} schedule={sc} courts={courtOptions(places, sc.court_id)} today={localDate(new Date(), ctx.timezone)} />
                 ))}
@@ -157,9 +157,9 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
           ) : (schedules ?? []).length === 0 ? (
             <p className="text-muted-foreground">Este grupo no tiene horario semanal.</p>
           ) : (
-            <ul className="border-t border-white/15">
+            <ul className="border-t border-border">
               {(schedules ?? []).map((sc) => (
-                <li key={sc.id} className="display border-b border-white/15 py-4 text-2xl">
+                <li key={sc.id} className="display border-b border-border py-4 text-2xl">
                   {WEEKDAYS[sc.weekday - 1]} · {sc.start_time.slice(0, 5)}–{sc.end_time.slice(0, 5)}
                 </li>
               ))}
@@ -173,11 +173,11 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
         {(coaches ?? []).length === 0 ? (
           <p className="text-muted-foreground">Nadie entrena todavía este grupo.</p>
         ) : (
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {(coaches ?? []).map((c) => {
               const info = memberName.get(c.member_id);
               return (
-                <li key={c.member_id} className="flex flex-wrap items-center gap-4 border-b border-white/15 py-5">
+                <li key={c.member_id} className="flex flex-wrap items-center gap-4 border-b border-border py-5">
                   <span className="display min-w-0 flex-1 text-3xl">{info?.name || "Miembro del equipo"}</span>
                   <span className="text-muted-foreground">{info?.role && isRole(info.role) ? ROLE_LABELS[info.role] : ""}</span>
                   {c.is_lead ? <Badge>Responsable</Badge> : null}
@@ -201,14 +201,14 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
 
       <section aria-labelledby="t-roster" className="grid gap-8">
         <SectionTitle id="t-roster">
-          Jugadores <span className="ml-3 text-white/40">{members.length}</span>
+          Jugadores <span className="ml-3 text-muted-foreground">{members.length}</span>
         </SectionTitle>
         {members.length === 0 ? (
           <p className="text-muted-foreground">Todavía no hay jugadores en este grupo.</p>
         ) : (
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {members.map((p) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-4 border-b border-white/15 py-4">
+              <li key={p.id} className="flex flex-wrap items-center gap-4 border-b border-border py-4">
                 <Link href={`/club/${ctx.slug}/gestion/jugadores/${p.id}`} className="display min-w-0 flex-1 text-2xl hover:underline">
                   {p.last_name}, {p.first_name}
                 </Link>

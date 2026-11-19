@@ -43,12 +43,12 @@ export async function FamilyUpcoming({ ctx, playerId }: { ctx: TenantContext; pl
             Se cuenta con que va. Si no puede ir, avisa
             {club?.rsvp_close_hours ? ` hasta ${club.rsvp_close_hours} h antes de que empiece` : " antes de que empiece"}.
           </p>
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {rows.map(({ s, p }) => {
               const cancelled = s.status === "cancelled";
               const open = !cancelled && new Date(s.starts_at).getTime() - closeMs > now.getTime();
               return (
-                <li key={`${s.id}:${p.id}`} className="grid gap-3 border-b border-white/15 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+                <li key={`${s.id}:${p.id}`} className="grid gap-3 border-b border-border py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                   <div className="min-w-0">
                     <p className="display text-2xl capitalize">
                       {dayLabel(localDate(s.starts_at, ctx.timezone))} · {localTime(s.starts_at, ctx.timezone)}
@@ -60,7 +60,7 @@ export async function FamilyUpcoming({ ctx, playerId }: { ctx: TenantContext; pl
                     </p>
                   </div>
                   {cancelled ? (
-                    <p className="display text-xl text-white/60">Cancelada{s.cancelled_reason ? `: ${s.cancelled_reason}` : ""}</p>
+                    <p className="display text-xl text-muted-foreground">Cancelada{s.cancelled_reason ? `: ${s.cancelled_reason}` : ""}</p>
                   ) : (
                     <RsvpButton
                       slug={ctx.slug}

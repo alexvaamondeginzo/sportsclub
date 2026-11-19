@@ -45,7 +45,7 @@ async function WebNews({ params }: { params: PageProps<"/club/[club]/gestion/web
       {posts.length === 0 ? (
         <p className="text-lg text-muted-foreground">Aún no hay noticias. La primera puede ser la presentación de la temporada.</p>
       ) : (
-        <ul className="grid divide-y divide-white/10 border-y border-white/10">
+        <ul className="grid divide-y divide-border border-y border-border">
           {posts.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
               <div className="min-w-0 flex-1">
@@ -63,7 +63,7 @@ async function WebNews({ params }: { params: PageProps<"/club/[club]/gestion/web
               <form action={deletePost}>
                 <input type="hidden" name="slug" value={ctx.slug} />
                 <input type="hidden" name="postId" value={p.id} />
-                <PendingButton type="submit" className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline" aria-label={`Borrar «${p.title}»`}>
+                <PendingButton type="submit" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" aria-label={`Borrar «${p.title}»`}>
                   Borrar
                 </PendingButton>
               </form>

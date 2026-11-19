@@ -71,8 +71,8 @@ export function ComposeForm({
               <label
                 key={v}
                 className={cn(
-                  "display cursor-pointer px-4 py-2 text-xl has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white",
-                  audience === v ? "bg-white text-black" : "text-white/70 ring-1 ring-white/30 hover:text-white",
+                  "display cursor-pointer px-4 py-2 text-xl has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-foreground",
+                  audience === v ? "bg-foreground text-background" : "text-muted-foreground ring-1 ring-input hover:text-foreground",
                 )}
               >
                 <input type="radio" name="audience" value={v} checked={audience === v} onChange={() => setAudience(v)} className="sr-only" />
@@ -93,7 +93,7 @@ export function ComposeForm({
                 <div className="flex flex-wrap gap-x-6 gap-y-3">
                   {AUDIENCE_ROLES.map((r) => (
                     <label key={r} className="flex cursor-pointer items-center gap-3">
-                      <input type="checkbox" name="roles" value={r} className="size-5 accent-white" />
+                      <input type="checkbox" name="roles" value={r} className="size-5 accent-foreground" />
                       {AUDIENCE_ROLE_LABELS[r]}
                     </label>
                   ))}
@@ -108,7 +108,7 @@ export function ComposeForm({
                 <div className="flex flex-wrap gap-x-6 gap-y-3">
                   {groups.map((g) => (
                     <label key={g.id} className="flex cursor-pointer items-center gap-3">
-                      <input type="checkbox" name="groups" value={g.id} defaultChecked={g.id === preselectedGroup} className="size-5 accent-white" />
+                      <input type="checkbox" name="groups" value={g.id} defaultChecked={g.id === preselectedGroup} className="size-5 accent-foreground" />
                       {g.name}
                     </label>
                   ))}
@@ -119,9 +119,9 @@ export function ComposeForm({
               <p className="text-sm text-muted-foreground">Jugadores concretos (llega a su familia y a sus entrenadores)</p>
               <input value={q} onChange={(e) => setQ(e.target.value)} className="field h-11 max-w-md text-base" placeholder="Buscar jugador" aria-label="Buscar jugador" />
               {shown.length > 0 ? (
-                <ul className="grid max-w-2xl border-t border-white/15 sm:grid-cols-2">
+                <ul className="grid max-w-2xl border-t border-border sm:grid-cols-2">
                   {shown.map((p) => (
-                    <li key={p.id} className="border-b border-white/15">
+                    <li key={p.id} className="border-b border-border">
                       <label className="flex cursor-pointer items-center gap-3 py-2.5">
                         <input
                           type="checkbox"
@@ -136,7 +136,7 @@ export function ComposeForm({
                               return n;
                             })
                           }
-                          className="size-5 accent-white"
+                          className="size-5 accent-foreground"
                         />
                         <span className="truncate">{p.name}</span>
                       </label>

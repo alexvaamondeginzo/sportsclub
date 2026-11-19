@@ -108,7 +108,7 @@ export function LogoUploader({
           ) : null}
         </div>
         {message ? (
-          <p role={message.ok ? "status" : "alert"} className={message.ok ? "text-white" : "text-destructive"}>
+          <p role={message.ok ? "status" : "alert"} className={message.ok ? "text-foreground" : "text-destructive"}>
             {message.text}
           </p>
         ) : null}
@@ -117,17 +117,17 @@ export function LogoUploader({
       <div aria-label="Vista previa del logotipo" className="grid content-start gap-4">
         <p className="display text-xl text-muted-foreground">Así se verá</p>
         <div className="flex items-center gap-5">
-          <div className="flex h-40 w-[104px] flex-col items-center gap-4 bg-black py-5 ring-1 ring-white/15">
-            <span className="display flex h-16 w-16 items-center justify-center text-[2.5rem]">
-              {shown ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={shown} alt="" className="max-h-16 max-w-16 object-contain" />
-              ) : (
-                initials(clubName)
-              )}
-            </span>
-            <span className="h-px w-10 bg-white/20" />
-            <span className="h-px w-10 bg-white/20" />
+          {/* The club's header, as on its website. */}
+          <div className="flex h-20 w-72 max-w-full items-center gap-3 rounded-xl border border-[#e3e3df] bg-white px-4 text-[#111]">
+            {shown ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={shown} alt="" className="size-11 shrink-0 object-contain" />
+            ) : (
+              <span className="display flex size-11 shrink-0 items-center justify-center rounded-xl text-lg text-white" style={{ background: p.fill }}>
+                {initials(clubName)}
+              </span>
+            )}
+            <span className="display truncate text-[1.4rem] uppercase">{clubName}</span>
           </div>
           <div className="grid justify-items-center gap-2">
             <span

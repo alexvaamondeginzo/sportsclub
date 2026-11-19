@@ -8,10 +8,10 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-white text-black [a&]:hover:bg-white/80",
-        secondary: "bg-white/10 text-white [a&]:hover:bg-white/20",
+        default: "bg-foreground text-background [a&]:hover:bg-foreground/85",
+        secondary: "bg-muted text-foreground [a&]:hover:bg-secondary",
         destructive: "text-destructive shadow-[inset_0_0_0_1px_var(--destructive)]",
-        outline: "text-white shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.4)] [a&]:hover:bg-white/10",
+        outline: "text-foreground shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.4)] [a&]:hover:bg-muted",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         link: "text-primary underline-offset-4 [a&]:hover:underline",
       },

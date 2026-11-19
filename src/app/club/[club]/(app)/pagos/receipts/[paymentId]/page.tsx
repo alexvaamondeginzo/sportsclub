@@ -47,9 +47,9 @@ async function Receipt({ params }: { params: PageProps<"/club/[club]/pagos/recei
   const back = staff ? `/club/${ctx.slug}/pagos/players/${charge.player_id}` : `/club/${ctx.slug}/gestion/jugadores/${charge.player_id}`;
   const b = ctx.branding;
   const row = (k: string, v: React.ReactNode) => (
-    <div className="grid grid-cols-[10rem_minmax(0,1fr)] gap-4 border-b border-black/10 py-3 max-sm:grid-cols-1 max-sm:gap-0">
-      <dt className="text-sm text-black/55">{k}</dt>
-      <dd className="text-black">{v}</dd>
+    <div className="grid grid-cols-[10rem_minmax(0,1fr)] gap-4 border-b border-[#e5e5e5] py-3 max-sm:grid-cols-1 max-sm:gap-0">
+      <dt className="text-sm text-[#555]">{k}</dt>
+      <dd className="text-[#111]">{v}</dd>
     </div>
   );
 
@@ -60,23 +60,23 @@ async function Receipt({ params }: { params: PageProps<"/club/[club]/pagos/recei
         <PrintButton />
       </div>
 
-      <article className="mx-auto w-full max-w-3xl bg-white p-8 text-black sm:p-12 print:max-w-none print:p-0" aria-label={`Recibo número ${payment.receipt_number}`}>
-        <header className="flex flex-wrap items-start justify-between gap-6 border-b-2 border-black pb-6">
+      <article className="mx-auto w-full max-w-3xl bg-white p-8 text-[#111] sm:p-12 print:max-w-none print:p-0" aria-label={`Recibo número ${payment.receipt_number}`}>
+        <header className="flex flex-wrap items-start justify-between gap-6 border-b-2 border-[#111] pb-6">
           <div className="min-w-0">
             {b.logoPath ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={clubAssetUrl(b.logoPath) ?? ""} alt="" className="mb-4 max-h-16 max-w-48 object-contain" />
             ) : null}
-            <p className="display text-4xl text-black">{b.displayName}</p>
-            <p className="mt-2 text-sm text-black/65">
+            <p className="display text-4xl text-[#111]">{b.displayName}</p>
+            <p className="mt-2 text-sm text-[#555]">
               {[settings?.legal_name, settings?.tax_id ? `NIF ${settings.tax_id}` : null].filter(Boolean).join(" · ")}
             </p>
-            {b.address ? <p className="text-sm text-black/65">{b.address}</p> : null}
-            <p className="text-sm text-black/65">{[b.contactEmail, b.contactPhone].filter(Boolean).join(" · ")}</p>
+            {b.address ? <p className="text-sm text-[#555]">{b.address}</p> : null}
+            <p className="text-sm text-[#555]">{[b.contactEmail, b.contactPhone].filter(Boolean).join(" · ")}</p>
           </div>
           <div className="text-right">
-            <p className="display text-3xl text-black">Recibo</p>
-            <p className="figure text-4xl text-black">nº {payment.receipt_number}</p>
+            <p className="display text-3xl text-[#111]">Recibo</p>
+            <p className="figure text-4xl text-[#111]">nº {payment.receipt_number}</p>
           </div>
         </header>
         <dl className="mt-6">
@@ -90,10 +90,10 @@ async function Receipt({ params }: { params: PageProps<"/club/[club]/pagos/recei
             : null}
         </dl>
         <div className="mt-8 flex items-end justify-between gap-6">
-          <p className="text-sm text-black/55">El club declara haber recibido este importe.</p>
+          <p className="text-sm text-[#555]">El club declara haber recibido este importe.</p>
           <p className="text-right">
-            <span className="block text-sm text-black/55">Importe</span>
-            <span className="figure text-5xl text-black">{formatEuros(payment.amount_cents)}</span>
+            <span className="block text-sm text-[#555]">Importe</span>
+            <span className="figure text-5xl text-[#111]">{formatEuros(payment.amount_cents)}</span>
           </p>
         </div>
       </article>

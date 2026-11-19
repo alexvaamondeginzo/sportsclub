@@ -116,7 +116,7 @@ async function Player({
             { l: "En el club desde", v: formatDate(`${p.joined_on}T12:00:00Z`, ctx.timezone) },
             { l: "Grupos", v: groups.length ? String(groups.length) : "—" },
           ].map((s, i) => (
-            <div key={s.l} className={i % 2 === 1 || i === 2 ? "min-w-0 border-l border-white/15 pl-6" : "min-w-0 pr-4"}>
+            <div key={s.l} className={i % 2 === 1 || i === 2 ? "min-w-0 border-l border-border pl-6" : "min-w-0 pr-4"}>
               <dd className="figure text-[clamp(2.5rem,5vw,4rem)]">{s.v}</dd>
               <dt className="mt-2 text-muted-foreground">{s.l}</dt>
             </div>
@@ -169,9 +169,9 @@ async function Player({
         {groups.length === 0 ? (
           <p className="text-muted-foreground">No está en ningún grupo.{staffView ? " Añádelo desde la página del grupo." : ""}</p>
         ) : (
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {groups.map((g) => (
-              <li key={g.id} className="border-b border-white/15 py-5">
+              <li key={g.id} className="border-b border-border py-5">
                 {staffView ? (
                   <Link href={`/club/${ctx.slug}/gestion/grupos/${g.id}`} className="display text-3xl hover:underline">
                     {g.name}
@@ -196,9 +196,9 @@ async function Player({
         {guardians.length === 0 && !account ? (
           <p className="text-muted-foreground">Todavía no hay ningún tutor ni cuenta vinculada.</p>
         ) : (
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {account ? (
-              <li className="border-b border-white/15 py-6">
+              <li className="border-b border-border py-6">
                 <p className="display text-3xl">{account.full_name || account.email}</p>
                 <p className="mt-1 text-muted-foreground">Cuenta propia del jugador · {account.email}</p>
               </li>
@@ -224,7 +224,7 @@ async function Player({
         {writer && pending.length > 0 ? (
           <div className="grid gap-3">
             <h3 className="text-2xl">Invitaciones pendientes</h3>
-            <ul className="border-t border-white/15">
+            <ul className="border-t border-border">
               {pending.map((i) => (
                 <PendingFamilyInvitation
                   key={i.invitation_id}
@@ -257,7 +257,7 @@ async function Player({
             : "Los da el propio jugador desde su cuenta o un tutor que pueda gestionar."}{" "}
           {writer ? "Si los firmaron en papel, regístralo aquí y guarda el documento firmado." : ""}
         </p>
-        <ul className="border-t border-white/15">
+        <ul className="border-t border-border">
           {CONSENT_KINDS.map((k) => (
             <ConsentRow
               key={k}

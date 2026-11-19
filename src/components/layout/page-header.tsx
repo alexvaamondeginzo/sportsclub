@@ -36,7 +36,7 @@ export function SectionTitle({ id, children, action }: { id?: string; children: 
 
 export function BackLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="display inline-flex w-fit items-center gap-2 text-lg text-white/70 hover:text-white">
+    <Link href={href} className="display inline-flex w-fit items-center gap-2 text-lg text-muted-foreground hover:text-foreground">
       <ArrowLeft className="size-4" aria-hidden strokeWidth={1.5} />
       {children}
     </Link>

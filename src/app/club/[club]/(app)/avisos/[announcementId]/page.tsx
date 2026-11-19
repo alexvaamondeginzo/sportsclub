@@ -87,7 +87,7 @@ async function Announcement({
           {a.pinned ? " · fijado" : ""}
         </p>
         <h1 className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95] break-words">{a.title}</h1>
-        <div className="text-lg leading-relaxed whitespace-pre-line text-white/90">{a.body}</div>
+        <div className="text-lg leading-relaxed whitespace-pre-line text-foreground/85">{a.body}</div>
         {manage && audience.length > 0 ? <p className="text-sm text-muted-foreground">Para: {audience.join(" · ")}</p> : null}
       </article>
 
@@ -99,11 +99,11 @@ async function Announcement({
           {(readers ?? []).length === 0 ? (
             <p className="text-muted-foreground">Nadie lo recibe todavía (por ejemplo, el grupo no tiene familias con cuenta).</p>
           ) : (
-            <ul className="grid border-t border-white/15 sm:grid-cols-2 sm:gap-x-10">
+            <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-10">
               {(readers ?? []).map((r) => (
-                <li key={r.user_id} className="flex items-center justify-between gap-4 border-b border-white/15 py-3">
+                <li key={r.user_id} className="flex items-center justify-between gap-4 border-b border-border py-3">
                   <span className="min-w-0 truncate">{r.full_name || r.email}</span>
-                  <span className={cn("shrink-0 text-sm", r.read_at ? "text-white" : "text-white/60")}>
+                  <span className={cn("shrink-0 text-sm", r.read_at ? "text-foreground" : "text-muted-foreground")}>
                     {r.read_at ? `Leído · ${whenLabel(r.read_at, ctx.timezone)}` : "Sin leer"}
                   </span>
                 </li>

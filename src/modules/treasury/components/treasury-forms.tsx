@@ -160,7 +160,7 @@ export function ChargeActions({
 
   if (mode === "pay")
     return (
-      <form action={pay} className="grid gap-5 rounded-2xl p-5 ring-1 ring-white/20 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.5fr)] md:items-end" noValidate>
+      <form action={pay} className="grid gap-5 rounded-2xl p-5 ring-1 ring-border md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.5fr)] md:items-end" noValidate>
         {hidden}
         <TextField name="amount" label="Importe (€)" inputMode="decimal" defaultValue={centsToInput(outstanding)} required state={payState} />
         <TextField name="paidOn" label="Fecha" type="date" defaultValue={today} required state={payState} />
@@ -180,7 +180,7 @@ export function ChargeActions({
 
   if (mode === "waived" || mode === "cancelled")
     return (
-      <form action={voidAction} className="grid gap-5 rounded-2xl p-5 ring-1 ring-white/20 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+      <form action={voidAction} className="grid gap-5 rounded-2xl p-5 ring-1 ring-border md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         {hidden}
         <input type="hidden" name="status" value={mode} />
         <TextField
@@ -269,7 +269,7 @@ export function BulkChargeForm({
 
       <fieldset className="grid gap-5">
         <legend className="display mb-4 text-3xl">
-          Jugadores <span className="ml-2 text-white/50">{picked.size}</span>
+          Jugadores <span className="ml-2 text-muted-foreground">{picked.size}</span>
         </legend>
         <div className="flex flex-wrap items-end gap-4">
           <label className="grid min-w-60 flex-1 gap-1">
@@ -290,24 +290,24 @@ export function BulkChargeForm({
                 key={g.id}
                 type="button"
                 onClick={() => toggle(players.filter((p) => p.groupIds.includes(g.id)).map((p) => p.id), true)}
-                className="display px-3 py-1.5 text-lg text-white/70 ring-1 ring-white/30 hover:text-white"
+                className="display px-3 py-1.5 text-lg text-muted-foreground ring-1 ring-input hover:text-foreground"
               >
                 + {g.name}
               </button>
             ))}
           </div>
         ) : null}
-        <ul className="grid max-h-[28rem] overflow-y-auto border-t border-white/15 sm:grid-cols-2">
+        <ul className="grid max-h-[28rem] overflow-y-auto border-t border-border sm:grid-cols-2">
           {list.map((p) => (
-            <li key={p.id} className="border-b border-white/15">
-              <label className="flex cursor-pointer items-center gap-4 py-3 pr-4 hover:bg-white/[0.03]">
+            <li key={p.id} className="border-b border-border">
+              <label className="flex cursor-pointer items-center gap-4 py-3 pr-4 hover:bg-muted/60">
                 <input
                   type="checkbox"
                   name="playerIds"
                   value={p.id}
                   checked={picked.has(p.id)}
                   onChange={(e) => toggle([p.id], e.target.checked)}
-                  className="size-5 accent-white"
+                  className="size-5 accent-foreground"
                 />
                 <span className="truncate">{p.name}</span>
               </label>
@@ -354,7 +354,7 @@ export function TreasurySettingsForm({
       <fieldset className="grid gap-6">
         <legend className="display mb-4 text-3xl">Cobros</legend>
         <label className="flex items-start gap-4">
-          <input type="checkbox" name="autoCharges" defaultChecked={settings.auto_charges} className="mt-1 size-5 accent-white" />
+          <input type="checkbox" name="autoCharges" defaultChecked={settings.auto_charges} className="mt-1 size-5 accent-foreground" />
           <span>
             <span className="block text-lg">Crear los cargos solos al empezar cada periodo</span>
             <span className="block text-sm text-muted-foreground">Cada noche se crean los del mes (o trimestre, o temporada) en curso. Si lo quitas, usa el botón «Generar cargos» del panel.</span>

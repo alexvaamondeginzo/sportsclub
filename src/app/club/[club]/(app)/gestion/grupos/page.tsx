@@ -70,7 +70,7 @@ async function Groups({ params }: { params: PageProps<"/club/[club]/gestion/grup
 
       <section aria-labelledby="t-groups" className="grid gap-8">
         <SectionTitle id="t-groups">
-          {manager ? "Grupos del club" : "Tus grupos"} <span className="ml-3 text-white/40">{active.length}</span>
+          {manager ? "Grupos del club" : "Tus grupos"} <span className="ml-3 text-muted-foreground">{active.length}</span>
         </SectionTitle>
         {active.length === 0 ? (
           <p className="text-lg text-muted-foreground">{manager ? "Todavía no hay grupos. Crea el primero arriba." : "Todavía no tienes grupos asignados."}</p>
@@ -80,12 +80,12 @@ async function Groups({ params }: { params: PageProps<"/club/[club]/gestion/grup
               <li key={g.id}>
                 <Link
                   href={`/club/${ctx.slug}/gestion/grupos/${g.id}`}
-                  className="group flex min-h-56 flex-col justify-between rounded-2xl p-7 ring-1 ring-white/15 transition-shadow hover:ring-white"
+                  className="group flex min-h-56 flex-col justify-between rounded-2xl p-7 ring-1 ring-border transition-shadow hover:ring-foreground"
                 >
                   <span className="text-muted-foreground">{g.category_id ? cat.get(g.category_id) : "Varias categorías"}</span>
                   <span>
                     <span className="display block text-4xl break-words">{g.name}</span>
-                    <span className="mt-4 flex items-center justify-between gap-3 text-white/80">
+                    <span className="mt-4 flex items-center justify-between gap-3 text-foreground/80">
                       <span>
                         <span className="figure text-3xl">{counts.get(g.id) ?? 0}</span> jugadores ·{" "}
                         <span className="figure text-3xl">{coachCount.get(g.id) ?? 0}</span> técnicos
@@ -102,13 +102,13 @@ async function Groups({ params }: { params: PageProps<"/club/[club]/gestion/grup
 
       {archived.length > 0 ? (
         <section aria-labelledby="t-archived" className="grid gap-6">
-          <h2 id="t-archived" className="text-3xl text-white/60">
+          <h2 id="t-archived" className="text-3xl text-muted-foreground">
             Archivados
           </h2>
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {archived.map((g) => (
-              <li key={g.id} className="border-b border-white/15 py-4">
-                <Link href={`/club/${ctx.slug}/gestion/grupos/${g.id}`} className="display text-2xl text-white/70 hover:text-white">
+              <li key={g.id} className="border-b border-border py-4">
+                <Link href={`/club/${ctx.slug}/gestion/grupos/${g.id}`} className="display text-2xl text-muted-foreground hover:text-foreground">
                   {g.name}
                 </Link>
               </li>

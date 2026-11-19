@@ -123,11 +123,11 @@ async function Tournament({
     const a = side(m, "a");
     const b = side(m, "b");
     return (
-      <li key={m.id} className="grid gap-2 border-b border-white/15 py-3">
+      <li key={m.id} className="grid gap-2 border-b border-border py-3">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
           <div className="min-w-0">
-            <p className={cn("truncate", m.winner === "a" ? "font-semibold text-white" : done ? "text-white/60" : "")}>{a}</p>
-            <p className={cn("truncate", m.winner === "b" ? "font-semibold text-white" : done ? "text-white/60" : "")}>{b}</p>
+            <p className={cn("truncate", m.winner === "a" ? "font-semibold text-foreground" : done ? "text-muted-foreground" : "")}>{a}</p>
+            <p className={cn("truncate", m.winner === "b" ? "font-semibold text-foreground" : done ? "text-muted-foreground" : "")}>{b}</p>
           </div>
           <div className="text-right">
             {m.status === "bye" ? (
@@ -137,7 +137,7 @@ async function Tournament({
             ) : done ? (
               <span className="figure text-xl">{scoreText(m.sets)}</span>
             ) : (
-              <span className="text-sm text-white/60">Pendiente</span>
+              <span className="text-sm text-muted-foreground">Pendiente</span>
             )}
           </div>
         </div>
@@ -175,7 +175,7 @@ async function Tournament({
             .filter(Boolean)
             .join(" · ")}
         >
-          <span className={cn("display text-xl", status === "registration" || status === "in_progress" ? "text-white" : "text-white/55")}>{STATUS_LABELS[status]}</span>
+          <span className={cn("display text-xl", status === "registration" || status === "in_progress" ? "text-foreground" : "text-muted-foreground")}>{STATUS_LABELS[status]}</span>
         </PageHeader>
       </div>
 
@@ -238,7 +238,7 @@ async function Tournament({
           </div>
           {(status === "draft" || status === "registration") && catalogs ? (
             <details>
-              <summary className="display cursor-pointer text-xl text-white/70 hover:text-white">Editar datos del torneo</summary>
+              <summary className="display cursor-pointer text-xl text-muted-foreground hover:text-foreground">Editar datos del torneo</summary>
               <div className="mt-8">
                 <TournamentForm
                   slug={ctx.slug}
@@ -255,12 +255,12 @@ async function Tournament({
         </section>
       ) : null}
 
-      {t.description ? <p className="max-w-3xl text-lg whitespace-pre-line text-white/85">{t.description}</p> : null}
+      {t.description ? <p className="max-w-3xl text-lg whitespace-pre-line text-foreground/85">{t.description}</p> : null}
 
       <section aria-labelledby="t-entries" className="grid gap-6">
         <SectionTitle id="t-entries">
-          {doubles ? "Parejas" : "Inscritos"} <span className="ml-3 text-white/60">{list.length}</span>
-          {t.max_entries ? <span className="text-white/40">/{t.max_entries}</span> : null}
+          {doubles ? "Parejas" : "Inscritos"} <span className="ml-3 text-muted-foreground">{list.length}</span>
+          {t.max_entries ? <span className="text-muted-foreground">/{t.max_entries}</span> : null}
         </SectionTitle>
         {status === "registration" && t.registration_closes_at ? (
           <p className="text-muted-foreground">Inscripciones hasta el {d(localDate(t.registration_closes_at, ctx.timezone))}.</p>
@@ -268,9 +268,9 @@ async function Tournament({
         {list.length === 0 ? (
           <p className="text-muted-foreground">Todavía no hay nadie inscrito.</p>
         ) : (
-          <ul className="grid border-t border-white/15 sm:grid-cols-2 sm:gap-x-10">
+          <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-10">
             {list.map((e) => (
-              <li key={e.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-white/15 py-3">
+              <li key={e.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border py-3">
                 <span className="min-w-0 flex-1">
                   <span className="block truncate">{entryName.get(e.id)}</span>
                   {e.note ? <span className="block truncate text-xs text-muted-foreground">{e.note}</span> : null}
@@ -330,7 +330,7 @@ async function Tournament({
                   points={{ win: t.points_win, loss: t.points_loss }}
                   qualify={t.qualifiers_per_group ?? 0}
                 />
-                <ul className="self-start border-t border-white/15">{gm.map(matchRow)}</ul>
+                <ul className="self-start border-t border-border">{gm.map(matchRow)}</ul>
               </div>
             );
           })}
@@ -340,8 +340,8 @@ async function Tournament({
               <div className="grid min-w-max auto-cols-[minmax(15rem,1fr)] grid-flow-col gap-8">
                 {Array.from({ length: koRounds }, (_, i) => i + 1).map((r) => (
                   <div key={r} className="grid content-start gap-3">
-                    <h3 className="display text-xl text-white/70">{roundName(r, koRounds)}</h3>
-                    <ul className="grid content-around gap-4 border-t border-white/15" style={{ minHeight: `${ko.filter((m) => m.round === 1).length * 5.5}rem` }}>
+                    <h3 className="display text-xl text-muted-foreground">{roundName(r, koRounds)}</h3>
+                    <ul className="grid content-around gap-4 border-t border-border" style={{ minHeight: `${ko.filter((m) => m.round === 1).length * 5.5}rem` }}>
                       {ko.filter((m) => m.round === r).map(matchRow)}
                     </ul>
                   </div>
@@ -354,8 +354,8 @@ async function Tournament({
             <div className="grid gap-8 md:grid-cols-2">
               {[...new Set(matches.map((m) => m.round))].map((r) => (
                 <div key={r} className="grid content-start gap-2">
-                  <h3 className="display text-xl text-white/70">Ronda {r}</h3>
-                  <ul className="border-t border-white/15">{matches.filter((m) => m.round === r).map(matchRow)}</ul>
+                  <h3 className="display text-xl text-muted-foreground">Ronda {r}</h3>
+                  <ul className="border-t border-border">{matches.filter((m) => m.round === r).map(matchRow)}</ul>
                 </div>
               ))}
             </div>
@@ -402,7 +402,7 @@ function StandingsTable({
         </TableHeader>
         <TableBody>
           {rows.map((r, i) => (
-            <TableRow key={r.id} className={cn(qualify > 0 && i < qualify && "bg-white/[0.05]")}>
+            <TableRow key={r.id} className={cn(qualify > 0 && i < qualify && "bg-muted/60")}>
               <TableCell>{i + 1}</TableCell>
               <TableCell className="max-w-56 truncate">{names.get(r.id) ?? "—"}</TableCell>
               <TableCell className="text-right tabular-nums">{r.played}</TableCell>

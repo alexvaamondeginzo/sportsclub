@@ -47,11 +47,11 @@ async function Fees({ params }: { params: PageProps<"/club/[club]/pagos/fees">["
         {(plans ?? []).length === 0 ? (
           <p className="text-muted-foreground">Todavía no hay cuotas.</p>
         ) : (
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {(plans ?? []).map((p) => (
-              <li key={p.id} className="grid gap-5 border-b border-white/15 py-6">
+              <li key={p.id} className="grid gap-5 border-b border-border py-6">
                 <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-                  <span className={`display min-w-0 flex-1 text-3xl ${p.active ? "" : "text-white/40"}`}>
+                  <span className={`display min-w-0 flex-1 text-3xl ${p.active ? "" : "text-muted-foreground"}`}>
                     {p.name}
                     {!p.active ? <span className="ml-3 text-lg">· archivada</span> : null}
                   </span>
@@ -65,7 +65,7 @@ async function Fees({ params }: { params: PageProps<"/club/[club]/pagos/fees">["
                 </p>
                 {canWrite ? (
                   <details className="group">
-                    <summary className="display cursor-pointer text-lg text-white/70 hover:text-white">Editar</summary>
+                    <summary className="display cursor-pointer text-lg text-muted-foreground hover:text-foreground">Editar</summary>
                     <div className="mt-5 grid gap-5">
                       <FeePlanForm slug={ctx.slug} plan={p} />
                       <form action={setFeePlanActive}>

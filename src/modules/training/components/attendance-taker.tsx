@@ -54,9 +54,9 @@ export function AttendanceTaker({ slug, sessionId, roster }: { slug: string; ses
           Todos presentes
         </Button>
       </div>
-      <ul className="border-t border-white/15">
+      <ul className="border-t border-border">
         {roster.map((r) => (
-          <li key={r.player_id} className="grid gap-3 border-b border-white/15 py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+          <li key={r.player_id} className="grid gap-3 border-b border-border py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
             <p className="min-w-0">
               <span className="display block truncate text-2xl">
                 {r.last_name}, {r.first_name}
@@ -76,9 +76,9 @@ export function AttendanceTaker({ slug, sessionId, roster }: { slug: string; ses
                       "display h-12 text-base transition-colors active:scale-[0.97]",
                       on
                         ? s === "absent"
-                          ? "bg-destructive text-black"
-                          : "bg-white text-black"
-                        : "text-white/70 ring-1 ring-white/25 hover:text-white",
+                          ? "bg-destructive text-background"
+                          : "bg-foreground text-background"
+                        : "text-muted-foreground ring-1 ring-border hover:text-foreground",
                     )}
                   >
                     {ATTENDANCE_LABELS[s]}

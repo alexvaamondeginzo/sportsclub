@@ -43,14 +43,14 @@ export async function PlayerAttendance({ ctx, playerId }: { ctx: TenantContext; 
           <p className="text-muted-foreground">
             Vino a {list.filter((r) => r.status === "present" || r.status === "late").length} de los últimos {list.length} entrenamientos con lista.
           </p>
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {list.slice(0, 12).map((r) => (
-              <li key={r.session_id} className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-white/15 py-4">
+              <li key={r.session_id} className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border py-4">
                 <span className="display w-48 text-xl capitalize">{dayLabel(localDate(r.at, ctx.timezone))}</span>
                 <span className="min-w-0 flex-1 text-muted-foreground">
                   {[localTime(r.at, ctx.timezone), r.group].filter(Boolean).join(" · ")}
                 </span>
-                <span className={cn("display text-xl", r.status === "absent" ? "text-white/50" : "text-white")}>
+                <span className={cn("display text-xl", r.status === "absent" ? "text-muted-foreground" : "text-foreground")}>
                   {ATTENDANCE_LABELS[r.status as AttendanceStatus] ?? r.status}
                 </span>
               </li>

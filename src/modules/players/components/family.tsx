@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { RELATIONSHIP_LABELS, RELATIONSHIPS, type Relationship } from "../catalog";
 import { cancelFamilyInvitation, inviteFamily, renewFamilyInvitation, unlinkGuardian, updateGuardian } from "../actions";
 
-const check = "size-5 accent-white";
+const check = "size-5 accent-foreground";
 
 export function FamilyInviteForm({ slug, playerId, canInvitePlayer }: { slug: string; playerId: string; canInvitePlayer: boolean }) {
   const [state, action] = useActionState(inviteFamily, null);
@@ -95,7 +95,7 @@ export function GuardianRow({
   const [unlinkState, unlinkAction] = useActionState(unlinkGuardian, null);
   const [confirming, setConfirming] = useState(false);
   return (
-    <li className="grid gap-4 border-b border-white/15 py-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+    <li className="grid gap-4 border-b border-border py-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
       <div className="min-w-0">
         <p className="display text-3xl">{name || email}</p>
         <p className="mt-1 text-muted-foreground">
@@ -166,7 +166,7 @@ export function PendingFamilyInvitation({
 }) {
   const [state, action] = useActionState(renewFamilyInvitation, null);
   return (
-    <li className="grid gap-3 border-b border-white/15 py-5">
+    <li className="grid gap-3 border-b border-border py-5">
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-lg font-medium">{email}</p>

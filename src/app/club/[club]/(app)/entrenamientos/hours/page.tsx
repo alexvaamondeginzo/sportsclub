@@ -95,13 +95,13 @@ async function Hours({
 
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex items-center gap-2">
-          <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="flex size-12 items-center justify-center rounded-full border border-white/50 hover:bg-white hover:text-black" aria-label="Mes anterior">
+          <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes anterior">
             <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
           </Link>
           <h2 className="px-3 text-[clamp(2rem,4vw,3rem)]">
             {MONTHS[m - 1]} {y}
           </h2>
-          <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="flex size-12 items-center justify-center rounded-full border border-white/50 hover:bg-white hover:text-black" aria-label="Mes siguiente">
+          <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes siguiente">
             <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
           </Link>
         </div>
@@ -122,13 +122,13 @@ async function Hours({
               <SectionTitle id={`h-${id}`} action={<span className="figure text-3xl">{minutesLabel(list.reduce((n, r) => n + r.minutes, 0))}</span>}>
                 {p?.name ?? "Miembro del equipo"}
               </SectionTitle>
-              <ul className="border-t border-white/15">
+              <ul className="border-t border-border">
                 {list.map((r) => (
-                  <li key={r.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-white/15 py-4">
+                  <li key={r.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-border py-4">
                     <span className="display w-44 text-xl capitalize">{dayLabel(r.worked_on)}</span>
                     <span className="min-w-0 flex-1 text-muted-foreground">
                       {r.session_id ? (
-                        <Link href={`/club/${ctx.slug}/entrenamientos/${r.session_id}`} className="hover:text-white hover:underline">
+                        <Link href={`/club/${ctx.slug}/entrenamientos/${r.session_id}`} className="hover:text-foreground hover:underline">
                           Entrenamiento
                         </Link>
                       ) : (

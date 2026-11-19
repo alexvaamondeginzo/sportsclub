@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowDown, ArrowRight, Check } from "lucide-react";
-import { CourtScene } from "@/components/brand/court-scene";
+import { ArrowRight, Check } from "lucide-react";
 import { SectionTitle } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -16,6 +15,8 @@ import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 import { UnreadAnnouncements } from "@/modules/announcements/components/unread-announcements";
 import { visibleNav } from "@/modules/registry";
+import { BrandArt } from "@/modules/site/components/sections";
+import { getSiteSettings } from "@/modules/site/public";
 
 // A layout's title template does not apply to the page in its own segment.
 export async function generateMetadata(props: PageProps<"/club/[club]/mi-zona">): Promise<Metadata> {
@@ -45,7 +46,7 @@ export default function ClubHome(props: PageProps<"/club/[club]/mi-zona">) {
 async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["params"] }) {
   const { club } = await params;
   const ctx = await requireTenant(club);
-  const user = await getSessionUser();
+  const [user, site] = await Promise.all([getSessionUser(), getSiteSettings(ctx.clubId)]);
   const firstName = user?.fullName.split(" ")[0];
   const admin = can(ctx, "members.manage");
   const nav = visibleNav(ctx);
@@ -58,39 +59,40 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
 
   return (
     <>
-      <section className="relative isolate flex min-h-[560px] items-end overflow-hidden md:min-h-[min(780px,88vh)]">
-        <CourtScene />
-        <div className="w-full px-5 pt-32 pb-14 md:px-12 md:pb-32">
-          <div className="mx-auto max-w-[1400px]">
-            <p className="text-lg text-white/85">{firstName ? `Hola, ${firstName}` : "Hola"}</p>
-            <h1 className="mt-2 max-w-5xl text-[clamp(3.75rem,12vw,11rem)] break-words">{ctx.branding.displayName}</h1>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
-              {admin ? (
-                <Button asChild size="lg">
-                  <Link href={`/club/${ctx.slug}/gestion/miembros`}>Invitar al equipo</Link>
-                </Button>
-              ) : null}
-              <p className="display text-2xl text-white/85">{ctx.roles.map((r) => ROLE_LABELS[r]).join(" · ")}</p>
-            </div>
+      {/* Same stage as the club's website: its cover photo, or the brand colour. */}
+      <section className="site-stage relative isolate overflow-hidden">
+        {site?.heroUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={site.heroUrl} alt="" className="absolute inset-0 -z-20 size-full object-cover" />
+        ) : (
+          <BrandArt className="-z-20" />
+        )}
+        <div aria-hidden className="site-shade absolute inset-0 -z-10" />
+        <div className="mx-auto max-w-[1240px] px-5 pt-16 pb-14 md:px-8 md:pt-24 md:pb-20">
+          <p className="flex items-center gap-3 text-[0.82rem] font-semibold tracking-[0.22em] text-white/90 uppercase">
+            <span aria-hidden className="h-[3px] w-10 rounded-full bg-[var(--site-brand-light)]" />
+            {firstName ? `Hola, ${firstName}` : "Hola"}
+          </p>
+          <h1 className="mt-5 max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.86] break-words text-white">{ctx.branding.displayName}</h1>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            {admin ? (
+              <Link
+                href={`/club/${ctx.slug}/gestion/miembros`}
+                className="inline-flex min-h-12 items-center rounded-full bg-white px-6 font-semibold text-[#111] transition hover:bg-white/90"
+              >
+                Invitar al equipo
+              </Link>
+            ) : null}
+            <p className="text-lg text-white/85">{ctx.roles.map((r) => ROLE_LABELS[r]).join(" · ")}</p>
           </div>
         </div>
-        <a
-          href={`#${sections[0][0]}`}
-          aria-label="Bajar al contenido"
-          className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center md:flex"
-        >
-          <span className="h-12 w-px bg-white/80" />
-          <span className="-mt-px flex size-12 items-center justify-center rounded-full border border-white/80 transition-colors hover:bg-white hover:text-black">
-            <ArrowDown className="size-4" aria-hidden strokeWidth={1.5} />
-          </span>
-        </a>
       </section>
 
-      <nav aria-label="Secciones de la página" className="sticky top-16 z-20 bg-white text-black md:top-0">
-        <ul className="no-scrollbar mx-auto flex max-w-[1400px] gap-10 overflow-x-auto px-5 py-5 md:justify-center md:px-12">
+      <nav aria-label="Secciones de la página" className="sticky top-0 z-20 border-b border-border bg-white/95 backdrop-blur">
+        <ul className="no-scrollbar mx-auto flex max-w-[1240px] gap-8 overflow-x-auto px-5 py-4 md:px-8">
           {sections.map(([id, label]) => (
             <li key={id} className="shrink-0">
-              <a href={`#${id}`} className="display text-2xl transition-opacity hover:opacity-60">
+              <a href={`#${id}`} className="display text-xl text-muted-foreground transition-colors hover:text-foreground">
                 {label}
               </a>
             </li>
@@ -98,7 +100,7 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
         </ul>
       </nav>
 
-      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-[minmax(0,1fr)] gap-24 px-5 py-20 md:gap-32 md:px-12 md:py-28">
+      <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-20 px-5 py-16 md:gap-28 md:px-8 md:py-20">
         {ctx.modules.has("comms") ? <UnreadAnnouncements ctx={ctx} /> : null}
         {admin ? <AdminOverview ctx={ctx} /> : <MemberOverview ctx={ctx} />}
 
@@ -109,34 +111,29 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
               const mod = MODULES[m];
               // The card opens the module's section when this person can see it.
               const entry = nav.find((n) => n.module === m);
+              const lead = i === 0;
               const body = (
                 <>
-                  <span
-                    aria-hidden
-                    className="absolute inset-0 -z-10"
-                    style={{
-                      background:
-                        i === 0
-                          ? "radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--brand-fill) 75%, #000), #000 70%)"
-                          : "radial-gradient(120% 120% at 100% 0%, #1c1c1c, #000 70%)",
-                    }}
-                  />
-                  <span className="display min-w-0 text-[clamp(2.25rem,5vw,4rem)] break-words">{mod?.label ?? m}</span>
-                  <span className="mt-2 flex flex-wrap items-center justify-between gap-2 text-white/80">
+                  <span className={`display min-w-0 text-[clamp(2.25rem,5vw,3.6rem)] break-words ${lead ? "text-white" : ""}`}>{mod?.label ?? m}</span>
+                  <span className={`mt-2 flex flex-wrap items-center justify-between gap-2 ${lead ? "text-white/85" : "text-muted-foreground"}`}>
                     {mod?.description}
                     {entry ? <ArrowRight aria-hidden className="size-6 transition-transform group-hover:translate-x-1" strokeWidth={1.5} /> : null}
                   </span>
                 </>
               );
-              const card = "relative isolate flex aspect-[16/9] max-w-full flex-col justify-end overflow-hidden rounded-2xl p-7 ring-1 ring-white/15";
+              // The first card in the club's colour, the rest as white cards.
+              const card = `relative isolate flex min-h-52 max-w-full flex-col justify-end overflow-hidden rounded-[1.25rem] p-7 ${lead ? "" : "site-card"}`;
+              const style = lead ? { background: "linear-gradient(150deg, var(--site-brand), var(--site-brand-deep))" } : undefined;
               return (
                 <li key={m}>
                   {entry ? (
-                    <Link href={`/club/${ctx.slug}${entry.path}`} className={`group ${card} hover:ring-white/40`}>
+                    <Link href={`/club/${ctx.slug}${entry.path}`} className={`group site-lift ${card}`} style={style}>
                       {body}
                     </Link>
                   ) : (
-                    <div className={card}>{body}</div>
+                    <div className={card} style={style}>
+                      {body}
+                    </div>
                   )}
                 </li>
               );
@@ -188,7 +185,7 @@ async function AdminOverview({ ctx }: { ctx: TenantContext }) {
         <SectionTitle id="t-resumen">Resumen</SectionTitle>
         <dl className="mt-10 grid grid-cols-2 gap-y-10 lg:grid-cols-4">
           {stats.map((s, i) => (
-            <div key={s.l} className={i % 2 === 1 || i === 2 ? "min-w-0 border-l border-white/15 pl-6 lg:pl-8" : "min-w-0 pr-4"}>
+            <div key={s.l} className={i % 2 === 1 || i === 2 ? "min-w-0 border-l border-border pl-6 lg:pl-8" : "min-w-0 pr-4"}>
               <dd className="figure text-[clamp(3.5rem,8vw,7rem)]">{s.v}</dd>
               <dt className="mt-3 text-muted-foreground">{s.l}</dt>
             </div>
@@ -198,14 +195,14 @@ async function AdminOverview({ ctx }: { ctx: TenantContext }) {
 
       <section id="primeros-pasos" aria-labelledby="t-pasos" className="scroll-mt-28">
         <SectionTitle id="t-pasos">Primeros pasos</SectionTitle>
-        <ol className="mt-10 border-t border-white/15">
+        <ol className="mt-10 border-t border-border">
           {steps.map((s, i) => (
-            <li key={s.href} className="border-b border-white/15">
-              <Link href={`/club/${ctx.slug}${s.href}`} className="group flex items-center gap-6 py-6 transition-colors hover:bg-white/[0.03]">
-                <span className="figure w-12 shrink-0 text-5xl text-white/40" aria-hidden>
-                  {s.done ? <Check className="size-9 text-white" strokeWidth={1.5} /> : i + 1}
+            <li key={s.href} className="border-b border-border">
+              <Link href={`/club/${ctx.slug}${s.href}`} className="group flex items-center gap-6 py-6 transition-colors hover:bg-muted/60">
+                <span className="figure w-12 shrink-0 text-5xl text-muted-foreground" aria-hidden>
+                  {s.done ? <Check className="size-9 text-foreground" strokeWidth={1.5} /> : i + 1}
                 </span>
-                <span className={s.done ? "display flex-1 text-3xl text-white/60 line-through decoration-2" : "display flex-1 text-3xl"}>
+                <span className={s.done ? "display flex-1 text-3xl text-muted-foreground line-through decoration-2" : "display flex-1 text-3xl"}>
                   {s.label}
                 </span>
                 <span className="sr-only">{s.done ? "(hecho)" : "(pendiente)"}</span>
@@ -225,7 +222,7 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
   if (!ctx.modules.has("players") || (!family && !staff)) {
     return (
       <section className="max-w-3xl">
-        <p className="text-2xl leading-snug text-white/85">
+        <p className="text-2xl leading-snug text-foreground/85">
           Ya formas parte de {ctx.branding.displayName}. Aquí verás tus entrenamientos, tu asistencia y tus cuotas en cuanto el club active esas
           secciones.
         </p>
@@ -272,14 +269,14 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
               <li key={p.id}>
                 <Link
                   href={`/club/${ctx.slug}/gestion/jugadores/${p.id}`}
-                  className="group flex min-h-56 flex-col justify-between rounded-2xl p-7 ring-1 ring-white/15 transition-shadow hover:ring-white"
+                  className="group flex min-h-56 flex-col justify-between rounded-2xl p-7 ring-1 ring-border transition-shadow hover:ring-foreground"
                 >
                   <span className="text-muted-foreground">{p.birth_date ? `${ageOn(p.birth_date)} años` : ""}</span>
                   <span>
                     <span className="display block text-5xl break-words">
                       {p.first_name} {p.last_name}
                     </span>
-                    <span className="mt-4 flex items-center justify-between gap-3 text-white/80">
+                    <span className="mt-4 flex items-center justify-between gap-3 text-foreground/80">
                       {pending > 0 ? `${pending === 1 ? "1 consentimiento pendiente" : `${pending} consentimientos pendientes`}` : "Consentimientos al día"}
                       <ArrowRight className="size-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
                     </span>

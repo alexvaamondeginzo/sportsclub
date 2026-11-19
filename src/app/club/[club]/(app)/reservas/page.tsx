@@ -60,16 +60,16 @@ async function Bookings({
       const ownBooking = hit.mine && hit.kind === "member";
       const tone =
         hit.kind === "training"
-          ? "bg-[color:var(--brand-fill)]/25 text-white"
+          ? "bg-[color:var(--brand-fill)]/25 text-foreground"
           : ownBooking
-            ? "bg-white text-black"
+            ? "bg-foreground text-background"
             : hit.kind === "member"
-              ? "bg-white/10 text-white/70"
-              : "bg-white/[0.06] text-white/60";
+              ? "bg-muted text-muted-foreground"
+              : "bg-muted text-muted-foreground";
       // Club bookings and blocks always show what they are for, even to whoever made them.
       const label = hit.kind !== "member" ? hit.label : ownBooking ? "Tu reserva" : manage ? (hit.booker ?? "Reservada") : "Reservada";
       return (
-        <td key={courtId} className={cn("h-14 border-b border-l border-white/10 px-3 text-sm", tone)}>
+        <td key={courtId} className={cn("h-14 border-b border-l border-border px-3 text-sm", tone)}>
           {first ? <span className="line-clamp-2">{label}</span> : <span aria-hidden className="opacity-40">·</span>}
           {!first ? <span className="sr-only">{label}</span> : null}
         </td>
@@ -78,17 +78,17 @@ async function Bookings({
     const future = from > now.getTime();
     const allowed = future && canBook && (manage || day <= lastDay);
     return (
-      <td key={courtId} className="h-14 border-b border-l border-white/10 p-0">
+      <td key={courtId} className="h-14 border-b border-l border-border p-0">
         {allowed ? (
           <Link
             href={`${base}/new?pista=${courtId}&dia=${day}&hora=${slot}`}
-            className="flex h-full w-full items-center px-3 text-sm text-white/60 hover:bg-white/[0.06] hover:text-white"
+            className="flex h-full w-full items-center px-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
             aria-label={`Libre: reservar ${courts.find((c) => c.id === courtId)?.name ?? "pista"} a las ${slot}`}
           >
             Libre
           </Link>
         ) : (
-          <span className="flex h-full items-center px-3 text-sm text-white/20">{future ? "—" : ""}</span>
+          <span className="flex h-full items-center px-3 text-sm text-muted-foreground">{future ? "—" : ""}</span>
         )}
       </td>
     );
@@ -113,11 +113,11 @@ async function Bookings({
       {(mine ?? []).length > 0 ? (
         <section aria-labelledby="t-mine" className="grid grid-cols-[minmax(0,1fr)] gap-6">
           <SectionTitle id="t-mine">Tus reservas</SectionTitle>
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {(mine ?? []).map((b) => (
               <li
                 key={b.id}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 border-b border-white/15 py-4 sm:grid-cols-[13rem_9rem_minmax(0,1fr)_auto]"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 border-b border-border py-4 sm:grid-cols-[13rem_9rem_minmax(0,1fr)_auto]"
               >
                 <span className="display text-2xl capitalize">{dayLabel(localDate(b.starts_at, ctx.timezone))}</span>
                 <span className="figure text-2xl max-sm:order-3">
@@ -137,7 +137,7 @@ async function Bookings({
                     </Button>
                   </form>
                 ) : (
-                  <span className="text-sm text-white/60 max-sm:order-2">Ya no se puede anular</span>
+                  <span className="text-sm text-muted-foreground max-sm:order-2">Ya no se puede anular</span>
                 )}
               </li>
             ))}
@@ -147,14 +147,14 @@ async function Bookings({
 
       <section aria-labelledby="t-day" className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <div className="flex flex-wrap items-center gap-2">
-          <Link href={`${base}?dia=${addDays(day, -1)}`} className="flex size-12 items-center justify-center rounded-full border border-white/50 hover:bg-white hover:text-black" aria-label="Día anterior">
+          <Link href={`${base}?dia=${addDays(day, -1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Día anterior">
             <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
           </Link>
           <h2 id="t-day" className="px-3 text-[clamp(2rem,4vw,3rem)] capitalize">
             {day === today ? "Hoy · " : ""}
             {dayLabel(day)}
           </h2>
-          <Link href={`${base}?dia=${addDays(day, 1)}`} className="flex size-12 items-center justify-center rounded-full border border-white/50 hover:bg-white hover:text-black" aria-label="Día siguiente">
+          <Link href={`${base}?dia=${addDays(day, 1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Día siguiente">
             <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
           </Link>
         </div>
@@ -164,7 +164,7 @@ async function Bookings({
               key={d}
               href={`${base}?dia=${d}`}
               aria-current={d === day ? "date" : undefined}
-              className={cn("display shrink-0 px-3 py-1.5 text-lg capitalize", d === day ? "bg-white text-black" : "text-white/70 ring-1 ring-white/30 hover:text-white")}
+              className={cn("display shrink-0 px-3 py-1.5 text-lg capitalize", d === day ? "bg-foreground text-background" : "text-muted-foreground ring-1 ring-input hover:text-foreground")}
             >
               {d === today ? "Hoy" : dayLabel(d).split(",")[0]}
             </Link>
@@ -176,16 +176,16 @@ async function Bookings({
             El club todavía no tiene pistas. {manage ? "Añádelas en Ajustes → Catálogos → Sedes y pistas." : ""}
           </p>
         ) : (
-          <div className="relative overflow-x-auto border-t border-white/15">
+          <div className="relative overflow-x-auto border-t border-border">
             <table className="w-full min-w-[36rem] table-fixed border-collapse text-left">
               <caption className="sr-only">Ocupación de las pistas el {dayLabel(day)}</caption>
               <thead>
                 <tr>
-                  <th scope="col" className="sticky left-0 z-10 w-20 bg-black py-3 pr-3 text-sm font-normal text-muted-foreground">
+                  <th scope="col" className="sticky left-0 z-10 w-20 bg-background py-3 pr-3 text-sm font-normal text-muted-foreground">
                     Hora
                   </th>
                   {courts.map((c) => (
-                    <th key={c.id} scope="col" className="border-l border-white/10 px-3 py-3">
+                    <th key={c.id} scope="col" className="border-l border-border px-3 py-3">
                       <span className="display block text-xl">{c.name}</span>
                       <span className="block text-xs font-normal text-muted-foreground">{c.venue}</span>
                     </th>
@@ -195,7 +195,7 @@ async function Bookings({
               <tbody>
                 {slots.map((s) => (
                   <tr key={s}>
-                    <th scope="row" className="figure sticky left-0 z-10 border-b border-white/10 bg-black pr-3 text-xl font-normal">
+                    <th scope="row" className="figure sticky left-0 z-10 border-b border-border bg-black pr-3 text-xl font-normal">
                       {s}
                     </th>
                     {courts.map((c) => cell(c.id, s))}
@@ -208,13 +208,13 @@ async function Bookings({
         {manage && (entries ?? []).some((e) => e.booking_id) ? (
           <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
             <h3 className="display text-2xl">Reservas y bloqueos del día</h3>
-            <ul className="border-t border-white/15">
+            <ul className="border-t border-border">
               {(entries ?? [])
                 .filter((e) => e.booking_id)
                 .map((e) => (
                   <li
                     key={e.booking_id}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 border-b border-white/15 py-3 sm:grid-cols-[9rem_8rem_minmax(0,1fr)_auto]"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 border-b border-border py-3 sm:grid-cols-[9rem_8rem_minmax(0,1fr)_auto]"
                   >
                     <span className="figure text-xl">
                       {localTime(e.starts_at, ctx.timezone)}–{localTime(e.ends_at, ctx.timezone)}

@@ -97,21 +97,21 @@ async function Treasury({
       <section aria-labelledby="t-month" className="grid gap-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex items-center gap-2">
-            <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="flex size-12 items-center justify-center rounded-full border border-white/50 hover:bg-white hover:text-black" aria-label="Mes anterior">
+            <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes anterior">
               <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
             </Link>
             <h2 id="t-month" className="px-3 text-[clamp(2rem,4vw,3rem)]">
               {monthLabel(month)}
             </h2>
-            <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="flex size-12 items-center justify-center rounded-full border border-white/50 hover:bg-white hover:text-black" aria-label="Mes siguiente">
+            <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes siguiente">
               <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
             </Link>
           </div>
           {canWrite ? <GenerateChargesForm slug={ctx.slug} day={month === today.slice(0, 7) ? undefined : from} label={`Generar cargos de ${monthLabel(month)}`} /> : null}
         </div>
-        <dl className="grid grid-cols-2 border-y border-white/15 lg:grid-cols-4">
+        <dl className="grid grid-cols-2 border-y border-border lg:grid-cols-4">
           {tiles.map(([k, v, sub]) => (
-            <div key={k} className="grid gap-1 border-b border-white/15 py-6 pr-4 odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0 [&:not(:first-child)]:lg:pl-8 even:pl-4 lg:even:pl-8">
+            <div key={k} className="grid gap-1 border-b border-border py-6 pr-4 odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0 [&:not(:first-child)]:lg:pl-8 even:pl-4 lg:even:pl-8">
               <dt className="text-sm text-muted-foreground">{k}</dt>
               <dd className="figure text-[clamp(1.75rem,3.5vw,3rem)]">{v}</dd>
               <dd className="text-sm text-muted-foreground">{sub}</dd>
@@ -122,11 +122,11 @@ async function Treasury({
           {settings?.auto_charges === false
             ? "Los cargos automáticos están desactivados: genéralos con el botón."
             : "Los cargos de cada periodo se crean solos la primera noche del periodo."}{" "}
-          <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=cargos`} className="underline hover:text-white" download>
+          <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=cargos`} className="underline hover:text-foreground" download>
             Descargar cargos (CSV)
           </a>{" "}
           ·{" "}
-          <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=pagos`} className="underline hover:text-white" download>
+          <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=pagos`} className="underline hover:text-foreground" download>
             Descargar pagos (CSV)
           </a>
         </p>
@@ -137,10 +137,10 @@ async function Treasury({
         {(debtors ?? []).length === 0 ? (
           <p className="text-muted-foreground">Nadie tiene pagos vencidos.</p>
         ) : (
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {(debtors ?? []).slice(0, 15).map((d) => (
               <li key={d.player_id}>
-                <Link href={`${base}/players/${d.player_id}`} className="group grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4 border-b border-white/15 py-4 hover:bg-white/[0.03]">
+                <Link href={`${base}/players/${d.player_id}`} className="group grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4 border-b border-border py-4 hover:bg-muted/60">
                   <span className="min-w-0">
                     <span className="display block truncate text-2xl">{d.player_name}</span>
                     <span className="text-sm text-muted-foreground">
@@ -148,7 +148,7 @@ async function Treasury({
                     </span>
                   </span>
                   <span className="figure text-3xl text-destructive">{formatEuros(d.overdue_cents)}</span>
-                  <ChevronRight className="size-5 text-white/50 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </Link>
               </li>
             ))}
@@ -161,9 +161,9 @@ async function Treasury({
         {(payments ?? []).length === 0 ? (
           <p className="text-muted-foreground">No se ha registrado ningún pago este mes.</p>
         ) : (
-          <ul className="border-t border-white/15">
+          <ul className="border-t border-border">
             {(payments ?? []).slice(0, 30).map((p) => (
-              <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-white/15 py-4 sm:grid-cols-[7rem_minmax(0,1fr)_auto_auto]">
+              <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border py-4 sm:grid-cols-[7rem_minmax(0,1fr)_auto_auto]">
                 <span className="hidden text-muted-foreground sm:block">{formatDate(`${p.paid_on}T12:00:00Z`, ctx.timezone)}</span>
                 <span className="min-w-0">
                   <Link href={`${base}/players/${p.player_id}`} className="display block truncate text-2xl hover:underline">
@@ -174,7 +174,7 @@ async function Treasury({
                   </span>
                 </span>
                 <span className="figure text-3xl">{formatEuros(p.amount_cents)}</span>
-                <Link href={`${base}/receipts/${p.id}`} className="hidden text-sm text-muted-foreground hover:text-white sm:block">
+                <Link href={`${base}/receipts/${p.id}`} className="hidden text-sm text-muted-foreground hover:text-foreground sm:block">
                   Recibo nº {p.receipt_number}
                 </Link>
               </li>
