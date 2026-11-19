@@ -64,8 +64,12 @@ test("admin A joins club A through the invitation link", async ({ page }) => {
   await expect(page).toHaveURL(/\/club\/club-tenis-norte\/mi-zona$/);
   await expect(page.getByRole("heading", { level: 1, name: "Club Tenis Norte" })).toBeVisible();
   await expect(page.getByText("Hola, Ana", { exact: true })).toBeVisible();
-  for (const item of ["Inicio", "Miembros", "Ajustes del club"]) {
-    await expect(page.getByRole("link", { name: item })).toBeVisible();
+  const header = page.getByRole("banner");
+  await expect(header.getByRole("link", { name: "Inicio", exact: true })).toBeVisible();
+  // Members and club settings live under «Gestión».
+  await header.getByRole("link", { name: "Gestión", exact: true }).click();
+  for (const item of ["Miembros", "Ajustes del club"]) {
+    await expect(header.getByRole("link", { name: item, exact: true })).toBeVisible();
   }
 });
 
