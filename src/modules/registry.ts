@@ -9,7 +9,7 @@ import type { ModuleKey, Permission } from "@/core/auth/roles";
 export type NavEntry = {
   id: string;
   label: string;
-  path: string; // relative to /club/[club]/mi-zona
+  path: string; // relative to /club/[club]; "/gestion/…" entries form the staff area
   icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy" | "globe";
   module?: ModuleKey;
   anyPermission?: Permission[];

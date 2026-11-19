@@ -21,7 +21,7 @@ test("the admin uploads the club's logo and it shows in the menu", async ({ page
   const message = page.getByRole("status").filter({ hasText: "Logotipo" }).or(page.getByRole("alert").filter({ hasText: /imagen|logotipo|permiso/i }));
   await expect(message).toHaveText("Logotipo guardado.");
   await page.reload();
-  const logo = page.getByRole("navigation", { name: "Menú del club" }).locator("img");
+  const logo = page.getByRole("banner").locator("img");
   await expect(logo).toBeVisible();
   const src = (await logo.getAttribute("src")) ?? "";
   expect(src).toMatch(/\/storage\/v1\/object\/public\/club-assets\/[0-9a-f-]{36}\/logo-\d+\.png$/);

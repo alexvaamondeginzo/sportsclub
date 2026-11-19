@@ -20,9 +20,10 @@ const ADMIN_ONLY = [`${APP}/gestion/miembros`, `${APP}/gestion/miembros/roles`, 
 
 test("families only reach their own screens", async ({ page }) => {
   await login(page, USERS.familyB.email, CLUB);
-  const menu = page.getByRole("navigation", { name: "Menú del club" });
-  for (const label of ["Miembros", "Ajustes del club", "Tesorería", "Jugadores"]) {
-    await expect(menu.getByRole("link", { name: label, exact: true })).toHaveCount(0);
+  const header = page.getByRole("banner");
+  await expect(header.getByRole("link", { name: "Mi zona", exact: true })).toBeVisible();
+  for (const label of ["Gestión", "Miembros", "Ajustes del club", "Tesorería", "Jugadores"]) {
+    await expect(header.getByRole("link", { name: label, exact: true })).toHaveCount(0);
   }
   for (const path of [...ADMIN_ONLY, `${APP}/gestion/jugadores`, `${APP}/entrenamientos/hours`, `${APP}/avisos/new`, "/platform"]) {
     await expectNotFound(page, path);
@@ -31,9 +32,13 @@ test("families only reach their own screens", async ({ page }) => {
 
 test("coaches do not reach admin or treasury screens", async ({ page }) => {
   await login(page, USERS.coachA.email, CLUB);
-  const menu = page.getByRole("navigation", { name: "Menú del club" });
-  for (const label of ["Miembros", "Ajustes del club", "Tesorería"]) {
-    await expect(menu.getByRole("link", { name: label, exact: true })).toHaveCount(0);
+  const header = page.getByRole("banner");
+  await expect(header.getByRole("link", { name: "Tesorería", exact: true })).toHaveCount(0);
+  // Coaches have «Gestión» for players and groups, but not members or club settings.
+  await header.getByRole("link", { name: "Gestión", exact: true }).click();
+  await expect(header.getByRole("link", { name: "Jugadores", exact: true })).toBeVisible();
+  for (const label of ["Miembros", "Ajustes del club"]) {
+    await expect(header.getByRole("link", { name: label, exact: true })).toHaveCount(0);
   }
   for (const path of [...ADMIN_ONLY, "/platform"]) {
     await expectNotFound(page, path);

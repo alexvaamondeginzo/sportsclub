@@ -26,10 +26,10 @@ export default function NewsPage(props: PageProps<"/club/[club]/noticias">) {
 
 async function News({ params, searchParams }: Pick<PageProps<"/club/[club]/noticias">, "params" | "searchParams">) {
   const { club } = await params;
-  const { brand, site, lang, signedIn } = await loadSite(club, (await searchParams).lang, { requirePublished: true });
+  const { brand, site, lang, signedIn, member } = await loadSite(club, (await searchParams).lang, { requirePublished: true });
   const posts = await getPublishedPosts(brand.clubId, 30);
   return (
-    <SiteFrame brand={brand} site={site} lang={lang} current="news" path={`/club/${brand.slug}/noticias`} signedIn={signedIn}>
+    <SiteFrame brand={brand} site={site} lang={lang} current="news" path={`/club/${brand.slug}/noticias`} signedIn={signedIn} member={member}>
       <main className="pt-10">
         <NewsSection slug={brand.slug} posts={posts} lang={lang} heading="h1" />
       </main>

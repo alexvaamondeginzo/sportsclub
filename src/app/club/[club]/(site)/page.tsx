@@ -66,7 +66,7 @@ async function ClubHome({ params, searchParams }: Pick<PageProps<"/club/[club]">
   const now = new Date().getTime();
 
   return (
-    <SiteFrame brand={brand} site={site} lang={lang} current="home" path={`/club/${brand.slug}`} signedIn={ctx.signedIn} overlay={site.sections.includes("hero")}>
+    <SiteFrame brand={brand} site={site} lang={lang} current="home" path={`/club/${brand.slug}`} signedIn={ctx.signedIn} member={ctx.member} overlay={site.sections.includes("hero")}>
       <main>
         {site.sections.includes("hero") ? (
           <>
@@ -109,7 +109,7 @@ function ComingSoon({ ctx }: { ctx: SiteContext }) {
   const appHref = `/club/${brand.slug}/mi-zona`;
   const enter = ctx.signedIn ? appHref : `/login?next=${encodeURIComponent(appHref)}`;
   return (
-    <SiteFrame brand={brand} site={ctx.site} lang={lang} current="home" path={`/club/${brand.slug}`} signedIn={ctx.signedIn} overlay>
+    <SiteFrame brand={brand} site={ctx.site} lang={lang} current="home" path={`/club/${brand.slug}`} signedIn={ctx.signedIn} member={ctx.member} overlay>
       <main>
         <section className="site-stage relative isolate flex min-h-[min(80svh,760px)] items-end overflow-hidden">
           {ctx.site?.heroUrl ? (

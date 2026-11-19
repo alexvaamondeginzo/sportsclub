@@ -46,7 +46,7 @@ export default function PostPage(props: PageProps<"/club/[club]/noticias/[post]"
 
 async function PostView({ params, searchParams }: Pick<PageProps<"/club/[club]/noticias/[post]">, "params" | "searchParams">) {
   const { club, post: slug } = await params;
-  const { brand, site, lang, signedIn } = await loadSite(club, (await searchParams).lang, { requirePublished: true });
+  const { brand, site, lang, signedIn, member } = await loadSite(club, (await searchParams).lang, { requirePublished: true });
   const post = await getPost(brand.clubId, slug);
   if (!post) notFound();
   const t = dict(lang);
@@ -54,7 +54,7 @@ async function PostView({ params, searchParams }: Pick<PageProps<"/club/[club]/n
   const title = english ? post.titleEn! : post.title;
   const body = english ? post.bodyEn! : post.body;
   return (
-    <SiteFrame brand={brand} site={site} lang={lang} current="news" path={`/club/${brand.slug}/noticias/${post.slug}`} signedIn={signedIn}>
+    <SiteFrame brand={brand} site={site} lang={lang} current="news" path={`/club/${brand.slug}/noticias/${post.slug}`} signedIn={signedIn} member={member}>
       <main className="mx-auto max-w-[860px] px-5 pt-10 pb-12 md:px-8">
         <Link href={withLang(`/club/${brand.slug}/noticias`, lang)} className="font-semibold underline-offset-4 hover:underline">
           ← {t.backToNews}

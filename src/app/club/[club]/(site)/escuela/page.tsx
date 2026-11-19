@@ -29,7 +29,7 @@ export default function SchoolPage(props: PageProps<"/club/[club]/escuela">) {
 async function School({ params, searchParams }: Pick<PageProps<"/club/[club]/escuela">, "params" | "searchParams">) {
   const { club } = await params;
   const sp = await searchParams;
-  const { brand, site, lang, signedIn } = await loadSite(club, sp.lang, { requirePublished: true });
+  const { brand, site, lang, signedIn, member } = await loadSite(club, sp.lang, { requirePublished: true });
   const groups = await getSchoolGroups(brand.clubId);
   const t = dict(lang);
   const preselect = typeof sp.grupo === "string" && groups.some((g) => g.id === sp.grupo) ? sp.grupo : undefined;
@@ -38,7 +38,7 @@ async function School({ params, searchParams }: Pick<PageProps<"/club/[club]/esc
     label: `${g.name}${g.category ? ` · ${g.category}` : ""}${g.freePlaces === 0 ? ` (${lang === "en" ? "waiting list" : "lista de espera"})` : ""}`,
   }));
   return (
-    <SiteFrame brand={brand} site={site} lang={lang} current="school" path={`/club/${brand.slug}/escuela`} signedIn={signedIn}>
+    <SiteFrame brand={brand} site={site} lang={lang} current="school" path={`/club/${brand.slug}/escuela`} signedIn={signedIn} member={member}>
       <main>
         <h1 className="sr-only">
           {t.school} · {brand.displayName}

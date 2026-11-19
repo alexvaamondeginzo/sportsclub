@@ -336,15 +336,16 @@ body:has(.site) {
     color: #fff;
   }
   /* Content area of a page: room for the brand block on the top right. */
+  /* Same width and side margins as the club header, so content lines up under it. */
   .page {
     margin-inline: auto;
     width: 100%;
-    max-width: 1400px;
+    max-width: 1240px;
     padding: 2.5rem 1.25rem 5rem;
   }
   @media (min-width: 768px) {
     .page {
-      padding: 8.5rem 3rem 7rem;
+      padding: 4rem 2rem 7rem;
     }
   }
   .no-scrollbar::-webkit-scrollbar {

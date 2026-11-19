@@ -1,15 +1,15 @@
 import { Suspense } from "react";
-import { ClubCorner, ClubMobileBar, ClubRail, type ClubNavProps } from "@/components/layout/club-rail";
+import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ROLE_LABELS } from "@/core/auth/roles";
-import { getSessionUser } from "@/core/auth/session";
 import { clubAssetUrl } from "@/core/branding/assets";
 import { BrandStyleTag } from "@/core/branding/brand-style-tag";
-import { createClient } from "@/core/db/server";
+import { siteBrandVars } from "@/core/branding/theme";
 import { getTenantContext, requireTenant } from "@/core/tenant/context";
 import { clubMetadata } from "@/modules/branding/metadata";
-import { visibleNav } from "@/modules/registry";
-import type { Metadata } from "next";
+import { ClubHeader } from "@/modules/site/components/club-header";
+import { headerMember } from "@/modules/site/member-nav";
+import { getSiteSettings } from "@/modules/site/public";
 
 /**
  * Tab title, icon and installable app in the club's name — for members
@@ -39,35 +39,32 @@ export default function ClubLayout({ children, params }: LayoutProps<"/club/[clu
 async function ClubShell({ params, children }: { params: LayoutProps<"/club/[club]">["params"]; children: React.ReactNode }) {
   const { club } = await params;
   const ctx = await requireTenant(club);
-  const user = await getSessionUser();
-  const supabase = await createClient();
-  const [{ data: myClubs }, { data: unread }] = await Promise.all([
-    supabase.rpc("my_clubs"),
-    ctx.modules.has("comms") ? supabase.rpc("my_unread_announcements", { p_club: ctx.clubId }) : Promise.resolve({ data: 0 }),
-  ]);
-
-  const navProps: ClubNavProps = {
-    slug: ctx.slug,
-    clubName: ctx.branding.displayName,
-    logoUrl: clubAssetUrl(ctx.branding.logoPath),
-    userLabel: user?.fullName || user?.email || "",
-    roleLabel: ctx.roles.map((r) => ROLE_LABELS[r]).join(" · "),
-    nav: visibleNav(ctx),
-    multipleClubs: (myClubs?.length ?? 0) > 1,
-    badges: { comms: unread ?? 0 },
-  };
+  const [member, site] = await Promise.all([headerMember(ctx), getSiteSettings(ctx.clubId)]);
+  const base = `/club/${ctx.slug}`;
+  const publicNav = site?.published
+    ? [
+        { key: "home", label: "El club", href: base },
+        { key: "news", label: "Noticias", href: `${base}/noticias` },
+        { key: "school", label: "Escuela", href: `${base}/escuela` },
+      ]
+    : [];
 
   return (
     <>
       <BrandStyleTag brand={{ primary: ctx.branding.primaryColor, secondary: ctx.branding.secondaryColor }} />
-      <div className="print:hidden">
-        <ClubRail {...navProps} />
-        <ClubMobileBar {...navProps} />
-      </div>
-      <div className="relative min-h-dvh md:pl-[104px] print:pl-0">
-        <div className="print:hidden">
-          <ClubCorner clubName={navProps.clubName} userLabel={navProps.userLabel} />
-        </div>
+      <div className="min-h-dvh max-md:pb-16 print:pb-0" style={siteBrandVars({ primary: ctx.branding.primaryColor }) as CSSProperties}>
+        {/* Same header as the club's public website; the members' area turns light in phase U3. */}
+        <ClubHeader
+          slug={ctx.slug}
+          clubName={ctx.branding.displayName}
+          logoUrl={clubAssetUrl(ctx.branding.logoPath)}
+          tagline={site?.tagline}
+          tone="dark"
+          publicNav={publicNav}
+          enterHref={`${base}/mi-zona`}
+          enterLabel="Mi zona"
+          member={member}
+        />
         <main>{children}</main>
         {!ctx.branding.whiteLabel ? <PoweredBy /> : null}
       </div>
@@ -86,13 +83,12 @@ function PoweredBy() {
 
 function ShellSkeleton() {
   return (
-    <div className="flex min-h-dvh" aria-busy="true">
-      <div className="fixed inset-y-0 left-0 hidden w-[104px] flex-col items-center gap-4 bg-black py-7 md:flex">
-        <Skeleton className="size-14" />
-        <Skeleton className="mt-8 size-10" />
-        <Skeleton className="size-10" />
+    <div className="min-h-dvh" aria-busy="true">
+      <div className="flex h-20 items-center gap-3 bg-black px-5 md:px-8">
+        <Skeleton className="size-11" />
+        <Skeleton className="h-7 w-48" />
       </div>
-      <div className="page md:pl-[152px]">
+      <div className="page">
         <Skeleton className="h-24 w-96 max-w-full" />
       </div>
     </div>

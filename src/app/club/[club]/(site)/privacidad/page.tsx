@@ -27,11 +27,11 @@ export default function ClubPrivacyPage(props: PageProps<"/club/[club]/privacida
  */
 async function Privacy({ params, searchParams }: Pick<PageProps<"/club/[club]/privacidad">, "params" | "searchParams">) {
   const { club } = await params;
-  const { brand, site, lang, signedIn } = await loadSite(club, (await searchParams).lang, { requirePublished: true });
+  const { brand, site, lang, signedIn, member } = await loadSite(club, (await searchParams).lang, { requirePublished: true });
   const controller = brand.legalName ?? brand.displayName;
   const contact = brand.contactEmail;
   return (
-    <SiteFrame brand={brand} site={site} lang={lang} current="privacy" path={`/club/${brand.slug}/privacidad`} signedIn={signedIn}>
+    <SiteFrame brand={brand} site={site} lang={lang} current="privacy" path={`/club/${brand.slug}/privacidad`} signedIn={signedIn} member={member}>
       <main className="mx-auto max-w-[860px] px-5 pt-10 pb-12 md:px-8">
         <article lang="es" className="site-card grid gap-5 p-7 text-lg leading-relaxed text-[#2a2a2a] md:p-12">
           <h1 className="text-[clamp(2.4rem,6vw,3.6rem)] leading-[0.92] text-[#111]">Privacidad de esta web</h1>
