@@ -179,6 +179,16 @@ Encontrados en la revisión independiente de la fase 11 (otro agente, sobre una 
 
 Índices añadidos en la fase 11 tras revisar las claves foráneas y las consultas de cada pantalla: asistencia y respuestas por jugador, inscripciones por jugador y pareja, cargos por cuota, horarios por grupo, sesiones por entrenador, avisos por autor y destinatarios por grupo y jugador.
 
+## Recordatorios de pago (automatización A)
+
+Migración `20261121000100_payment_reminders`. El cron nocturno (`/api/cron/daily`), después de crear los cargos del periodo:
+
+- `cron_payment_reminders()` decide qué cargos pendientes necesitan aviso: 3 días antes del vencimiento, a los 3 y a los 10 días de retraso (ventanas de varios días, así una noche sin cron se recupera). Cada etapa se envía una sola vez y nunca hacia atrás; queda anotada en `private.charge_reminders`. Reciben el aviso los familiares vinculados con «recibe comunicaciones» y la cuenta del propio deportista, con correo confirmado. Un correo por familia con todos sus cargos.
+- `cron_treasury_digest()` los lunes (hora del club) manda a administradores y roles con `treasury.write` un resumen: atrasados, lo que vence esa semana y recordatorios enviados. Una vez por club y semana (`private.treasury_digests`).
+- Se activan o desactivan por club en Pagos › Ajustes (`treasury_settings.payment_reminders`, activado por defecto). Si el correo no está configurado, el cron no llama a estas funciones, para no marcar como enviado nada que no salió.
+- Las dos funciones solo las ejecuta el servidor (`service_role`); las tablas de registro están en el esquema `private`. El registro se borra pasado un año (`cron_cleanup`).
+- Pruebas: `supabase/tests/021_payment_reminders.test.sql` y `tests/unit/email.test.ts`.
+
 ## Clubes de demostración (solo desarrollo)
 
 `supabase/seed-demo.sql` crea tres clubes inventados con la web publicada: CD Atlántico (fútbol), Lucha Canaria Malpaís y Atletismo Jable (`/club/demo-…`). Grupos con plazas, horarios, un torneo para la cuenta atrás, noticias (una en borrador) y patrocinadores. Sin personas, jugadores ni dinero; correos `example.com`. Se niega a ejecutarse si no se pone antes `set sportsclub.allow_demo = 'yes'`, y no repite clubes que ya existen. Instrucciones y cómo borrarlos, en la cabecera del fichero.

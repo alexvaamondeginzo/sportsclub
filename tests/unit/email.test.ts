@@ -95,3 +95,65 @@ describe("sending", () => {
     expect(emailConfigured()).toBe(false);
   });
 });
+
+describe("payment reminders", async () => {
+  const { buildReminderEmails } = await import("@/core/email/reminders");
+  const { treasuryDigestEmail } = await import("@/core/email/templates");
+  const row = (over: Partial<Parameters<typeof buildReminderEmails>[0][number]> = {}) => ({
+    club_id: "c1",
+    slug: "cd-norte",
+    club_name: "CD Norte",
+    charge_id: "11111111-aaaa",
+    stage: "before_3",
+    description: "Cuota 11/2026",
+    amount_due_cents: 3000,
+    due_on: "2026-11-05",
+    player_name: "Lucía Pérez",
+    user_id: "u1",
+    email: "madre@example.com",
+    full_name: "Marta Pérez",
+    iban: "ES9121000418450200051332",
+    payment_instructions: null,
+    ...over,
+  });
+
+  it("sends one e-mail per family with every charge, the total and how to pay", () => {
+    const out = buildReminderEmails(
+      [row(), row({ charge_id: "22222222-bbbb", player_name: "Hugo Pérez", amount_due_cents: 1550, stage: "after_3", due_on: "2026-11-01" })],
+      "https://gnz.example",
+    );
+    expect(out).toHaveLength(1);
+    const { mail, to } = out[0];
+    expect(to).toBe("madre@example.com");
+    expect(mail.subject).toContain("pago pendiente");
+    expect(mail.subject).toContain("45,50");
+    expect(mail.text).toContain("Hugo Pérez");
+    expect(mail.text).toContain("vence el 5 de noviembre");
+    expect(mail.text).toContain("ES91 2100 0418 4502 0005 1332");
+    expect(mail.text).toContain("https://gnz.example/club/cd-norte/pagos");
+    // Earliest due date first.
+    expect(mail.text.indexOf("Hugo")).toBeLessThan(mail.text.indexOf("Lucía"));
+  });
+
+  it("is friendly before the due date and the key is stable for retries", () => {
+    const a = buildReminderEmails([row()], "https://gnz.example");
+    const b = buildReminderEmails([row()], "https://gnz.example");
+    expect(a[0].mail.subject).toContain("recordatorio de pago");
+    expect(a[0].idempotencyKey).toBe(b[0].idempotencyKey);
+  });
+
+  it("escapes what people typed and skips settled or unknown rows", () => {
+    const out = buildReminderEmails(
+      [row({ player_name: "<b>x</b>" }), row({ user_id: "u2", amount_due_cents: 0 }), row({ user_id: "u3", stage: "weird" })],
+      "https://gnz.example",
+    );
+    expect(out).toHaveLength(1);
+    expect(out[0].mail.html).not.toContain("<b>x</b>");
+  });
+
+  it("summarises the week for the treasurer", () => {
+    const m = treasuryDigestEmail({ clubName: "CD Norte", recipientName: "Ana", overdueCount: 2, overdueCents: 6000, weekCount: 1, weekCents: 3000, remindersSent: 4, url: "https://gnz.example/club/cd-norte/pagos" });
+    expect(m.subject).toContain("2 pagos atrasados");
+    expect(m.text).toContain("Vencen esta semana: 1");
+  });
+});

@@ -90,6 +90,7 @@ export const generateSchema = z.object({ slug, day: isoDay.optional() });
 export const settingsSchema = z.object({
   slug,
   autoCharges: z.enum(["on"]).optional().transform((v) => v === "on"),
+  paymentReminders: z.enum(["on"]).optional().transform((v) => v === "on"),
   dueDay: z.coerce.number({ error: "Elige un día." }).int().min(1).max(28),
   seasonStartMonth: z.coerce.number().int().min(1).max(12),
   legalName: z.string().max(160, { error: "Máximo 160 caracteres." }).optional(),

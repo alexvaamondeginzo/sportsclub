@@ -214,6 +214,7 @@ export async function saveTreasurySettings(_prev: ActionResult | null, formData:
     .from("treasury_settings")
     .update({
       auto_charges: d.autoCharges,
+      payment_reminders: d.paymentReminders,
       due_day: d.dueDay,
       season_start_month: d.seasonStartMonth,
       legal_name: d.legalName ?? null,

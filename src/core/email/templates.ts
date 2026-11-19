@@ -83,3 +83,120 @@ ${button(url, "Ver la solicitud")}`,
   );
   return { subject, html, text };
 }
+
+// ---------------------------------------------------------------------
+// Payments (automation A)
+// ---------------------------------------------------------------------
+
+export type ReminderStage = "before_3" | "after_3" | "after_10";
+export type ReminderItem = { playerName: string; description: string; amountDueCents: number; dueOn: string; stage: ReminderStage };
+
+const STAGE_ORDER: ReminderStage[] = ["before_3", "after_3", "after_10"];
+const euros = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+const formatCents = (c: number) => euros.format(c / 100);
+/** "2026-11-05" → "5 de noviembre" (calendar date, no time zone shift). */
+function formatDueDay(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+const groupIban = (iban: string) => iban.replace(/\s+/g, "").toUpperCase().replace(/(.{4})/g, "$1 ").trim();
+
+/** One e-mail per family and club, with every charge that needs a reminder tonight. */
+export function paymentReminderEmail(input: {
+  clubName: string;
+  recipientName: string | null;
+  items: ReminderItem[];
+  url: string;
+  iban: string | null;
+  instructions: string | null;
+}): Rendered {
+  const { clubName, recipientName, items, url, iban, instructions } = input;
+  const worst = items.reduce<ReminderStage>((w, i) => (STAGE_ORDER.indexOf(i.stage) > STAGE_ORDER.indexOf(w) ? i.stage : w), "before_3");
+  const total = items.reduce((s, i) => s + i.amountDueCents, 0);
+  const subject = oneLine(
+    worst === "before_3"
+      ? `${clubName}: recordatorio de pago (${formatCents(total)})`
+      : `${clubName}: tienes un pago pendiente (${formatCents(total)})`,
+  );
+  const greeting = recipientName ? `Hola, ${recipientName.split(" ")[0]}:` : "Hola:";
+  const many = items.length > 1;
+  const lead =
+    worst === "before_3"
+      ? `Te recordamos que en unos días ${many ? "vencen estos pagos" : "vence este pago"}:`
+      : worst === "after_3"
+        ? `Según nuestros registros, ${many ? "estos pagos siguen pendientes" : "este pago sigue pendiente"}:`
+        : `${many ? "Hay pagos que llevan" : "Este pago lleva"} más de diez días pendiente${many ? "s" : ""}. Si ya ${many ? "los has hecho" : "lo has hecho"}, avisa al club para que lo anote:`;
+  const line = (i: ReminderItem) => `${i.playerName} · ${i.description} · ${formatCents(i.amountDueCents)} · vence el ${formatDueDay(i.dueOn)}`;
+  const how = [iban ? `Transferencia a ${groupIban(iban)} (indica el nombre del deportista).` : null, instructions].filter(
+    (l): l is string => !!l,
+  );
+  const text = [
+    greeting,
+    "",
+    lead,
+    ...items.map((i) => `- ${line(i)}`),
+    "",
+    ...(how.length ? ["Cómo pagar:", ...how, ""] : []),
+    `Ver tus pagos: ${url}`,
+    "",
+    "Si ya has pagado, no hagas caso de este correo.",
+  ].join("\n");
+  const rows = items
+    .map(
+      (i) => `<tr><td style="padding:10px 0;border-bottom:1px solid #eee;font-size:15px;line-height:1.4">
+<strong>${escapeHtml(i.playerName)}</strong><br><span style="color:#555">${escapeHtml(i.description)} · vence el ${escapeHtml(formatDueDay(i.dueOn))}</span></td>
+<td style="padding:10px 0 10px 12px;border-bottom:1px solid #eee;font-size:15px;text-align:right;white-space:nowrap"><strong>${escapeHtml(formatCents(i.amountDueCents))}</strong></td></tr>`,
+    )
+    .join("");
+  const html = layout(
+    clubName,
+    `<p style="margin:0 0 12px;font-size:16px">${escapeHtml(greeting)}</p>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.5">${escapeHtml(lead)}</p>
+<table role="presentation" style="width:100%;border-collapse:collapse">${rows}</table>
+${how.length ? `<p style="margin:20px 0 4px;font-size:14px;font-weight:bold">Cómo pagar</p>${how.map((h) => `<p style="margin:0 0 6px;font-size:14px;line-height:1.5;white-space:pre-line">${escapeHtml(h)}</p>`).join("")}` : ""}
+${button(url, "Ver mis pagos")}`,
+    "Si ya has pagado, no hagas caso de este correo. Te escribimos porque figuras como familiar o deportista en el club.",
+  );
+  return { subject, html, text };
+}
+
+/** Monday summary for the people who manage payments. */
+export function treasuryDigestEmail(input: {
+  clubName: string;
+  recipientName: string | null;
+  overdueCount: number;
+  overdueCents: number;
+  weekCount: number;
+  weekCents: number;
+  remindersSent: number;
+  url: string;
+}): Rendered {
+  const { clubName, recipientName, overdueCount, overdueCents, weekCount, weekCents, remindersSent, url } = input;
+  const subject = oneLine(
+    overdueCount > 0
+      ? `${clubName}: ${overdueCount} ${overdueCount === 1 ? "pago atrasado" : "pagos atrasados"} (${formatCents(overdueCents)})`
+      : `${clubName}: resumen de pagos de la semana`,
+  );
+  const greeting = recipientName ? `Hola, ${recipientName.split(" ")[0]}:` : "Hola:";
+  const lines = [
+    `Atrasados: ${overdueCount} (${formatCents(overdueCents)})`,
+    `Vencen esta semana: ${weekCount} (${formatCents(weekCents)})`,
+    `Recordatorios enviados a familias en los últimos 7 días: ${remindersSent}`,
+  ];
+  const text = [greeting, "", "Así están los pagos del club:", ...lines.map((l) => `- ${l}`), "", `Ver el detalle: ${url}`].join("\n");
+  const cell = (label: string, value: string) =>
+    `<td style="padding:14px;background:#f6f6f6;border-radius:8px;vertical-align:top"><p style="margin:0;font-size:12px;color:#555;text-transform:uppercase;letter-spacing:.06em">${escapeHtml(label)}</p><p style="margin:6px 0 0;font-size:20px;font-weight:bold">${escapeHtml(value)}</p></td>`;
+  const html = layout(
+    clubName,
+    `<p style="margin:0 0 12px;font-size:16px">${escapeHtml(greeting)}</p>
+<p style="margin:0 0 16px;font-size:16px;line-height:1.5">Así están los pagos del club esta semana:</p>
+<table role="presentation" style="width:100%;border-collapse:separate;border-spacing:8px 0"><tr>
+${cell(`Atrasados (${overdueCount})`, formatCents(overdueCents))}
+${cell(`Vencen esta semana (${weekCount})`, formatCents(weekCents))}
+</tr></table>
+<p style="margin:16px 0 0;font-size:14px;color:#555">GNZ ha enviado ${remindersSent} ${remindersSent === 1 ? "recordatorio" : "recordatorios"} a familias en los últimos 7 días.</p>
+${button(url, "Ver los pagos")}`,
+    "Recibes este resumen los lunes porque gestionas los pagos del club. Se desactiva junto con los recordatorios en Pagos › Ajustes.",
+  );
+  return { subject, html, text };
+}

@@ -339,6 +339,7 @@ export function TreasurySettingsForm({
   slug: string;
   settings: {
     auto_charges: boolean;
+    payment_reminders: boolean;
     due_day: number;
     season_start_month: number;
     legal_name: string | null;
@@ -358,6 +359,15 @@ export function TreasurySettingsForm({
           <span>
             <span className="block text-lg">Crear los cargos solos al empezar cada periodo</span>
             <span className="block text-sm text-muted-foreground">Cada noche se crean los del mes (o trimestre, o temporada) en curso. Si lo quitas, usa el botón «Generar cargos» del panel.</span>
+          </span>
+        </label>
+        <label className="flex items-start gap-4">
+          <input type="checkbox" name="paymentReminders" defaultChecked={settings.payment_reminders} className="mt-1 size-5 accent-foreground" />
+          <span>
+            <span className="block text-lg">Recordar los pagos a las familias por correo</span>
+            <span className="block text-sm text-muted-foreground">
+              Un aviso 3 días antes del vencimiento y otro a los 3 y a los 10 días si sigue pendiente; después, nada más. Los lunes, quien gestiona los pagos recibe un resumen de lo atrasado.
+            </span>
           </span>
         </label>
         <div className="grid gap-6 sm:grid-cols-2">

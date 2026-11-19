@@ -3,7 +3,10 @@ import { ROLE_LABELS, isRole } from "@/core/auth/roles";
 import { createAdminClient } from "@/core/db/admin";
 import { publicEnv } from "@/core/env";
 import { sendEmails } from "./send";
-import { announcementEmail, invitationEmail, trialRequestEmail } from "./templates";
+import { buildReminderEmails, type ReminderRow } from "./reminders";
+import { announcementEmail, invitationEmail, treasuryDigestEmail, trialRequestEmail } from "./templates";
+
+export type { ReminderRow } from "./reminders";
 
 const INVITATION_DAYS = 7; // invitations.expires_at default
 
@@ -84,5 +87,64 @@ export async function notifyTrialRequest(input: { slug: string; playerName: stri
     await sendEmails(to.map((address) => ({ to: address, ...mail })));
   } catch (err) {
     console.error("trial request email failed", { error: err instanceof Error ? err.name : "unknown" });
+  }
+}
+
+// ---------------------------------------------------------------------
+// Payments (automation A): rows come from cron_payment_reminders() and
+// cron_treasury_digest(), which already decided who gets what.
+// ---------------------------------------------------------------------
+
+export async function sendPaymentReminders(rows: ReminderRow[]): Promise<number> {
+  try {
+    const emails = buildReminderEmails(rows, publicEnv().NEXT_PUBLIC_SITE_URL);
+    const res = await sendEmails(emails.map((e) => ({ to: e.to, idempotencyKey: e.idempotencyKey, ...e.mail })));
+    if (res.failed) console.error("payment reminders partly failed", { failed: res.failed, sent: res.sent });
+    return res.sent;
+  } catch (err) {
+    console.error("payment reminders failed", { error: err instanceof Error ? err.name : "unknown" });
+    return 0;
+  }
+}
+
+export type DigestRow = {
+  club_id: string;
+  slug: string;
+  club_name: string;
+  user_id: string;
+  email: string;
+  full_name: string | null;
+  overdue_count: number;
+  overdue_cents: number;
+  week_count: number;
+  week_cents: number;
+  reminders_7d: number;
+};
+
+export async function sendTreasuryDigests(rows: DigestRow[]): Promise<number> {
+  try {
+    const site = publicEnv().NEXT_PUBLIC_SITE_URL;
+    const week = new Date().toISOString().slice(0, 10);
+    const res = await sendEmails(
+      rows.map((r) => ({
+        to: r.email,
+        idempotencyKey: `digest:${r.club_id}:${r.user_id}:${week}`,
+        ...treasuryDigestEmail({
+          clubName: r.club_name,
+          recipientName: r.full_name,
+          overdueCount: r.overdue_count,
+          overdueCents: Number(r.overdue_cents),
+          weekCount: r.week_count,
+          weekCents: Number(r.week_cents),
+          remindersSent: r.reminders_7d,
+          url: new URL(`/club/${r.slug}/pagos`, site).toString(),
+        }),
+      })),
+    );
+    if (res.failed) console.error("treasury digests partly failed", { failed: res.failed, sent: res.sent });
+    return res.sent;
+  } catch (err) {
+    console.error("treasury digests failed", { error: err instanceof Error ? err.name : "unknown" });
+    return 0;
   }
 }

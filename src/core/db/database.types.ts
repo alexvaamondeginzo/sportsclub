@@ -2579,6 +2579,7 @@ export type Database = {
           iban: string | null;
           legal_name: string | null;
           payment_instructions: string | null;
+          payment_reminders: boolean;
           season_start_month: number;
           tax_id: string | null;
           updated_at: string;
@@ -2591,6 +2592,7 @@ export type Database = {
           iban?: string | null;
           legal_name?: string | null;
           payment_instructions?: string | null;
+          payment_reminders?: boolean;
           season_start_month?: number;
           tax_id?: string | null;
           updated_at?: string;
@@ -2602,6 +2604,7 @@ export type Database = {
           iban?: string | null;
           legal_name?: string | null;
           payment_instructions?: string | null;
+          payment_reminders?: boolean;
           season_start_month?: number;
           tax_id?: string | null;
           updated_at?: string;
@@ -2979,6 +2982,41 @@ export type Database = {
       cron_generate_sessions: {
         Args: Record<PropertyKey, never>;
         Returns: number;
+      };
+      cron_payment_reminders: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          amount_due_cents: number;
+          charge_id: string;
+          club_id: string;
+          club_name: string;
+          description: string;
+          due_on: string;
+          email: string;
+          full_name: string;
+          iban: string;
+          payment_instructions: string;
+          player_name: string;
+          slug: string;
+          stage: string;
+          user_id: string;
+        }[];
+      };
+      cron_treasury_digest: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          club_id: string;
+          club_name: string;
+          email: string;
+          full_name: string;
+          overdue_cents: number;
+          overdue_count: number;
+          reminders_7d: number;
+          slug: string;
+          user_id: string;
+          week_cents: number;
+          week_count: number;
+        }[];
       };
       enter_tournament: {
         Args: {
