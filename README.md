@@ -1,8 +1,10 @@
-# SportsClub
+# GNZ for clubs
+
+(Antes «SportsClub»; el código, el repositorio y los proyectos de Supabase/Vercel conservan el nombre interno `sportsclub`.)
 
 Plataforma SaaS multi-tenant para la gestión de clubes deportivos (pádel, tenis, bádminton…).
 
-Estado: fases 1–12 terminadas; producción lista para activar con el primer club ([docs/LAUNCH.md](docs/LAUNCH.md)). En curso, **webs de club**: fase W2 (web pública: portada, escuela con plazas y prueba gratis, noticias, patrocinadores, español e inglés) en revisión. Desplegado en https://sportsclub-swart.vercel.app.
+Estado: fases 1–12 terminadas; producción lista para activar con el primer club ([docs/LAUNCH.md](docs/LAUNCH.md)). Webs de club: W2 hecha y unificación (U1–U3) hecha: cada club es una sola web con su zona privada y «Gestión». Marca GNZ (logo vectorial animado en `src/components/brand`). Desplegado en https://sportsclub-swart.vercel.app.
 
 ## Stack
 

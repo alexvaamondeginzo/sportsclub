@@ -57,7 +57,7 @@ describe("sending", () => {
   });
 
   it("sends one e-mail with the key, the sender and an idempotency key", async () => {
-    const { sendEmails } = await load({ SUPABASE_SECRET_KEY: SECRET, RESEND_API_KEY: "re_123456789012", EMAIL_FROM: "SportsClub <avisos@club.test>" });
+    const { sendEmails } = await load({ SUPABASE_SECRET_KEY: SECRET, RESEND_API_KEY: "re_123456789012", EMAIL_FROM: "GNZ <avisos@club.test>" });
     const fetcher = vi.fn(async () => new Response("{}", { status: 200 }));
     const res = await sendEmails([{ ...mail, idempotencyKey: "inv:1" }], fetcher as unknown as typeof fetch);
     expect(res).toEqual({ sent: 1, skipped: null, failed: 0 });
@@ -66,7 +66,7 @@ describe("sending", () => {
     const headers = init.headers as Record<string, string>;
     expect(headers.Authorization).toBe("Bearer re_123456789012");
     expect(headers["Idempotency-Key"]).toBe("inv:1");
-    expect(JSON.parse(init.body as string)).toMatchObject({ from: "SportsClub <avisos@club.test>", to: ["a@b.test"] });
+    expect(JSON.parse(init.body as string)).toMatchObject({ from: "GNZ <avisos@club.test>", to: ["a@b.test"] });
   });
 
   it("sends many in batches of 100, one address per e-mail", async () => {

@@ -22,7 +22,7 @@ export default function ClubPrivacyPage(props: PageProps<"/club/[club]/privacida
 
 /**
  * Who handles the data people send from this website (the trial form):
- * the club is the controller, SportsClub its processor. The texts are in
+ * the club is the controller, GNZ its processor. The texts are in
  * Spanish; they are a starting point the club should review.
  */
 async function Privacy({ params, searchParams }: Pick<PageProps<"/club/[club]/privacidad">, "params" | "searchParams">) {
@@ -51,7 +51,7 @@ async function Privacy({ params, searchParams }: Pick<PageProps<"/club/[club]/pr
             completo, avisarte cuando haya plaza. La base legal es tu consentimiento, que puedes retirar cuando quieras.
           </p>
           <p>
-            <strong>Quién más interviene:</strong> SportsClub, la plataforma que usa el club, trata los datos por encargo del club y con un
+            <strong>Quién más interviene:</strong> GNZ, la plataforma que usa el club, trata los datos por encargo del club y con un
             contrato. No se ceden a nadie más ni se usan para publicidad.
           </p>
           <p>
@@ -65,7 +65,7 @@ async function Privacy({ params, searchParams }: Pick<PageProps<"/club/[club]/pr
           <p>
             Esta web solo usa las cookies técnicas imprescindibles. Más información en la{" "}
             <Link href="/legal/privacidad" className="underline underline-offset-4">
-              política de privacidad de SportsClub
+              política de privacidad de GNZ
             </Link>
             .
           </p>

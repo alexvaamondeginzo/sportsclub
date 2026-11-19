@@ -28,7 +28,7 @@ export type TenantContext = {
     contactPhone: string | null;
     address: string | null;
     website: string | null;
-    /** Premium: hide "con SportsClub". Switched on by the platform only. */
+    /** Premium: hide "con GNZ". Switched on by the platform only. */
     whiteLabel: boolean;
   };
 };

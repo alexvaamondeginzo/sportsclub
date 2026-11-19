@@ -5,6 +5,7 @@ import { initials } from "@/lib/text";
 import type { PublicClub } from "@/modules/branding/public";
 import { dict, withLang, type Lang } from "../i18n";
 import type { SiteSettings } from "../public";
+import { PoweredBy } from "@/components/brand/powered-by";
 import { ClubHeader, type HeaderMember } from "./club-header";
 
 type Current = "home" | "news" | "school" | "privacy";
@@ -100,7 +101,7 @@ export function SiteFrame({
             <Link href="/legal/aviso-legal" className="hover:underline">
               {t.legalNotice}
             </Link>
-            {!brand.whiteLabel ? <span className="text-[#c4c4c4]">{lang === "en" ? t.poweredBy : "Con SportsClub"}</span> : null}
+            {!brand.whiteLabel ? <PoweredBy tone="dark" label={t.poweredBy} className="text-[#c4c4c4]" /> : null}
           </nav>
         </div>
       </footer>

@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         // White block, black text: the one strong action on a screen.
-        default: "bg-foreground text-background hover:bg-foreground/85",
+        default: "bg-primary text-primary-foreground hover:bg-primary/85",
         destructive: "text-destructive shadow-[inset_0_0_0_1px_var(--destructive)] hover:bg-destructive hover:text-background",
         // Thin white outline that fills on hover.
         outline: "text-foreground shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.5)] hover:bg-foreground hover:text-background",

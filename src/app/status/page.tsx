@@ -1,3 +1,4 @@
+import { GnzLogo } from "@/components/brand/gnz-logo";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -12,7 +13,10 @@ export default function StatusPage() {
     <main className="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center px-6 py-16 sm:px-8">
       <header className="flex items-end justify-between gap-6 border-b border-white/15 pb-8">
         <div>
-          <h1 className="court-line inline-block pb-2 text-6xl">SportsClub</h1>
+          <h1>
+            <span className="sr-only">GNZ</span>
+            <GnzLogo tone="dark" title={null} className="w-40" />
+          </h1>
           <p className="mt-4 max-w-md text-base text-muted-foreground">
             Gestión de clubes deportivos: jugadores, entrenamientos, asistencia y cuotas, cada club con su propia
             marca.

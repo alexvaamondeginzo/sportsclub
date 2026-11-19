@@ -5,8 +5,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "SportsClub",
-    template: "%s · SportsClub",
+    default: "GNZ for clubs",
+    template: "%s · GNZ",
   },
   description: "Gestión de clubes deportivos: jugadores, entrenamientos, asistencia y cuotas.",
   robots: { index: false, follow: false }, // until launch

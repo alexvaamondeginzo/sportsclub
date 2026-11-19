@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import { AppSplash } from "@/components/brand/app-splash";
+import { PoweredBy } from "@/components/brand/powered-by";
 import { Skeleton } from "@/components/ui/skeleton";
 import { clubAssetUrl } from "@/core/branding/assets";
 import { BrandStyleTag } from "@/core/branding/brand-style-tag";
@@ -52,6 +54,7 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/club/[clu
   return (
     <>
       <BrandStyleTag brand={{ primary: ctx.branding.primaryColor, secondary: ctx.branding.secondaryColor }} />
+      {!ctx.branding.whiteLabel ? <AppSplash /> : null}
       <div className="site min-h-dvh max-md:pb-16 print:pb-0" style={siteBrandVars({ primary: ctx.branding.primaryColor }) as CSSProperties}>
         {/* Same header and light look as the club's public website. */}
         <ClubHeader
@@ -66,17 +69,17 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/club/[clu
           member={member}
         />
         <main>{children}</main>
-        {!ctx.branding.whiteLabel ? <PoweredBy /> : null}
+        {!ctx.branding.whiteLabel ? <ClubCredit /> : null}
       </div>
     </>
   );
 }
 
 /** Small platform credit at the foot of club pages; premium clubs (white-label) do not show it. */
-function PoweredBy() {
+function ClubCredit() {
   return (
-    <p className="mx-auto max-w-[1240px] px-5 pb-8 text-xs text-muted-foreground md:px-8 print:hidden">
-      Con <span className="font-medium text-foreground/80">SportsClub</span>
+    <p className="mx-auto max-w-[1240px] px-5 pb-8 text-muted-foreground md:px-8 print:hidden">
+      <PoweredBy tone="light" />
     </p>
   );
 }

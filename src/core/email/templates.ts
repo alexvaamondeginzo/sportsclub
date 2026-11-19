@@ -79,7 +79,7 @@ export function trialRequestEmail(input: { clubName: string; playerName: string;
     `<h1 style="margin:0 0 12px;font-size:24px">Nueva solicitud de prueba</h1>
 <p style="margin:0;font-size:16px;line-height:1.5">${escapeHtml(lead)}</p>
 ${button(url, "Ver la solicitud")}`,
-    "Recibes este correo porque gestionas la web del club en SportsClub.",
+    "Recibes este correo porque gestionas la web del club en GNZ.",
   );
   return { subject, html, text };
 }

@@ -43,7 +43,7 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
         <h1 className="text-[clamp(3.25rem,8vw,7rem)] break-words">{club.name}</h1>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <ClubStatusBadge status={club.status} />
-          <span className="text-sm text-muted-foreground">/club/{club.slug}/mi-zona</span>
+          <span className="text-sm text-muted-foreground">/club/{club.slug}</span>
         </div>
       </header>
 
@@ -78,14 +78,14 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
         </h2>
         <p className="max-w-2xl text-muted-foreground">
           {brand?.whiteLabel
-            ? "Activada: el club no muestra «Con SportsClub» en su app, su página pública ni al entrar."
-            : "Todos los clubes ponen su logotipo y colores. Con esta ventaja, además, desaparece «Con SportsClub»."}
+            ? "Activada: el club no muestra «Con GNZ» en su app, su página pública ni al entrar."
+            : "Todos los clubes ponen su logotipo y colores. Con esta ventaja, además, desaparece «Con GNZ»."}
         </p>
         <form action={setClubWhiteLabel}>
           <input type="hidden" name="clubId" value={club.club_id} />
           <input type="hidden" name="enabled" value={brand?.whiteLabel ? "false" : "true"} />
           <SubmitButton variant={brand?.whiteLabel ? "outline" : "default"}>
-            {brand?.whiteLabel ? "Volver a mostrar «Con SportsClub»" : "Quitar «Con SportsClub»"}
+            {brand?.whiteLabel ? "Volver a mostrar «Con GNZ»" : "Quitar «Con GNZ»"}
           </SubmitButton>
         </form>
       </section>

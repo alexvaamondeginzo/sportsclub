@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { GnzLogo } from "./gnz-logo";
 
-/** Product wordmark: the name in condensed capitals over a white line. */
-export function Wordmark({ className, href = "/" }: { className?: string; href?: string | null }) {
-  const mark = <span className={cn("display court-line inline-block w-fit pb-1.5 text-[1.9rem]", className)}>SportsClub</span>;
+/** The GNZ logo at header size, linking home. `animate` plays the brand animation once. */
+export function Wordmark({ className, href = "/", animate = false }: { className?: string; href?: string | null; animate?: boolean }) {
+  const mark = <GnzLogo tone="dark" animate={animate} className={cn("w-[6.25rem]", className)} title="GNZ" />;
   return href ? (
-    <Link href={href} className="w-fit">
+    <Link href={href} className="w-fit" aria-label="GNZ, inicio">
       {mark}
     </Link>
   ) : (

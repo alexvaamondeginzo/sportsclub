@@ -1,4 +1,4 @@
-# Base de datos de SportsClub (fase 2)
+# Base de datos de GNZ (fase 2)
 
 Estado: **diseñada y probada en local, sin aplicar a ningún proyecto de Supabase.**
 Proyecto independiente: no comparte nada con la app de Auria.
@@ -26,6 +26,7 @@ Proyecto independiente: no comparte nada con la app de Auria.
 | `1700_announcements` (fase 10) | Avisos: quién ha leído cada uno (`announcement_reads`, cada persona marca los suyos), destinatarios previstos (`announcement_audience`), avisos fijados, `my_announcements`, `my_unread_announcements`, `announcement_readers`, `mark_announcement_read` |
 | `1800_bookings` (fase 10) | Reservas de pistas (módulo premium): normas por club (`booking_settings`), `court_bookings` con restricción de exclusión (dos reservas nunca se solapan), los entrenamientos bloquean su pista, `book_court`, `cancel_booking`, `court_day` (sin nombres ajenos), `my_bookings`; permiso `bookings.manage` |
 | `club_site` (fase W2, `20261118000100`) | Web pública de cada club: `club_sites` (publicada o no, portada, secciones en orden, «quiénes somos» en español e inglés, redes, inglés activado, solicitudes activadas; se crea sola con cada club), `site_posts` (noticias con dirección única por club, borradores sin `published_at`, foto de portada en la carpeta del club), `sponsors` (principal, oro, colaborador; logotipo en la carpeta del club), `trial_requests` (solicitudes de prueba: nueva, contactada, prueba fijada, alta, lista de espera, descartada), `groups.capacity` y `groups.show_on_site`. `submit_trial_request` (solo el servidor): club y web públicos, grupo del club, lista de espera si el grupo está lleno, máximo 5 por hora por IP (cifrada) y 100 por hora por club. Las solicitudes se borran un año después de cerrarse y nunca duran más de dos. Permiso `site.manage` (admin por defecto) |
+| `brand_gnz` (`20261120000100`) | El plan único pasa a llamarse «GNZ» (antes «SportsClub»); precios, módulos y suscripciones no cambian |
 | `site_hero` (fase W2, `20261119000100`) | `club_sites.hero_path`: foto de portada de la web, solo en la carpeta del club (`<club>/hero-<marca de tiempo>.webp|jpg|png`). Quien tiene `site.manage` puede subir archivos `hero-` además de `news-` y `sponsor-` |
 | `1900_tournaments` (fase 10) | Torneos (módulo premium): individual o parejas; eliminatoria, liguilla, grupos + eliminatoria y americano; `enter_tournament` (familias, con cuota en Tesorería), `update_entry`, `withdraw_entry`, `set_tournament_status`, `save_draw` (el sorteo lo calcula la app), `record_result` / `clear_result` (el ganador avanza solo), `tournament_entry_list` (nombres cortos para otras familias); permisos `tournaments.manage` y `tournaments.results` |
 
@@ -187,4 +188,4 @@ Encontrados en la revisión independiente de la fase 11 (otro agente, sobre una 
 - Aplicar las migraciones con la Supabase CLI a un proyecto nuevo en la UE (fase 3).
 - Políticas de Storage (logos públicos por `club_id/`, documentos privados).
 - Fuera del MVP: `player_history`, `coach_availability`, reservas, torneos, inventario.
-- Precio (decidido en la fase 12): un único plan `base` («SportsClub»), 49 €/mes con IVA incluido, todos los módulos construidos y sin límite de jugadores. Quitar la marca SportsClub es un extra de +25 € que activa la plataforma; el descuento de los clubes fundadores va en la factura.
+- Precio (decidido en la fase 12): un único plan `base` («GNZ»), 49 €/mes con IVA incluido, todos los módulos construidos y sin límite de jugadores. Quitar la marca GNZ es un extra de +25 € que activa la plataforma; el descuento de los clubes fundadores va en la factura.

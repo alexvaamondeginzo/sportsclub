@@ -2,6 +2,8 @@
 
 > **Desde la unificación (fases U1–U3, noviembre 2026)**, todo lo que pertenece a un club (su web pública, «Mi zona» y «Gestión», bajo `/club/<club>`) usa el aspecto **claro** de la web: fondo `#f4f4f2`, tarjetas blancas, texto `#111`, gris de apoyo `#5c5c5c` (6:1) y el color del club como `--site-brand` (ajustado a AA sobre blanco), `--site-brand-deep` (degradados) y `--site-brand-light` (sobre las franjas oscuras). Los componentes usan los tokens semánticos (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`…), que la clase `.site` (y `body:has(.site)`, para menús y diálogos) redefine en claro. La cabecera única es `ClubHeader`. Lo que sigue describe el estilo **oscuro**, que se mantiene en la consola de plataforma y en las pantallas de acceso.
 
+> **Marca GNZ (noviembre 2026).** Las pantallas propias de la plataforma usan la paleta del logo: burdeos `#2d0b12`/`#3b121b`, crema `#f2e8dc` (texto, 14,8:1), dorado `#d2bb91` (botones y acentos, 9,6:1) y gris cálido `#b8a093` (apoyo, 7,3:1). El logo es vectorial (`GnzLogo`, trazado del vídeo de marca) con versión oscura y clara; su animación (la pelota bota, caen G, N y Z, la pelota se queda como punto) se reproduce en la pantalla de acceso, la consola de plataforma, al abrir la app instalada (`AppSplash`, una vez por sesión) y en el «Con GNZ» de los clubes al aparecer en pantalla. Respeta «reducir movimiento». Los valores de color de abajo (blanco y negro) quedan como referencia histórica.
+
 
 Blanco y negro, inspirado en la web de un gran club de fútbol: muy pocos elementos en pantalla, tipografía condensada enorme en mayúsculas, contornos finos en lugar de cajas grises, y el color del club solo donde identifica al club.
 

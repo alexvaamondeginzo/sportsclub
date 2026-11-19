@@ -81,7 +81,7 @@ Usos actuales (revisados):
 - No se aceptan SVG (pueden llevar código). El navegador reduce la imagen a 512 px y la vuelve a codificar en PNG, lo que además quita los metadatos de la foto (ubicación, cámara).
 - El logotipo solo puede tener la forma `<id del club>/logo-<hora>.<png|webp|jpg>` (lo comprueba la base de datos y la app), y el icono lo lee de la URL pública, nunca con la clave de servidor.
 - La página pública `/club/[slug]`, el manifiesto y el icono leen la marca del club con la clave de servidor, porque los visitantes anónimos no tienen ningún acceso a la base de datos (y siguen sin tenerlo). La consulta está fijada a los campos de marca y contacto públicos y a clubes activos o en prueba; nunca devuelve miembros, jugadores ni dinero.
-- Quitar «Con SportsClub» (`white_label`) es una ventaja de plan: solo la cambia la plataforma.
+- Quitar «Con GNZ» (`white_label`) es una ventaja de plan: solo la cambia la plataforma.
 
 ## Tesorería (fase 8)
 
@@ -115,7 +115,7 @@ Usos actuales (revisados):
 ## Web pública de los clubes (fase W2)
 
 - Las páginas públicas (`/club/[club]/…`) leen con la clave de servidor solo lo publicable de ese club: marca, ajustes de la web, noticias publicadas, patrocinadores, grupos marcados para la web (nombre, horario, plazas libres: nunca nombres de jugadores) y recuentos. Sin publicar, solo existe la página sencilla de contacto; el resto da 404.
-- **Solicitud de prueba** sin cuenta: consentimiento obligatorio con enlace a la privacidad del club (el club es el responsable; SportsClub, el encargado), campo trampa para robots (respuesta falsa de éxito), límites por IP y por club en la base de datos. La IP nunca se guarda: solo un HMAC con la clave secreta. El aviso al club por correo no lleva los datos de la familia.
+- **Solicitud de prueba** sin cuenta: consentimiento obligatorio con enlace a la privacidad del club (el club es el responsable; GNZ, el encargado), campo trampa para robots (respuesta falsa de éxito), límites por IP y por club en la base de datos. La IP nunca se guarda: solo un HMAC con la clave secreta. El aviso al club por correo no lleva los datos de la familia.
 - Gestionar la web exige `site.manage`, comprobado en cada página y acción; las fotos y logotipos solo se aceptan si su ruta está en la carpeta del club.
 - El texto de noticias y «quiénes somos» se muestra como texto (sin HTML), así que no se puede inyectar código.
 

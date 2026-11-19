@@ -44,7 +44,7 @@ export default function LegalNoticePage() {
       </p>
 
       <h2>Propiedad intelectual</h2>
-      <p>El diseño, el código y la marca SportsClub son del titular. No se pueden copiar ni reutilizar sin permiso.</p>
+      <p>El diseño, el código y la marca GNZ son del titular. No se pueden copiar ni reutilizar sin permiso.</p>
     </article>
   );
 }

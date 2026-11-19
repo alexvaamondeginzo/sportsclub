@@ -8,7 +8,7 @@ import { z } from "zod";
 const serverSchema = z.object({
   SUPABASE_SECRET_KEY: z.string().min(20),
   RESEND_API_KEY: z.string().min(10).optional(),
-  // "SportsClub <avisos@tu-dominio.es>": a sender on a domain verified in
+  // "GNZ <avisos@tu-dominio.es>": a sender on a domain verified in
   // Resend. Checked where it is used, so a typo only turns e-mail off.
   EMAIL_FROM: z.string().optional(),
   CRON_SECRET: z.string().min(32).optional(),

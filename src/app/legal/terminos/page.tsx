@@ -13,9 +13,9 @@ export default function TermsPage() {
       <p>Última actualización: {LEGAL_UPDATED}.</p>
       <OwnerMissing owner={o} />
 
-      <h2>1. Qué es SportsClub</h2>
+      <h2>1. Qué es GNZ</h2>
       <p>
-        SportsClub es una aplicación web para gestionar clubes deportivos: jugadores y familias, entrenamientos y asistencia, cuotas y recibos,
+        GNZ es una aplicación web para gestionar clubes deportivos: jugadores y familias, entrenamientos y asistencia, cuotas y recibos,
         avisos y, según el plan, reservas de pistas y torneos. La presta {o.name} (NIF {o.taxId}), en adelante «nosotros».
       </p>
 

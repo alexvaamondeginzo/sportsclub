@@ -126,7 +126,7 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 1. Aplica la migración nueva (Actions → *Apply database migrations* → `apply`). Crea el bucket `club-assets` y sus permisos. No hace falta crear nada a mano en Storage.
 2. En la app, con la cuenta de administración del club: Ajustes → Logotipo → *Subir logotipo*. Después, *Ver la página pública*: ese es el enlace para compartir con las familias (`/club/<nombre-del-club>`).
 3. En el móvil, desde esa página o desde la app del club: menú del navegador → «Añadir a pantalla de inicio».
-4. Para quitar «Con SportsClub» a un club (ventaja premium): Plataforma → el club → *Quitar «Con SportsClub»*.
+4. Para quitar «Con GNZ» a un club (ventaja premium): Plataforma → el club → *Quitar «Con GNZ»*.
 
 ## 11. Fase 8
 
@@ -164,6 +164,6 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 | Repositorio | `github.com/alexvaamondeginzo/sportsclub` (privado) |
 | Supabase | proyecto `sportsclub-dev`, ref `lfjfxghadombegwwvagh`, región `eu-west-1` (Irlanda), organización `SportsClub` |
 | Vercel | proyecto `sportsclub` en el team Hobby existente, funciones en `dub1`; URL `https://sportsclub-swart.vercel.app` |
-| Migraciones aplicadas | De `20261102000100` a `20261118000100` (fase W2), con el workflow manual (17 nov 2026). Pendiente: `20261119000100_site_hero` (foto de portada) |
+| Migraciones aplicadas | De `20261102000100` a `20261118000100` (fase W2), con el workflow manual (17 nov 2026). `20261119000100_site_hero` aplicada (19 nov 2026). Pendiente: `20261120000100_brand_gnz` (el plan pasa a llamarse GNZ) |
 
-El proyecto de Vercel comparte team con otro proyecto ajeno a SportsClub. Son independientes (variables, dominios y despliegues propios); solo comparten los límites del plan Hobby. Antes del primer club de pago: team Pro propio y transferir el proyecto.
+El proyecto de Vercel comparte team con otro proyecto ajeno a GNZ. Son independientes (variables, dominios y despliegues propios); solo comparten los límites del plan Hobby. Antes del primer club de pago: team Pro propio y transferir el proyecto.

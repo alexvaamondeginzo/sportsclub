@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <OwnerMissing owner={o} />
 
       <h2>1. Quién trata tus datos</h2>
-      <p>En SportsClub hay dos situaciones distintas:</p>
+      <p>En GNZ hay dos situaciones distintas:</p>
       <ul>
         <li>
           <strong>Tu cuenta</strong> (nombre, correo, contraseña y los clubes a los que perteneces): el responsable es {o.name}, NIF {o.taxId},
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Lo que gestiona cada club</strong> (fichas de jugadores, familias, autorizaciones, asistencia, cuotas y pagos, reservas, torneos y
-          avisos): el responsable es <strong>el club</strong>. SportsClub solo trata esos datos por encargo del club y siguiendo sus instrucciones, con
+          avisos): el responsable es <strong>el club</strong>. GNZ solo trata esos datos por encargo del club y siguiendo sus instrucciones, con
           un contrato de encargado del tratamiento (artículo 28 del RGPD). Para ejercer tus derechos sobre esos datos, dirígete al club; si nos
           escribes a nosotros, se lo trasladamos.
         </li>
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        SportsClub no cobra pagos en línea ni guarda datos de tarjetas. Los clubes no deben guardar en la app datos de salud ni otros datos de
+        GNZ no cobra pagos en línea ni guarda datos de tarjetas. Los clubes no deben guardar en la app datos de salud ni otros datos de
         categorías especiales.
       </p>
 
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Tu cuenta: mientras la mantengas. Si la borras, se elimina en el momento.</li>
         <li>
-          Los datos de un club: mientras el club use SportsClub. Cuando termina, el club puede descargarlos y se borran en un máximo de 30 días, salvo
+          Los datos de un club: mientras el club use GNZ. Cuando termina, el club puede descargarlos y se borran en un máximo de 30 días, salvo
           lo que la ley obligue a conservar.
         </li>
         <li>Contadores contra abusos: 2 días. Registros del servidor: los días que guarda el proveedor de alojamiento.</li>

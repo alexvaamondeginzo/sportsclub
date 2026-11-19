@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { GnzLogo } from "@/components/brand/gnz-logo";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -13,6 +14,13 @@ export const metadata: Metadata = { title: "Plataforma" };
 export default function PlatformPage() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-24">
+      {/* The brand animation greets you on the console. */}
+      <div
+        className="-mt-6 flex items-center justify-center overflow-hidden rounded-[2rem] px-6 py-14 ring-1 ring-border md:py-20"
+        style={{ background: "radial-gradient(70% 90% at 50% 40%, #44151f 0%, #2d0b12 80%)" }}
+      >
+        <GnzLogo tone="dark" tagline animate title="GNZ for clubs" className="w-[min(100%,26rem)]" />
+      </div>
       <section aria-labelledby="clubs">
         <h1 id="clubs" className="text-[clamp(3.25rem,8vw,7rem)]">
           Clubes
@@ -26,7 +34,7 @@ export default function PlatformPage() {
           Dar de alta un club
         </h2>
         <p className="mt-4 text-lg text-muted-foreground">
-          Se crea con el plan SportsClub (49 €/mes, IVA incluido, todo incluido) y 30 días de prueba, y se genera la invitación para su primer administrador.
+          Se crea con el plan GNZ (49 €/mes, IVA incluido, todo incluido) y 30 días de prueba, y se genera la invitación para su primer administrador.
         </p>
         <div className="mt-10">
           <CreateClubForm />
@@ -63,7 +71,7 @@ async function ClubTable() {
                 >
                   {c.name}
                 </Link>
-                <span className="mt-0.5 block text-xs text-muted-foreground">/club/{c.slug}/mi-zona</span>
+                <span className="mt-0.5 block text-xs text-muted-foreground">/club/{c.slug}</span>
               </TableCell>
               <TableCell>
                 <ClubStatusBadge status={c.status} />
