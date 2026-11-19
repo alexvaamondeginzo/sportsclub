@@ -9,7 +9,8 @@ import { USERS, login, logout } from "./fixtures";
  */
 test.describe.configure({ mode: "serial" });
 
-const CLUB = "/c/padel-sur";
+const APP = "/club/padel-sur";
+const CLUB = `${APP}/mi-zona`;
 const TZ = "Europe/Madrid";
 
 // Tomorrow in the club's timezone: its session is in the future and inside the family's two-week view.
@@ -24,7 +25,7 @@ const monday = (() => {
 let sessionUrl = "";
 
 test("the admin adds a venue and a court", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/settings/catalog`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes/catalog`);
   await page.getByRole("textbox", { name: "Nombre de la sede" }).fill("Polideportivo Sur");
   await page.getByRole("button", { name: "Añadir sede" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Sede «Polideportivo Sur» creada." })).toBeVisible();
@@ -34,7 +35,7 @@ test("the admin adds a venue and a court", async ({ page }) => {
 });
 
 test("a weekly schedule creates the sessions by itself", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/groups`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/grupos`);
   await page.getByRole("link", { name: "Infantil A" }).first().click();
   const form = page.getByRole("region", { name: "Horario" });
   await form.getByRole("combobox", { name: "Día" }).last().selectOption(String(weekday));
@@ -44,7 +45,7 @@ test("a weekly schedule creates the sessions by itself", async ({ page }) => {
   await form.getByRole("button", { name: "Añadir horario" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Horario creado." })).toBeVisible();
 
-  await page.goto(`${CLUB}/training?semana=${monday}`);
+  await page.goto(`${APP}/entrenamientos?semana=${monday}`);
   const link = page.getByRole("link", { name: /18:00.*Infantil A/ });
   await expect(link).toBeVisible();
   sessionUrl = (await link.getAttribute("href")) ?? "";
@@ -52,12 +53,12 @@ test("a weekly schedule creates the sessions by itself", async ({ page }) => {
 });
 
 test("the family says Lucía will not come", async ({ page }) => {
-  await login(page, USERS.familyB.email, `${CLUB}/training`);
+  await login(page, USERS.familyB.email, `${APP}/entrenamientos`);
   await expect(page.getByRole("heading", { name: "Próximos entrenamientos" })).toBeVisible();
   await page.getByRole("button", { name: "Avisar que no va: Lucía" }).first().click();
   await expect(page.getByRole("button", { name: "Sí va: Lucía" }).first()).toBeVisible();
   // Families never see the staff screens.
-  await page.goto(`${CLUB}/training/attendance`);
+  await page.goto(`${APP}/entrenamientos/attendance`);
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
 });
 
@@ -68,30 +69,30 @@ test("the coach sees the answer and takes attendance; hours only count once the 
   await page.getByRole("button", { name: "Guardar lista" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Lista guardada." })).toBeVisible();
 
-  await page.goto(`${CLUB}/training/hours?mes=${tomorrow.slice(0, 7)}`);
+  await page.goto(`${APP}/entrenamientos/hours?mes=${tomorrow.slice(0, 7)}`);
   await expect(page.getByRole("heading", { level: 1, name: "Mis horas" })).toBeVisible();
   // The session is tomorrow: taking the list early credits nothing yet.
   await expect(page.getByText("No hay horas este mes.")).toBeVisible();
 });
 
 test("the admin sees attendance and closes the day: the session is cancelled", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/training/attendance?desde=${tomorrow}&hasta=${tomorrow}`);
+  await login(page, USERS.adminB.email, `${APP}/entrenamientos/attendance?desde=${tomorrow}&hasta=${tomorrow}`);
   await expect(page.getByRole("row").filter({ hasText: "Pérez, Lucía" })).toBeVisible();
-  const csv = await page.request.get(`${CLUB}/training/attendance/export?desde=${tomorrow}&hasta=${tomorrow}`);
+  const csv = await page.request.get(`${APP}/entrenamientos/attendance/export?desde=${tomorrow}&hasta=${tomorrow}`);
   expect(csv.status()).toBe(200);
   expect(await csv.text()).toContain("Pérez, Lucía");
 
-  await page.goto(`${CLUB}/training/calendar`);
+  await page.goto(`${APP}/entrenamientos/calendar`);
   await page.getByLabel("Desde").fill(tomorrow);
   await page.getByRole("textbox", { name: "Motivo" }).fill("Fiesta local");
   await page.getByRole("button", { name: "Añadir", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "Guardado." })).toBeVisible();
 
-  await page.goto(`${CLUB}/training?semana=${monday}`);
+  await page.goto(`${APP}/entrenamientos?semana=${monday}`);
   await expect(page.getByText("Cancelada: Fiesta local")).toBeVisible();
   await logout(page);
 
   // The cancelled session no longer counts as worked hours.
-  await login(page, USERS.coachA.email, `${CLUB}/training/hours?mes=${tomorrow.slice(0, 7)}`);
+  await login(page, USERS.coachA.email, `${APP}/entrenamientos/hours?mes=${tomorrow.slice(0, 7)}`);
   await expect(page.getByText("No hay horas este mes.")).toBeVisible();
 });

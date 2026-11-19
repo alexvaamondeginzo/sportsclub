@@ -20,5 +20,5 @@ export async function acceptInvitation(_prev: ActionResult | null, formData: For
   if (error || typeof clubId !== "string") return fail(friendlyDbError(error));
 
   const { data: club } = await supabase.from("clubs").select("slug").eq("id", clubId).maybeSingle();
-  redirect(club?.slug ? `/c/${club.slug}` : "/clubs");
+  redirect(club?.slug ? `/club/${club.slug}/mi-zona` : "/clubs");
 }

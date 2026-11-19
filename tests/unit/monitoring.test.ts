@@ -17,7 +17,7 @@ describe("error reports", () => {
   });
 
   it("removes e-mails, query strings, long numbers and IBANs from messages", () => {
-    const s = scrub("No user ana.perez@mail.es at /c/x?token=abc&e=1 phone 612345678 iban ES9121000418450200051332");
+    const s = scrub("No user ana.perez@mail.es at /club/x/mi-zona?token=abc&e=1 phone 612345678 iban ES9121000418450200051332");
     expect(s).not.toMatch(/ana\.perez|token=abc|612345678|ES9121/);
     expect(s).toContain("[email]");
     expect(scrub("x".repeat(900)).length).toBeLessThanOrEqual(500);
@@ -25,11 +25,11 @@ describe("error reports", () => {
 
   it("sends the route pattern and the stack, never the real URL or people", () => {
     const err = new Error("Charge for luis@x.es failed");
-    const body = buildEnvelope(err, { routePath: "/c/[club]/treasury", method: "POST" }, parseDsn(DSN)!);
+    const body = buildEnvelope(err, { routePath: "/club/[club]/pagos", method: "POST" }, parseDsn(DSN)!);
     const [header, item, event] = body.split("\n").map((l) => JSON.parse(l));
     expect(header.dsn).toBe(DSN);
     expect(item.type).toBe("event");
-    expect(event.transaction).toBe("/c/[club]/treasury");
+    expect(event.transaction).toBe("/club/[club]/pagos");
     expect(event.exception.values[0].value).toBe("Charge for [email] failed");
     expect(event.exception.values[0].stacktrace.frames.length).toBeGreaterThan(0);
     expect(event.user).toBeUndefined();

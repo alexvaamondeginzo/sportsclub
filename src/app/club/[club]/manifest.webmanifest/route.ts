@@ -15,12 +15,12 @@ export async function GET(_req: Request, { params }: RouteContext<"/club/[club]/
     purpose: maskable ? "maskable" : "any",
   });
   const manifest = {
-    id: `/c/${brand.slug}`,
+    id: `/club/${brand.slug}/mi-zona`,
     name: brand.displayName,
     short_name: brand.displayName.length <= 14 ? brand.displayName : brand.displayName.slice(0, 13).trimEnd() + "…",
     description: `La app de ${brand.displayName}: entrenamientos, avisos y pagos.`,
     lang: "es",
-    start_url: `/c/${brand.slug}`,
+    start_url: `/club/${brand.slug}/mi-zona`,
     scope: "/",
     display: "standalone",
     background_color: "#000000",

@@ -9,7 +9,8 @@ import { USERS, login } from "./fixtures";
  */
 test.describe.configure({ mode: "serial" });
 
-const CLUB = "/c/padel-sur";
+const APP = "/club/padel-sur";
+const CLUB = `${APP}/mi-zona`;
 const TZ = "Europe/Madrid";
 const local = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 const tomorrow = local(new Date(Date.now() + 86_400_000));
@@ -30,7 +31,7 @@ test("the plan includes bookings; switching it off and on again sticks", async (
 });
 
 test("the family books a court for tomorrow", async ({ page }) => {
-  await login(page, USERS.familyB.email, `${CLUB}/bookings?dia=${tomorrow}`);
+  await login(page, USERS.familyB.email, `${APP}/reservas?dia=${tomorrow}`);
   await page.getByRole("link", { name: "Libre: reservar Pista 1 a las 10:00" }).click();
   await page.getByRole("combobox", { name: "Duración" }).selectOption("60");
   await page.getByRole("textbox", { name: "Nota (opcional)" }).fill("Con mi hija");
@@ -41,7 +42,7 @@ test("the family books a court for tomorrow", async ({ page }) => {
 });
 
 test("the same slot cannot be booked twice, and others see it only as occupied", async ({ page }) => {
-  await login(page, USERS.coachA.email, `${CLUB}/bookings?dia=${tomorrow}`);
+  await login(page, USERS.coachA.email, `${APP}/reservas?dia=${tomorrow}`);
   await expect(page.getByRole("link", { name: "Libre: reservar Pista 1 a las 10:00" })).toHaveCount(0);
   await expect(page.getByRole("cell", { name: "Reservada" }).first()).toBeVisible();
   await expect(page.getByText("Fede Familia")).toHaveCount(0);
@@ -53,7 +54,7 @@ test("the same slot cannot be booked twice, and others see it only as occupied",
 });
 
 test("the club sees who booked, blocks a court and changes the rules", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/bookings?dia=${tomorrow}`);
+  await login(page, USERS.adminB.email, `${APP}/reservas?dia=${tomorrow}`);
   await expect(page.getByRole("cell", { name: "Fede Familia" })).toBeVisible();
   await page.getByRole("link", { name: "Libre: reservar Pista 1 a las 12:00" }).click();
   await page.getByRole("combobox", { name: "Tipo" }).selectOption("block");
@@ -70,7 +71,7 @@ test("the club sees who booked, blocks a court and changes the rules", async ({ 
 });
 
 test("the family cancels their booking", async ({ page }) => {
-  await login(page, USERS.familyB.email, `${CLUB}/bookings?dia=${tomorrow}`);
+  await login(page, USERS.familyB.email, `${APP}/reservas?dia=${tomorrow}`);
   await page.getByRole("region", { name: "Tus reservas" }).getByRole("button", { name: "Anular" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Reserva anulada." })).toBeVisible();
   await expect(page.getByRole("link", { name: "Libre: reservar Pista 1 a las 10:00" })).toBeVisible();

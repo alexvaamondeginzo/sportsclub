@@ -48,7 +48,7 @@ export async function emailAnnouncement(input: { announcementId: string; slug: s
     const { data: author } = a.author_id
       ? await admin.from("profiles").select("full_name").eq("id", a.author_id).maybeSingle()
       : { data: null };
-    const url = new URL(`/c/${input.slug}/announcements/${input.announcementId}`, publicEnv().NEXT_PUBLIC_SITE_URL).toString();
+    const url = new URL(`/club/${input.slug}/avisos/${input.announcementId}`, publicEnv().NEXT_PUBLIC_SITE_URL).toString();
     const mail = announcementEmail({ clubName: input.clubName, title: a.title, body: a.body, url, author: author?.full_name ?? null });
     const res = await sendEmails(
       people.map((p) => ({ to: p.email, ...mail, idempotencyKey: `ann:${input.announcementId}:${p.user_id}` })),
@@ -79,7 +79,7 @@ export async function notifyTrialRequest(input: { slug: string; playerName: stri
       to = to.slice(0, 5);
     }
     if (to.length === 0) return;
-    const url = new URL(`/c/${input.slug}/web/solicitudes`, publicEnv().NEXT_PUBLIC_SITE_URL).toString();
+    const url = new URL(`/club/${input.slug}/gestion/web/solicitudes`, publicEnv().NEXT_PUBLIC_SITE_URL).toString();
     const mail = trialRequestEmail({ clubName: brand?.display_name ?? "Tu club", playerName: input.playerName, waitlisted: input.waitlisted, url });
     await sendEmails(to.map((address) => ({ to: address, ...mail })));
   } catch (err) {

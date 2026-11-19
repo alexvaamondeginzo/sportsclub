@@ -98,6 +98,6 @@ export async function setClubWhiteLabel(formData: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase.rpc("set_club_white_label", { p_club: parsed.data.clubId, p_enabled: parsed.data.enabled });
   revalidatePath("/platform");
-  revalidatePath("/c", "layout");
+  revalidatePath("/club", "layout");
   revalidatePath("/club", "layout");
 }

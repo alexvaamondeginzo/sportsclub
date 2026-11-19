@@ -4,7 +4,7 @@ Lista corta y obligatoria. La base de datos tiene sus propias reglas en [DATABAS
 
 ## Aislamiento entre clubes
 
-1. El club sale de la URL (`/c/[club]`) y se **verifica en la base de datos** (membresía activa). Nunca se acepta un `club_id` enviado por el navegador como prueba de nada.
+1. El club sale de la URL (`/club/[club]/mi-zona`) y se **verifica en la base de datos** (membresía activa). Nunca se acepta un `club_id` enviado por el navegador como prueba de nada.
 2. Toda lectura y escritura pasa por Row Level Security usando el cliente del usuario (`src/core/db/server.ts`).
 3. Cada Server Action vuelve a comprobar sesión, permiso y módulo, aunque la interfaz ya oculte el botón.
 
@@ -34,7 +34,7 @@ Usos actuales (revisados):
 
 ## Sesión y acceso (fase 4)
 
-- El proxy solo redirige al login a quien no tiene sesión en `/clubs`, `/c/…`, `/platform` y `/reset-password`. No decide permisos.
+- El proxy solo redirige al login a quien no tiene sesión en `/clubs`, la zona privada de cada club (`/club/<club>/mi-zona`, `entrenamientos`, `avisos`, `reservas`, `torneos`, `pagos` y `gestion/…`), `/platform` y `/reset-password`. Las direcciones antiguas `/c/<club>/…` redirigen (308) a su sitio nuevo. No decide permisos.
 - Cada página de club obtiene el contexto con `my_club_context` (membresía verificada en la base de datos). Sin membresía, o sin el permiso de la página: **404**, igual que un club que no existe.
 - Cada Server Action llama a `authorizeClubAction` (sesión + membresía + permiso + módulo) aunque la interfaz ya haya ocultado el botón.
 - El destino tras el login (`next`) solo admite rutas internas (`safeNext`), para evitar redirecciones a otras webs.

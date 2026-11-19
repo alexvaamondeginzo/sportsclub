@@ -31,8 +31,8 @@ export async function bookCourt(_prev: ActionResult | null, formData: FormData):
     p_note: d.note ?? "",
   });
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}/bookings`);
-  redirect(`/c/${ctx.slug}/bookings?dia=${d.day}&reservado=1`);
+  revalidatePath(`/club/${ctx.slug}/reservas`);
+  redirect(`/club/${ctx.slug}/reservas?dia=${d.day}&reservado=1`);
 }
 
 const refSchema = z.object({ slug: z.string(), bookingId: z.uuid(), day: z.string().optional() });
@@ -44,9 +44,9 @@ export async function cancelBooking(formData: FormData): Promise<void> {
   if (!ctx) return;
   const supabase = await createClient();
   const { error } = await supabase.rpc("cancel_booking", { p_booking: parsed.data.bookingId });
-  revalidatePath(`/c/${ctx.slug}/bookings`);
+  revalidatePath(`/club/${ctx.slug}/reservas`);
   const day = parsed.data.day ? `dia=${parsed.data.day}&` : "";
-  redirect(`/c/${ctx.slug}/bookings?${day}${error ? `error=${encodeURIComponent(friendlyDbError(error))}` : "anulado=1"}`);
+  redirect(`/club/${ctx.slug}/reservas?${day}${error ? `error=${encodeURIComponent(friendlyDbError(error))}` : "anulado=1"}`);
 }
 
 export async function saveBookingSettings(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -70,6 +70,6 @@ export async function saveBookingSettings(_prev: ActionResult | null, formData: 
     })
     .eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}/bookings`);
+  revalidatePath(`/club/${ctx.slug}/reservas`);
   return ok("Normas guardadas.");
 }

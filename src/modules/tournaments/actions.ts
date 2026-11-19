@@ -30,7 +30,7 @@ const manage = { module: "tournaments", permission: "tournaments.manage" } as co
 const NOT_ALLOWED = "No tienes permiso para gestionar torneos en este club.";
 /** Unbiased, unpredictable draws. */
 const secureRandom = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
-const page = (slug: string, id: string) => `/c/${slug}/tournaments/${id}`;
+const page = (slug: string, id: string) => `/club/${slug}/torneos/${id}`;
 
 /** Registrations close at the end of that day in the club's time zone. */
 const closesAt = (day: string | null, timezone: string) => (day ? zonedToUtc(day, "23:59", timezone) : null);
@@ -60,7 +60,7 @@ export async function saveTournament(_prev: ActionResult | null, formData: FormD
   if (d.tournamentId) {
     const { error } = await supabase.from("tournaments").update(row).eq("id", d.tournamentId).eq("club_id", ctx.clubId);
     if (error) return fail(friendlyDbError(error));
-    revalidatePath(`/c/${ctx.slug}/tournaments`, "layout");
+    revalidatePath(`/club/${ctx.slug}/torneos`, "layout");
     return ok("Torneo guardado.");
   }
   const { data, error } = await supabase
@@ -69,7 +69,7 @@ export async function saveTournament(_prev: ActionResult | null, formData: FormD
     .select("id")
     .single();
   if (error || !data) return fail(error ? friendlyDbError(error) : "No se ha podido crear el torneo.");
-  revalidatePath(`/c/${ctx.slug}/tournaments`, "layout");
+  revalidatePath(`/club/${ctx.slug}/torneos`, "layout");
   redirect(`${page(ctx.slug, data.id)}?creado=1`);
 }
 
@@ -86,7 +86,7 @@ export async function setTournamentStatus(formData: FormData): Promise<void> {
   if (!ctx) return;
   const supabase = await createClient();
   await supabase.rpc("set_tournament_status", { p_tournament: parsed.data.tournamentId, p_status: parsed.data.status });
-  revalidatePath(`/c/${ctx.slug}/tournaments`, "layout");
+  revalidatePath(`/club/${ctx.slug}/torneos`, "layout");
 }
 
 const refSchema = z.object({ slug: z.string(), tournamentId: z.uuid() });
@@ -98,8 +98,8 @@ export async function deleteTournament(formData: FormData): Promise<void> {
   if (!ctx) return;
   const supabase = await createClient();
   const { error } = await supabase.from("tournaments").delete().eq("id", parsed.data.tournamentId).eq("club_id", ctx.clubId);
-  revalidatePath(`/c/${ctx.slug}/tournaments`, "layout");
-  if (!error) redirect(`/c/${ctx.slug}/tournaments`);
+  revalidatePath(`/club/${ctx.slug}/torneos`, "layout");
+  if (!error) redirect(`/club/${ctx.slug}/torneos`);
 }
 
 // ------------------------------------------------------------------ entries

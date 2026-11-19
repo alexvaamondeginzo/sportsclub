@@ -21,7 +21,7 @@ import { SECTION_KEYS, slugify } from "./sections";
 const fieldErrors = (e: z.ZodError) => z.flattenError(e).fieldErrors as Record<string, string[]>;
 const sitePaths = (slug: string) => {
   revalidatePath(`/club/${slug}`, "layout");
-  revalidatePath(`/c/${slug}/web`, "layout");
+  revalidatePath(`/club/${slug}/gestion/web`, "layout");
 };
 
 // ---------------------------------------------------------------------
@@ -71,7 +71,7 @@ export async function submitTrialRequest(_prev: ActionResult<{ waitlisted: boole
     const name = d.playerName;
     after(() => notifyTrialRequest({ slug, playerName: name, waitlisted: data.waitlisted }));
   }
-  revalidatePath(`/c/${d.slug}/web/solicitudes`);
+  revalidatePath(`/club/${d.slug}/gestion/web/solicitudes`);
   return ok(data.waitlisted ? t.formWaitlist : t.formDone, { waitlisted: data.waitlisted });
 }
 
@@ -213,7 +213,7 @@ export async function setRequestStatus(_prev: ActionResult | null, formData: For
   const supabase = await createClient();
   const { error } = await supabase.from("trial_requests").update({ status: d.status, notes: d.notes }).eq("id", d.requestId).eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}/web/solicitudes`);
+  revalidatePath(`/club/${ctx.slug}/gestion/web/solicitudes`);
   return ok("Solicitud actualizada.");
 }
 
@@ -223,7 +223,7 @@ export async function deleteRequest(formData: FormData): Promise<void> {
   if (!ctx || !id.success) return;
   const supabase = await createClient();
   await supabase.from("trial_requests").delete().eq("id", id.data).eq("club_id", ctx.clubId);
-  revalidatePath(`/c/${ctx.slug}/web/solicitudes`);
+  revalidatePath(`/club/${ctx.slug}/gestion/web/solicitudes`);
 }
 
 export async function saveGroupPlaces(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -243,6 +243,6 @@ export async function saveGroupPlaces(_prev: ActionResult | null, formData: Form
   if (error) return fail(friendlyDbError(error));
   if (!data?.length) return fail("No tienes permiso para cambiar este grupo.");
   sitePaths(ctx.slug);
-  revalidatePath(`/c/${ctx.slug}/groups/${d.groupId}`);
+  revalidatePath(`/club/${ctx.slug}/gestion/grupos/${d.groupId}`);
   return ok("Plazas guardadas.");
 }

@@ -17,7 +17,7 @@ export function WebTabs({ slug, current, published, newRequests = 0 }: { slug: s
       {TABS.map((t) => (
         <Link
           key={t.key}
-          href={`/c/${slug}/web${t.path}`}
+          href={`/club/${slug}/gestion/web${t.path}`}
           aria-current={t.key === current ? "page" : undefined}
           className={cn(
             "display rounded-full px-4 py-2 text-lg text-white/70 hover:bg-white/10 hover:text-white",

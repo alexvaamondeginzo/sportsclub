@@ -7,7 +7,7 @@ import { newPasswordSchema, signUpSchema } from "@/modules/auth/schemas";
 
 describe("safeNext (no open redirects)", () => {
   it.each([
-    ["/c/tenis-norte", "/c/tenis-norte"],
+    ["/club/tenis-norte/mi-zona", "/club/tenis-norte/mi-zona"],
     ["/invite/abc?x=1#y", "/invite/abc?x=1#y"],
   ])("keeps same-site path %s", (input, expected) => {
     expect(safeNext(input)).toBe(expected);

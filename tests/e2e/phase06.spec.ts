@@ -8,13 +8,14 @@ import { USERS, login, logout } from "./fixtures";
  */
 test.describe.configure({ mode: "serial" });
 
-const CLUB = "/c/padel-sur";
+const APP = "/club/padel-sur";
+const CLUB = `${APP}/mi-zona`;
 let playerUrl = "";
 
 const strip = (url: string) => url.replace(/^https?:\/\/[^/]+/, "");
 
 test("the admin creates a category and a level", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/settings/catalog`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes/catalog`);
   const cats = page.getByRole("region", { name: "Categorías" });
   await cats.getByRole("textbox", { name: "Nombre" }).last().fill("Sub-13");
   await cats.getByRole("spinbutton", { name: "Edad mínima" }).last().fill("11");
@@ -27,7 +28,7 @@ test("the admin creates a category and a level", async ({ page }) => {
 });
 
 test("a player by hand, with the category suggested by age", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/players/new`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/jugadores/new`);
   await page.getByRole("textbox", { name: "Nombre", exact: true }).fill("Lucía");
   await page.getByRole("textbox", { name: "Apellidos" }).fill("Pérez");
   await page.getByLabel("Fecha de nacimiento").fill(`${new Date().getFullYear() - 12}-01-15`);
@@ -40,7 +41,7 @@ test("a player by hand, with the category suggested by age", async ({ page }) =>
 });
 
 test("two more players from a CSV; the row with errors is shown, not saved", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/players/import`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/jugadores/import`);
   const csv = ["Nombre;Apellidos;Fecha de nacimiento;Categoría", "Mateo;Rey;20/07/2014;Sub-13", "Ana;Gil;;", "Error;Fecha;31/02/2014;"].join("\r\n");
   await page.getByLabel("Elige el archivo").setInputFiles({ name: "jugadores.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
   await expect(page.getByText("2 listos para importar, 1 con errores", { exact: false })).toBeVisible();
@@ -48,7 +49,7 @@ test("two more players from a CSV; the row with errors is shown, not saved", asy
   await page.getByRole("button", { name: "Importar 2 jugadores" }).click();
   await expect(page.getByRole("status").filter({ hasText: "2 jugadores importados." })).toBeVisible();
 
-  await page.goto(`${CLUB}/players`);
+  await page.goto(`${APP}/gestion/jugadores`);
   await expect(page.getByText("3 jugadores")).toBeVisible();
   await page.getByRole("textbox", { name: "Buscar" }).fill("rey");
   await page.getByRole("button", { name: "Filtrar" }).click();
@@ -58,7 +59,7 @@ test("two more players from a CSV; the row with errors is shown, not saved", asy
 
 test("a group with a coach: the coach sees only the group's players", async ({ page }) => {
   // The coach is invited back to club B (they were removed in phase 5).
-  await login(page, USERS.adminB.email, `${CLUB}/members`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/miembros`);
   await page.getByRole("textbox", { name: "Correo electrónico" }).fill(USERS.coachA.email);
   await page.getByRole("combobox", { name: "Rol" }).selectOption("coach");
   await page.getByRole("button", { name: "Invitar" }).click();
@@ -69,7 +70,7 @@ test("a group with a coach: the coach sees only the group's players", async ({ p
   await expect(page).toHaveURL(new RegExp(`${CLUB}$`));
   await logout(page);
 
-  await login(page, USERS.adminB.email, `${CLUB}/groups`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/grupos`);
   await page.getByRole("textbox", { name: "Nombre del grupo" }).fill("Infantil A");
   await page.getByRole("button", { name: "Crear grupo" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Infantil A" })).toBeVisible();
@@ -82,7 +83,7 @@ test("a group with a coach: the coach sees only the group's players", async ({ p
   await expect(page.getByRole("status").filter({ hasText: "Jugador añadido al grupo." })).toBeVisible();
   await logout(page);
 
-  await login(page, USERS.coachA.email, `${CLUB}/players`);
+  await login(page, USERS.coachA.email, `${APP}/gestion/jugadores`);
   await expect(page.getByText("1 jugador", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Pérez, Lucía" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Rey, Mateo" })).toHaveCount(0);
@@ -107,7 +108,7 @@ test("the family is invited from the record and signs a consent in the app", asy
   await expect(page.getByRole("status").filter({ hasText: "Consentimiento aceptado." })).toBeVisible();
 
   // A family sees their child, not the club's list.
-  await page.goto(`${CLUB}/players`);
+  await page.goto(`${APP}/gestion/jugadores`);
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
 });
 
@@ -118,7 +119,7 @@ test("the admin records a paper consent and sees the family on the record", asyn
   await page.getByRole("listitem").filter({ hasText: "Tratamiento de datos" }).getByRole("button", { name: "Registrar firmado en papel" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Consentimiento en papel registrado." })).toBeVisible();
 
-  const res = await page.request.get(`${CLUB}/players/export`);
+  const res = await page.request.get(`${APP}/gestion/jugadores/export`);
   expect(res.status()).toBe(200);
   expect(await res.text()).toContain("Lucía;Pérez");
 });

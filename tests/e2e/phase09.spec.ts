@@ -10,11 +10,12 @@ import { USERS, login, logout } from "./fixtures";
  */
 test.describe.configure({ mode: "serial" });
 
-const CLUB = "/c/padel-sur";
+const APP = "/club/padel-sur";
+const CLUB = `${APP}/mi-zona`;
 const PUBLIC = "/club/padel-sur";
 
 test("the admin uploads the club's logo and it shows in the menu", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/settings`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes`);
   await page.locator("#logo-file").setInputFiles(join(__dirname, "assets", "logo.png"));
   // Either message, so a failure shows what the person would read.
   const message = page.getByRole("status").filter({ hasText: "Logotipo" }).or(page.getByRole("alert").filter({ hasText: /imagen|logotipo|permiso/i }));
@@ -39,7 +40,7 @@ test("anyone sees the club's public page, and signing in from it wears the club'
   await expect(page.getByText(/Lucía|Pérez/)).toHaveCount(0);
 
   await page.getByRole("link", { name: "Entrar" }).first().click();
-  await expect(page).toHaveURL(/\/login\?next=%2Fc%2Fpadel-sur/);
+  await expect(page).toHaveURL(/\/login\?next=%2Fclub%2Fpadel-sur%2Fmi-zona/);
   await expect(page.getByText("Accede a Pádel Sur.")).toBeVisible();
   await expect(page.getByRole("main").locator("img")).toBeVisible();
 });
@@ -62,7 +63,7 @@ test("club pages link the club's manifest and icon, for members only", async ({ 
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", `${PUBLIC}/manifest.webmanifest`);
   await expect(page).toHaveTitle(/Pádel Sur/);
   // Another club's address keeps telling nothing, not even in the tab title.
-  await page.goto("/c/club-tenis-norte");
+  await page.goto("/club/club-tenis-norte/mi-zona");
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
   await expect(page).not.toHaveTitle(/Norte/);
 });

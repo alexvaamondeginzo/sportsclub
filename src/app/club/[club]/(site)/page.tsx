@@ -106,7 +106,7 @@ async function ClubHome({ params, searchParams }: Pick<PageProps<"/club/[club]">
 function ComingSoon({ ctx }: { ctx: SiteContext }) {
   const { brand, lang } = ctx;
   const t = dict(lang);
-  const appHref = `/c/${brand.slug}`;
+  const appHref = `/club/${brand.slug}/mi-zona`;
   const enter = ctx.signedIn ? appHref : `/login?next=${encodeURIComponent(appHref)}`;
   return (
     <SiteFrame brand={brand} site={ctx.site} lang={lang} current="home" path={`/club/${brand.slug}`} signedIn={ctx.signedIn} overlay>

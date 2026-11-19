@@ -33,7 +33,7 @@ export async function updateBranding(_prev: ActionResult | null, formData: FormD
     .eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
 
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Cambios guardados.");
 }
 
@@ -60,7 +60,7 @@ export async function setLogo(input: { slug: string; path: string }): Promise<Ac
   if (previous && previous !== parsed.data.path) {
     await supabase.storage.from(CLUB_ASSETS_BUCKET).remove([previous]);
   }
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Logotipo guardado.");
 }
@@ -73,6 +73,6 @@ export async function removeLogo(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.from("club_branding").update({ logo_path: null }).eq("club_id", ctx.clubId);
   if (!error) await supabase.storage.from(CLUB_ASSETS_BUCKET).remove([ctx.branding.logoPath]);
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   revalidatePath(`/club/${ctx.slug}`, "layout");
 }

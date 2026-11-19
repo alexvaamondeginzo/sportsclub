@@ -9,11 +9,12 @@ import { USERS, login, logout } from "./fixtures";
  */
 test.describe.configure({ mode: "serial" });
 
-const CLUB = "/c/padel-sur";
+const APP = "/club/padel-sur";
+const CLUB = `${APP}/mi-zona`;
 let link = "";
 
 test("an admin invites a coach and renews the link; only the new one works", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/members`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/miembros`);
   await page.getByRole("textbox", { name: "Correo electrónico" }).fill(USERS.coachA.email);
   await page.getByRole("combobox", { name: "Rol" }).selectOption("coach");
   await page.getByRole("button", { name: "Invitar" }).click();
@@ -39,7 +40,7 @@ test("the coach joins with the new link", async ({ page }) => {
 });
 
 test("the admin adds a second role and cannot edit their own", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/members`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/miembros`);
   await page.getByRole("table").getByRole("link", { name: USERS.coachA.name }).click();
   await expect(page.getByRole("heading", { level: 1, name: USERS.coachA.name })).toBeVisible();
   await page.getByRole("checkbox", { name: /Entrenador asistente/ }).check();
@@ -48,7 +49,7 @@ test("the admin adds a second role and cannot edit their own", async ({ page }) 
   await page.reload();
   await expect(page.getByRole("checkbox", { name: /Entrenador asistente/ })).toBeChecked();
 
-  await page.goto(`${CLUB}/members`);
+  await page.goto(`${APP}/gestion/miembros`);
   await page.getByRole("table").getByRole("link", { name: new RegExp(USERS.adminB.name) }).click();
   await expect(page.getByText("Esta es tu propia ficha.", { exact: false })).toBeVisible();
   await expect(page.getByRole("checkbox", { name: /Administrador/ })).toBeDisabled();
@@ -56,7 +57,7 @@ test("the admin adds a second role and cannot edit their own", async ({ page }) 
 });
 
 test("the admin customises what coaches can do", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/members/roles`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/miembros/roles`);
   const sw = page.getByRole("switch", { name: "Entrenador: Ver cuotas, cobros y pagos" });
   await expect(sw).toHaveAttribute("aria-checked", "false");
   await sw.click();
@@ -71,7 +72,7 @@ test("the admin customises what coaches can do", async ({ page }) => {
 });
 
 test("a suspended member loses access until reactivated", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/members`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/miembros`);
   await page.getByRole("table").getByRole("link", { name: USERS.coachA.name }).click();
   await page.getByRole("button", { name: "Suspender acceso" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Acceso suspendido." })).toBeVisible();
@@ -92,15 +93,15 @@ test("a suspended member loses access until reactivated", async ({ page }) => {
 });
 
 test("removing asks first, and every change is in the activity log", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/members`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/miembros`);
   await page.getByRole("table").getByRole("link", { name: USERS.coachA.name }).click();
   await page.getByRole("button", { name: "Quitar del club" }).click();
   await expect(page.getByText(`¿Quitar a ${USERS.coachA.name} del club?`)).toBeVisible();
   await page.getByRole("button", { name: "Sí, quitar del club" }).click();
-  await expect(page).toHaveURL(new RegExp(`${CLUB}/members\\?removed=1`));
+  await expect(page).toHaveURL(new RegExp(`${APP}/gestion/miembros\\?removed=1`));
   await expect(page.getByRole("link", { name: USERS.coachA.name })).toHaveCount(0);
 
-  await page.goto(`${CLUB}/members/activity`);
+  await page.goto(`${APP}/gestion/miembros/activity`);
   for (const text of [
     `dio el rol de entrenador asistente a ${USERS.coachA.name}`,
     `suspendió el acceso de ${USERS.coachA.name}`,

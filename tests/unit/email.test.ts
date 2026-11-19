@@ -20,7 +20,7 @@ afterEach(() => {
 describe("templates", () => {
   it("escapes everything a person typed", () => {
     expect(escapeHtml(`<b>"Tom" & 'Jerry'</b>`)).toBe("&lt;b&gt;&quot;Tom&quot; &amp; &#39;Jerry&#39;&lt;/b&gt;");
-    const m = announcementEmail({ clubName: "Club <x>", title: "<script>alert(1)</script>", body: "Hola\n\nAdiós <img>", url: "https://a.test/c/x", author: "Ana" });
+    const m = announcementEmail({ clubName: "Club <x>", title: "<script>alert(1)</script>", body: "Hola\n\nAdiós <img>", url: "https://a.test/club/x/mi-zona", author: "Ana" });
     expect(m.html).not.toContain("<script>");
     expect(m.html).not.toContain("<img>");
     expect(m.html).toContain("&lt;script&gt;");

@@ -87,7 +87,7 @@ export function ImportPlayers({ slug, catalogs, existing }: { slug: string; cata
         />
         <p className="text-sm text-muted-foreground">
           Excel (.xlsx) o CSV. Primera fila con los títulos de la plantilla; solo Nombre y Apellidos son obligatorios.{" "}
-          <a href={`/c/${slug}/players/import/template`} download className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
+          <a href={`/club/${slug}/gestion/jugadores/import/template`} download className="underline decoration-white/40 underline-offset-4 hover:decoration-white">
             Descargar plantilla
           </a>
         </p>
@@ -102,7 +102,7 @@ export function ImportPlayers({ slug, catalogs, existing }: { slug: string; cata
       {result?.ok ? (
         <div>
           <Button asChild>
-            <Link href={`/c/${slug}/players`}>Ver jugadores</Link>
+            <Link href={`/club/${slug}/gestion/jugadores`}>Ver jugadores</Link>
           </Button>
         </div>
       ) : null}

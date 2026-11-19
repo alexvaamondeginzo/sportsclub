@@ -60,7 +60,7 @@ export async function saveSchedule(_prev: ActionResult | null, formData: FormDat
     ? await supabase.from("training_schedules").update(row).eq("id", d.scheduleId).eq("club_id", ctx.clubId)
     : await supabase.from("training_schedules").insert({ club_id: ctx.clubId, group_id: d.groupId, ...row });
   if (error) return fail(denied(error) ?? friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok(d.scheduleId ? "Horario guardado. Las próximas sesiones se han actualizado." : "Horario creado. Ya están las sesiones de las próximas 8 semanas.");
 }
 
@@ -71,7 +71,7 @@ export async function deleteSchedule(formData: FormData): Promise<void> {
   if (!ctx) return;
   const supabase = await createClient();
   await supabase.from("training_schedules").delete().eq("id", parsed.data.scheduleId).eq("club_id", ctx.clubId);
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
 }
 
 // ------------------------------------------------------------------ sessions
@@ -97,8 +97,8 @@ export async function saveSession(_prev: ActionResult | null, formData: FormData
     p_notes: d.notes,
   });
   if (error || !id) return fail(denied(error) ?? friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
-  if (!d.sessionId) redirect(`/c/${ctx.slug}/training/${id}?created=1`);
+  revalidatePath(`/club/${ctx.slug}`, "layout");
+  if (!d.sessionId) redirect(`/club/${ctx.slug}/entrenamientos/${id}?created=1`);
   return ok("Sesión guardada.");
 }
 
@@ -116,7 +116,7 @@ export async function cancelSession(_prev: ActionResult | null, formData: FormDa
     .eq("status", "scheduled");
   if (error) return fail(denied(error) ?? friendlyDbError(error));
   if (!count) return fail(NOT_ALLOWED);
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Sesión cancelada.");
 }
 
@@ -134,7 +134,7 @@ export async function restoreSession(_prev: ActionResult | null, formData: FormD
     .eq("status", "cancelled");
   if (error) return fail(denied(error) ?? friendlyDbError(error));
   if (!count) return fail(NOT_ALLOWED);
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Sesión recuperada.");
 }
 
@@ -152,8 +152,8 @@ export async function deleteSession(_prev: ActionResult | null, formData: FormDa
     .is("schedule_id", null);
   if (error) return fail(denied(error) ?? friendlyDbError(error));
   if (!count) return fail("Solo se borran las sesiones extra. Las del horario se cancelan.");
-  revalidatePath(`/c/${ctx.slug}`, "layout");
-  redirect(`/c/${ctx.slug}/training`);
+  revalidatePath(`/club/${ctx.slug}`, "layout");
+  redirect(`/club/${ctx.slug}/entrenamientos`);
 }
 
 // ------------------------------------------------------------------ attendance
@@ -178,7 +178,7 @@ export async function saveAttendance(input: unknown): Promise<ActionResult> {
     { onConflict: "session_id,player_id" },
   );
   if (error) return fail(error.code === "42501" ? "No puedes pasar lista en esta sesión." : friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Lista guardada.");
 }
 
@@ -206,7 +206,7 @@ export async function answerSession(_prev: ActionResult | null, formData: FormDa
         { onConflict: "session_id,player_id" },
       );
   if (error) return fail(error.code === "42501" ? "El plazo para responder a esta sesión ya se ha cerrado." : friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok(parsed.data.attending ? "Apuntado: va." : "Avisado: no va.");
 }
 
@@ -227,7 +227,7 @@ export async function addClosure(_prev: ActionResult | null, formData: FormData)
     created_by: user.id,
   });
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Guardado. Las sesiones de esos días se han cancelado.");
 }
 
@@ -238,7 +238,7 @@ export async function removeClosure(formData: FormData): Promise<void> {
   if (!ctx) return;
   const supabase = await createClient();
   await supabase.from("club_closures").delete().eq("id", parsed.data.closureId).eq("club_id", ctx.clubId);
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
 }
 
 export async function setRsvpDeadline(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -249,7 +249,7 @@ export async function setRsvpDeadline(_prev: ActionResult | null, formData: Form
   const supabase = await createClient();
   const { error } = await supabase.from("clubs").update({ rsvp_close_hours: parsed.data.hours }).eq("id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Plazo guardado.");
 }
 
@@ -271,7 +271,7 @@ export async function addHours(_prev: ActionResult | null, formData: FormData): 
     created_by: user.id,
   });
   if (error) return fail(error.code === "42501" ? "Solo puedes registrar tus propias horas." : friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Horas registradas.");
 }
 
@@ -283,7 +283,7 @@ export async function editHours(_prev: ActionResult | null, formData: FormData):
   const supabase = await createClient();
   const { error } = await supabase.from("coach_hours").update({ minutes: parsed.data.minutes }).eq("id", parsed.data.hoursId).eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Corregido.");
 }
 
@@ -294,5 +294,5 @@ export async function deleteHours(formData: FormData): Promise<void> {
   if (!ctx) return;
   const supabase = await createClient();
   await supabase.from("coach_hours").delete().eq("id", parsed.data.hoursId).eq("club_id", ctx.clubId);
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
 }

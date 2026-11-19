@@ -100,7 +100,7 @@ export const getTenantContext = cache(async (slug: string): Promise<TenantContex
 
 /** For pages: signed in + active member, or 404 (never reveals whether the club exists). */
 export async function requireTenant(slug: string): Promise<TenantContext> {
-  await requireUser(`/c/${slug}`);
+  await requireUser(`/club/${slug}/mi-zona`);
   const ctx = await getTenantContext(slug);
   if (!ctx) notFound();
   return ctx;

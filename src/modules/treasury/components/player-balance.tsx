@@ -15,7 +15,7 @@ export async function PlayerBalance({ ctx, playerId }: { ctx: TenantContext; pla
       <SectionTitle
         id="t-tesoreria"
         action={
-          <Link href={`/c/${ctx.slug}/treasury/players/${playerId}`} className="display text-xl hover:opacity-70">
+          <Link href={`/club/${ctx.slug}/pagos/players/${playerId}`} className="display text-xl hover:opacity-70">
             Ficha económica
           </Link>
         }

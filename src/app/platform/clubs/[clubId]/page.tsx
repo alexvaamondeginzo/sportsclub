@@ -43,7 +43,7 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
         <h1 className="text-[clamp(3.25rem,8vw,7rem)] break-words">{club.name}</h1>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <ClubStatusBadge status={club.status} />
-          <span className="text-sm text-muted-foreground">/c/{club.slug}</span>
+          <span className="text-sm text-muted-foreground">/club/{club.slug}/mi-zona</span>
         </div>
       </header>
 

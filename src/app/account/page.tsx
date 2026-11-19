@@ -92,7 +92,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
                       {initials(c.display_name)}
                     </span>
                     <span className="min-w-0">
-                      <Link href={`/c/${c.slug}`} className="display block truncate text-2xl hover:underline">
+                      <Link href={`/club/${c.slug}/mi-zona`} className="display block truncate text-2xl hover:underline">
                         {c.display_name}
                       </Link>
                       <span className="block truncate text-sm text-muted-foreground">

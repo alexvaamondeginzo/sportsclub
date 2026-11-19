@@ -26,10 +26,10 @@ describe("club logos", () => {
 
 describe("branded sign-in", () => {
   it("finds the club a link points into", () => {
-    expect(slugFromPath("/c/padel-sur/treasury")).toBe("padel-sur");
-    expect(slugFromPath("/c/padel-sur")).toBe("padel-sur");
+    expect(slugFromPath("/club/padel-sur/pagos")).toBe("padel-sur");
+    expect(slugFromPath("/club/padel-sur/mi-zona")).toBe("padel-sur");
     expect(slugFromPath("/club/padel-sur")).toBe("padel-sur");
-    expect(slugFromPath("/c/padel-sur?x=1")).toBe("padel-sur");
+    expect(slugFromPath("/club/padel-sur/mi-zona?x=1")).toBe("padel-sur");
     expect(slugFromPath("/clubs")).toBeNull();
     expect(slugFromPath("/platform")).toBeNull();
     expect(slugFromPath(undefined)).toBeNull();

@@ -63,7 +63,7 @@ async function ClubTable() {
                 >
                   {c.name}
                 </Link>
-                <span className="mt-0.5 block text-xs text-muted-foreground">/c/{c.slug}</span>
+                <span className="mt-0.5 block text-xs text-muted-foreground">/club/{c.slug}/mi-zona</span>
               </TableCell>
               <TableCell>
                 <ClubStatusBadge status={c.status} />

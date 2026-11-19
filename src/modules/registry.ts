@@ -9,7 +9,7 @@ import type { ModuleKey, Permission } from "@/core/auth/roles";
 export type NavEntry = {
   id: string;
   label: string;
-  path: string; // relative to /c/[club]
+  path: string; // relative to /club/[club]/mi-zona
   icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy" | "globe";
   module?: ModuleKey;
   anyPermission?: Permission[];
@@ -18,11 +18,11 @@ export type NavEntry = {
 };
 
 export const NAV: NavEntry[] = [
-  { id: "home", label: "Inicio", path: "", icon: "home", built: true, section: "club" },
+  { id: "home", label: "Inicio", path: "/mi-zona", icon: "home", built: true, section: "club" },
   {
     id: "players",
     label: "Jugadores",
-    path: "/players",
+    path: "/gestion/jugadores",
     icon: "users",
     module: "players",
     anyPermission: ["players.read.all", "players.read.assigned"],
@@ -32,7 +32,7 @@ export const NAV: NavEntry[] = [
   {
     id: "groups",
     label: "Grupos",
-    path: "/groups",
+    path: "/gestion/grupos",
     icon: "layers",
     module: "players",
     anyPermission: ["groups.manage", "groups.roster.assigned", "players.read.assigned", "players.read.all"],
@@ -42,7 +42,7 @@ export const NAV: NavEntry[] = [
   {
     id: "training",
     label: "Entrenamientos",
-    path: "/training",
+    path: "/entrenamientos",
     icon: "calendar",
     module: "training",
     built: true,
@@ -51,20 +51,20 @@ export const NAV: NavEntry[] = [
   {
     id: "treasury",
     label: "Tesorería",
-    path: "/treasury",
+    path: "/pagos",
     icon: "wallet",
     module: "treasury",
     anyPermission: ["treasury.read.all"],
     built: true,
     section: "club",
   },
-  { id: "comms", label: "Avisos", path: "/announcements", icon: "megaphone", module: "comms", built: true, section: "club" },
-  { id: "bookings", label: "Reservas", path: "/bookings", icon: "court", module: "bookings", built: true, section: "club" },
-  { id: "tournaments", label: "Torneos", path: "/tournaments", icon: "trophy", module: "tournaments", built: true, section: "club" },
+  { id: "comms", label: "Avisos", path: "/avisos", icon: "megaphone", module: "comms", built: true, section: "club" },
+  { id: "bookings", label: "Reservas", path: "/reservas", icon: "court", module: "bookings", built: true, section: "club" },
+  { id: "tournaments", label: "Torneos", path: "/torneos", icon: "trophy", module: "tournaments", built: true, section: "club" },
   {
     id: "site",
     label: "Web del club",
-    path: "/web",
+    path: "/gestion/web",
     icon: "globe",
     anyPermission: ["site.manage"],
     built: true,
@@ -73,7 +73,7 @@ export const NAV: NavEntry[] = [
   {
     id: "members",
     label: "Miembros",
-    path: "/members",
+    path: "/gestion/miembros",
     icon: "user-cog",
     anyPermission: ["members.manage"],
     built: true,
@@ -82,7 +82,7 @@ export const NAV: NavEntry[] = [
   {
     id: "settings",
     label: "Ajustes del club",
-    path: "/settings",
+    path: "/gestion/ajustes",
     icon: "settings",
     anyPermission: ["club.manage"],
     built: true,

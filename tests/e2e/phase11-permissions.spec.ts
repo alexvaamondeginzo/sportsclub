@@ -6,7 +6,8 @@ import { USERS, login } from "./fixtures";
  * Restricted screens answer "not found" (they do not even admit they
  * exist), and the menu never offers them.
  */
-const CLUB = "/c/padel-sur";
+const APP = "/club/padel-sur";
+const CLUB = `${APP}/mi-zona`;
 test.setTimeout(240_000);
 const NOT_FOUND = "No encontramos esta página";
 
@@ -15,7 +16,7 @@ async function expectNotFound(page: Page, path: string) {
   await expect(page.getByRole("heading", { name: NOT_FOUND }), path).toBeVisible();
 }
 
-const ADMIN_ONLY = [`${CLUB}/members`, `${CLUB}/members/roles`, `${CLUB}/members/activity`, `${CLUB}/settings`, `${CLUB}/treasury`, `${CLUB}/treasury/settings`, `${CLUB}/bookings/settings`, `${CLUB}/tournaments/new`];
+const ADMIN_ONLY = [`${APP}/gestion/miembros`, `${APP}/gestion/miembros/roles`, `${APP}/gestion/miembros/activity`, `${APP}/gestion/ajustes`, `${APP}/pagos`, `${APP}/pagos/settings`, `${APP}/reservas/settings`, `${APP}/torneos/new`];
 
 test("families only reach their own screens", async ({ page }) => {
   await login(page, USERS.familyB.email, CLUB);
@@ -23,7 +24,7 @@ test("families only reach their own screens", async ({ page }) => {
   for (const label of ["Miembros", "Ajustes del club", "Tesorería", "Jugadores"]) {
     await expect(menu.getByRole("link", { name: label, exact: true })).toHaveCount(0);
   }
-  for (const path of [...ADMIN_ONLY, `${CLUB}/players`, `${CLUB}/training/hours`, `${CLUB}/announcements/new`, "/platform"]) {
+  for (const path of [...ADMIN_ONLY, `${APP}/gestion/jugadores`, `${APP}/entrenamientos/hours`, `${APP}/avisos/new`, "/platform"]) {
     await expectNotFound(page, path);
   }
 });
@@ -41,7 +42,7 @@ test("coaches do not reach admin or treasury screens", async ({ page }) => {
 
 test("an admin of another club sees nothing of this one", async ({ page }) => {
   await login(page, USERS.adminA.email, "/clubs");
-  for (const path of [CLUB, `${CLUB}/players`, `${CLUB}/treasury`, `${CLUB}/members`, "/platform"]) {
+  for (const path of [CLUB, `${APP}/gestion/jugadores`, `${APP}/pagos`, `${APP}/gestion/miembros`, "/platform"]) {
     await expectNotFound(page, path);
   }
   await expect(page).not.toHaveTitle(/Pádel Sur/);
@@ -49,7 +50,7 @@ test("an admin of another club sees nothing of this one", async ({ page }) => {
 
 test("the CSV exports refuse people without access", async ({ page }) => {
   await login(page, USERS.familyB.email, CLUB);
-  for (const path of [`${CLUB}/players/export`, `${CLUB}/treasury/export`, `${CLUB}/training/attendance/export`]) {
+  for (const path of [`${APP}/gestion/jugadores/export`, `${APP}/pagos/export`, `${APP}/entrenamientos/attendance/export`]) {
     const res = await page.request.get(path);
     expect(res.status(), path).toBe(404);
   }

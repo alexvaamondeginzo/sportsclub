@@ -33,7 +33,7 @@ export async function inviteMember(
   });
   if (error || typeof token !== "string") return fail(friendlyDbError(error));
 
-  revalidatePath(`/c/${ctx.slug}/members`);
+  revalidatePath(`/club/${ctx.slug}/gestion/miembros`);
   const url = invitationUrl(token);
   const mailed = await emailInvitation({ email: parsed.data.email, clubName: ctx.branding.displayName, role: parsed.data.role, url });
   return ok(mailed ? `Invitación enviada por correo a ${parsed.data.email}.` : `Invitación creada para ${parsed.data.email}.`, { inviteUrl: url });
@@ -53,7 +53,7 @@ export async function revokeInvitation(formData: FormData): Promise<void> {
     .eq("club_id", ctx.clubId)
     .is("accepted_at", null);
 
-  revalidatePath(`/c/${ctx.slug}/members`);
+  revalidatePath(`/club/${ctx.slug}/gestion/miembros`);
 }
 
 /** A new link for a pending invitation; the old link stops working. */
@@ -89,7 +89,7 @@ export async function setMemberRoles(_prev: ActionResult | null, formData: FormD
     p_roles: parsed.data.roles,
   });
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}/members`, "layout");
+  revalidatePath(`/club/${ctx.slug}/gestion/miembros`, "layout");
   return ok("Roles guardados.");
 }
 
@@ -106,7 +106,7 @@ export async function setMemberStatus(_prev: ActionResult | null, formData: Form
     p_status: parsed.data.status,
   });
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}/members`, "layout");
+  revalidatePath(`/club/${ctx.slug}/gestion/miembros`, "layout");
   return ok(parsed.data.status === "suspended" ? "Acceso suspendido." : "Acceso reactivado.");
 }
 
@@ -119,6 +119,6 @@ export async function removeMember(_prev: ActionResult | null, formData: FormDat
   const supabase = await createClient();
   const { error } = await supabase.rpc("remove_member", { p_club: ctx.clubId, p_user: parsed.data.userId });
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}/members`, "layout");
-  redirect(`/c/${ctx.slug}/members?removed=1`);
+  revalidatePath(`/club/${ctx.slug}/gestion/miembros`, "layout");
+  redirect(`/club/${ctx.slug}/gestion/miembros?removed=1`);
 }

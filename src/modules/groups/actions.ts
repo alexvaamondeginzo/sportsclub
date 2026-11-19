@@ -11,7 +11,7 @@ import { coachChangeSchema, groupActiveSchema, groupSchema, readRosterAdd, roste
 
 const NOT_ALLOWED = "No tienes permiso para gestionar este grupo.";
 const manager = { permission: "groups.manage", module: "players" } as const;
-const path = (slug: string, groupId?: string) => `/c/${slug}/groups${groupId ? `/${groupId}` : ""}`;
+const path = (slug: string, groupId?: string) => `/club/${slug}/gestion/grupos${groupId ? `/${groupId}` : ""}`;
 
 export async function saveGroup(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
   const parsed = parseForm(groupSchema, formData);

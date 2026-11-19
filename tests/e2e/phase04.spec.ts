@@ -61,7 +61,7 @@ test("admin A joins club A through the invitation link", async ({ page }) => {
   await page.getByLabel("Contraseña").fill("Prueba-e2e-2026");
   await page.getByRole("button", { name: "Entrar" }).click();
   await page.getByRole("button", { name: "Unirme a Club Tenis Norte" }).click();
-  await expect(page).toHaveURL(/\/c\/club-tenis-norte$/);
+  await expect(page).toHaveURL(/\/club\/club-tenis-norte\/mi-zona$/);
   await expect(page.getByRole("heading", { level: 1, name: "Club Tenis Norte" })).toBeVisible();
   await expect(page.getByText("Hola, Ana", { exact: true })).toBeVisible();
   for (const item of ["Inicio", "Miembros", "Ajustes del club"]) {
@@ -75,7 +75,7 @@ test("an invitation link works only once", async ({ page }) => {
 });
 
 test("admin A changes the club colours and they apply everywhere", async ({ page }) => {
-  await login(page, USERS.adminA.email, "/c/club-tenis-norte/settings");
+  await login(page, USERS.adminA.email, "/club/club-tenis-norte/gestion/ajustes");
   await page.getByRole("textbox", { name: "Color principal", exact: true }).fill("#b4232a");
   await page.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Cambios guardados." })).toBeVisible();
@@ -88,7 +88,7 @@ test("admin A changes the club colours and they apply everywhere", async ({ page
 });
 
 test("admin A invites a coach, who joins with fewer permissions", async ({ page }) => {
-  await login(page, USERS.adminA.email, "/c/club-tenis-norte/members");
+  await login(page, USERS.adminA.email, "/club/club-tenis-norte/gestion/miembros");
   await page.getByRole("textbox", { name: "Correo electrónico" }).fill(USERS.coachA.email);
   await page.getByRole("combobox", { name: "Rol" }).selectOption("coach");
   await page.getByRole("button", { name: "Invitar" }).click();
@@ -98,12 +98,12 @@ test("admin A invites a coach, who joins with fewer permissions", async ({ page 
 
   await login(page, USERS.coachA.email, link);
   await page.getByRole("button", { name: "Unirme a Club Tenis Norte" }).click();
-  await expect(page).toHaveURL(/\/c\/club-tenis-norte$/);
+  await expect(page).toHaveURL(/\/club\/club-tenis-norte\/mi-zona$/);
   await expect(page.getByRole("link", { name: "Miembros" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Ajustes del club" })).toHaveCount(0);
-  await page.goto("/c/club-tenis-norte/members");
+  await page.goto("/club/club-tenis-norte/gestion/miembros");
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
-  await page.goto("/c/club-tenis-norte/settings");
+  await page.goto("/club/club-tenis-norte/gestion/ajustes");
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
 });
 
@@ -116,15 +116,15 @@ test("an invitation cannot be used from another account", async ({ page }) => {
 test("admin B joins club B and cannot reach club A in any way", async ({ page }) => {
   await login(page, USERS.adminB.email, links.b);
   await page.getByRole("button", { name: "Unirme a Pádel Sur" }).click();
-  await expect(page).toHaveURL(/\/c\/padel-sur$/);
+  await expect(page).toHaveURL(/\/club\/padel-sur\/mi-zona$/);
 
-  for (const path of ["/c/club-tenis-norte", "/c/club-tenis-norte/members", "/c/club-tenis-norte/settings"]) {
+  for (const path of ["/club/club-tenis-norte/mi-zona", "/club/club-tenis-norte/gestion/miembros", "/club/club-tenis-norte/gestion/ajustes"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
     await expect(page.getByText("Club Tenis Norte")).toHaveCount(0);
   }
   // A club that does not exist looks exactly the same.
-  await page.goto("/c/no-existe");
+  await page.goto("/club/no-existe/mi-zona");
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
 });
 
@@ -137,6 +137,6 @@ test("the platform suspends club A and its members lose access", async ({ page }
 
   await login(page, USERS.adminA.email, "/clubs");
   await expect(page.getByText("Acceso suspendido temporalmente")).toBeVisible();
-  await page.goto("/c/club-tenis-norte");
+  await page.goto("/club/club-tenis-norte/mi-zona");
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
 });

@@ -7,7 +7,8 @@ import { USERS, login, logout } from "./fixtures";
  * the main screens on every push. Serious and critical problems fail
  * the build; the rest are printed so they can be looked at.
  */
-const CLUB = "/c/padel-sur";
+const APP = "/club/padel-sur";
+const CLUB = `${APP}/mi-zona`;
 test.setTimeout(240_000);
 
 async function audit(page: Page, path: string) {
@@ -30,18 +31,18 @@ test("the club as its admin", async ({ page }) => {
   await login(page, USERS.adminB.email, CLUB);
   for (const path of [
     CLUB,
-    `${CLUB}/players`,
-    `${CLUB}/groups`,
-    `${CLUB}/training`,
-    `${CLUB}/training/attendance`,
-    `${CLUB}/treasury`,
-    `${CLUB}/treasury/charges`,
-    `${CLUB}/announcements`,
-    `${CLUB}/announcements/new`,
-    `${CLUB}/bookings`,
-    `${CLUB}/tournaments`,
-    `${CLUB}/members`,
-    `${CLUB}/settings`,
+    `${APP}/gestion/jugadores`,
+    `${APP}/gestion/grupos`,
+    `${APP}/entrenamientos`,
+    `${APP}/entrenamientos/attendance`,
+    `${APP}/pagos`,
+    `${APP}/pagos/charges`,
+    `${APP}/avisos`,
+    `${APP}/avisos/new`,
+    `${APP}/reservas`,
+    `${APP}/torneos`,
+    `${APP}/gestion/miembros`,
+    `${APP}/gestion/ajustes`,
     "/account",
   ]) {
     await audit(page, path);
@@ -51,7 +52,7 @@ test("the club as its admin", async ({ page }) => {
 test("the club as a family", async ({ page }) => {
   await logout(page);
   await login(page, USERS.familyB.email, CLUB);
-  for (const path of [CLUB, `${CLUB}/training`, `${CLUB}/announcements`, `${CLUB}/bookings`, `${CLUB}/tournaments`, "/account"]) {
+  for (const path of [CLUB, `${APP}/entrenamientos`, `${APP}/avisos`, `${APP}/reservas`, `${APP}/torneos`, "/account"]) {
     await audit(page, path);
   }
 });

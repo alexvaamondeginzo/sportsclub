@@ -24,7 +24,7 @@ export async function togglePermission(_prev: ActionResult | null, formData: For
     p_enabled: parsed.data.enabled,
   });
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok();
 }
 
@@ -37,6 +37,6 @@ export async function resetRolePermissions(_prev: ActionResult | null, formData:
   const supabase = await createClient();
   const { error } = await supabase.rpc("reset_role_permissions", { p_club: ctx.clubId, p_role: parsed.data.role });
   if (error) return fail(friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Permisos restablecidos a los valores por defecto.");
 }

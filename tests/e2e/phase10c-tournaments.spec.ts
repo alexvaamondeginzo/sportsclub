@@ -10,7 +10,8 @@ import { USERS, login } from "./fixtures";
  */
 test.describe.configure({ mode: "serial" });
 
-const CLUB = "/c/padel-sur";
+const APP = "/club/padel-sur";
+const CLUB = `${APP}/mi-zona`;
 let url = "";
 
 test("the plan includes tournaments", async ({ page }) => {
@@ -23,7 +24,7 @@ test("the plan includes tournaments", async ({ page }) => {
 });
 
 test("the admin creates a knockout with an entry fee and opens registration", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/tournaments/new`);
+  await login(page, USERS.adminB.email, `${APP}/torneos/new`);
   await page.getByRole("textbox", { name: "Nombre" }).fill("Open de invierno");
   await page.getByRole("textbox", { name: "Inscripción por jugador (€)" }).fill("5");
   await page.getByRole("button", { name: "Crear torneo" }).click();

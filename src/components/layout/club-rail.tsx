@@ -58,10 +58,10 @@ const badgeLabel = (n: number) => (n > 99 ? "99+" : String(n));
 
 function useActive(slug: string) {
   const pathname = usePathname();
-  const base = `/c/${slug}`;
+  const base = `/club/${slug}`;
   return (item: NavEntry) => {
     const href = base + item.path;
-    return { href, active: item.path === "" ? pathname === base : pathname.startsWith(href) };
+    return { href, active: pathname === href || pathname.startsWith(`${href}/`) };
   };
 }
 
@@ -89,7 +89,7 @@ export function ClubRail({ slug, clubName, logoUrl, nav, multipleClubs, badges =
 
   return (
     <nav aria-label="Menú del club" className="fixed inset-y-0 left-0 z-40 hidden w-[104px] flex-col items-center bg-black py-7 md:flex [@media(max-height:1040px)]:py-4 [@media(max-height:760px)]:overflow-y-auto">
-      <Link href={`/c/${slug}`} className="display flex h-16 w-16 shrink-0 items-center justify-center text-[2.5rem] [@media(max-height:1040px)]:h-12 [@media(max-height:1040px)]:w-12 [@media(max-height:1040px)]:text-[2rem]">
+      <Link href={`/club/${slug}/mi-zona`} className="display flex h-16 w-16 shrink-0 items-center justify-center text-[2.5rem] [@media(max-height:1040px)]:h-12 [@media(max-height:1040px)]:w-12 [@media(max-height:1040px)]:text-[2rem]">
         <ClubMark clubName={clubName} logoUrl={logoUrl} className="max-h-16 max-w-16 [@media(max-height:1040px)]:max-h-12 [@media(max-height:1040px)]:max-w-12" />
         <span className="sr-only">{clubName}: portada</span>
       </Link>
@@ -246,7 +246,7 @@ export function ClubMobileBar({ slug, clubName, logoUrl, userLabel, roleLabel, n
           </div>
         </SheetContent>
       </Sheet>
-      <Link href={`/c/${slug}`} className="display flex h-10 items-center text-3xl" aria-label={`${clubName}: portada`}>
+      <Link href={`/club/${slug}/mi-zona`} className="display flex h-10 items-center text-3xl" aria-label={`${clubName}: portada`}>
         <ClubMark clubName={clubName} logoUrl={logoUrl} className="max-h-10 max-w-24" />
       </Link>
       <Link href="/account" className="flex size-10 items-center justify-center" aria-label="Mi cuenta">

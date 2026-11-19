@@ -44,7 +44,7 @@ function columns(d: z.infer<typeof playerFieldsSchema>) {
   };
 }
 
-const path = (slug: string, playerId?: string) => `/c/${slug}/players${playerId ? `/${playerId}` : ""}`;
+const path = (slug: string, playerId?: string) => `/club/${slug}/gestion/jugadores${playerId ? `/${playerId}` : ""}`;
 
 export async function savePlayer(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
   const parsed = parseForm(playerFormSchema, formData);
@@ -231,7 +231,7 @@ export async function grantConsent(_prev: ActionResult | null, formData: FormDat
     if (error.code === "42501") return fail("No puedes registrar este consentimiento.");
     return fail(friendlyDbError(error));
   }
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok(parsed.data.method === "paper" ? "Consentimiento en papel registrado." : "Consentimiento aceptado.");
 }
 
@@ -249,7 +249,7 @@ export async function revokeConsent(_prev: ActionResult | null, formData: FormDa
     .is("revoked_at", null);
   if (error) return fail(friendlyDbError(error));
   if (!count) return fail("No puedes retirar este consentimiento.");
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok("Consentimiento retirado.");
 }
 

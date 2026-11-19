@@ -27,7 +27,7 @@ import {
 
 const write = { module: "treasury", permission: "treasury.write" } as const;
 const NOT_ALLOWED = "No tienes permiso para gestionar la tesorería de este club.";
-const refresh = (slug: string) => revalidatePath(`/c/${slug}`, "layout");
+const refresh = (slug: string) => revalidatePath(`/club/${slug}`, "layout");
 
 // ------------------------------------------------------------------ fee plans
 
@@ -185,7 +185,7 @@ export async function createCharges(_prev: ActionResult | null, formData: FormDa
   });
   if (error) return fail(friendlyDbError(error));
   refresh(ctx.slug);
-  redirect(`/c/${ctx.slug}/treasury/charges?mes=${d.dueOn.slice(0, 7)}&creados=${data ?? 0}`);
+  redirect(`/club/${ctx.slug}/pagos/charges?mes=${d.dueOn.slice(0, 7)}&creados=${data ?? 0}`);
 }
 
 export async function generateCharges(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {

@@ -44,13 +44,13 @@ export async function postAnnouncement(_prev: ActionResult | null, formData: For
     if (error?.code === "42501") return fail("Solo puedes enviar avisos a tus grupos y a sus jugadores.");
     return fail(error ? friendlyDbError(error) : "No se ha podido enviar el aviso. Vuelve a intentarlo.");
   }
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   // E-mail copies go out after the response, so posting stays instant.
   if (emailConfigured()) {
     const announcementId = data;
     after(() => emailAnnouncement({ announcementId, slug: ctx.slug, clubName: ctx.branding.displayName }));
   }
-  redirect(`/c/${ctx.slug}/announcements/${data}?enviado=1`);
+  redirect(`/club/${ctx.slug}/avisos/${data}?enviado=1`);
 }
 
 const refSchema = z.object({ slug: z.string(), announcementId: z.uuid() });
@@ -62,7 +62,7 @@ export async function markAnnouncementRead(input: { slug: string; announcementId
   if (!ctx) return;
   const supabase = await createClient();
   await supabase.rpc("mark_announcement_read", { p_announcement: parsed.data.announcementId });
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
 }
 
 export async function deleteAnnouncement(formData: FormData): Promise<void> {
@@ -72,8 +72,8 @@ export async function deleteAnnouncement(formData: FormData): Promise<void> {
   if (!ctx) return;
   const supabase = await createClient();
   const { error } = await supabase.from("announcements").delete().eq("id", parsed.data.announcementId).eq("club_id", ctx.clubId);
-  revalidatePath(`/c/${ctx.slug}`, "layout");
-  if (!error) redirect(`/c/${ctx.slug}/announcements`);
+  revalidatePath(`/club/${ctx.slug}`, "layout");
+  if (!error) redirect(`/club/${ctx.slug}/avisos`);
 }
 
 export async function setAnnouncementPinned(formData: FormData): Promise<void> {
@@ -83,5 +83,5 @@ export async function setAnnouncementPinned(formData: FormData): Promise<void> {
   if (!ctx) return;
   const supabase = await createClient();
   await supabase.from("announcements").update({ pinned: parsed.data.pinned === "true" }).eq("id", parsed.data.announcementId).eq("club_id", ctx.clubId);
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
 }

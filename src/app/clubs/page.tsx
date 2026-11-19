@@ -29,7 +29,7 @@ async function ClubPicker() {
   const open = list.filter((c) => c.club_status !== "suspended");
 
   // One club and nothing else to choose: go straight in.
-  if (open.length === 1 && list.length === 1 && !platform) redirect(`/c/${open[0].slug}`);
+  if (open.length === 1 && list.length === 1 && !platform) redirect(`/club/${open[0].slug}/mi-zona`);
 
   return (
     <>
@@ -68,7 +68,7 @@ async function ClubPicker() {
                   {suspended ? (
                     <div className={`${tile} opacity-50`}>{content}</div>
                   ) : (
-                    <Link href={`/c/${club.slug}`} className={`${tile} transition-shadow hover:ring-white`}>
+                    <Link href={`/club/${club.slug}/mi-zona`} className={`${tile} transition-shadow hover:ring-white`}>
                       {content}
                     </Link>
                   )}

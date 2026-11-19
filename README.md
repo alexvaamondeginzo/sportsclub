@@ -23,7 +23,7 @@ Next.js 16 (App Router, Cache Components) · React 19 · TypeScript estricto · 
 
 ```text
 src/
-  app/            páginas y rutas (Next.js): (auth), clubs, invite, platform, c/[club] (app), club/[club] (web pública)
+  app/            páginas y rutas (Next.js): (auth), clubs, invite, platform y club/[club]: la web de cada club, con (site) pública y (app) privada (mi-zona, entrenamientos, avisos, reservas, torneos, pagos, gestion/…). Direcciones en src/core/tenant/paths.ts
   core/           env, sesión, contexto del club y permisos, clientes de base de datos, marca blanca, errores
   modules/        un directorio por área: auth, account, platform, invitations, members, permissions, branding, players, groups, catalogs, site (web pública del club); registry.ts = menú
   components/ui/  componentes shadcn/ui

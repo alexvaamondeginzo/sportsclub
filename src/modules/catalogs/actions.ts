@@ -25,7 +25,7 @@ export async function saveCategory(_prev: ActionResult | null, formData: FormDat
     ? await supabase.from("categories").update(row).eq("id", parsed.data.id).eq("club_id", ctx.clubId)
     : await supabase.from("categories").insert({ club_id: ctx.clubId, ...row });
   if (error) return fail(duplicate(error) ?? friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok(parsed.data.id ? "Categoría guardada." : `Categoría «${parsed.data.name}» creada.`);
 }
 
@@ -39,7 +39,7 @@ export async function saveLevel(_prev: ActionResult | null, formData: FormData):
     ? await supabase.from("levels").update({ name: parsed.data.name }).eq("id", parsed.data.id).eq("club_id", ctx.clubId)
     : await supabase.from("levels").insert({ club_id: ctx.clubId, name: parsed.data.name });
   if (error) return fail(duplicate(error) ?? friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok(parsed.data.id ? "Nivel guardado." : `Nivel «${parsed.data.name}» creado.`);
 }
 
@@ -52,7 +52,7 @@ export async function setCatalogActive(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const table = parsed.data.kind === "category" ? "categories" : "levels";
   await supabase.from(table).update({ active: parsed.data.active }).eq("id", parsed.data.id).eq("club_id", ctx.clubId);
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
 }
 
 export async function saveVenue(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -66,7 +66,7 @@ export async function saveVenue(_prev: ActionResult | null, formData: FormData):
     ? await supabase.from("venues").update(row).eq("id", parsed.data.id).eq("club_id", ctx.clubId)
     : await supabase.from("venues").insert({ club_id: ctx.clubId, ...row });
   if (error) return fail(duplicate(error) ?? friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok(parsed.data.id ? "Sede guardada." : `Sede «${parsed.data.name}» creada.`);
 }
 
@@ -78,7 +78,7 @@ export async function addCourt(_prev: ActionResult | null, formData: FormData): 
   const supabase = await createClient();
   const { error } = await supabase.from("courts").insert({ club_id: ctx.clubId, venue_id: parsed.data.venueId, name: parsed.data.name });
   if (error) return fail(duplicate(error) ?? friendlyDbError(error));
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
   return ok(`Pista «${parsed.data.name}» creada.`);
 }
 
@@ -90,5 +90,5 @@ export async function setPlaceActive(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const table = parsed.data.kind === "venue" ? "venues" : "courts";
   await supabase.from(table).update({ active: parsed.data.active }).eq("id", parsed.data.id).eq("club_id", ctx.clubId);
-  revalidatePath(`/c/${ctx.slug}`, "layout");
+  revalidatePath(`/club/${ctx.slug}`, "layout");
 }

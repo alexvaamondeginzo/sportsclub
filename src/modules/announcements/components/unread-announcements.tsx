@@ -10,7 +10,7 @@ export async function UnreadAnnouncements({ ctx }: { ctx: TenantContext }) {
   const { data } = await supabase.rpc("my_announcements", { p_club: ctx.clubId, p_limit: 30 });
   const unread = (data ?? []).filter((a) => !a.read_at && !a.mine);
   if (unread.length === 0) return null;
-  const base = `/c/${ctx.slug}/announcements`;
+  const base = `/club/${ctx.slug}/avisos`;
   return (
     <section id="avisos" aria-labelledby="t-avisos" className="grid scroll-mt-28 gap-8">
       <SectionTitle

@@ -82,7 +82,7 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
 3. **Project → Client Keys (DSN)** → copia el DSN a `SENTRY_DSN` en Vercel (*Production*).
 4. **Alerts**: correo cuando aparezca un error nuevo.
 
-Qué se envía: el tipo de error, el mensaje (sin correos, números largos, IBAN ni parámetros de la URL), la pila de llamadas, la ruta genérica (`/c/[club]/treasury`) y la versión. Nunca se envían cookies, cabeceras, formularios, usuarios ni la URL real.
+Qué se envía: el tipo de error, el mensaje (sin correos, números largos, IBAN ni parámetros de la URL), la pila de llamadas, la ruta genérica (`/club/[club]/pagos`) y la versión. Nunca se envían cookies, cabeceras, formularios, usuarios ni la URL real.
 
 ## 6. Aviso si la web cae
 

@@ -13,7 +13,8 @@ import { USERS, login } from "./fixtures";
  */
 test.describe.configure({ mode: "serial" });
 
-const CLUB = "/c/padel-sur";
+const APP = "/club/padel-sur";
+const CLUB = `${APP}/mi-zona`;
 const SITE = "/club/padel-sur";
 
 test("before publishing, only the simple page exists", async ({ page }) => {
@@ -26,12 +27,12 @@ test("before publishing, only the simple page exists", async ({ page }) => {
 });
 
 test("a coach cannot open the website panel", async ({ page }) => {
-  await login(page, USERS.coachA.email, `${CLUB}/web`);
+  await login(page, USERS.coachA.email, `${APP}/gestion/web`);
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
 });
 
 test("the admin opens places in a group and shows it on the website", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/groups`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/grupos`);
   await page.getByRole("link", { name: "Infantil A" }).click();
   await page.getByRole("textbox", { name: "Plazas del grupo" }).fill("2");
   await page.getByRole("checkbox", { name: "Mostrar en la web del club" }).check();
@@ -40,7 +41,7 @@ test("the admin opens places in a group and shows it on the website", async ({ p
 });
 
 test("the admin fills in and publishes the website", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/web`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/web`);
   await page.getByRole("textbox", { name: "Texto de la portada" }).fill("Pádel para todas las edades en el sur de la isla");
   await page.getByRole("textbox", { name: "Año de fundación" }).fill("2009");
   await page.getByRole("textbox", { name: "Quiénes somos", exact: true }).fill("Un club pequeño y familiar.\n\nEntrenamos de lunes a viernes.");
@@ -50,14 +51,14 @@ test("the admin fills in and publishes the website", async ({ page }) => {
 });
 
 test("the admin writes a post and adds a sponsor", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/web/noticias/new`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/web/noticias/new`);
   await page.getByRole("textbox", { name: "Título", exact: true }).fill("Arranca la escuela de invierno");
   await page.getByRole("textbox", { name: /^Entradilla/ }).fill("Nuevos horarios y plazas para la temporada.");
   await page.getByRole("textbox", { name: "Texto", exact: true }).fill("Volvemos a las pistas el lunes.\n\nHay plazas en el grupo Infantil A.");
   await page.getByRole("button", { name: "Guardar noticia" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Noticia publicada." })).toBeVisible();
 
-  await page.goto(`${CLUB}/web/patrocinadores`);
+  await page.goto(`${APP}/gestion/web/patrocinadores`);
   await page.getByRole("textbox", { name: "Nombre" }).fill("Ferretería del Puerto");
   await page.getByRole("combobox", { name: "Nivel" }).selectOption("main");
   await page.getByRole("button", { name: "Añadir patrocinador" }).click();
@@ -108,7 +109,7 @@ test("a visitor asks for a trial; the consent is required", async ({ page }) => 
 });
 
 test("with the group full, the next request goes to the waiting list", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/groups`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/grupos`);
   await page.getByRole("link", { name: "Infantil A" }).click();
   await page.getByRole("textbox", { name: "Plazas del grupo" }).fill("1");
   await page.getByRole("button", { name: "Guardar plazas" }).click();
@@ -127,7 +128,7 @@ test("with the group full, the next request goes to the waiting list", async ({ 
 });
 
 test("the admin sees both requests and moves one forward", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/web/solicitudes`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/web/solicitudes`);
   await expect(page.getByRole("link", { name: /Solicitudes/ })).toContainText("1");
   const nico = page.getByRole("listitem").filter({ hasText: "Nico Prueba" });
   await expect(nico).toContainText("Nueva");

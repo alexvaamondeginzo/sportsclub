@@ -9,12 +9,13 @@ import { USERS, login } from "./fixtures";
  */
 test.describe.configure({ mode: "serial" });
 
-const CLUB = "/c/padel-sur";
+const APP = "/club/padel-sur";
+const CLUB = `${APP}/mi-zona`;
 const IBAN = "ES91 2100 0418 4502 0005 1332";
 let recordUrl = "";
 
 test("the admin sets the bank details and creates a monthly fee", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/treasury/settings`);
+  await login(page, USERS.adminB.email, `${APP}/pagos/settings`);
   await page.getByRole("textbox", { name: "Razón social" }).fill("Club Pádel Sur");
   await page.getByRole("textbox", { name: "IBAN para transferencias" }).fill("es91 2100 0418 4502 0005 1333");
   await page.getByRole("button", { name: "Guardar ajustes" }).click();
@@ -23,7 +24,7 @@ test("the admin sets the bank details and creates a monthly fee", async ({ page 
   await page.getByRole("button", { name: "Guardar ajustes" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Ajustes guardados." })).toBeVisible();
 
-  await page.goto(`${CLUB}/treasury/fees`);
+  await page.goto(`${APP}/pagos/fees`);
   await page.getByRole("textbox", { name: "Nombre" }).fill("Cuota mensual");
   await page.getByRole("textbox", { name: "Importe (€)" }).fill("30");
   await page.getByRole("button", { name: "Crear cuota" }).click();
@@ -31,10 +32,10 @@ test("the admin sets the bank details and creates a monthly fee", async ({ page 
 });
 
 test("the fee is assigned to Lucía with her own amount and charged at once", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/players`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/jugadores`);
   await page.getByRole("link", { name: "Pérez, Lucía" }).click();
   await page.getByRole("link", { name: "Ficha económica" }).click();
-  await expect(page).toHaveURL(/\/treasury\/players\/[0-9a-f-]{36}$/);
+  await expect(page).toHaveURL(/\/pagos\/players\/[0-9a-f-]{36}$/);
   await expect(page.getByRole("heading", { level: 1, name: "Lucía Pérez" })).toBeVisible();
   recordUrl = page.url().replace(/^https?:\/\/[^/]+/, "");
 
@@ -60,13 +61,13 @@ test("a partial payment gets a receipt and shows in the export", async ({ page }
   await expect(page.getByRole("article", { name: /Recibo número \d+/ })).toBeVisible();
   await expect(page.getByText("Club Pádel Sur")).toBeVisible();
 
-  const csv = await page.request.get(`${CLUB}/treasury/export?tipo=pagos`);
+  const csv = await page.request.get(`${APP}/pagos/export?tipo=pagos`);
   expect(csv.status()).toBe(200);
   expect(await csv.text()).toContain("Pérez, Lucía");
 });
 
 test("a one-off charge to two players at once", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${CLUB}/treasury/charges/new`);
+  await login(page, USERS.adminB.email, `${APP}/pagos/charges/new`);
   await page.getByRole("textbox", { name: "Concepto" }).fill("Torneo de Navidad");
   await page.getByRole("textbox", { name: "Importe por jugador (€)" }).fill("12");
   await page.getByRole("checkbox", { name: "Pérez, Lucía" }).check();
@@ -99,12 +100,12 @@ test("the family sees what is pending, how to pay and the receipt", async ({ pag
   await page.getByRole("link", { name: /^Recibo nº \d+$/ }).first().click();
   await expect(page.getByRole("article", { name: /Recibo número \d+/ })).toBeVisible();
 
-  await page.goto(`${CLUB}/treasury`);
+  await page.goto(`${APP}/pagos`);
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
 });
 
 test("coaches never see treasury", async ({ page }) => {
-  await login(page, USERS.coachA.email, `${CLUB}/treasury`);
+  await login(page, USERS.coachA.email, `${APP}/pagos`);
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Tesorería" })).toHaveCount(0);
 });

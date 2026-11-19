@@ -32,7 +32,7 @@ export function SiteFrame({
 }) {
   const t = dict(lang);
   const base = `/club/${brand.slug}`;
-  const appHref = `/c/${brand.slug}`;
+  const appHref = `/club/${brand.slug}/mi-zona`;
   const enter = signedIn ? appHref : `/login?next=${encodeURIComponent(appHref)}`;
   const published = !!site?.published;
   const nav: { key: Current; href: string; label: string }[] = published
