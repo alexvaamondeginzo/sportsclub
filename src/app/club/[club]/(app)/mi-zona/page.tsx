@@ -192,7 +192,7 @@ async function SetupSteps({ ctx }: { ctx: TenantContext }) {
           <li key={s.href}>
             <Link
               href={`/club/${ctx.slug}${s.href}`}
-              className={`group site-card site-lift flex h-full items-center gap-4 rounded-[1.1rem] p-5 ${s.done ? "opacity-70" : ""}`}
+              className={`group site-card site-lift flex h-full items-center gap-4 rounded-[1.1rem] p-5`}
             >
               <span className="figure flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-xl" aria-hidden>
                 {s.done ? <Check className="size-5" strokeWidth={2} /> : i + 1}
