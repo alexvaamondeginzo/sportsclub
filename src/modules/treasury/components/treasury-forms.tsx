@@ -1,5 +1,6 @@
 "use client";
 
+import { StickySubmit } from "@/components/forms/form-section";
 import { useActionState, useMemo, useState } from "react";
 import { FormMessage, SelectField, SubmitButton, TextField } from "@/components/forms/form-controls";
 import { Button } from "@/components/ui/button";
@@ -388,19 +389,19 @@ export function TreasurySettingsForm({
       <fieldset className="grid gap-6">
         <legend className="display mb-4 text-3xl">Justificantes y pago por transferencia</legend>
         <div className="grid gap-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <TextField name="legalName" label="Razón social" defaultValue={settings.legal_name ?? ""} placeholder="Club Deportivo…" state={state} />
-          <TextField name="taxId" label="NIF / CIF" defaultValue={settings.tax_id ?? ""} state={state} />
+          <TextField name="legalName" label="Razón social" optional defaultValue={settings.legal_name ?? ""} placeholder="Club Deportivo…" state={state} />
+          <TextField name="taxId" label="NIF / CIF" optional defaultValue={settings.tax_id ?? ""} state={state} />
         </div>
-        <TextField name="iban" label="IBAN para transferencias" defaultValue={formatIban(settings.iban)} placeholder="ES00 0000 0000 0000 0000 0000" state={state} />
+        <TextField name="iban" label="IBAN para transferencias" optional defaultValue={formatIban(settings.iban)} placeholder="ES00 0000 0000 0000 0000 0000" state={state} />
         <div className="grid gap-1">
           <Label htmlFor="pi">Instrucciones para las familias (opcional)</Label>
           <Textarea id="pi" name="paymentInstructions" rows={3} maxLength={400} defaultValue={settings.payment_instructions ?? ""} placeholder="Indica en el concepto el nombre del jugador y el mes." />
         </div>
       </fieldset>
-      <div className="flex flex-wrap items-center gap-4">
+      <StickySubmit>
         <SubmitButton pendingLabel="Guardando…">Guardar ajustes</SubmitButton>
         <FormMessage state={state} />
-      </div>
+      </StickySubmit>
     </form>
   );
 }

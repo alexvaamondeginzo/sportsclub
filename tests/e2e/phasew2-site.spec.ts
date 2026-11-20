@@ -43,6 +43,8 @@ test("the admin fills in and publishes the website", async ({ page }) => {
   await login(page, USERS.adminB.email, `${APP}/gestion/web`);
   await page.getByRole("textbox", { name: "Texto de la portada" }).fill("Pádel para todas las edades en el sur de la isla");
   await page.getByRole("textbox", { name: "Año de fundación" }).fill("2009");
+  // «El club» is a closed block of the form: open it first.
+  await page.locator("summary").filter({ hasText: "El club" }).click();
   await page.getByRole("textbox", { name: "Quiénes somos", exact: true }).fill("Un club pequeño y familiar.\n\nEntrenamos de lunes a viernes.");
   await page.getByRole("checkbox", { name: "Web publicada" }).check();
   await page.getByRole("button", { name: "Guardar la web" }).click();

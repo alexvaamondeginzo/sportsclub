@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AutoFilterForm } from "@/components/forms/auto-filter-form";
 import { Suspense } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { BackLink, PageHeader } from "@/components/layout/page-header";
@@ -85,17 +86,17 @@ async function Charges({
               <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
             </Link>
           </div>
-          <form method="get" action={`${base}/charges`} className="flex min-w-64 flex-1 items-end gap-3 sm:max-w-md">
+          <AutoFilterForm action={`${base}/charges`} role="search" aria-label="Buscar recibos" className="flex min-w-64 flex-1 items-end gap-3 sm:max-w-md">
             <input type="hidden" name="mes" value={month} />
             {filter ? <input type="hidden" name="estado" value={filter} /> : null}
             <label className="grid flex-1 gap-1">
               <span className="text-sm text-muted-foreground">Buscar</span>
-              <input name="q" defaultValue={q} className="field h-11 text-base" placeholder="Jugador o concepto" />
+              <input type="search" name="q" defaultValue={q} className="field h-11 text-base" placeholder="Jugador o concepto" />
             </label>
-            <Button type="submit" variant="outline">
+            <Button type="submit" variant="outline" className="sr-only">
               Buscar
             </Button>
-          </form>
+          </AutoFilterForm>
         </div>
         <nav aria-label="Filtrar por estado" className="flex flex-wrap gap-2">
           {FILTERS.map(([k, label]) => (

@@ -76,3 +76,10 @@ La primera sección del inicio es **Hoy** (`src/modules/site/components/home-tod
 - **Familias y deportistas**: el próximo entrenamiento con «va / no va», lo que tienen pendiente de pagar (lleva a «Mis pagos») y los avisos sin leer. Debajo, sus jugadores, los entrenamientos de las dos próximas semanas y sus pagos.
 - **Equipo técnico y directiva**: tarjetas con lo que pide atención, solo las que cada uno puede ver (entrenamientos de hoy, recibos atrasados, solicitudes de prueba nuevas, avisos sin leer, invitaciones pendientes, jugadores activos) y la lista de sesiones de hoy con **Pasar lista** a un toque.
 - La guía de primeros pasos solo aparece mientras falte algo, con barra de progreso. «Tu club» es una cuadrícula compacta con las mismas secciones que el menú de cada persona; las familias no la ven.
+
+## Formularios (fase I3)
+
+- **Fechas siempre dd/mm/aaaa** (`src/components/forms/date-field.tsx`): el campo de fecha nativo sigue el idioma del navegador (a menudo mm/dd/yyyy). Se escriben los números y las barras salen solas, o se abre el calendario con el botón. El formulario sigue recibiendo yyyy-mm-dd. `TextField type="date"` lo usa automáticamente.
+- **«(opcional)»** junto a la etiqueta (`optional` en `TextField`, `SelectField` y fechas) en los formularios largos: se marca lo que puede quedar vacío, que es la minoría.
+- **Filtros que se aplican solos** (`AutoFilterForm`): elegir una opción actualiza la lista al momento, y el buscador tras una pausa al escribir. Sin JavaScript sigue siendo un formulario normal.
+- **Bloques plegables y «Guardar» siempre visible** (`FormSection`, `StickySubmit`) en los formularios largos (ajustes de la web, ajustes de pagos). Un bloque con un error se abre solo.

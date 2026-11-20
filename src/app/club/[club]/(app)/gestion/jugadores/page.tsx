@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AutoFilterForm } from "@/components/forms/auto-filter-form";
 import { Suspense } from "react";
 import { ChevronRight, Search } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
@@ -83,12 +84,12 @@ async function Players({
         </p>
       ) : null}
 
-      <form className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))_auto] lg:items-end" role="search">
+      <AutoFilterForm className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))_auto] lg:items-end" role="search" aria-label="Filtrar jugadores">
         <label className="grid gap-1">
           <span className="text-sm text-muted-foreground">Buscar</span>
           <span className="relative">
             <Search className="pointer-events-none absolute top-1/2 left-0 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-            <input name="q" defaultValue={filters.q} placeholder="Nombre o apellidos" className="field h-11 w-full pl-6 text-base" />
+            <input type="search" name="q" defaultValue={filters.q} placeholder="Nombre o apellidos" className="field h-11 w-full pl-6 text-base" />
           </span>
         </label>
         <label className="grid gap-1">
@@ -137,7 +138,8 @@ async function Players({
           </select>
         </label>
         <div className="flex gap-2">
-          <Button type="submit" variant="outline">
+          {/* The list updates by itself; the button stays for keyboards and no JavaScript. */}
+          <Button type="submit" variant="outline" className="sr-only">
             Filtrar
           </Button>
           {filtered ? (
@@ -146,7 +148,7 @@ async function Players({
             </Button>
           ) : null}
         </div>
-      </form>
+      </AutoFilterForm>
 
       <section aria-labelledby="t-list">
         <h2 id="t-list" className="sr-only">

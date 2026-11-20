@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { ImageUp } from "lucide-react";
 import { FormMessage, SelectField, SubmitButton, TextField, useKeptValue } from "@/components/forms/form-controls";
+import { FormSection, StickySubmit } from "@/components/forms/form-section";
 import type { ActionResult } from "@/core/errors/result";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -83,68 +84,69 @@ export type SiteFormInitial = {
 export function SiteSettingsForm({ slug, clubId, initial }: { slug: string; clubId: string; initial: SiteFormInitial }) {
   const [state, action] = useActionState(saveSiteSettings, null);
   return (
-    <form action={action} className="grid max-w-4xl gap-12" noValidate>
+    <form action={action} className="grid max-w-4xl" noValidate>
       <input type="hidden" name="slug" value={slug} />
-      <fieldset className="grid gap-5">
-        <legend className="display mb-4 text-3xl">Publicación</legend>
+      <p className="mb-4 text-muted-foreground">Toca cada bloque para abrirlo o cerrarlo. Lo marcado como «opcional» puede quedar vacío.</p>
+      <FormSection title="Publicación" description="Si la web se ve, si recibe solicitudes y en qué idiomas" defaultOpen>
         <Check state={state} name="published" label="Web publicada" hint="Mientras no esté publicada, la dirección muestra una página sencilla con el contacto del club." defaultChecked={initial.published} />
         <Check state={state} name="trialsEnabled" label="Recibir solicitudes de prueba gratis" hint="Formulario en la página de escuela; llegan a «Solicitudes»." defaultChecked={initial.trialsEnabled} />
         <Check state={state} name="english" label="Mostrar también en inglés" hint="Los textos fijos ya están traducidos; las noticias, si escribes su versión en inglés." defaultChecked={initial.english} />
-      </fieldset>
+      </FormSection>
 
-      <fieldset className="grid gap-6">
-        <legend className="display mb-4 text-3xl">Portada</legend>
+      <FormSection title="Portada" description="Foto, título y textos de arriba del todo" defaultOpen open={hasErrors(state, ["heroTitle", "heroSubtitle", "tagline", "foundedYear"])}>
         <ImageField
           clubId={clubId}
           name="heroPath"
           prefix="hero"
-          label="Foto de portada"
+          label="Foto de portada (opcional)"
           hint="Una foto horizontal de vuestro deporte en acción, a ser posible de más de 2000 px de ancho. Sin foto, la portada usa el color del club. Usad solo fotos vuestras y con permiso de quien sale."
           initialPath={initial.heroPath}
           initialUrl={initial.heroUrl}
           max={2400}
           type="image/webp"
         />
-        <TextField name="heroTitle" label="Título grande" placeholder="Si lo dejas vacío, el nombre del club" defaultValue={initial.heroTitle ?? ""} maxLength={90} state={state} />
-        <TextField name="heroSubtitle" label="Texto de la portada" placeholder="Fútbol base en el norte de la isla desde 1994" defaultValue={initial.heroSubtitle ?? ""} maxLength={240} state={state} />
+        <TextField name="heroTitle" label="Título grande" optional placeholder="Si lo dejas vacío, el nombre del club" defaultValue={initial.heroTitle ?? ""} maxLength={90} state={state} />
+        <TextField name="heroSubtitle" label="Texto de la portada" optional placeholder="Fútbol base en el norte de la isla desde 1994" defaultValue={initial.heroSubtitle ?? ""} maxLength={240} state={state} />
         <div className="grid gap-6 sm:grid-cols-2">
-          <TextField name="tagline" label="Lema corto" placeholder="Escuela y equipos federados" defaultValue={initial.tagline ?? ""} maxLength={120} state={state} />
-          <TextField name="foundedYear" label="Año de fundación" inputMode="numeric" maxLength={4} defaultValue={initial.foundedYear ?? ""} state={state} />
+          <TextField name="tagline" label="Lema corto" optional placeholder="Escuela y equipos federados" defaultValue={initial.tagline ?? ""} maxLength={120} state={state} />
+          <TextField name="foundedYear" label="Año de fundación" optional inputMode="numeric" maxLength={4} defaultValue={initial.foundedYear ?? ""} state={state} />
         </div>
-      </fieldset>
+      </FormSection>
 
-      <fieldset className="grid gap-4">
-        <legend className="display mb-4 text-3xl">Secciones de la portada</legend>
-        <p className="-mt-2 text-muted-foreground">Las que marques salen en este orden. Las secciones sin contenido (por ejemplo, sin patrocinadores) no se muestran.</p>
+      <FormSection title="Secciones de la portada" description="Qué bloques salen en la página principal y en qué orden">
+        <p className="text-muted-foreground">Las que marques salen en este orden. Las secciones sin contenido (por ejemplo, sin patrocinadores) no se muestran.</p>
         {SECTION_KEYS.map((k) => (
           <Check state={state} key={k} name="sections" value={k} label={SECTION_LABELS[k]} defaultChecked={initial.sections.includes(k)} />
         ))}
-      </fieldset>
+      </FormSection>
 
-      <fieldset className="grid gap-6">
-        <legend className="display mb-4 text-3xl">El club</legend>
+      <FormSection title="El club" description="Quiénes sois, en español y en inglés" open={hasErrors(state, ["about", "aboutEn"])}>
         <Area state={state} name="about" label="Quiénes somos" defaultValue={initial.about} maxLength={4000} rows={6} hint="Deja una línea en blanco entre párrafos." />
         <Area state={state} name="aboutEn" label="Quiénes somos, en inglés (opcional)" defaultValue={initial.aboutEn} maxLength={4000} rows={4} />
-      </fieldset>
+      </FormSection>
 
-      <fieldset className="grid gap-6">
-        <legend className="display mb-4 text-3xl">Redes sociales</legend>
+      <FormSection title="Redes sociales" description="Instagram, TikTok, Facebook y YouTube" open={hasErrors(state, ["instagram", "tiktok", "facebook", "youtube"])}>
         <div className="grid gap-6 sm:grid-cols-2">
-          <TextField name="instagram" label="Instagram (usuario)" placeholder="club.ejemplo" defaultValue={initial.instagram ?? ""} state={state} />
-          <TextField name="tiktok" label="TikTok (usuario)" placeholder="club.ejemplo" defaultValue={initial.tiktok ?? ""} state={state} />
-          <TextField name="facebook" label="Facebook (enlace)" placeholder="https://www.facebook.com/…" defaultValue={initial.facebook ?? ""} state={state} />
-          <TextField name="youtube" label="YouTube (enlace)" placeholder="https://www.youtube.com/@…" defaultValue={initial.youtube ?? ""} state={state} />
+          <TextField name="instagram" label="Instagram (usuario)" optional placeholder="club.ejemplo" defaultValue={initial.instagram ?? ""} state={state} />
+          <TextField name="tiktok" label="TikTok (usuario)" optional placeholder="club.ejemplo" defaultValue={initial.tiktok ?? ""} state={state} />
+          <TextField name="facebook" label="Facebook (enlace)" optional placeholder="https://www.facebook.com/…" defaultValue={initial.facebook ?? ""} state={state} />
+          <TextField name="youtube" label="YouTube (enlace)" optional placeholder="https://www.youtube.com/@…" defaultValue={initial.youtube ?? ""} state={state} />
         </div>
-      </fieldset>
+      </FormSection>
 
-      <div className="flex flex-wrap items-center gap-4">
+      <StickySubmit>
         <SubmitButton size="lg" pendingLabel="Guardando…">
           Guardar la web
         </SubmitButton>
         <FormMessage state={state} />
-      </div>
+      </StickySubmit>
     </form>
   );
+}
+
+/** True when the last save failed on one of these fields (its block opens to show the error). */
+function hasErrors(state: ActionResult<unknown> | null, names: string[]) {
+  return !!state && !state.ok && names.some((n) => state.fieldErrors?.[n]);
 }
 
 /** Uploads an image to the club's folder and keeps its path in a hidden input. */

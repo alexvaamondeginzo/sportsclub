@@ -53,18 +53,20 @@ export function PlayerForm({
           name="birthDate"
           label="Fecha de nacimiento"
           type="date"
+          optional
           value={birth}
           onChange={(e) => setBirth(e.target.value)}
           hint={age !== null ? `${age} años` : "Sirve para proponer la categoría y saber si los consentimientos los firma un tutor."}
           state={state}
         />
-        <TextField name="joinedOn" label="Fecha de alta en el club" type="date" defaultValue={initial.joinedOn} state={state} />
+        <TextField name="joinedOn" label="Fecha de alta en el club" type="date" optional defaultValue={initial.joinedOn} state={state} />
       </div>
       <div className="grid gap-8 sm:grid-cols-2">
         <div className="grid gap-2">
           <SelectField
             name="categoryId"
             label="Categoría"
+            optional
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             options={[{ value: "", label: "Sin categoría" }, ...categories.filter((c) => c.active || c.id === initial.categoryId).map((c) => ({ value: c.id, label: c.name }))]}
@@ -82,6 +84,7 @@ export function PlayerForm({
         <SelectField
           name="levelId"
           label="Nivel"
+          optional
           defaultValue={initial.levelId}
           options={[{ value: "", label: "Sin nivel" }, ...levels.filter((l) => l.active || l.id === initial.levelId).map((l) => ({ value: l.id, label: l.name }))]}
           state={state}
@@ -93,12 +96,13 @@ export function PlayerForm({
           <TextField
             name="contactEmail"
             label="Correo"
+            optional
             type="email"
             defaultValue={initial.contactEmail}
             hint="Del jugador o de la familia. Para que entren en la app, invítalos desde la ficha."
             state={state}
           />
-          <TextField name="contactPhone" label="Teléfono" type="tel" defaultValue={initial.contactPhone} state={state} />
+          <TextField name="contactPhone" label="Teléfono" type="tel" optional defaultValue={initial.contactPhone} state={state} />
         </div>
       </fieldset>
       <div>

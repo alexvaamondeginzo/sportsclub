@@ -9,13 +9,26 @@ import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import type { ActionResult } from "@/core/errors/result";
 import { cn } from "@/lib/utils";
+import { DateField } from "./date-field";
 
 type FieldProps = React.ComponentProps<typeof Input> & {
   name: string;
   label: string;
   hint?: React.ReactNode;
   state?: ActionResult<unknown> | null;
+  /** Shows «(opcional)» next to the label: in long forms, the fields you may leave empty. */
+  optional?: boolean;
 };
+
+/** The label text, with «(opcional)» when the field may stay empty. */
+export function FieldLabel({ label, optional }: { label: string; optional?: boolean }) {
+  return (
+    <>
+      {label}
+      {optional ? <span className="font-normal text-muted-foreground"> (opcional)</span> : null}
+    </>
+  );
+}
 
 /**
  * React resets a form after its action runs, even when the action only
@@ -35,7 +48,24 @@ export function useKeptValue(defaultValue: unknown, state: ActionResult<unknown>
 }
 
 /** Label + input + hint + the field's own errors, wired for screen readers. */
-export function TextField({ name, label, hint, state, className, id, defaultValue, onChange, ...props }: FieldProps) {
+export function TextField(allProps: FieldProps) {
+  // Dates always as dd/mm/aaaa, whatever the browser's language.
+  if (allProps.type === "date") {
+    const { name, label, hint, state, id, className, defaultValue, value, onChange, required, disabled, min, max, optional } = allProps;
+    return (
+      <DateField
+        {...{ name, label, hint, state, id, className, onChange, required, disabled, optional }}
+        defaultValue={defaultValue as string | undefined}
+        value={value as string | undefined}
+        min={min as string | undefined}
+        max={max as string | undefined}
+      />
+    );
+  }
+  return <PlainTextField {...allProps} />;
+}
+
+function PlainTextField({ name, label, hint, state, className, id, defaultValue, onChange, optional, ...props }: FieldProps) {
   const keep = state !== undefined && props.value === undefined && props.type !== "file";
   const [kept, setKept] = useKeptValue(defaultValue, state);
   const valueProps = keep
@@ -55,7 +85,9 @@ export function TextField({ name, label, hint, state, className, id, defaultValu
   const describedBy = [hint ? `${inputId}-hint` : null, errors ? `${inputId}-error` : null].filter(Boolean).join(" ");
   return (
     <div className={cn("grid content-start gap-1", className)}>
-      <Label htmlFor={inputId}>{label}</Label>
+      <Label htmlFor={inputId}>
+        <FieldLabel label={label} optional={optional} />
+      </Label>
       <Input
         id={inputId}
         name={name}
@@ -83,10 +115,11 @@ type SelectFieldProps = React.ComponentProps<"select"> & {
   label: string;
   options: ReadonlyArray<{ value: string; label: string }>;
   state?: ActionResult<unknown> | null;
+  optional?: boolean;
 };
 
 /** Native select: works without JavaScript and posts with the form. */
-export function SelectField({ name, label, options, state, className, id, defaultValue, onChange, ...props }: SelectFieldProps) {
+export function SelectField({ name, label, options, state, className, id, defaultValue, onChange, optional, ...props }: SelectFieldProps) {
   const keep = state !== undefined && props.value === undefined;
   const [kept, setKept] = useKeptValue(defaultValue ?? options[0]?.value, state);
   const valueProps = keep
@@ -103,7 +136,9 @@ export function SelectField({ name, label, options, state, className, id, defaul
   const errors = state && !state.ok ? state.fieldErrors?.[name] : undefined;
   return (
     <div className={cn("grid content-start gap-1", className)}>
-      <Label htmlFor={selectId}>{label}</Label>
+      <Label htmlFor={selectId}>
+        <FieldLabel label={label} optional={optional} />
+      </Label>
       <select
         id={selectId}
         name={name}

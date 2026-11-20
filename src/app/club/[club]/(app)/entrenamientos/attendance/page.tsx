@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AutoFilterForm } from "@/components/forms/auto-filter-form";
+import { TextField } from "@/components/forms/form-controls";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
@@ -54,19 +56,13 @@ async function Attendance({
         </PageHeader>
       </div>
 
-      <form method="get" action={base} className="grid max-w-2xl gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
-        <label className="grid gap-2">
-          <span className="text-sm text-muted-foreground">Desde</span>
-          <input type="date" name="desde" defaultValue={range.from} className="field" />
-        </label>
-        <label className="grid gap-2">
-          <span className="text-sm text-muted-foreground">Hasta</span>
-          <input type="date" name="hasta" defaultValue={range.to} className="field" />
-        </label>
-        <Button type="submit" variant="outline">
+      <AutoFilterForm action={base} className="grid max-w-2xl gap-6 sm:grid-cols-2 sm:items-end" aria-label="Periodo">
+        <TextField type="date" name="desde" label="Desde" defaultValue={range.from} />
+        <TextField type="date" name="hasta" label="Hasta" defaultValue={range.to} />
+        <Button type="submit" variant="outline" className="sr-only">
           Ver
         </Button>
-      </form>
+      </AutoFilterForm>
 
       <dl className="grid grid-cols-3 border-y border-border">
         {[

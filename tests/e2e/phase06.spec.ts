@@ -51,8 +51,8 @@ test("two more players from a CSV; the row with errors is shown, not saved", asy
 
   await page.goto(`${APP}/gestion/jugadores`);
   await expect(page.getByText("3 jugadores")).toBeVisible();
-  await page.getByRole("textbox", { name: "Buscar" }).fill("rey");
-  await page.getByRole("button", { name: "Filtrar" }).click();
+  // The list filters itself while typing.
+  await page.getByRole("searchbox", { name: "Buscar" }).fill("rey");
   await expect(page.getByRole("link", { name: "Rey, Mateo" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Pérez, Lucía" })).toHaveCount(0);
 });
