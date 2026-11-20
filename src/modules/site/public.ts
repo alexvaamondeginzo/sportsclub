@@ -31,11 +31,21 @@ export type SiteSettings = {
   heroUrl: string | null;
 };
 
+/**
+ * A failed read throws instead of returning «nothing»: an error is never
+ * kept in the cache, so a database hiccup cannot show «web not published»
+ * or an empty school for minutes. The next visit simply tries again.
+ */
+function must<T extends { error: unknown }>(res: T): T {
+  if (res.error) throw new Error("Public read failed");
+  return res;
+}
+
 export const getSiteSettings = async (clubId: string): Promise<SiteSettings | null> => {
   "use cache";
   cacheLife(PUBLIC_CACHE);
   cacheTag(clubTag(clubId));
-  const { data } = await createAdminClient().from("club_sites").select("*").eq("club_id", clubId).maybeSingle();
+  const { data } = must(await createAdminClient().from("club_sites").select("*").eq("club_id", clubId).maybeSingle());
   if (!data) return null;
   return {
     published: data.published,
@@ -72,14 +82,14 @@ export const getPublishedPosts = async (clubId: string, limit: number): Promise<
   "use cache";
   cacheLife(PUBLIC_CACHE);
   cacheTag(clubTag(clubId));
-  const { data } = await createAdminClient()
+  const { data } = must(await createAdminClient()
     .from("site_posts")
     .select("id, slug, title, title_en, excerpt, published_at, cover_path")
     .eq("club_id", clubId)
     .not("published_at", "is", null)
     .lte("published_at", new Date().toISOString())
     .order("published_at", { ascending: false })
-    .limit(limit);
+    .limit(limit));
   return (data ?? []).map((p) => ({
     id: p.id,
     slug: p.slug,
@@ -96,14 +106,14 @@ export const getPost = async (clubId: string, slug: string): Promise<Post | null
   cacheLife(PUBLIC_CACHE);
   cacheTag(clubTag(clubId));
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 90) return null;
-  const { data: p } = await createAdminClient()
+  const { data: p } = must(await createAdminClient()
     .from("site_posts")
     .select("id, slug, title, title_en, excerpt, body, body_en, published_at, cover_path")
     .eq("club_id", clubId)
     .eq("slug", slug)
     .not("published_at", "is", null)
     .lte("published_at", new Date().toISOString())
-    .maybeSingle();
+    .maybeSingle());
   if (!p) return null;
   return {
     id: p.id,
@@ -124,13 +134,13 @@ export const getSponsors = async (clubId: string): Promise<Sponsor[]> => {
   "use cache";
   cacheLife(PUBLIC_CACHE);
   cacheTag(clubTag(clubId));
-  const { data } = await createAdminClient()
+  const { data } = must(await createAdminClient()
     .from("sponsors")
     .select("id, name, url, logo_path, tier, sort")
     .eq("club_id", clubId)
     .eq("active", true)
     .order("sort")
-    .order("name");
+    .order("name"));
   const rank = { main: 0, gold: 1, partner: 2 } as const;
   return (data ?? [])
     .map((s) => ({ id: s.id, name: s.name, url: s.url, logoUrl: clubAssetUrl(s.logo_path), tier: s.tier }))
@@ -154,7 +164,7 @@ export const getSchoolGroups = async (clubId: string): Promise<SchoolGroup[]> =>
   cacheTag(clubTag(clubId));
   const admin = createAdminClient();
   const today = new Date().toISOString().slice(0, 10);
-  const [{ data: groups }, { data: members }] = await Promise.all([
+  const school = await Promise.all([
     admin
       .from("groups")
       .select("id, name, capacity, categories(name), training_schedules(weekday, start_time, end_time, active, valid_until, venues(name))")
@@ -164,6 +174,8 @@ export const getSchoolGroups = async (clubId: string): Promise<SchoolGroup[]> =>
       .order("name"),
     admin.from("group_players").select("group_id, players!inner(status)").eq("club_id", clubId).eq("players.status", "active"),
   ]);
+  school.forEach(must);
+  const [{ data: groups }, { data: members }] = school;
   const counts = new Map<string, number>();
   for (const m of members ?? []) counts.set(m.group_id, (counts.get(m.group_id) ?? 0) + 1);
   return (groups ?? []).map((g) => {
@@ -195,11 +207,13 @@ export const getSiteStats = async (clubId: string): Promise<SiteStats> => {
   cacheLife(PUBLIC_CACHE);
   cacheTag(clubTag(clubId));
   const admin = createAdminClient();
-  const [players, groups, coaches] = await Promise.all([
+  const counts = await Promise.all([
     admin.from("players").select("id", { count: "exact", head: true }).eq("club_id", clubId).eq("status", "active"),
     admin.from("groups").select("id", { count: "exact", head: true }).eq("club_id", clubId).eq("active", true),
     admin.from("club_members").select("user_id", { count: "exact", head: true }).eq("club_id", clubId).eq("status", "active").in("role", ["coach", "assistant"]),
   ]);
+  counts.forEach(must);
+  const [players, groups, coaches] = counts;
   return { players: players.count ?? 0, groups: groups.count ?? 0, coaches: coaches.count ?? 0 };
 };
 
@@ -212,15 +226,15 @@ export const getUpcomingEvents = async (clubId: string): Promise<SiteEvent[]> =>
   cacheTag(clubTag(clubId));
   const admin = createAdminClient();
   const today = new Date().toISOString().slice(0, 10);
-  const { data: mod } = await admin.from("club_modules").select("enabled").eq("club_id", clubId).eq("module_key", "tournaments").maybeSingle();
+  const { data: mod } = must(await admin.from("club_modules").select("enabled").eq("club_id", clubId).eq("module_key", "tournaments").maybeSingle());
   if (!mod?.enabled) return [];
-  const { data } = await admin
+  const { data } = must(await admin
     .from("tournaments")
     .select("id, name, starts_on, ends_on, status")
     .eq("club_id", clubId)
     .in("status", ["registration", "in_progress"])
     .gte("starts_on", today)
     .order("starts_on")
-    .limit(3);
+    .limit(3));
   return (data ?? []).map((t) => ({ id: t.id, kind: "tournament" as const, title: t.name, startsOn: t.starts_on!, endsOn: t.ends_on }));
 };

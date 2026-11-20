@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CalendarDays,
   ChevronDown,
@@ -232,6 +232,44 @@ export function ClubHeader(props: Props) {
         ) : null}
       </header>
       {member && zone.length > 0 ? <BottomBar zone={zone} zoneHome={zoneHome} pathname={pathname} /> : null}
+      {!member && trial ? <TrialBar href={trial.href} label={trial.label} /> : null}
+    </>
+  );
+}
+
+/**
+ * Phones, visitors: «Prueba gratis» always at hand at the bottom of the
+ * screen while reading the website. It steps aside while the request form
+ * itself is on screen.
+ */
+function TrialBar({ href, label }: { href: string; label: string }) {
+  const [formVisible, setFormVisible] = useState(false);
+  useEffect(() => {
+    const form = document.getElementById("prueba");
+    if (!form) return;
+    const io = new IntersectionObserver(([e]) => setFormVisible(e.isIntersecting), { rootMargin: "0px 0px -20% 0px" });
+    io.observe(form);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <>
+      <div aria-hidden className="h-20 md:hidden" />
+      <div
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-300 md:hidden",
+          formVisible && "translate-y-full",
+        )}
+      >
+        <Link
+          href={href}
+          tabIndex={formVisible ? -1 : undefined}
+          aria-hidden={formVisible || undefined}
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--site-brand,#111)] px-6 text-base font-semibold text-white"
+        >
+          {label}
+          <span aria-hidden>→</span>
+        </Link>
+      </div>
     </>
   );
 }

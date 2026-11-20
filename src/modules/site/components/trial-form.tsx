@@ -37,6 +37,8 @@ export function TrialForm({ slug, lang, groups, preselect }: { slug: string; lan
         {errors[k]![0]}
       </span>
     ) : null;
+  // The optional block opens by itself when one of its fields needs fixing.
+  const moreOpen = !!(errors?.birthYear || errors?.phone || errors?.guardianName || errors?.message);
   const described = (k: string) => (errors?.[k]?.[0] ? `trial-${k}-error` : undefined);
 
   return (
@@ -58,6 +60,7 @@ export function TrialForm({ slug, lang, groups, preselect }: { slug: string; lan
           <input type="text" name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+      {/* Only what the club needs to answer; the rest, if they want, below. */}
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5 text-sm font-semibold">
           {t.formPlayer}
@@ -65,9 +68,9 @@ export function TrialForm({ slug, lang, groups, preselect }: { slug: string; lan
           {err("playerName")}
         </label>
         <label className="grid gap-1.5 text-sm font-semibold">
-          {t.formBirthYear}
-          <input {...field("birthYear")} inputMode="numeric" maxLength={4} placeholder="2017" className={input} aria-invalid={!!errors?.birthYear} aria-describedby={described("birthYear")} />
-          {err("birthYear")}
+          {t.formEmail}
+          <input {...field("email")} type="email" required autoComplete="email" className={input} aria-invalid={!!errors?.email} aria-describedby={described("email")} />
+          {err("email")}
         </label>
       </div>
       {groups.length > 0 ? (
@@ -83,26 +86,35 @@ export function TrialForm({ slug, lang, groups, preselect }: { slug: string; lan
           </select>
         </label>
       ) : null}
-      <label className="grid gap-1.5 text-sm font-semibold">
-        {t.formGuardian}
-        <input {...field("guardianName")} autoComplete="name" className={input} />
-      </label>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-sm font-semibold">
-          {t.formEmail}
-          <input {...field("email")} type="email" required autoComplete="email" className={input} aria-invalid={!!errors?.email} aria-describedby={described("email")} />
-          {err("email")}
-        </label>
-        <label className="grid gap-1.5 text-sm font-semibold">
-          {t.formPhone}
-          <input {...field("phone")} type="tel" autoComplete="tel" className={input} aria-invalid={!!errors?.phone} aria-describedby={described("phone")} />
-          {err("phone")}
-        </label>
-      </div>
-      <label className="grid gap-1.5 text-sm font-semibold">
-        {t.formMessage}
-        <textarea {...field("message")} rows={3} maxLength={1000} className={`${input} py-3`} />
-      </label>
+      <details className="group rounded-xl border border-[#e2e2de] px-4" open={moreOpen}>
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+          {t.formMore}
+          <span aria-hidden className="text-lg transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <div className="grid gap-4 pb-4">
+          <p className="text-sm text-[#5c5c5c]">{t.formMoreHint}</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="grid gap-1.5 text-sm font-semibold">
+              {t.formBirthYear}
+              <input {...field("birthYear")} inputMode="numeric" maxLength={4} placeholder="2017" className={input} aria-invalid={!!errors?.birthYear} aria-describedby={described("birthYear")} />
+              {err("birthYear")}
+            </label>
+            <label className="grid gap-1.5 text-sm font-semibold">
+              {t.formPhone}
+              <input {...field("phone")} type="tel" autoComplete="tel" className={input} aria-invalid={!!errors?.phone} aria-describedby={described("phone")} />
+              {err("phone")}
+            </label>
+          </div>
+          <label className="grid gap-1.5 text-sm font-semibold">
+            {t.formGuardian}
+            <input {...field("guardianName")} autoComplete="name" className={input} />
+          </label>
+          <label className="grid gap-1.5 text-sm font-semibold">
+            {t.formMessage}
+            <textarea {...field("message")} rows={3} maxLength={1000} className={`${input} py-3`} />
+          </label>
+        </div>
+      </details>
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" name="consent" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[#111]" aria-invalid={!!errors?.consent} aria-describedby={described("consent")} />
         <span>

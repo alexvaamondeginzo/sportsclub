@@ -83,3 +83,9 @@ La primera sección del inicio es **Hoy** (`src/modules/site/components/home-tod
 - **«(opcional)»** junto a la etiqueta (`optional` en `TextField`, `SelectField` y fechas) en los formularios largos: se marca lo que puede quedar vacío, que es la minoría.
 - **Filtros que se aplican solos** (`AutoFilterForm`): elegir una opción actualiza la lista al momento, y el buscador tras una pausa al escribir. Sin JavaScript sigue siendo un formulario normal.
 - **Bloques plegables y «Guardar» siempre visible** (`FormSection`, `StickySubmit`) en los formularios largos (ajustes de la web, ajustes de pagos). Un bloque con un error se abre solo.
+
+## Web pública (fase I4)
+
+- En el móvil, quien visita la web sin sesión tiene siempre abajo el botón **«Prueba gratis»**; se aparta mientras el formulario de prueba está en pantalla.
+- El formulario de prueba pide primero solo lo necesario (deportista, correo y grupo). Año de nacimiento, teléfono, tutor y mensaje van en un bloque plegable «Añadir más datos (opcional)», que se abre solo si alguno tiene un error.
+- Las lecturas públicas cacheadas lanzan un error si la base de datos falla, en vez de devolver «nada»: un error nunca se guarda en la caché, así que un fallo momentáneo no puede mostrar «web no publicada» durante minutos.

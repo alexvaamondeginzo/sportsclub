@@ -98,6 +98,8 @@ test("a visitor asks for a trial; the consent is required", async ({ page }) => 
   await page.goto(`${SITE}/escuela`);
   const form = page.locator("#prueba");
   await form.getByRole("textbox", { name: "Nombre del deportista" }).fill("Nico Prueba");
+  // The optional details are folded away; this family fills them in.
+  await form.getByText("Añadir más datos").click();
   await form.getByRole("textbox", { name: "Año de nacimiento" }).fill("2016");
   await form.getByRole("combobox", { name: "Grupo que te interesa" }).selectOption({ index: 1 });
   await form.getByRole("textbox", { name: /^Nombre de la madre/ }).fill("Nora Prueba");
