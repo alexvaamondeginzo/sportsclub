@@ -27,7 +27,7 @@ test("the admin sets the bank details and creates a monthly fee", async ({ page 
   await page.goto(`${APP}/pagos/fees`);
   await page.getByRole("textbox", { name: "Nombre" }).fill("Cuota mensual");
   await page.getByRole("textbox", { name: "Importe (€)" }).fill("30");
-  await page.getByRole("button", { name: "Crear cuota" }).click();
+  await page.getByRole("button", { name: "Crear tipo de cuota" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Cuota «Cuota mensual» creada." })).toBeVisible();
 });
 
@@ -57,8 +57,8 @@ test("a partial payment gets a receipt and shows in the export", async ({ page }
 
   await page.reload();
   await expect(page.getByText(/faltan 15,00\s€/)).toBeVisible();
-  await page.getByRole("link", { name: /^Recibo nº \d+$/ }).first().click();
-  await expect(page.getByRole("article", { name: /Recibo número \d+/ })).toBeVisible();
+  await page.getByRole("link", { name: /^Justificante nº \d+$/ }).first().click();
+  await expect(page.getByRole("article", { name: /Justificante número \d+/ })).toBeVisible();
   await expect(page.getByText("Club Pádel Sur")).toBeVisible();
 
   const csv = await page.request.get(`${APP}/pagos/export?tipo=pagos`);
@@ -72,8 +72,8 @@ test("a one-off charge to two players at once", async ({ page }) => {
   await page.getByRole("textbox", { name: "Importe por jugador (€)" }).fill("12");
   await page.getByRole("checkbox", { name: "Pérez, Lucía" }).check();
   await page.getByRole("checkbox", { name: "Rey, Mateo" }).check();
-  await page.getByRole("button", { name: "Crear 2 cargos" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "2 cargos creados." })).toBeVisible();
+  await page.getByRole("button", { name: "Crear 2 recibos" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "2 recibos creados." })).toBeVisible();
   await expect(page.getByRole("row").filter({ hasText: "Torneo de Navidad" })).toHaveCount(2);
 });
 
@@ -92,20 +92,23 @@ test("the rest of the fee is forgiven", async ({ page }) => {
 
 test("the family sees what is pending, how to pay and the receipt", async ({ page }) => {
   await login(page, USERS.familyB.email, CLUB);
-  const pagos = page.getByRole("region", { name: /^Pagos/ });
+  const pagos = page.getByRole("region", { name: /^Mis pagos/ });
   await expect(pagos.getByText("Torneo de Navidad")).toBeVisible();
   await expect(pagos.getByText(IBAN)).toBeVisible();
 
   await page.getByRole("link", { name: /Lucía Pérez/ }).first().click();
-  await page.getByRole("link", { name: /^Recibo nº \d+$/ }).first().click();
-  await expect(page.getByRole("article", { name: /Recibo número \d+/ })).toBeVisible();
+  await page.getByRole("link", { name: /^Justificante nº \d+$/ }).first().click();
+  await expect(page.getByRole("article", { name: /Justificante número \d+/ })).toBeVisible();
 
+  // «Mis pagos»: where the payment reminders link to.
   await page.goto(`${APP}/pagos`);
-  await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Mis pagos" })).toBeVisible();
+  await expect(page.getByText("Torneo de Navidad")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Nuevo recibo" })).toHaveCount(0);
 });
 
 test("coaches never see treasury", async ({ page }) => {
   await login(page, USERS.coachA.email, `${APP}/pagos`);
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Tesorería" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Pagos", exact: true })).toHaveCount(0);
 });

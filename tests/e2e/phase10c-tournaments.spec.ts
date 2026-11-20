@@ -40,7 +40,7 @@ test("the family enters Lucía and the fee goes to payments", async ({ page }) =
   await expect(page.getByRole("status").filter({ hasText: "Inscripción hecha." })).toBeVisible();
   await expect(page.getByRole("region", { name: /Inscritos/ })).toContainText("Lucía Pérez");
   await page.goto(CLUB);
-  await expect(page.getByRole("region", { name: /^Pagos/ })).toContainText("Inscripción Open de invierno");
+  await expect(page.getByRole("region", { name: /^Mis pagos/ })).toContainText("Inscripción Open de invierno");
 });
 
 test("the admin enters two more players and makes the draw", async ({ page }) => {

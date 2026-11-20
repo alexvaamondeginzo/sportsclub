@@ -98,7 +98,7 @@ export function DeleteAccount({ blocked }: { blocked: string | null }) {
         <strong>No se puede deshacer.</strong>
       </p>
       <p className="text-sm text-muted-foreground">
-        Los datos que son del club (fichas de jugadores, asistencia, cargos y recibos) se quedan en el club, sin relación contigo; los recibos y
+        Los datos que son del club (fichas de jugadores, asistencia, recibos y justificantes de pago) se quedan en el club, sin relación contigo; los recibos y
         pagos se guardan porque la ley obliga a conservarlos. Para borrar la ficha de un jugador, pídeselo al club.
       </p>
       <TextField name="password" label="Tu contraseña" type="password" autoComplete="current-password" required state={state} />

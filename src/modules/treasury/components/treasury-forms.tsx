@@ -50,7 +50,7 @@ export function FeePlanForm({
       <SelectField name="kind" label="Tipo" defaultValue={plan?.kind ?? "membership_fee"} options={kindOptions} />
       <TextField name="amount" label="Importe (€)" inputMode="decimal" placeholder="30" defaultValue={centsToInput(plan?.amount_cents)} required state={state} />
       <SubmitButton variant={plan ? "outline" : "default"} pendingLabel="Guardando…">
-        {plan ? "Guardar" : "Crear cuota"}
+        {plan ? "Guardar" : "Crear tipo de cuota"}
       </SubmitButton>
       <div className="md:col-span-5">
         <FormMessage state={state} />
@@ -87,12 +87,12 @@ export function AssignFeeForm({
   today: string;
 }) {
   const [state, action] = useActionState(assignFee, null);
-  if (plans.length === 0) return <p className="text-muted-foreground">Crea primero las cuotas del club en Tesorería → Cuotas.</p>;
+  if (plans.length === 0) return <p className="text-muted-foreground">Crea primero los tipos de cuota en Pagos → Tipos de cuota.</p>;
   return (
     <form action={action} className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end" noValidate>
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="playerId" value={playerId} />
-      <SelectField name="feePlanId" label="Cuota" options={plans.map((p) => ({ value: p.id, label: p.label }))} state={state} />
+      <SelectField name="feePlanId" label="Tipo de cuota" options={plans.map((p) => ({ value: p.id, label: p.label }))} state={state} />
       <TextField name="customAmount" label="Importe propio (€)" inputMode="decimal" hint="Vacío = el de la cuota" state={state} />
       <TextField name="startsOn" label="Desde" type="date" defaultValue={today} required state={state} />
       <SubmitButton pendingLabel="Asignando…">Asignar</SubmitButton>
@@ -185,13 +185,13 @@ export function ChargeActions({
         <input type="hidden" name="status" value={mode} />
         <TextField
           name="reason"
-          label={mode === "waived" ? `Motivo para perdonar ${formatEuros(outstanding)}` : "Motivo para anular el cargo"}
-          placeholder={mode === "waived" ? "Ej.: beca, lesión…" : "Ej.: cargo duplicado"}
+          label={mode === "waived" ? `Motivo para perdonar ${formatEuros(outstanding)}` : "Motivo para anular el recibo"}
+          placeholder={mode === "waived" ? "Ej.: beca, lesión…" : "Ej.: recibo duplicado"}
           state={voidState}
         />
         <div className="flex flex-wrap items-center gap-3">
           <SubmitButton variant={mode === "cancelled" ? "destructive" : "default"} pendingLabel="Guardando…">
-            {mode === "waived" ? "Perdonar" : "Anular cargo"}
+            {mode === "waived" ? "Perdonar" : "Anular recibo"}
           </SubmitButton>
           <Button type="button" variant="ghost" onClick={() => setMode(null)}>
             Volver
@@ -320,7 +320,7 @@ export function BulkChargeForm({
 
       <div className="flex flex-wrap items-center gap-4">
         <SubmitButton size="lg" pendingLabel="Creando…">
-          {picked.size === 1 ? "Crear 1 cargo" : `Crear ${picked.size} cargos`}
+          {picked.size === 1 ? "Crear 1 recibo" : `Crear ${picked.size} recibos`}
         </SubmitButton>
         <FormMessage state={state} />
       </div>
@@ -357,8 +357,8 @@ export function TreasurySettingsForm({
         <label className="flex items-start gap-4">
           <input type="checkbox" name="autoCharges" defaultChecked={settings.auto_charges} className="mt-1 size-5 accent-foreground" />
           <span>
-            <span className="block text-lg">Crear los cargos solos al empezar cada periodo</span>
-            <span className="block text-sm text-muted-foreground">Cada noche se crean los del mes (o trimestre, o temporada) en curso. Si lo quitas, usa el botón «Generar cargos» del panel.</span>
+            <span className="block text-lg">Crear los recibos solos al empezar cada periodo</span>
+            <span className="block text-sm text-muted-foreground">Cada noche se crean los del mes (o trimestre, o temporada) en curso. Si lo quitas, usa el botón «Generar recibos» del panel.</span>
           </span>
         </label>
         <label className="flex items-start gap-4">
@@ -386,7 +386,7 @@ export function TreasurySettingsForm({
         </div>
       </fieldset>
       <fieldset className="grid gap-6">
-        <legend className="display mb-4 text-3xl">Recibos y pago por transferencia</legend>
+        <legend className="display mb-4 text-3xl">Justificantes y pago por transferencia</legend>
         <div className="grid gap-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <TextField name="legalName" label="Razón social" defaultValue={settings.legal_name ?? ""} placeholder="Club Deportivo…" state={state} />
           <TextField name="taxId" label="NIF / CIF" defaultValue={settings.tax_id ?? ""} state={state} />

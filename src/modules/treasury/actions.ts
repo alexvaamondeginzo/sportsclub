@@ -26,7 +26,7 @@ import {
 } from "./schemas";
 
 const write = { module: "treasury", permission: "treasury.write" } as const;
-const NOT_ALLOWED = "No tienes permiso para gestionar la tesorería de este club.";
+const NOT_ALLOWED = "No tienes permiso para gestionar los pagos de este club.";
 const refresh = (slug: string) => revalidatePath(`/club/${slug}`, "layout");
 
 // ------------------------------------------------------------------ fee plans
@@ -42,9 +42,9 @@ export async function saveFeePlan(_prev: ActionResult | null, formData: FormData
   const { error } = d.feePlanId
     ? await supabase.from("fee_plans").update(row).eq("id", d.feePlanId).eq("club_id", ctx.clubId)
     : await supabase.from("fee_plans").insert({ ...row, club_id: ctx.clubId });
-  if (error) return fail(error.code === "23505" ? "Ya hay una cuota con ese nombre." : friendlyDbError(error));
+  if (error) return fail(error.code === "23505" ? "Ya hay un tipo de cuota con ese nombre." : friendlyDbError(error));
   refresh(ctx.slug);
-  return ok(d.feePlanId ? "Cuota guardada. Los cargos ya creados no cambian." : `Cuota «${d.name}» creada.`);
+  return ok(d.feePlanId ? "Tipo de cuota guardado. Los recibos ya creados no cambian." : `Tipo de cuota «${d.name}» creado.`);
 }
 
 export async function setFeePlanActive(formData: FormData): Promise<void> {
@@ -151,7 +151,7 @@ export async function voidCharge(_prev: ActionResult | null, formData: FormData)
   const { error } = await supabase.rpc("void_charge", { p_charge: d.chargeId, p_status: d.status, p_reason: d.reason ?? "" });
   if (error) return fail(friendlyDbError(error));
   refresh(ctx.slug);
-  return ok(d.status === "waived" ? "Cargo perdonado." : "Cargo anulado.");
+  return ok(d.status === "waived" ? "Recibo perdonado." : "Recibo anulado.");
 }
 
 export async function reopenCharge(formData: FormData): Promise<void> {
@@ -198,7 +198,7 @@ export async function generateCharges(_prev: ActionResult | null, formData: Form
   if (error) return fail(friendlyDbError(error));
   refresh(ctx.slug);
   const n = data ?? 0;
-  return ok(n === 0 ? "No había cargos nuevos: ya estaban todos creados." : n === 1 ? "1 cargo creado." : `${n} cargos creados.`);
+  return ok(n === 0 ? "No había recibos nuevos: ya estaban todos creados." : n === 1 ? "1 recibo creado." : `${n} recibos creados.`);
 }
 
 // ------------------------------------------------------------------ settings

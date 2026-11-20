@@ -13,7 +13,7 @@ import { requireTreasury, statusTone } from "@/modules/treasury/access";
 import { CHARGE_STATUS_LABELS, CHARGE_STATUSES, formatEuros, isMonth, monthLabel, monthRange, shiftMonth, type ChargeStatus } from "@/modules/treasury/money";
 import { localDate } from "@/modules/training/time";
 
-export const metadata: Metadata = { title: "Cargos" };
+export const metadata: Metadata = { title: "Recibos" };
 
 export default function ChargesPage(props: PageProps<"/club/[club]/pagos/charges">) {
   return (
@@ -58,11 +58,11 @@ async function Charges({
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <div className="grid gap-10">
-        <BackLink href={base}>Tesorería</BackLink>
-        <PageHeader title="Cargos" description="Lo que debe cada jugador, por fecha de vencimiento.">
+        <BackLink href={base}>Pagos</BackLink>
+        <PageHeader title="Recibos" description="Lo que debe cada jugador, por fecha de vencimiento.">
           {canWrite ? (
             <Button asChild>
-              <Link href={`${base}/charges/new`}>Nuevo cargo</Link>
+              <Link href={`${base}/charges/new`}>Nuevo recibo</Link>
             </Button>
           ) : null}
         </PageHeader>
@@ -70,7 +70,7 @@ async function Charges({
 
       {created !== null && Number.isFinite(created) ? (
         <p role="status" className="panel p-5 text-lg">
-          {created === 1 ? "1 cargo creado." : `${created} cargos creados.`}
+          {created === 1 ? "1 recibo creado." : `${created} recibos creados.`}
         </p>
       ) : null}
 
@@ -112,11 +112,11 @@ async function Charges({
       </div>
 
       {rows.length === 0 ? (
-        <p className="panel p-8 text-lg text-muted-foreground">No hay cargos con estos filtros.</p>
+        <p className="panel p-8 text-lg text-muted-foreground">No hay recibos con estos filtros.</p>
       ) : (
         <div className="grid gap-4">
           <p className="text-muted-foreground">
-            {rows.length} {rows.length === 1 ? "cargo" : "cargos"} · {formatEuros(total)} · pagado {formatEuros(paid)}
+            {rows.length} {rows.length === 1 ? "recibo" : "recibos"} · {formatEuros(total)} · pagado {formatEuros(paid)}
           </p>
           <div className="overflow-x-auto">
             <Table>

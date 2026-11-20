@@ -9,7 +9,7 @@ import { requireTreasury } from "@/modules/treasury/access";
 import { BulkChargeForm } from "@/modules/treasury/components/treasury-forms";
 import { localDate } from "@/modules/training/time";
 
-export const metadata: Metadata = { title: "Nuevo cargo" };
+export const metadata: Metadata = { title: "Nuevo recibo" };
 
 export default function NewChargePage(props: PageProps<"/club/[club]/pagos/charges/new">) {
   return (
@@ -41,8 +41,8 @@ async function NewCharge({
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <div className="grid gap-10">
-        <BackLink href={pre ? `/club/${ctx.slug}/pagos/players/${pre}` : `/club/${ctx.slug}/pagos`}>{pre ? "Ficha económica" : "Tesorería"}</BackLink>
-        <PageHeader title="Nuevo cargo" description="Un cobro suelto (licencia, torneo, material…) a uno o varios jugadores. Las cuotas periódicas se crean solas." />
+        <BackLink href={pre ? `/club/${ctx.slug}/pagos/players/${pre}` : `/club/${ctx.slug}/pagos`}>{pre ? "Ficha económica" : "Pagos"}</BackLink>
+        <PageHeader title="Nuevo recibo" description="Un cobro suelto (licencia, torneo, material…) a uno o varios jugadores. Las cuotas periódicas se crean solas." />
       </div>
       <BulkChargeForm
         slug={ctx.slug}

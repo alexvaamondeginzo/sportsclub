@@ -45,7 +45,7 @@ export const feePlanActiveSchema = z.object({ slug, feePlanId: z.uuid(), active:
 export const assignFeeSchema = z.object({
   slug,
   playerId: z.uuid(),
-  feePlanId: z.uuid({ error: "Elige la cuota." }),
+  feePlanId: z.uuid({ error: "Elige el tipo de cuota." }),
   customAmount: optionalAmount,
   startsOn: isoDay,
 });

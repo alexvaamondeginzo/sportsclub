@@ -40,10 +40,10 @@ export const PERMISSION_GROUPS: ReadonlyArray<{
   },
   {
     id: "treasury",
-    label: "Tesorería",
+    label: "Pagos",
     items: [
-      { key: "treasury.read.all", label: "Ver cuotas, cobros y pagos" },
-      { key: "treasury.write", label: "Registrar cuotas, cargos y pagos" },
+      { key: "treasury.read.all", label: "Ver recibos y pagos de todos" },
+      { key: "treasury.write", label: "Gestionar cuotas, recibos y pagos" },
     ],
   },
   {

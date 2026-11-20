@@ -50,7 +50,7 @@ export const NAV: NavEntry[] = [
   },
   {
     id: "treasury",
-    label: "Tesorería",
+    label: "Pagos",
     path: "/pagos",
     icon: "wallet",
     module: "treasury",

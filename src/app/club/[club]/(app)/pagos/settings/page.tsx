@@ -8,7 +8,7 @@ import { can } from "@/core/tenant/context";
 import { requireTreasury } from "@/modules/treasury/access";
 import { TreasurySettingsForm } from "@/modules/treasury/components/treasury-forms";
 
-export const metadata: Metadata = { title: "Ajustes de tesorería" };
+export const metadata: Metadata = { title: "Ajustes de pagos" };
 
 export default function TreasurySettingsPage(props: PageProps<"/club/[club]/pagos/settings">) {
   return (
@@ -32,8 +32,8 @@ async function Settings({ params }: { params: PageProps<"/club/[club]/pagos/sett
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <div className="grid gap-10">
-        <BackLink href={`/club/${ctx.slug}/pagos`}>Tesorería</BackLink>
-        <PageHeader title="Ajustes de tesorería" description="Cuándo se cobra y qué datos salen en los recibos y en las instrucciones de pago a las familias." />
+        <BackLink href={`/club/${ctx.slug}/pagos`}>Pagos</BackLink>
+        <PageHeader title="Ajustes de pagos" description="Cuándo se cobra y qué datos salen en los justificantes y en las instrucciones de pago a las familias." />
       </div>
       <TreasurySettingsForm
         slug={ctx.slug}

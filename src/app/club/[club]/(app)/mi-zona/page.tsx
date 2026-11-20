@@ -28,9 +28,9 @@ export async function generateMetadata(props: PageProps<"/club/[club]/mi-zona">)
 
 const MODULES: Record<string, { label: string; description: string }> = {
   players: { label: "Jugadores", description: "Fichas, categorías y familias" },
-  coaches: { label: "Equipo técnico", description: "Entrenadores, grupos y horas" },
+  coaches: { label: "Grupos", description: "Grupos, entrenadores y horarios" },
   training: { label: "Entrenamientos", description: "Calendario, convocatorias y asistencia" },
-  treasury: { label: "Tesorería", description: "Cuotas, cobros y pagos" },
+  treasury: { label: "Pagos", description: "Recibos, cobros y cuotas" },
   comms: { label: "Avisos", description: "Comunicados a grupos y familias" },
   bookings: { label: "Reservas", description: "Pistas, horarios y normas del club" },
   tournaments: { label: "Torneos", description: "Inscripciones, cuadros y resultados" },

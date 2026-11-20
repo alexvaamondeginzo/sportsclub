@@ -10,7 +10,20 @@ import { formatEuros, formatIban, isOpen } from "../money";
  * Families: what is pending for their players, how to pay it, and the
  * receipts of what they paid. RLS returns only their own players' data.
  */
-export async function FamilyPayments({ ctx, playerId, history = true }: { ctx: TenantContext; playerId?: string; history?: boolean }) {
+export async function FamilyPayments({
+  ctx,
+  playerId,
+  history = true,
+  title = "Mis pagos",
+  empty = null,
+}: {
+  ctx: TenantContext;
+  playerId?: string;
+  history?: boolean;
+  title?: string;
+  /** What to show when there is nothing at all (default: nothing). */
+  empty?: React.ReactNode;
+}) {
   const supabase = await createClient();
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: ctx.timezone }).format(new Date());
   const [{ data: charges }, { data: settings }] = await Promise.all([
@@ -18,7 +31,7 @@ export async function FamilyPayments({ ctx, playerId, history = true }: { ctx: T
     supabase.from("treasury_settings").select("iban, payment_instructions, legal_name").eq("club_id", ctx.clubId).maybeSingle(),
   ]);
   const mine = (charges ?? []).filter((c) => !playerId || c.player_id === playerId);
-  if (mine.length === 0) return null;
+  if (mine.length === 0) return empty;
   const open = mine.filter((c) => isOpen(c.status));
   const paidCharges = mine.filter((c) => Number(c.paid_cents) > 0).slice(-12).reverse();
   const ids = paidCharges.map((c) => c.id);
@@ -32,7 +45,7 @@ export async function FamilyPayments({ ctx, playerId, history = true }: { ctx: T
   return (
     <section aria-labelledby="t-pagos" className="grid gap-8">
       <SectionTitle id="t-pagos" action={<span className={cn("figure text-3xl", pending > 0 && "text-destructive")}>{formatEuros(pending)}</span>}>
-        Pagos
+        {title}
       </SectionTitle>
       {open.length === 0 ? (
         <p className="text-lg text-muted-foreground">Estáis al día. No hay nada pendiente.</p>
@@ -63,10 +76,10 @@ export async function FamilyPayments({ ctx, playerId, history = true }: { ctx: T
                 </p>
               ) : null}
               {settings.payment_instructions ? <p className="text-muted-foreground">{settings.payment_instructions}</p> : null}
-              <p className="text-sm text-muted-foreground">El club apunta el pago cuando lo recibe; entonces verás aquí el recibo.</p>
+              <p className="text-sm text-muted-foreground">El club apunta el pago cuando lo recibe; entonces verás aquí el justificante.</p>
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">Paga al club como lo hagas siempre; cuando lo apunten, verás aquí el recibo.</p>
+            <p className="text-sm text-muted-foreground">Paga al club como lo hagas siempre; cuando lo apunten, verás aquí el justificante.</p>
           )}
         </>
       )}
@@ -80,7 +93,7 @@ export async function FamilyPayments({ ctx, playerId, history = true }: { ctx: T
                 <span className="text-muted-foreground">{formatDate(`${p.paid_on}T12:00:00Z`, ctx.timezone)}</span>
                 <span className="figure text-2xl">{formatEuros(p.amount_cents)}</span>
                 <Link href={`/club/${ctx.slug}/pagos/receipts/${p.id}`} className="text-sm underline-offset-4 hover:underline">
-                  Recibo nº {p.receipt_number}
+                  Justificante nº {p.receipt_number}
                 </Link>
               </li>
             ))}

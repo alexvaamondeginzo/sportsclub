@@ -6,14 +6,15 @@ import { PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
-import { can } from "@/core/tenant/context";
+import { can, requireTenant } from "@/core/tenant/context";
 import { formatDate } from "@/lib/dates";
-import { requireTreasury } from "@/modules/treasury/access";
+import { FamilyPayments } from "@/modules/treasury/components/family-payments";
+import { notFound } from "next/navigation";
 import { GenerateChargesForm } from "@/modules/treasury/components/treasury-forms";
 import { PAYMENT_METHOD_LABELS, formatEuros, isMonth, monthLabel, monthRange, shiftMonth, type PaymentMethod } from "@/modules/treasury/money";
 import { localDate } from "@/modules/training/time";
 
-export const metadata: Metadata = { title: "Tesorería" };
+export const metadata: Metadata = { title: "Pagos" };
 
 export default function TreasuryPage(props: PageProps<"/club/[club]/pagos">) {
   return (
@@ -32,7 +33,19 @@ async function Treasury({
 }) {
   const { club } = await params;
   const sp = await searchParams;
-  const { ctx, canWrite } = await requireTreasury(club);
+  const ctx = await requireTenant(club);
+  if (!ctx.modules.has("treasury")) notFound();
+  // Families and players: their own payments (the link in the payment reminders lands here).
+  if (!can(ctx, "treasury.read.all")) {
+    if (!ctx.roles.some((r) => r === "guardian" || r === "player")) notFound();
+    return (
+      <div className="page grid gap-10">
+        <PageHeader title="Mis pagos" description="Lo que tienes pendiente con el club, cómo pagarlo y los justificantes de lo pagado." />
+        <FamilyPayments ctx={ctx} title="Resumen" empty={<p className="panel p-8 text-lg text-muted-foreground">No tienes ningún pago con el club.</p>} />
+      </div>
+    );
+  }
+  const canWrite = can(ctx, "treasury.write");
   const today = localDate(new Date(), ctx.timezone);
   const month = isMonth(sp.mes) ? sp.mes : today.slice(0, 7);
   const { from, to } = monthRange(month);
@@ -58,18 +71,18 @@ async function Treasury({
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
-      <PageHeader title="Tesorería" description="Cuotas, cargos y pagos de los jugadores.">
+      <PageHeader title="Pagos" description="Lo que debe cada jugador y lo que ya ha pagado.">
         <div className="flex flex-wrap gap-3">
           {canWrite ? (
             <Button asChild>
-              <Link href={`${base}/charges/new`}>Nuevo cargo</Link>
+              <Link href={`${base}/charges/new`}>Nuevo recibo</Link>
             </Button>
           ) : null}
           <Button asChild variant="outline">
-            <Link href={`${base}/charges?mes=${month}`}>Cargos</Link>
+            <Link href={`${base}/charges?mes=${month}`}>Recibos</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href={`${base}/fees`}>Cuotas</Link>
+            <Link href={`${base}/fees`}>Tipos de cuota</Link>
           </Button>
           {can(ctx, "club.manage") ? (
             <Button asChild variant="outline">
@@ -81,14 +94,14 @@ async function Treasury({
 
       {(plans ?? 0) === 0 ? (
         <div className="panel grid gap-4 p-8">
-          <p className="display text-3xl">Empieza por las cuotas</p>
+          <p className="display text-3xl">Empieza por los tipos de cuota</p>
           <p className="max-w-2xl text-muted-foreground">
-            Crea las cuotas del club (mensual, trimestral, por temporada…) y asígnalas a cada jugador desde su ficha. A partir de ahí, los cargos se crean
+            Crea los tipos de cuota del club (mensual, trimestral, por temporada…) y asígnalos a cada jugador desde su ficha. A partir de ahí, los recibos se crean
             solos cada periodo.
           </p>
           <div>
             <Button asChild variant="outline">
-              <Link href={`${base}/fees`}>Crear cuotas</Link>
+              <Link href={`${base}/fees`}>Crear tipos de cuota</Link>
             </Button>
           </div>
         </div>
@@ -107,7 +120,7 @@ async function Treasury({
               <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
             </Link>
           </div>
-          {canWrite ? <GenerateChargesForm slug={ctx.slug} day={month === today.slice(0, 7) ? undefined : from} label={`Generar cargos de ${monthLabel(month)}`} /> : null}
+          {canWrite ? <GenerateChargesForm slug={ctx.slug} day={month === today.slice(0, 7) ? undefined : from} label={`Generar recibos de ${monthLabel(month)}`} /> : null}
         </div>
         <dl className="grid grid-cols-2 border-y border-border lg:grid-cols-4">
           {tiles.map(([k, v, sub]) => (
@@ -120,10 +133,10 @@ async function Treasury({
         </dl>
         <p className="text-sm text-muted-foreground">
           {settings?.auto_charges === false
-            ? "Los cargos automáticos están desactivados: genéralos con el botón."
-            : "Los cargos de cada periodo se crean solos la primera noche del periodo."}{" "}
+            ? "Los recibos automáticos están desactivados: genéralos con el botón."
+            : "Los recibos de cada periodo se crean solos la primera noche del periodo."}{" "}
           <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=cargos`} className="underline hover:text-foreground" download>
-            Descargar cargos (CSV)
+            Descargar recibos (CSV)
           </a>{" "}
           ·{" "}
           <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=pagos`} className="underline hover:text-foreground" download>
@@ -144,7 +157,7 @@ async function Treasury({
                   <span className="min-w-0">
                     <span className="display block truncate text-2xl">{d.player_name}</span>
                     <span className="text-sm text-muted-foreground">
-                      {d.charges} {Number(d.charges) === 1 ? "cargo" : "cargos"} · desde el {formatDate(`${d.oldest_due}T12:00:00Z`, ctx.timezone)}
+                      {d.charges} {Number(d.charges) === 1 ? "recibo" : "recibos"} · desde el {formatDate(`${d.oldest_due}T12:00:00Z`, ctx.timezone)}
                     </span>
                   </span>
                   <span className="figure text-3xl text-destructive">{formatEuros(d.overdue_cents)}</span>
@@ -175,7 +188,7 @@ async function Treasury({
                 </span>
                 <span className="figure text-3xl">{formatEuros(p.amount_cents)}</span>
                 <Link href={`${base}/receipts/${p.id}`} className="hidden text-sm text-muted-foreground hover:text-foreground sm:block">
-                  Recibo nº {p.receipt_number}
+                  Justificante nº {p.receipt_number}
                 </Link>
               </li>
             ))}

@@ -58,17 +58,17 @@ test("the admin adds a second role and cannot edit their own", async ({ page }) 
 
 test("the admin customises what coaches can do", async ({ page }) => {
   await login(page, USERS.adminB.email, `${APP}/gestion/miembros/roles`);
-  const sw = page.getByRole("switch", { name: "Entrenador: Ver cuotas, cobros y pagos" });
+  const sw = page.getByRole("switch", { name: "Entrenador: Ver recibos y pagos de todos" });
   await expect(sw).toHaveAttribute("aria-checked", "false");
   await sw.click();
   await expect(sw).toHaveAttribute("aria-checked", "true");
   await page.reload();
-  await expect(page.getByRole("switch", { name: "Entrenador: Ver cuotas, cobros y pagos" })).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByRole("switch", { name: "Entrenador: Ver recibos y pagos de todos" })).toHaveAttribute("aria-checked", "true");
   // Admin-only permissions are not switches at all.
   await expect(page.getByRole("switch", { name: /Invitar, cambiar roles/ })).toHaveCount(0);
   await page.getByRole("button", { name: "Restablecer entrenador", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "Permisos restablecidos" })).toBeVisible();
-  await expect(page.getByRole("switch", { name: "Entrenador: Ver cuotas, cobros y pagos" })).toHaveAttribute("aria-checked", "false");
+  await expect(page.getByRole("switch", { name: "Entrenador: Ver recibos y pagos de todos" })).toHaveAttribute("aria-checked", "false");
 });
 
 test("a suspended member loses access until reactivated", async ({ page }) => {
@@ -107,7 +107,7 @@ test("removing asks first, and every change is in the activity log", async ({ pa
     `suspendió el acceso de ${USERS.coachA.name}`,
     `reactivó el acceso de ${USERS.coachA.name}`,
     `quitó el rol de entrenador a ${USERS.coachA.name}`,
-    "permitió a Entrenador: «ver cuotas, cobros y pagos»",
+    "permitió a Entrenador: «ver recibos y pagos de todos»",
   ]) {
     await expect(page.getByText(text).first()).toBeVisible();
   }

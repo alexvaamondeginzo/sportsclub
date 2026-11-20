@@ -10,7 +10,7 @@ import { FeePlanForm } from "@/modules/treasury/components/treasury-forms";
 import { FEE_KIND_LABELS, PERIODICITY_LABELS, PER_LABELS, formatEuros } from "@/modules/treasury/money";
 import { localDate } from "@/modules/training/time";
 
-export const metadata: Metadata = { title: "Cuotas" };
+export const metadata: Metadata = { title: "Tipos de cuota" };
 
 export default function FeesPage(props: PageProps<"/club/[club]/pagos/fees">) {
   return (
@@ -35,17 +35,17 @@ async function Fees({ params }: { params: PageProps<"/club/[club]/pagos/fees">["
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <div className="grid gap-10">
-        <BackLink href={`/club/${ctx.slug}/pagos`}>Tesorería</BackLink>
+        <BackLink href={`/club/${ctx.slug}/pagos`}>Pagos</BackLink>
         <PageHeader
-          title="Cuotas"
+          title="Tipos de cuota"
           description="Lo que el club cobra de forma periódica. Se asignan a cada jugador desde su ficha económica, con un importe propio si tiene beca o descuento."
         />
       </div>
 
       <section aria-labelledby="t-plans" className="grid gap-8">
-        <SectionTitle id="t-plans">Cuotas del club</SectionTitle>
+        <SectionTitle id="t-plans">Tipos de cuota del club</SectionTitle>
         {(plans ?? []).length === 0 ? (
-          <p className="text-muted-foreground">Todavía no hay cuotas.</p>
+          <p className="text-muted-foreground">Todavía no hay tipos de cuota.</p>
         ) : (
           <ul className="border-t border-border">
             {(plans ?? []).map((p) => (
@@ -87,12 +87,12 @@ async function Fees({ params }: { params: PageProps<"/club/[club]/pagos/fees">["
 
       {canWrite ? (
         <section aria-labelledby="t-new" className="grid gap-8">
-          <SectionTitle id="t-new">Nueva cuota</SectionTitle>
+          <SectionTitle id="t-new">Nuevo tipo de cuota</SectionTitle>
           <div className="panel p-6 sm:p-8">
             <FeePlanForm slug={ctx.slug} />
           </div>
           <p className="max-w-3xl text-sm text-muted-foreground">
-            Trimestres y temporadas siguen el mes de inicio de temporada del club (Ajustes de tesorería). Un jugador que empieza a mitad de periodo paga el
+            Trimestres y temporadas siguen el mes de inicio de temporada del club (Ajustes de pagos). Un jugador que empieza a mitad de periodo paga el
             periodo entero; si no corresponde, perdona la diferencia desde su ficha.
           </p>
         </section>

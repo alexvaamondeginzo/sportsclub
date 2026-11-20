@@ -11,7 +11,7 @@ import { formatDate } from "@/lib/dates";
 import { PrintButton } from "@/modules/treasury/components/print-button";
 import { PAYMENT_METHOD_LABELS, formatEuros, type PaymentMethod } from "@/modules/treasury/money";
 
-export const metadata: Metadata = { title: "Recibo" };
+export const metadata: Metadata = { title: "Justificante de pago" };
 
 export default function ReceiptPage(props: PageProps<"/club/[club]/pagos/receipts/[paymentId]">) {
   return (
@@ -60,7 +60,7 @@ async function Receipt({ params }: { params: PageProps<"/club/[club]/pagos/recei
         <PrintButton />
       </div>
 
-      <article className="mx-auto w-full max-w-3xl bg-white p-8 text-[#111] sm:p-12 print:max-w-none print:p-0" aria-label={`Recibo número ${payment.receipt_number}`}>
+      <article className="mx-auto w-full max-w-3xl bg-white p-8 text-[#111] sm:p-12 print:max-w-none print:p-0" aria-label={`Justificante número ${payment.receipt_number}`}>
         <header className="flex flex-wrap items-start justify-between gap-6 border-b-2 border-[#111] pb-6">
           <div className="min-w-0">
             {b.logoPath ? (
@@ -75,7 +75,7 @@ async function Receipt({ params }: { params: PageProps<"/club/[club]/pagos/recei
             <p className="text-sm text-[#555]">{[b.contactEmail, b.contactPhone].filter(Boolean).join(" · ")}</p>
           </div>
           <div className="text-right">
-            <p className="display text-3xl text-[#111]">Recibo</p>
+            <p className="display text-3xl text-[#111]">Justificante de pago</p>
             <p className="figure text-4xl text-[#111]">nº {payment.receipt_number}</p>
           </div>
         </header>
@@ -86,7 +86,7 @@ async function Receipt({ params }: { params: PageProps<"/club/[club]/pagos/recei
           {row("Forma de pago", PAYMENT_METHOD_LABELS[payment.method as PaymentMethod])}
           {payment.reference ? row("Referencia", payment.reference) : null}
           {paidTotal < charge.amount_cents
-            ? row("Del cargo", `${formatEuros(charge.amount_cents)} · pagado ${formatEuros(paidTotal)} · pendiente ${formatEuros(charge.amount_cents - paidTotal)}`)
+            ? row("Del recibo", `${formatEuros(charge.amount_cents)} · pagado ${formatEuros(paidTotal)} · pendiente ${formatEuros(charge.amount_cents - paidTotal)}`)
             : null}
         </dl>
         <div className="mt-8 flex items-end justify-between gap-6">

@@ -22,10 +22,11 @@ test("families only reach their own screens", async ({ page }) => {
   await login(page, USERS.familyB.email, CLUB);
   const header = page.getByRole("banner");
   await expect(header.getByRole("link", { name: "Mi zona", exact: true })).toBeVisible();
-  for (const label of ["Gestión", "Miembros", "Ajustes del club", "Tesorería", "Jugadores"]) {
+  for (const label of ["Gestión", "Miembros", "Ajustes del club", "Pagos", "Jugadores"]) {
     await expect(header.getByRole("link", { name: label, exact: true })).toHaveCount(0);
   }
-  for (const path of [...ADMIN_ONLY, `${APP}/gestion/jugadores`, `${APP}/entrenamientos/hours`, `${APP}/avisos/new`, "/platform"]) {
+  // /pagos shows families their own payments («Mis pagos»), so it is not in this list for them.
+  for (const path of [...ADMIN_ONLY.filter((p) => p !== `${APP}/pagos`), `${APP}/gestion/jugadores`, `${APP}/entrenamientos/hours`, `${APP}/avisos/new`, "/platform"]) {
     await expectNotFound(page, path);
   }
 });
@@ -33,7 +34,7 @@ test("families only reach their own screens", async ({ page }) => {
 test("coaches do not reach admin or treasury screens", async ({ page }) => {
   await login(page, USERS.coachA.email, CLUB);
   const header = page.getByRole("banner");
-  await expect(header.getByRole("link", { name: "Tesorería", exact: true })).toHaveCount(0);
+  await expect(header.getByRole("link", { name: "Pagos", exact: true })).toHaveCount(0);
   // Coaches have «Gestión» for players and groups, but not members or club settings.
   await header.getByRole("link", { name: "Gestión", exact: true }).click();
   await expect(header.getByRole("link", { name: "Jugadores", exact: true })).toBeVisible();

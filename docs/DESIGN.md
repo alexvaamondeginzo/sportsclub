@@ -55,3 +55,16 @@ Se sirven desde el propio proyecto (`@fontsource/*`), subconjunto latino.
 - Las fotos de portada y noticias se sirven con `next/image` (AVIF/WebP, tamaño según la pantalla; la portada con `preload`). Las fotos subidas tienen nombre único, así que se cachean 30 días sin riesgo de ver una versión antigua.
 - Nada de librerías pesadas en el navegador sin necesidad: el cliente de Supabase se carga solo al subir una imagen y zod no llega a las páginas (constantes compartidas en `statuses.ts`, `audience.ts`, `timezones.ts`; `src/core/env.ts` valida a mano).
 - Medición: Moto G4 con la CPU 4× más lenta, compilación de producción (ver el informe de la fase).
+
+## Vocabulario (fase I1)
+
+Un mismo nombre en el menú, el título y los mensajes:
+
+- **Pagos**: la sección de dinero del club (antes «Tesorería»). Las familias y los deportistas ven en la misma dirección **Mis pagos**: lo que tienen pendiente, cómo pagarlo y sus justificantes. Ahí llevan los recordatorios de pago.
+- **Tipo de cuota**: lo que se cobra cada periodo (p. ej. «Cuota mensual escuela, 30 €»).
+- **Recibo**: lo que debe un jugador por un concepto y una fecha (antes «cargo»).
+- **Justificante de pago**: el documento de un pago ya hecho (antes «recibo»).
+
+## Búsqueda rápida
+
+Quien tiene acceso a Gestión ve «Buscar» en la cabecera, o pulsa Ctrl+K (⌘K en Mac): jugadores y grupos por nombre (sin importar las tildes, con los permisos de cada uno) y atajos a las acciones que puede hacer. Componente `src/modules/site/components/command-palette.tsx`, búsqueda en `src/modules/search/actions.ts`.

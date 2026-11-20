@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         <li>Pertenencia a clubes: rol (administración, entrenador, familia…), estado e invitaciones recibidas.</li>
         <li>
           Por cuenta del club: nombre y apellidos, fecha de nacimiento, datos de contacto, categoría y grupos de cada jugador; la relación con su
-          familia; autorizaciones (imagen, datos); asistencia a entrenamientos; cuotas, cargos y pagos registrados por el club; reservas de pistas;
+          familia; autorizaciones (imagen, datos); asistencia a entrenamientos; cuotas, recibos y pagos registrados por el club; reservas de pistas;
           inscripciones y resultados de torneos; avisos enviados y leídos.
         </li>
         <li>

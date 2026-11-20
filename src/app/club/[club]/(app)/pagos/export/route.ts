@@ -29,7 +29,7 @@ export async function GET(req: Request, { params }: RouteContext<"/club/[club]/p
   let lines: string[];
   if (kind === "pagos") {
     const { data } = await supabase.rpc("club_payments", { p_club: ctx.clubId, p_from: from, p_to: to });
-    header = ["Recibo", "Fecha", "Jugador", "Concepto", "Importe (€)", "Forma de pago", "Referencia"];
+    header = ["Justificante", "Fecha", "Jugador", "Concepto", "Importe (€)", "Forma de pago", "Referencia"];
     lines = (data ?? [])
       .slice()
       .reverse()

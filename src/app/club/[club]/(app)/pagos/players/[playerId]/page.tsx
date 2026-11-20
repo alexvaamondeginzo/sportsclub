@@ -101,14 +101,14 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
                   {p.reference ? ` · ${p.reference}` : ""}
                 </span>
                 <Link href={`${base}/receipts/${p.id}`} className="text-foreground underline-offset-4 hover:underline">
-                  Recibo nº {p.receipt_number}
+                  Justificante nº {p.receipt_number}
                 </Link>
                 {canWrite ? (
                   <form action={deletePayment}>
                     <input type="hidden" name="slug" value={hidden.slug} />
                     <input type="hidden" name="playerId" value={hidden.playerId} />
                     <input type="hidden" name="paymentId" value={p.id} />
-                    <Button type="submit" variant="ghost" size="sm" aria-label={`Borrar pago del recibo ${p.receipt_number}`}>
+                    <Button type="submit" variant="ghost" size="sm" aria-label={`Borrar pago del justificante ${p.receipt_number}`}>
                       Borrar pago
                     </Button>
                   </form>
@@ -145,11 +145,11 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <div className="grid gap-10">
-        <BackLink href={base}>Tesorería</BackLink>
+        <BackLink href={base}>Pagos</BackLink>
         <PageHeader title={name} description={<Link href={`/club/${ctx.slug}/gestion/jugadores/${player.id}`} className="underline-offset-4 hover:underline">Ver ficha del jugador</Link>}>
           {canWrite ? (
             <Button asChild variant="outline">
-              <Link href={`${base}/charges/new?jugador=${player.id}`}>Cargo suelto</Link>
+              <Link href={`${base}/charges/new?jugador=${player.id}`}>Recibo suelto</Link>
             </Button>
           ) : null}
         </PageHeader>
@@ -159,7 +159,7 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
         {[
           ["Pendiente", formatEuros(balance?.balance_cents ?? 0), (balance?.balance_cents ?? 0) > 0 ? "text-destructive" : ""],
           ["Pagado en total", formatEuros(balance?.paid_cents ?? 0), ""],
-          ["Cargos vencidos", String(balance?.overdue_charges ?? 0), (balance?.overdue_charges ?? 0) > 0 ? "text-destructive" : ""],
+          ["Recibos vencidos", String(balance?.overdue_charges ?? 0), (balance?.overdue_charges ?? 0) > 0 ? "text-destructive" : ""],
         ].map(([k, v, tone]) => (
           <div key={k} className="grid gap-1 border-r border-border py-6 pr-4 last:border-r-0 [&:not(:first-child)]:pl-4 sm:[&:not(:first-child)]:pl-8">
             <dt className="text-sm text-muted-foreground">{k}</dt>
@@ -227,7 +227,7 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
 
       <section aria-labelledby="t-history" className="grid gap-6">
         <SectionTitle id="t-history">Historial</SectionTitle>
-        {rest.length === 0 ? <p className="text-muted-foreground">Todavía no hay cargos pagados.</p> : <ul className="border-t border-border">{rest.map(chargeRow)}</ul>}
+        {rest.length === 0 ? <p className="text-muted-foreground">Todavía no hay recibos pagados.</p> : <ul className="border-t border-border">{rest.map(chargeRow)}</ul>}
       </section>
     </div>
   );

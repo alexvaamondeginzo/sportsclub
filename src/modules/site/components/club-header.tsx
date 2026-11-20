@@ -34,6 +34,7 @@ import {
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { initials } from "@/lib/text";
 import { cn } from "@/lib/utils";
+import { CommandPalette } from "./command-palette";
 import { signOut } from "@/modules/auth/actions";
 
 const ICONS = {
@@ -65,6 +66,9 @@ export type HeaderMember = {
   roleLabel: string;
   multipleClubs: boolean;
   items: MemberNavItem[];
+  /** Shortcuts for the quick search (Ctrl+K); staff only. */
+  actions?: { label: string; href: string; keywords?: string }[];
+  canSearch?: boolean;
 };
 
 export type PublicNavItem = { key: string; label: string; href: string };
@@ -169,6 +173,7 @@ export function ClubHeader(props: Props) {
 
           <div className="flex items-center gap-2">
             {langSwitch ? <LangSwitch {...langSwitch} dark={dark} /> : null}
+            {member && admin.length > 0 ? <CommandPalette slug={slug} member={member} dark={dark} /> : null}
             {member ? (
               <AccountMenu member={member} dark={dark} />
             ) : (
