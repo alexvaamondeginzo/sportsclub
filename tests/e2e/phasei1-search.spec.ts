@@ -10,8 +10,12 @@ const APP = "/club/padel-sur";
 
 test("the admin finds a player and an action with the quick search", async ({ page }) => {
   await login(page, USERS.adminB.email, `${APP}/mi-zona`);
-  await page.keyboard.press("Control+k");
   const box = page.getByRole("combobox", { name: "Buscar" });
+  // The shortcut works once the page is interactive; press again until it opens.
+  await expect(async () => {
+    if (!(await box.isVisible())) await page.keyboard.press("Control+k");
+    await expect(box).toBeVisible({ timeout: 1000 });
+  }).toPass();
   await expect(box).toBeFocused();
   await box.fill("lucia");
   await expect(page.getByRole("option", { name: /Lucía Pérez/ })).toBeVisible();

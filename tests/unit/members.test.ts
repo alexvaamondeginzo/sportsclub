@@ -85,7 +85,7 @@ describe("describeActivity", () => {
       "suspendió el acceso de Luis Gil",
     );
     expect(describeActivity({ ...base, table_name: "club_role_permissions", permission_key: "treasury.read.all" }).text).toBe(
-      "permitió a Entrenador: «ver cuotas, cobros y pagos»",
+      "permitió a Entrenador: «ver recibos y pagos de todos»",
     );
   });
 });

@@ -28,7 +28,7 @@ test("the admin sets the bank details and creates a monthly fee", async ({ page 
   await page.getByRole("textbox", { name: "Nombre" }).fill("Cuota mensual");
   await page.getByRole("textbox", { name: "Importe (€)" }).fill("30");
   await page.getByRole("button", { name: "Crear tipo de cuota" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Cuota «Cuota mensual» creada." })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Tipo de cuota «Cuota mensual» creado." })).toBeVisible();
 });
 
 test("the fee is assigned to Lucía with her own amount and charged at once", async ({ page }) => {

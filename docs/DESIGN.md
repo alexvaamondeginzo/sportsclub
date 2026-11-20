@@ -68,3 +68,11 @@ Un mismo nombre en el menú, el título y los mensajes:
 ## Búsqueda rápida
 
 Quien tiene acceso a Gestión ve «Buscar» en la cabecera, o pulsa Ctrl+K (⌘K en Mac): jugadores y grupos por nombre (sin importar las tildes, con los permisos de cada uno) y atajos a las acciones que puede hacer. Componente `src/modules/site/components/command-palette.tsx`, búsqueda en `src/modules/search/actions.ts`.
+
+## Inicio por persona (fase I2)
+
+La primera sección del inicio es **Hoy** (`src/modules/site/components/home-today.tsx`), distinta para cada uno:
+
+- **Familias y deportistas**: el próximo entrenamiento con «va / no va», lo que tienen pendiente de pagar (lleva a «Mis pagos») y los avisos sin leer. Debajo, sus jugadores, los entrenamientos de las dos próximas semanas y sus pagos.
+- **Equipo técnico y directiva**: tarjetas con lo que pide atención, solo las que cada uno puede ver (entrenamientos de hoy, recibos atrasados, solicitudes de prueba nuevas, avisos sin leer, invitaciones pendientes, jugadores activos) y la lista de sesiones de hoy con **Pasar lista** a un toque.
+- La guía de primeros pasos solo aparece mientras falte algo, con barra de progreso. «Tu club» es una cuadrícula compacta con las mismas secciones que el menú de cada persona; las familias no la ven.

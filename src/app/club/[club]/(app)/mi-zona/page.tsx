@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { SectionTitle } from "@/components/layout/page-header";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser } from "@/core/auth/session";
@@ -17,23 +16,30 @@ import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 import { UnreadAnnouncements } from "@/modules/announcements/components/unread-announcements";
 import { visibleNav } from "@/modules/registry";
 import { BrandArt } from "@/modules/site/components/sections";
+import { HomeToday } from "@/modules/site/components/home-today";
 import { getSiteSettings } from "@/modules/site/public";
 
 // A layout's title template does not apply to the page in its own segment.
 export async function generateMetadata(props: PageProps<"/club/[club]/mi-zona">): Promise<Metadata> {
   const { club } = await props.params;
   const ctx = await getTenantContext(club);
-  return { title: ctx ? { absolute: `Inicio · ${ctx.branding.displayName}` } : "Inicio" };
+  return {
+    title: ctx ? { absolute: `Inicio · ${ctx.branding.displayName}` } : "Inicio",
+  };
 }
 
-const MODULES: Record<string, { label: string; description: string }> = {
-  players: { label: "Jugadores", description: "Fichas, categorías y familias" },
-  coaches: { label: "Grupos", description: "Grupos, entrenadores y horarios" },
-  training: { label: "Entrenamientos", description: "Calendario, convocatorias y asistencia" },
-  treasury: { label: "Pagos", description: "Recibos, cobros y cuotas" },
-  comms: { label: "Avisos", description: "Comunicados a grupos y familias" },
-  bookings: { label: "Reservas", description: "Pistas, horarios y normas del club" },
-  tournaments: { label: "Torneos", description: "Inscripciones, cuadros y resultados" },
+// «Tu club»: one card per section this person can open (the same as the menu).
+const DESCRIPTIONS: Record<string, string> = {
+  players: "Fichas, categorías y familias",
+  groups: "Grupos, entrenadores y horarios",
+  training: "Calendario, convocatorias y asistencia",
+  treasury: "Recibos, cobros y cuotas",
+  comms: "Comunicados a grupos y familias",
+  bookings: "Pistas, horarios y normas del club",
+  tournaments: "Inscripciones, cuadros y resultados",
+  site: "Portada, noticias y solicitudes",
+  members: "Accesos, roles y permisos",
+  settings: "Nombre, colores y logo",
 };
 
 export default function ClubHome(props: PageProps<"/club/[club]/mi-zona">) {
@@ -51,12 +57,7 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
   const firstName = user?.fullName.split(" ")[0];
   const admin = can(ctx, "members.manage");
   const nav = visibleNav(ctx);
-  const family = ctx.roles.includes("guardian") || ctx.roles.includes("player");
-  const sections = [
-    ...(admin ? [["resumen", "Resumen"], ["primeros-pasos", "Primeros pasos"]] : []),
-    ...(!admin && family && ctx.modules.has("players") ? [["familia", "Tus jugadores"]] : []),
-    ["modulos", "Tu club"],
-  ];
+  const staff = nav.some((n) => n.path.startsWith("/gestion")) || can(ctx, "treasury.read.all");
 
   return (
     <>
@@ -68,13 +69,13 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
           <BrandArt className="-z-20" />
         )}
         <div aria-hidden className="site-shade absolute inset-0 -z-10" />
-        <div className="mx-auto max-w-[1240px] px-5 pt-16 pb-14 md:px-8 md:pt-24 md:pb-20">
+        <div className="mx-auto max-w-[1240px] px-5 pt-10 pb-9 md:px-8 md:pt-20 md:pb-16">
           <p className="flex items-center gap-3 text-[0.82rem] font-semibold tracking-[0.22em] text-white/90 uppercase">
             <span aria-hidden className="h-[3px] w-10 rounded-full bg-[var(--site-brand-light)]" />
             {firstName ? `Hola, ${firstName}` : "Hola"}
           </p>
-          <h1 className="mt-5 max-w-5xl text-[clamp(3rem,8vw,7rem)] leading-[0.86] break-words text-white">{ctx.branding.displayName}</h1>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <h1 className="mt-4 max-w-5xl text-[clamp(2.6rem,7vw,6rem)] leading-[0.86] break-words text-white">{ctx.branding.displayName}</h1>
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
             {admin ? (
               <Link
                 href={`/club/${ctx.slug}/gestion/miembros`}
@@ -88,131 +89,122 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
         </div>
       </section>
 
-      <nav aria-label="Secciones de la página" className="sticky top-0 z-20 border-b border-border bg-white/95 backdrop-blur">
-        <ul className="no-scrollbar mx-auto flex max-w-[1240px] gap-8 overflow-x-auto px-5 py-4 md:px-8">
-          {sections.map(([id, label]) => (
-            <li key={id} className="shrink-0">
-              <a href={`#${id}`} className="display text-xl text-muted-foreground transition-colors hover:text-foreground">
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-20 px-5 py-16 md:gap-28 md:px-8 md:py-20">
+      <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[minmax(0,1fr)] gap-16 px-5 py-10 md:gap-24 md:px-8 md:py-16">
+        <HomeToday ctx={ctx} />
         {ctx.modules.has("comms") ? <UnreadAnnouncements ctx={ctx} /> : null}
-        {admin ? <AdminOverview ctx={ctx} /> : <MemberOverview ctx={ctx} />}
+        {admin ? <SetupSteps ctx={ctx} /> : null}
+        {admin ? null : <MemberOverview ctx={ctx} />}
 
-        <section id="modulos" aria-labelledby="t-modulos" className="scroll-mt-28">
-          <SectionTitle id="t-modulos">Tu club</SectionTitle>
-          <ul className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
-            {[...ctx.modules].map((m, i) => {
-              const mod = MODULES[m];
-              // The card opens the module's section when this person can see it.
-              const entry = nav.find((n) => n.module === m);
-              const lead = i === 0;
-              const body = (
-                <>
-                  <span className={`display min-w-0 text-[clamp(2.25rem,5vw,3.6rem)] break-words ${lead ? "text-white" : ""}`}>{mod?.label ?? m}</span>
-                  <span className={`mt-2 flex flex-wrap items-center justify-between gap-2 ${lead ? "text-white/85" : "text-muted-foreground"}`}>
-                    {mod?.description}
-                    {entry ? <ArrowRight aria-hidden className="size-6 transition-transform group-hover:translate-x-1" strokeWidth={1.5} /> : null}
-                  </span>
-                </>
-              );
-              // The first card in the club's colour, the rest as white cards.
-              const card = `relative isolate flex min-h-52 max-w-full flex-col justify-end overflow-hidden rounded-[1.25rem] p-7 ${lead ? "" : "site-card"}`;
-              const style = lead ? { background: "linear-gradient(150deg, var(--site-brand), var(--site-brand-deep))" } : undefined;
-              return (
-                <li key={m}>
-                  {entry ? (
-                    <Link href={`/club/${ctx.slug}${entry.path}`} className={`group site-lift ${card}`} style={style}>
-                      {body}
-                    </Link>
-                  ) : (
-                    <div className={card} style={style}>
-                      {body}
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        {staff ? (
+          <section id="modulos" aria-labelledby="t-modulos" className="scroll-mt-28">
+            <SectionTitle id="t-modulos">Tu club</SectionTitle>
+            <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {nav
+                .filter((n) => n.id !== "home")
+                .map((entry, i) => {
+                  // The first card in the club's colour, the rest as white cards.
+                  const lead = i === 0;
+                  return (
+                    <li key={entry.id}>
+                      <Link
+                        href={`/club/${ctx.slug}${entry.path}`}
+                        className={`group site-lift relative isolate flex h-full min-h-32 max-w-full flex-col justify-end overflow-hidden rounded-[1.1rem] p-5 ${lead ? "" : "site-card"}`}
+                        style={
+                          lead
+                            ? {
+                                background: "linear-gradient(150deg, var(--site-brand), var(--site-brand-deep))",
+                              }
+                            : undefined
+                        }
+                      >
+                        <span className={`display min-w-0 text-[clamp(1.6rem,3vw,2.2rem)] break-words ${lead ? "text-white" : ""}`}>
+                          {entry.label}
+                        </span>
+                        <span className={`mt-1 flex items-end justify-between gap-2 text-sm ${lead ? "text-white/85" : "text-muted-foreground"}`}>
+                          {DESCRIPTIONS[entry.id] ?? ""}
+                          <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </>
   );
 }
 
-async function AdminOverview({ ctx }: { ctx: TenantContext }) {
+/** Admins: the first steps of a new club, until they are all done. */
+async function SetupSteps({ ctx }: { ctx: TenantContext }) {
   const supabase = await createClient();
-  const [{ data: members }, { count: pending }, { count: playerCount }] = await Promise.all([
+  const [{ data: members }, { count: playerCount }] = await Promise.all([
     supabase.rpc("club_member_list", { p_club: ctx.clubId }),
-    supabase
-      .from("invitations")
-      .select("id", { count: "exact", head: true })
-      .eq("club_id", ctx.clubId)
-      .is("accepted_at", null)
-      .is("revoked_at", null)
-      .gt("expires_at", new Date().toISOString()),
     ctx.modules.has("players")
       ? supabase.from("players").select("id", { count: "exact", head: true }).eq("club_id", ctx.clubId).eq("status", "active")
       : Promise.resolve({ count: null }),
   ]);
-  const active = (members ?? []).filter((m) => m.status === "active");
-  const people = new Set(active.map((m) => m.user_id)).size;
-  const staff = new Set(active.filter((m) => ["admin", "coach", "assistant"].includes(m.role)).map((m) => m.user_id)).size;
-  const modules = ctx.modules.size;
-
+  const staff = new Set(
+    (members ?? []).filter((m) => m.status === "active" && ["admin", "coach", "assistant"].includes(m.role)).map((m) => m.user_id),
+  ).size;
   const steps = [
-    { done: ctx.branding.primaryColor !== DEFAULT_BRAND.primary, label: "Pon los colores y el nombre de tu club", href: "/gestion/ajustes" },
-    { done: staff > 1, label: "Invita a tus entrenadores", href: "/gestion/miembros" },
-    ...(ctx.modules.has("players") ? [{ done: (playerCount ?? 0) > 0, label: "Da de alta o importa a tus jugadores", href: "/gestion/jugadores" }] : []),
+    {
+      done: ctx.branding.primaryColor !== DEFAULT_BRAND.primary,
+      label: "Pon los colores y el logo de tu club",
+      href: "/gestion/ajustes",
+    },
+    {
+      done: staff > 1,
+      label: "Invita a tus entrenadores",
+      href: "/gestion/miembros",
+    },
+    ...(ctx.modules.has("players")
+      ? [
+          {
+            done: (playerCount ?? 0) > 0,
+            label: "Da de alta o importa a tus jugadores",
+            href: "/gestion/jugadores",
+          },
+        ]
+      : []),
   ];
-  const stats = [
-    { v: people, l: people === 1 ? "Persona con acceso" : "Personas con acceso" },
-    { v: staff, l: "Del equipo técnico" },
-    { v: pending ?? 0, l: pending === 1 ? "Invitación pendiente" : "Invitaciones pendientes" },
-    ctx.modules.has("players")
-      ? { v: playerCount ?? 0, l: playerCount === 1 ? "Jugador activo" : "Jugadores activos" }
-      : { v: modules, l: modules === 1 ? "Módulo activo" : "Módulos activos" },
-  ];
+  const done = steps.filter((s) => s.done).length;
+  if (done === steps.length) return null;
 
   return (
-    <>
-      <section id="resumen" aria-labelledby="t-resumen" className="scroll-mt-28">
-        <SectionTitle id="t-resumen">Resumen</SectionTitle>
-        <dl className="mt-10 grid grid-cols-2 gap-y-10 lg:grid-cols-4">
-          {stats.map((s, i) => (
-            <div key={s.l} className={i % 2 === 1 || i === 2 ? "min-w-0 border-l border-border pl-6 lg:pl-8" : "min-w-0 pr-4"}>
-              <dd className="figure text-[clamp(3.5rem,8vw,7rem)]">{s.v}</dd>
-              <dt className="mt-3 text-muted-foreground">{s.l}</dt>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section id="primeros-pasos" aria-labelledby="t-pasos" className="scroll-mt-28">
-        <SectionTitle id="t-pasos">Primeros pasos</SectionTitle>
-        <ol className="mt-10 border-t border-border">
-          {steps.map((s, i) => (
-            <li key={s.href} className="border-b border-border">
-              <Link href={`/club/${ctx.slug}${s.href}`} className="group flex items-center gap-6 py-6 transition-colors hover:bg-muted/60">
-                <span className="figure w-12 shrink-0 text-5xl text-muted-foreground" aria-hidden>
-                  {s.done ? <Check className="size-9 text-foreground" strokeWidth={1.5} /> : i + 1}
-                </span>
-                <span className={s.done ? "display flex-1 text-3xl text-muted-foreground line-through decoration-2" : "display flex-1 text-3xl"}>
-                  {s.label}
-                </span>
-                <span className="sr-only">{s.done ? "(hecho)" : "(pendiente)"}</span>
-                <ArrowRight className="size-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
-    </>
+    <section id="primeros-pasos" aria-labelledby="t-pasos" className="scroll-mt-28">
+      <SectionTitle
+        id="t-pasos"
+        action={
+          <span className="text-muted-foreground">
+            {done} de {steps.length}
+          </span>
+        }
+      >
+        Primeros pasos
+      </SectionTitle>
+      <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+        <div className="h-full rounded-full bg-foreground" style={{ width: `${(done / steps.length) * 100}%` }} />
+      </div>
+      <ol className="mt-6 grid gap-3 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <li key={s.href}>
+            <Link
+              href={`/club/${ctx.slug}${s.href}`}
+              className={`group site-card site-lift flex h-full items-center gap-4 rounded-[1.1rem] p-5 ${s.done ? "opacity-70" : ""}`}
+            >
+              <span className="figure flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-xl" aria-hidden>
+                {s.done ? <Check className="size-5" strokeWidth={2} /> : i + 1}
+              </span>
+              <span className={s.done ? "flex-1 text-muted-foreground line-through" : "flex-1 font-medium"}>{s.label}</span>
+              <span className="sr-only">{s.done ? "(hecho)" : "(pendiente)"}</span>
+              <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -239,45 +231,35 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
   const given = new Map<string, number>();
   for (const c of consents ?? []) given.set(c.player_id, (given.get(c.player_id) ?? 0) + 1);
 
-  if (!family) {
-    return (
-      <section aria-labelledby="t-mis" className="scroll-mt-28">
-        <SectionTitle id="t-mis">Tu trabajo</SectionTitle>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Button asChild size="lg">
-            <Link href={`/club/${ctx.slug}/gestion/jugadores`}>Jugadores</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href={`/club/${ctx.slug}/gestion/grupos`}>Tus grupos</Link>
-          </Button>
-        </div>
-      </section>
-    );
-  }
+  if (!family) return null;
 
   const mine = (players ?? []).filter((p) => p.status !== "left");
   return (
     <section id="familia" aria-labelledby="t-familia" className="scroll-mt-28">
-      <SectionTitle id="t-familia">{mine.length === 1 && ctx.roles.includes("player") && !ctx.roles.includes("guardian") ? "Tu ficha" : "Tus jugadores"}</SectionTitle>
+      <SectionTitle id="t-familia">
+        {mine.length === 1 && ctx.roles.includes("player") && !ctx.roles.includes("guardian") ? "Tu ficha" : "Tus jugadores"}
+      </SectionTitle>
       {mine.length === 0 ? (
         <p className="mt-8 text-lg text-muted-foreground">Todavía no tienes ningún jugador vinculado. Pide al club que te invite desde su ficha.</p>
       ) : (
-        <ul className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
+        <ul className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {mine.map((p) => {
             const pending = 3 - (given.get(p.id) ?? 0);
             return (
               <li key={p.id}>
                 <Link
                   href={`/club/${ctx.slug}/gestion/jugadores/${p.id}`}
-                  className="group flex min-h-56 flex-col justify-between rounded-2xl p-7 ring-1 ring-border transition-shadow hover:ring-foreground"
+                  className="group site-card site-lift flex min-h-36 flex-col justify-between rounded-[1.1rem] p-5"
                 >
                   <span className="text-muted-foreground">{p.birth_date ? `${ageOn(p.birth_date)} años` : ""}</span>
                   <span>
-                    <span className="display block text-5xl break-words">
+                    <span className="display block text-3xl break-words">
                       {p.first_name} {p.last_name}
                     </span>
-                    <span className="mt-4 flex items-center justify-between gap-3 text-foreground/80">
-                      {pending > 0 ? `${pending === 1 ? "1 consentimiento pendiente" : `${pending} consentimientos pendientes`}` : "Consentimientos al día"}
+                    <span className="mt-3 flex items-center justify-between gap-3 text-sm text-muted-foreground">
+                      {pending > 0
+                        ? `${pending === 1 ? "1 consentimiento pendiente" : `${pending} consentimientos pendientes`}`
+                        : "Consentimientos al día"}
                       <ArrowRight className="size-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
                     </span>
                   </span>
@@ -288,12 +270,12 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
         </ul>
       )}
       {mine.length > 0 && ctx.modules.has("training") ? (
-        <div className="mt-20">
+        <div className="mt-16">
           <FamilyUpcoming ctx={ctx} />
         </div>
       ) : null}
       {mine.length > 0 && ctx.modules.has("treasury") && !can(ctx, "treasury.read.all") ? (
-        <div className="mt-20">
+        <div className="mt-16">
           <FamilyPayments ctx={ctx} history={false} />
         </div>
       ) : null}
