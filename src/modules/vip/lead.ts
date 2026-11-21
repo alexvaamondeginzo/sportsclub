@@ -15,7 +15,8 @@ export function normalizePhone(input: string): string | null {
   return /^[1-9]\d{7,14}$/.test(d) ? d : null;
 }
 
-const text = (min: number, max: number, msg: string) => z.string().trim().min(min, msg).max(max, "Es demasiado largo.");
+// Empty fields may not arrive at all: the same message for missing and empty.
+const text = (min: number, max: number, msg: string) => z.string({ error: msg }).trim().min(min, msg).max(max, "Es demasiado largo.");
 
 export const vipLeadSchema = z.object({
   clubName: text(2, 120, "Escribe el nombre del club."),
@@ -24,7 +25,7 @@ export const vipLeadSchema = z.object({
   contactName: text(2, 120, "Escribe tu nombre."),
   email: z.email("Escribe un correo válido.").max(254),
   phone: z
-    .string()
+    .string({ error: "Escribe tu WhatsApp." })
     .trim()
     .transform((v, ctx) => {
       const n = normalizePhone(v);

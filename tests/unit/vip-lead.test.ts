@@ -16,6 +16,9 @@ describe("GNZ for VIP Clubs", () => {
     expect(bad.success).toBe(false);
     const fields = Object.keys(bad.error!.flatten().fieldErrors);
     expect(fields).toEqual(expect.arrayContaining(["clubName", "sport", "city", "contactName", "email", "phone", "consent"]));
+    // Fields that never arrived get the same friendly message.
+    const missing = vipLeadSchema.safeParse({});
+    expect(missing.error!.flatten().fieldErrors.clubName).toEqual(["Escribe el nombre del club."]);
     const good = vipLeadSchema.parse({ clubName: "CD Ejemplo", sport: "Fútbol", city: "Arrecife", contactName: "Ana Pérez", email: "ana@example.com", phone: "600111222", consent: "on" });
     expect(good.phone).toBe("34600111222");
   });
