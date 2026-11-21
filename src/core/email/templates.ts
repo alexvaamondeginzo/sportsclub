@@ -200,3 +200,56 @@ ${button(url, "Ver los pagos")}`,
   );
   return { subject, html, text };
 }
+
+// ---------------------------------------------------------------------
+// GNZ for VIP Clubs: a request for the GNZ team
+// ---------------------------------------------------------------------
+
+export function vipLeadEmail(input: {
+  clubName: string;
+  sport: string;
+  city: string;
+  contactName: string;
+  email: string;
+  phone: string;
+  whatsappUrl: string;
+  /** The prepared first message, shown so the team sees what will be sent. */
+  whatsappText: string;
+  consoleUrl: string;
+}): Rendered {
+  const { clubName, sport, city, contactName, email, phone, whatsappUrl, whatsappText, consoleUrl } = input;
+  const subject = oneLine(`Nuevo club VIP: ${clubName} (${sport}, ${city})`);
+  const rows: [string, string][] = [
+    ["Club", clubName],
+    ["Deporte", sport],
+    ["Localidad", city],
+    ["Contacto", contactName],
+    ["Correo", email],
+    ["WhatsApp", `+${phone}`],
+  ];
+  const text = [
+    `${contactName} quiere una web a medida para ${clubName}.`,
+    "",
+    ...rows.map(([k, v]) => `${k}: ${v}`),
+    "",
+    `Escribir por WhatsApp (mensaje ya preparado): ${whatsappUrl}`,
+    `Responder por correo: contesta a este mensaje.`,
+    `Ver en la consola: ${consoleUrl}`,
+  ].join("\n");
+  const html = layout(
+    "GNZ for VIP Clubs",
+    `<p style="margin:0 0 16px;font-size:16px;line-height:1.5"><strong>${escapeHtml(contactName)}</strong> quiere una web a medida para <strong>${escapeHtml(clubName)}</strong>.</p>
+<table role="presentation" style="width:100%;border-collapse:collapse">${rows
+      .map(
+        ([k, v]) =>
+          `<tr><td style="padding:8px 0;border-bottom:1px solid #eee;color:#555;font-size:14px;width:110px">${escapeHtml(k)}</td><td style="padding:8px 0;border-bottom:1px solid #eee;font-size:15px"><strong>${escapeHtml(v)}</strong></td></tr>`,
+      )
+      .join("")}</table>
+<p style="margin:28px 0 12px"><a href="${escapeHtml(whatsappUrl)}" style="display:inline-block;background:#1f8f4e;color:#fff;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:bold">Escribir por WhatsApp</a></p>
+<p style="margin:0 0 6px;font-size:13px;color:#555">Se abrirá con este mensaje ya escrito; revísalo y envíalo:</p>
+<blockquote style="margin:0 0 20px;padding:12px 16px;border-left:3px solid #1f8f4e;background:#f6f6f6;font-size:14px;line-height:1.5;white-space:pre-line">${escapeHtml(whatsappText)}</blockquote>
+<p style="margin:0;font-size:14px;color:#555;line-height:1.5">Para contestar por correo, responde a este mensaje: llega a ${escapeHtml(email)}.</p>`,
+    `Solicitud enviada desde la página de inicio de GNZ. <a href="${escapeHtml(consoleUrl)}" style="color:#555">Ver todas en la consola</a>.`,
+  );
+  return { subject, html, text };
+}

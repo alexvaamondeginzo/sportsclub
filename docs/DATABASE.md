@@ -189,6 +189,15 @@ Migración `20261121000100_payment_reminders`. El cron nocturno (`/api/cron/dail
 - Las dos funciones solo las ejecuta el servidor (`service_role`); las tablas de registro están en el esquema `private`. El registro se borra pasado un año (`cron_cleanup`).
 - Pruebas: `supabase/tests/021_payment_reminders.test.sql` y `tests/unit/email.test.ts`.
 
+## GNZ for VIP Clubs (solicitudes desde la página de inicio)
+
+Migración `20261122000100_vip_leads`. La mitad derecha de la página de inicio es para clubes que quieren una web 100 % a medida: dejan club, deporte, localidad, nombre, correo y WhatsApp.
+
+- `vip_leads` guarda las solicitudes (el teléfono, solo dígitos con prefijo, como lo necesitan los enlaces de WhatsApp). Nadie inserta directamente: el servidor valida el formulario y llama a `submit_vip_lead()` con la clave de servicio; la función limita a 5 por hora desde una conexión y 200 por hora en total.
+- Solo los administradores de la plataforma las leen y cambian su estado (nueva, contactado, cliente, descartado), en la consola `/platform`.
+- Cada solicitud manda un correo a `LEADS_EMAIL` (por defecto avlab.main@gmail.com), con «Responder» dirigido al club y un botón que abre WhatsApp con un primer mensaje personalizado ya escrito.
+- Pruebas: `supabase/tests/022_vip_leads.test.sql`, `tests/unit/vip-lead.test.ts`, `tests/e2e/phasevip-home.spec.ts`.
+
 ## Clubes de demostración (solo desarrollo)
 
 `supabase/seed-demo.sql` crea tres clubes inventados con la web publicada: CD Atlántico (fútbol), Lucha Canaria Malpaís y Atletismo Jable (`/club/demo-…`). Grupos con plazas, horarios, un torneo para la cuenta atrás, noticias (una en borrador) y patrocinadores. Sin personas, jugadores ni dinero; correos `example.com`. Se niega a ejecutarse si no se pone antes `set sportsclub.allow_demo = 'yes'`, y no repite clubes que ya existen. Instrucciones y cómo borrarlos, en la cabecera del fichero.

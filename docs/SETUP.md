@@ -144,7 +144,7 @@ Aplica la migración nueva (Actions → *Apply database migrations* → `apply`)
 ## 15. Fase 12
 
 1. Aplica las migraciones nuevas (Actions → *Apply database migrations* → *target* `development`, `apply`): la lista de destinatarios de los avisos por correo y el precio (plan único de 49 € con IVA, con reservas y torneos incluidos, también en los clubes que ya existen).
-2. Sin variables nuevas, todo sigue como antes. Las nuevas (`RESEND_API_KEY`, `EMAIL_FROM`, `SENTRY_DSN`, `LEGAL_*`) están en `.env.example` y se ponen al lanzar.
+2. Sin variables nuevas, todo sigue como antes. Las nuevas (`RESEND_API_KEY`, `EMAIL_FROM`, `LEADS_EMAIL`, `SENTRY_DSN`, `LEGAL_*`) están en `.env.example` y se ponen al lanzar.
 3. El lanzamiento a producción, paso a paso, está en [LAUNCH.md](LAUNCH.md).
 
 ## 16. Fase W2: la web de cada club

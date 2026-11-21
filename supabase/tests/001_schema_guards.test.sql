@@ -24,7 +24,8 @@ select is_empty(
         and not exists (select 1 from information_schema.columns c
                          where c.table_schema = 'public' and c.table_name = t.table_name and c.column_name = 'club_id')
         and t.table_name not in ('clubs', 'profiles', 'platform_admins', 'roles', 'permissions',
-                                 'role_permissions', 'modules', 'plans', 'plan_modules', 'push_subscriptions') $$,
+                                 'role_permissions', 'modules', 'plans', 'plan_modules', 'push_subscriptions',
+                                 'vip_leads') $$,
   'every table is either tenant-scoped (club_id) or in the global allow-list'
 );
 

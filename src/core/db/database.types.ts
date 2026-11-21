@@ -2722,6 +2722,49 @@ export type Database = {
           },
         ];
       };
+      vip_leads: {
+        Row: {
+          city: string;
+          club_name: string;
+          contact_name: string;
+          created_at: string;
+          email: string;
+          id: string;
+          notes: string | null;
+          phone: string;
+          sport: string;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          city: string;
+          club_name: string;
+          contact_name: string;
+          created_at?: string;
+          email: string;
+          id?: string;
+          notes?: string | null;
+          phone: string;
+          sport: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          city?: string;
+          club_name?: string;
+          contact_name?: string;
+          created_at?: string;
+          email?: string;
+          id?: string;
+          notes?: string | null;
+          phone?: string;
+          sport?: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       player_balances: {
@@ -3260,6 +3303,18 @@ export type Database = {
           request_id: string;
           waitlisted: boolean;
         }[];
+      };
+      submit_vip_lead: {
+        Args: {
+          p_city: string;
+          p_club_name: string;
+          p_contact_name: string;
+          p_email: string;
+          p_ip_hash: string;
+          p_phone: string;
+          p_sport: string;
+        };
+        Returns: string;
       };
       tournament_entry_list: {
         Args: { p_tournament: string };

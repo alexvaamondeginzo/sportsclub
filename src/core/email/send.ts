@@ -14,6 +14,8 @@ export type Email = {
   text: string;
   /** Same key = Resend sends it once, even if we retry. */
   idempotencyKey?: string;
+  /** Where «Reply» goes (e.g. the club that filled in a form). */
+  replyTo?: string;
 };
 
 export type SendResult = { sent: number; skipped: "not_configured" | null; failed: number };
@@ -48,7 +50,7 @@ export async function sendEmails(emails: Email[], fetcher: typeof fetch = fetch)
     };
     const key = single ? chunk[0].idempotencyKey : chunk[0].idempotencyKey && `${chunk[0].idempotencyKey}:${i / BATCH}`;
     if (key) headers["Idempotency-Key"] = key.slice(0, 256);
-    const body = chunk.map((e) => ({ from: EMAIL_FROM, to: [e.to], subject: e.subject, html: e.html, text: e.text }));
+    const body = chunk.map((e) => ({ from: EMAIL_FROM, to: [e.to], subject: e.subject, html: e.html, text: e.text, ...(e.replyTo ? { reply_to: e.replyTo } : {}) }));
     try {
       const res = await fetcher(`${API}/emails${single ? "" : "/batch"}`, {
         method: "POST",

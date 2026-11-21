@@ -12,6 +12,8 @@ const serverSchema = z.object({
   // Resend. Checked where it is used, so a typo only turns e-mail off.
   EMAIL_FROM: z.string().optional(),
   CRON_SECRET: z.string().min(32).optional(),
+  // Where requests from «GNZ for VIP Clubs» arrive (the GNZ team's inbox).
+  LEADS_EMAIL: z.email().default("avlab.main@gmail.com"),
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;
@@ -33,6 +35,7 @@ export function serverEnv(): ServerEnv {
     RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
     EMAIL_FROM: process.env.EMAIL_FROM || undefined,
     CRON_SECRET: process.env.CRON_SECRET || undefined,
+    LEADS_EMAIL: process.env.LEADS_EMAIL || undefined,
   });
   return cached;
 }

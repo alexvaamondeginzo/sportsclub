@@ -38,6 +38,10 @@ export default function PrivacyPage() {
           inscripciones y resultados de torneos; avisos enviados y leídos.
         </li>
         <li>
+          Solicitudes de «GNZ for VIP Clubs» (desde la página de inicio): nombre del club, deporte, localidad, nombre de la persona de contacto,
+          correo y WhatsApp.
+        </li>
+        <li>
           Registros técnicos: historial de cambios dentro de cada club (quién cambió qué y cuándo), contadores de uso para frenar abusos y registros
           del servidor sin el contenido de lo que haces.
         </li>
@@ -63,6 +67,10 @@ export default function PrivacyPage() {
           <tr>
             <td>Seguridad: proteger las cuentas, frenar abusos, registrar cambios y corregir errores</td>
             <td>Interés legítimo en un servicio seguro (art. 6.1.f)</td>
+          </tr>
+          <tr>
+            <td>Contactar con un club que pide una web a medida (GNZ for VIP Clubs), por correo o WhatsApp, solo sobre esa solicitud</td>
+            <td>Consentimiento, que se puede retirar en cualquier momento (art. 6.1.a)</td>
           </tr>
           <tr>
             <td>Facturación a los clubes y obligaciones contables y fiscales</td>
@@ -107,6 +115,11 @@ export default function PrivacyPage() {
             <td>EE. UU.</td>
           </tr>
           <tr>
+            <td>WhatsApp (Meta)</td>
+            <td>Solo para escribir a los clubes que piden una web a medida y nos dejan su WhatsApp</td>
+            <td>Unión Europea (Irlanda); empresa de EE. UU.</td>
+          </tr>
+          <tr>
             <td>Sentry</td>
             <td>Avisos de errores técnicos, sin datos personales</td>
             <td>Unión Europea</td>
@@ -125,6 +138,7 @@ export default function PrivacyPage() {
           Los datos de un club: mientras el club use GNZ. Cuando termina, el club puede descargarlos y se borran en un máximo de 30 días, salvo
           lo que la ley obligue a conservar.
         </li>
+        <li>Solicitudes de GNZ for VIP Clubs: hasta un año desde el último contacto, salvo que el club pase a ser cliente o pida antes que se borren.</li>
         <li>Contadores contra abusos: 2 días. Registros del servidor: los días que guarda el proveedor de alojamiento.</li>
         <li>Facturas a los clubes: los plazos que marca la ley (en general, 6 años).</li>
       </ul>

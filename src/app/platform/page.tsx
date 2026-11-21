@@ -8,6 +8,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { createClient } from "@/core/db/server";
 import { CreateClubForm } from "@/modules/platform/components/create-club-form";
 import { ClubStatusBadge } from "@/modules/platform/components/status";
+import { whatsappLink } from "@/modules/vip/lead";
+import { VipStatus } from "@/modules/vip/components/vip-status";
 
 export const metadata: Metadata = { title: "Plataforma" };
 
@@ -27,6 +29,15 @@ export default function PlatformPage() {
         </h1>
         <Suspense fallback={<Skeleton className="mt-6 h-40 w-full" />}>
           <ClubTable />
+        </Suspense>
+      </section>
+      <section aria-labelledby="vip">
+        <h2 id="vip" className="text-[clamp(2.25rem,5vw,3.75rem)]">
+          Clubes VIP interesados
+        </h2>
+        <p className="mt-4 text-lg text-muted-foreground">Lo que dejan en la parte «GNZ for VIP Clubs» de la página de inicio. También llega por correo.</p>
+        <Suspense fallback={<Skeleton className="mt-6 h-40 w-full" />}>
+          <VipLeads />
         </Suspense>
       </section>
       <section aria-labelledby="new" className="max-w-2xl">
@@ -86,6 +97,67 @@ async function ClubTable() {
                 ) : (
                   <Badge variant="destructive">Sin administrador</Badge>
                 )}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+async function VipLeads() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("vip_leads")
+    .select("id, club_name, sport, city, contact_name, email, phone, status, created_at")
+    .order("created_at", { ascending: false })
+    .limit(100);
+  if (error) return <p className="mt-6 text-destructive">No se han podido cargar las solicitudes.</p>;
+  if (!data?.length) return <p className="mt-6 text-muted-foreground">Todavía no hay solicitudes.</p>;
+  const day = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", timeZone: "Europe/Madrid" });
+  return (
+    <div className="mt-6 overflow-x-auto">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Fecha</TableHead>
+            <TableHead>Club</TableHead>
+            <TableHead>Contacto</TableHead>
+            <TableHead>Escribir</TableHead>
+            <TableHead>Estado</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {data.map((l) => (
+            <TableRow key={l.id}>
+              <TableCell className="whitespace-nowrap">{day.format(new Date(l.created_at))}</TableCell>
+              <TableCell>
+                <span className="block font-medium">{l.club_name}</span>
+                <span className="text-sm text-muted-foreground">
+                  {l.sport} · {l.city}
+                </span>
+              </TableCell>
+              <TableCell>
+                <span className="block">{l.contact_name}</span>
+                <span className="text-sm text-muted-foreground">+{l.phone}</span>
+              </TableCell>
+              <TableCell className="whitespace-nowrap">
+                <a
+                  href={whatsappLink({ clubName: l.club_name, sport: l.sport, city: l.city, contactName: l.contact_name, email: l.email, phone: l.phone })}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-4"
+                >
+                  WhatsApp
+                </a>
+                {" · "}
+                <a href={`mailto:${l.email}`} className="underline underline-offset-4">
+                  Correo
+                </a>
+              </TableCell>
+              <TableCell>
+                <VipStatus id={l.id} status={l.status} label={l.club_name} />
               </TableCell>
             </TableRow>
           ))}
