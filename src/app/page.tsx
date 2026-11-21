@@ -14,7 +14,7 @@ import { VipForm } from "@/modules/vip/components/vip-form";
  */
 export default function Home() {
   return (
-    <main className="grid min-h-dvh lg:h-dvh lg:grid-cols-2 lg:overflow-hidden">
+    <main className="grid min-h-dvh lg:h-dvh lg:grid-cols-[3fr_2fr] lg:overflow-hidden">
       <section className="flex min-h-dvh flex-col px-6 py-8 md:px-12 lg:min-h-0 lg:overflow-y-auto">
         <Wordmark href={null} animate className="w-[8.5rem]" />
         <div className="flex flex-1 flex-col justify-center py-16">
@@ -43,10 +43,10 @@ export default function Home() {
       <section
         id="vip"
         aria-labelledby="vip-title"
-        className="relative isolate overflow-hidden border-t border-primary/20 bg-[#1a060b] lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:border-t-0 lg:border-l"
+        className="relative isolate overflow-hidden lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain"
       >
-        {/* A warm gold light in the corner, so this half feels like the premium side. */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_50%_at_85%_0%,rgba(210,187,145,0.18),transparent_70%)]" />
+        {/* A faint warm light in the corner; the two halves share the same background. */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(80%_45%_at_90%_0%,rgba(210,187,145,0.10),transparent_70%)]" />
         <div className="flex flex-col justify-center px-6 py-16 md:px-12 lg:min-h-dvh">
           <p className="text-sm font-semibold tracking-[0.25em] text-primary uppercase">GNZ for VIP Clubs</p>
           <h2 id="vip-title" className="mt-6 max-w-2xl text-[clamp(3rem,5.5vw,5.5rem)] leading-[0.9]">
@@ -62,7 +62,7 @@ export default function Home() {
         </div>
 
         <div className="px-6 pb-20 md:px-12">
-          <ul className="grid gap-4 border-t border-primary/20 pt-10 sm:grid-cols-3">
+          <ul className="grid gap-6 border-t border-primary/20 pt-10 sm:grid-cols-3 lg:grid-cols-1 2xl:grid-cols-3">
             {[
               ["Tu marca, sin la nuestra", "Tu dominio, tus colores y tu logo. Sin «hecho con GNZ»."],
               ["Diseño solo para ti", "Pensado con el club, para tu deporte y tu forma de trabajar."],
