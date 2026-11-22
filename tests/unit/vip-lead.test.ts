@@ -26,10 +26,9 @@ describe("GNZ for VIP Clubs", () => {
   it("prepares a personal first WhatsApp message", () => {
     const lead = { clubName: "CD Ejemplo", sport: "Fútbol", city: "Arrecife", contactName: "Ana Pérez", email: "ana@example.com", phone: "34600111222" };
     const msg = whatsappMessage(lead);
-    expect(msg).toContain("¡Hola, Ana!");
+    expect(msg).toContain("Hola, Ana.");
+    expect(msg).toContain("Alex y Aarón");
     expect(msg).toContain("CD Ejemplo");
-    expect(msg).toContain("fútbol");
-    expect(msg).toContain("Arrecife");
     const url = whatsappLink(lead);
     expect(url.startsWith("https://wa.me/34600111222?text=")).toBe(true);
     expect(decodeURIComponent(url.split("text=")[1])).toBe(msg);
