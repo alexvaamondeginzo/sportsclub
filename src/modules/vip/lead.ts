@@ -21,7 +21,7 @@ const text = (min: number, max: number, msg: string) => z.string({ error: msg })
 export const vipLeadSchema = z.object({
   clubName: text(2, 120, "Escribe el nombre del club."),
   sport: text(2, 60, "Indica el deporte."),
-  city: text(2, 80, "Indica la localidad."),
+  city: text(2, 80, "Indica el pueblo o la ciudad."),
   contactName: text(2, 120, "Escribe tu nombre."),
   email: z.email("Escribe un correo válido.").max(254),
   phone: z
@@ -32,7 +32,7 @@ export const vipLeadSchema = z.object({
       if (!n) ctx.addIssue({ code: "custom", message: "Escribe un móvil válido (con prefijo si no es de España)." });
       return n ?? "";
     }),
-  consent: z.literal("on", { error: "Necesitamos tu permiso para contactarte." }),
+  consent: z.literal("on", { error: "Marca la casilla para que podamos escribirte." }),
 });
 
 export type VipLead = Omit<z.infer<typeof vipLeadSchema>, "consent">;
@@ -41,10 +41,10 @@ export type VipLead = Omit<z.infer<typeof vipLeadSchema>, "consent">;
 export function whatsappMessage(l: VipLead): string {
   const first = l.contactName.split(/\s+/)[0];
   return [
-    `¡Hola, ${first}! Te escribimos del equipo de GNZ.`,
-    `Hemos recibido la solicitud de ${l.clubName} para tener una web propia, hecha a medida.`,
-    `Nos encantaría conocer mejor el club y contaros cómo trabajamos con clubes de ${l.sport.toLowerCase()} como el vuestro en ${l.city}.`,
-    "¿Cuándo os viene bien que hablemos unos minutos?",
+    `¡Hola, ${first}! 👋 Te escribimos de GNZ.`,
+    `Nos ha llegado que en ${l.clubName} queréis una web propia. ¡Qué bien!`,
+    `Nos encantaría saber más del club y de cómo vivís el ${l.sport.toLowerCase()} en ${l.city}.`,
+    "¿Te va bien que hablemos un rato? Sin compromiso, eh.",
   ].join("\n\n");
 }
 

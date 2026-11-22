@@ -22,7 +22,7 @@ async function visitorHash(): Promise<string> {
   return createHmac("sha256", serverEnv().SUPABASE_SECRET_KEY).update(`vip:${ip}`).digest("hex").slice(0, 32);
 }
 
-const DONE = "¡Recibido! Te escribiremos muy pronto por WhatsApp para conocer tu club.";
+const DONE = "Te escribimos pronto por WhatsApp.";
 
 /** «GNZ for VIP Clubs»: a club leaves its details from the public home. */
 export async function submitVipLead(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
@@ -44,8 +44,8 @@ export async function submitVipLead(_prev: ActionResult | null, formData: FormDa
     p_phone: lead.phone,
   });
   if (error) {
-    if (error.code === "PT429") return fail("Hemos recibido varias solicitudes desde esta conexión. Inténtalo dentro de un rato.");
-    return fail("No se ha podido enviar. Vuelve a intentarlo en unos minutos.");
+    if (error.code === "PT429") return fail("Ya nos han llegado varios mensajes desde aquí. Prueba otra vez dentro de un rato.");
+    return fail("No se ha podido enviar. Prueba otra vez en unos minutos.");
   }
   after(() => notifyTeam(lead));
   return ok(DONE);
