@@ -31,6 +31,8 @@ test("the sport picks the app's words", async ({ page }) => {
 test("a player on trial, «Confirmar alta» and the coach's observations", async ({ page }) => {
   await login(page, USERS.adminB.email, `${APP}/gestion/jugadores`);
   await page.getByRole("link", { name: "Rey, Mateo" }).click();
+  // The list has its own «Estado» filter: wait for the file to open first.
+  await expect(page.getByRole("heading", { level: 1, name: "Mateo Rey" })).toBeVisible();
   await page.getByRole("combobox", { name: "Estado" }).selectOption({ label: "A prueba" });
   await page.getByRole("button", { name: "Guardar estado" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Estado guardado." })).toBeVisible();
