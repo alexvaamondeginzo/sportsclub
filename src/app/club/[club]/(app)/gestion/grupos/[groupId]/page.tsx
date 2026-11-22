@@ -16,7 +16,6 @@ import { removeCoach, removeFromRoster, setGroupActive } from "@/modules/groups/
 import { AddCoach, AddPlayers, GroupForm } from "@/modules/groups/components/group-forms";
 import { ageOn } from "@/modules/players/catalog";
 import { courtOptions, getCatalogs, getPlaces } from "@/modules/players/queries";
-import { GroupPlacesForm } from "@/modules/site/components/admin-forms";
 import { ScheduleForm } from "@/modules/training/components/schedule-forms";
 import { WEEKDAYS, localDate } from "@/modules/training/time";
 
@@ -106,23 +105,6 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
             categoryId={group.category_id ?? ""}
             categories={catalogs.categories.filter((c) => c.active || c.id === group.category_id)}
             submitLabel="Guardar"
-          />
-        </section>
-      ) : null}
-
-      {manager ? (
-        <section aria-labelledby="t-places" className="grid gap-8">
-          <SectionTitle id="t-places">Plazas y web</SectionTitle>
-          <p className="max-w-3xl text-muted-foreground">
-            Si el grupo sale en la web del club, las familias ven las plazas libres y piden una prueba. Con el grupo completo, la solicitud entra en lista
-            de espera.
-          </p>
-          <GroupPlacesForm
-            slug={ctx.slug}
-            groupId={group.id}
-            capacity={group.capacity}
-            showOnSite={group.show_on_site}
-            enrolled={members.filter((p) => p.status === "active").length}
           />
         </section>
       ) : null}

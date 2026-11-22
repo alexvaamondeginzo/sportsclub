@@ -15,9 +15,9 @@ import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 import { UnreadAnnouncements } from "@/modules/announcements/components/unread-announcements";
 import { visibleNav } from "@/modules/registry";
-import { BrandArt } from "@/modules/site/components/sections";
+import { BrandArt } from "@/modules/site/components/brand-art";
 import { HomeToday } from "@/modules/site/components/home-today";
-import { getSiteSettings } from "@/modules/site/public";
+import { getCoverPhoto } from "@/modules/site/public";
 
 // A layout's title template does not apply to the page in its own segment.
 export async function generateMetadata(props: PageProps<"/club/[club]/mi-zona">): Promise<Metadata> {
@@ -37,7 +37,6 @@ const DESCRIPTIONS: Record<string, string> = {
   comms: "Comunicados a grupos y familias",
   bookings: "Pistas, horarios y normas del club",
   tournaments: "Inscripciones, cuadros y resultados",
-  site: "Portada, noticias y solicitudes",
   members: "Accesos, roles y permisos",
   settings: "Nombre, colores y logo",
 };
@@ -53,7 +52,7 @@ export default function ClubHome(props: PageProps<"/club/[club]/mi-zona">) {
 async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["params"] }) {
   const { club } = await params;
   const ctx = await requireTenant(club);
-  const [user, site] = await Promise.all([getSessionUser(), getSiteSettings(ctx.clubId)]);
+  const [user, cover] = await Promise.all([getSessionUser(), getCoverPhoto(ctx.clubId)]);
   const firstName = user?.fullName.split(" ")[0];
   const admin = can(ctx, "members.manage");
   const nav = visibleNav(ctx);
@@ -61,10 +60,10 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
 
   return (
     <>
-      {/* Same stage as the club's website: its cover photo, or the brand colour. */}
+      {/* The club's cover photo, or the brand colour. */}
       <section className="site-stage relative isolate overflow-hidden">
-        {site?.heroUrl ? (
-          <Image src={site.heroUrl} alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
+        {cover.url ? (
+          <Image src={cover.url} alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
         ) : (
           <BrandArt className="-z-20" />
         )}

@@ -114,10 +114,9 @@ Usos actuales (revisados):
 
 ## Web pública de los clubes (fase W2)
 
-- Las páginas públicas (`/club/[club]/…`) leen con la clave de servidor solo lo publicable de ese club: marca, ajustes de la web, noticias publicadas, patrocinadores, grupos marcados para la web (nombre, horario, plazas libres: nunca nombres de jugadores) y recuentos. Sin publicar, solo existe la página sencilla de contacto; el resto da 404.
+- Desde R1 los clubes no tienen páginas públicas: todo `/club/[club]/…` exige sesión y ser miembro (los no miembros ven el mismo 404 que un club que no existe). Lo único que se lee con la clave de servidor para pantallas sin sesión es la marca del club en la pantalla de acceso.
 - **Solicitud de prueba** sin cuenta: consentimiento obligatorio con enlace a la privacidad del club (el club es el responsable; GNZ, el encargado), campo trampa para robots (respuesta falsa de éxito), límites por IP y por club en la base de datos. La IP nunca se guarda: solo un HMAC con la clave secreta. El aviso al club por correo no lleva los datos de la familia.
 - Gestionar la web exige `site.manage`, comprobado en cada página y acción; las fotos y logotipos solo se aceptan si su ruta está en la carpeta del club.
-- El texto de noticias y «quiénes somos» se muestra como texto (sin HTML), así que no se puede inyectar código.
 
 ## Cabeceras
 
@@ -131,6 +130,6 @@ Usos actuales (revisados):
 
 ## Caché de datos públicos (fase de rendimiento)
 
-- Solo se guardan en la caché del servidor las lecturas **públicas** de la web del club (`src/modules/branding/public.ts` y `src/modules/site/public.ts`): marca, ajustes de la web, grupos con plazas, noticias publicadas, patrocinadores, eventos y recuentos. Son las mismas columnas que ya ve cualquier visitante; nada de jugadores, familias, miembros ni dinero.
+- Solo se guardan en la caché del servidor la marca del club (`src/modules/branding/public.ts`) y su foto de portada (`src/modules/site/public.ts`). Nada de jugadores, familias, miembros ni dinero.
 - Nada que dependa de la sesión entra en la caché: las funciones cacheadas no leen cookies ni el usuario, y su clave es solo el id o el slug del club.
 - Cada entrada lleva la etiqueta `club:<id>` (y `club-slug:<slug>` al buscar por slug). Las acciones que cambian esos datos llaman a `updateTag`, así el club ve su cambio en la siguiente carga; si no, se refresca solo en 5 minutos como máximo. Una lectura fallida se guarda solo unos segundos.

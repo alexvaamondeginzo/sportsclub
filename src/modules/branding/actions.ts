@@ -80,3 +80,21 @@ export async function removeLogo(formData: FormData): Promise<void> {
   updateTag(clubTag(ctx.clubId));
   revalidatePath(`/club/${ctx.slug}`, "layout");
 }
+
+const coverSchema = z.object({ slug: z.string().min(1), heroPath: z.string().max(200).optional() });
+
+/** Cover photo for the top of «Inicio» (stored as club_sites.hero_path). Empty = no photo. */
+export async function saveCoverPhoto(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = coverSchema.safeParse({ slug: formData.get("slug"), heroPath: formData.get("heroPath") ?? undefined });
+  if (!parsed.success) return fail("No se ha podido guardar la foto.");
+  const ctx = await authorizeClubAction(parsed.data.slug, { permission: "club.manage" });
+  if (!ctx) return fail("No tienes permiso para cambiar los ajustes de este club.");
+  const path = parsed.data.heroPath || null;
+  if (path && !new RegExp(`^${ctx.clubId}/hero-\\d{10,16}\\.(png|webp|jpg)$`).test(path)) return fail("La foto de portada no es válida.");
+  const supabase = await createClient();
+  const { error } = await supabase.from("club_sites").update({ hero_path: path }).eq("club_id", ctx.clubId);
+  if (error) return fail(friendlyDbError(error));
+  revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
+  return ok(path ? "Foto de portada guardada." : "Foto de portada quitada.");
+}

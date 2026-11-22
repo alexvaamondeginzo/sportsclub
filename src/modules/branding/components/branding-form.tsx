@@ -126,7 +126,7 @@ function Preview({ name, primary, secondary }: { name: string; primary: string; 
   return (
     <div aria-label="Vista previa" className="h-fit lg:sticky lg:top-8">
       <p className="display mb-3 text-xl text-muted-foreground">Vista previa</p>
-      {/* The top of the club's website and «Mi zona» when there is no cover photo. */}
+      {/* The top of «Inicio» when there is no cover photo. */}
       <div
         className="site-stage relative isolate flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-2xl p-6"
         style={siteBrandVars({ primary }) as React.CSSProperties}

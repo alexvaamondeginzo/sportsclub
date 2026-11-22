@@ -4,21 +4,23 @@ import type { ModuleKey, Permission } from "@/core/auth/roles";
  * Navigation of a club, built from data: an entry shows only when the
  * club has its module AND the member has one of its permissions.
  * `built: false` keeps planned screens out of the menu until they exist.
+ * Everything sits in one top bar; club settings live in the account menu.
  * (The same checks run again on the server for every page and action.)
  */
 export type NavEntry = {
   id: string;
   label: string;
-  path: string; // relative to /club/[club]; "/gestion/…" entries form the staff area
-  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy" | "globe";
+  path: string; // relative to /club/[club]
+  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy";
   module?: ModuleKey;
   anyPermission?: Permission[];
   built: boolean;
-  section: "club" | "admin";
+  /** "bar": the top bar; "account": the account menu (club settings). */
+  place: "bar" | "account";
 };
 
 export const NAV: NavEntry[] = [
-  { id: "home", label: "Inicio", path: "/mi-zona", icon: "home", built: true, section: "club" },
+  { id: "home", label: "Inicio", path: "/mi-zona", icon: "home", built: true, place: "bar" },
   {
     id: "players",
     label: "Jugadores",
@@ -27,7 +29,7 @@ export const NAV: NavEntry[] = [
     module: "players",
     anyPermission: ["players.read.all", "players.read.assigned"],
     built: true,
-    section: "club",
+    place: "bar",
   },
   {
     id: "groups",
@@ -37,7 +39,7 @@ export const NAV: NavEntry[] = [
     module: "players",
     anyPermission: ["groups.manage", "groups.roster.assigned", "players.read.assigned", "players.read.all"],
     built: true,
-    section: "club",
+    place: "bar",
   },
   {
     id: "training",
@@ -46,7 +48,7 @@ export const NAV: NavEntry[] = [
     icon: "calendar",
     module: "training",
     built: true,
-    section: "club",
+    place: "bar",
   },
   {
     id: "treasury",
@@ -56,28 +58,19 @@ export const NAV: NavEntry[] = [
     module: "treasury",
     anyPermission: ["treasury.read.all"],
     built: true,
-    section: "club",
+    place: "bar",
   },
-  { id: "comms", label: "Avisos", path: "/avisos", icon: "megaphone", module: "comms", built: true, section: "club" },
-  { id: "bookings", label: "Reservas", path: "/reservas", icon: "court", module: "bookings", built: true, section: "club" },
-  { id: "tournaments", label: "Torneos", path: "/torneos", icon: "trophy", module: "tournaments", built: true, section: "club" },
-  {
-    id: "site",
-    label: "Web del club",
-    path: "/gestion/web",
-    icon: "globe",
-    anyPermission: ["site.manage"],
-    built: true,
-    section: "admin",
-  },
+  { id: "comms", label: "Avisos", path: "/avisos", icon: "megaphone", module: "comms", built: true, place: "bar" },
+  { id: "bookings", label: "Reservas", path: "/reservas", icon: "court", module: "bookings", built: true, place: "bar" },
+  { id: "tournaments", label: "Torneos", path: "/torneos", icon: "trophy", module: "tournaments", built: true, place: "bar" },
   {
     id: "members",
-    label: "Miembros",
+    label: "Equipo",
     path: "/gestion/miembros",
     icon: "user-cog",
     anyPermission: ["members.manage"],
     built: true,
-    section: "admin",
+    place: "bar",
   },
   {
     id: "settings",
@@ -86,7 +79,7 @@ export const NAV: NavEntry[] = [
     icon: "settings",
     anyPermission: ["club.manage"],
     built: true,
-    section: "admin",
+    place: "account",
   },
 ];
 

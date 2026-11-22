@@ -11,12 +11,11 @@ import { getTenantContext, requireTenant } from "@/core/tenant/context";
 import { clubMetadata } from "@/modules/branding/metadata";
 import { ClubHeader } from "@/modules/site/components/club-header";
 import { headerMember } from "@/modules/site/member-nav";
-import { getSiteSettings } from "@/modules/site/public";
 
 /**
  * Tab title, icon and installable app in the club's name — for members
  * only. Anyone else gets the same plain 404 as for a club that does not
- * exist (the public page /club/[slug] is the club's choice to be found).
+ * exist.
  */
 export async function generateMetadata({ params }: LayoutProps<"/club/[club]">): Promise<Metadata> {
   const { club } = await params;
@@ -41,33 +40,14 @@ export default function ClubLayout({ children, params }: LayoutProps<"/club/[clu
 async function ClubShell({ params, children }: { params: LayoutProps<"/club/[club]">["params"]; children: React.ReactNode }) {
   const { club } = await params;
   const ctx = await requireTenant(club);
-  const [member, site] = await Promise.all([headerMember(ctx), getSiteSettings(ctx.clubId)]);
-  const base = `/club/${ctx.slug}`;
-  const publicNav = site?.published
-    ? [
-        { key: "home", label: "El club", href: base },
-        { key: "news", label: "Noticias", href: `${base}/noticias` },
-        { key: "school", label: "Escuela", href: `${base}/escuela` },
-      ]
-    : [];
+  const member = await headerMember(ctx);
 
   return (
     <>
       <BrandStyleTag brand={{ primary: ctx.branding.primaryColor, secondary: ctx.branding.secondaryColor }} />
       {!ctx.branding.whiteLabel ? <AppSplash /> : null}
       <div className="site min-h-dvh max-md:pb-16 print:pb-0" style={siteBrandVars({ primary: ctx.branding.primaryColor }) as CSSProperties}>
-        {/* Same header and light look as the club's public website. */}
-        <ClubHeader
-          slug={ctx.slug}
-          clubName={ctx.branding.displayName}
-          logoUrl={clubAssetUrl(ctx.branding.logoPath)}
-          tagline={site?.tagline}
-          tone="light"
-          publicNav={publicNav}
-          enterHref={`${base}/mi-zona`}
-          enterLabel="Mi zona"
-          member={member}
-        />
+        <ClubHeader slug={ctx.slug} clubName={ctx.branding.displayName} logoUrl={clubAssetUrl(ctx.branding.logoPath)} member={member} />
         <main>{children}</main>
         {!ctx.branding.whiteLabel ? <ClubCredit /> : null}
       </div>

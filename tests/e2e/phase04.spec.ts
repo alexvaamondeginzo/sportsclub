@@ -66,11 +66,10 @@ test("admin A joins club A through the invitation link", async ({ page }) => {
   await expect(page.getByText("Hola, Ana", { exact: true })).toBeVisible();
   const header = page.getByRole("banner");
   await expect(header.getByRole("link", { name: "Inicio", exact: true })).toBeVisible();
-  // Members and club settings live under «Gestión».
-  await header.getByRole("link", { name: "Gestión", exact: true }).click();
-  for (const item of ["Miembros", "Ajustes del club"]) {
-    await expect(header.getByRole("link", { name: item, exact: true })).toBeVisible();
-  }
+  // One bar with every section; club settings in the account menu.
+  await expect(header.getByRole("link", { name: "Equipo", exact: true })).toBeVisible();
+  await header.getByRole("button", { name: /Mi cuenta/ }).click();
+  await expect(page.getByRole("menuitem", { name: "Ajustes del club" })).toBeVisible();
 });
 
 test("an invitation link works only once", async ({ page }) => {
@@ -103,8 +102,10 @@ test("admin A invites a coach, who joins with fewer permissions", async ({ page 
   await login(page, USERS.coachA.email, link);
   await page.getByRole("button", { name: "Unirme a Club Tenis Norte" }).click();
   await expect(page).toHaveURL(/\/club\/club-tenis-norte\/mi-zona$/);
-  await expect(page.getByRole("link", { name: "Miembros" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Ajustes del club" })).toHaveCount(0);
+  await expect(page.getByRole("banner").getByRole("link", { name: "Equipo", exact: true })).toHaveCount(0);
+  await page.getByRole("banner").getByRole("button", { name: /Mi cuenta/ }).click();
+  await expect(page.getByRole("menuitem", { name: "Ajustes del club" })).toHaveCount(0);
+  await page.keyboard.press("Escape");
   await page.goto("/club/club-tenis-norte/gestion/miembros");
   await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
   await page.goto("/club/club-tenis-norte/gestion/ajustes");

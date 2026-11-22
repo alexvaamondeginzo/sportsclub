@@ -78,7 +78,7 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
         </h2>
         <p className="max-w-2xl text-muted-foreground">
           {brand?.whiteLabel
-            ? "Activada: el club no muestra «Con GNZ» en su app, su página pública ni al entrar."
+            ? "Activada: el club no muestra «Con GNZ» en su app ni al entrar."
             : "Todos los clubes ponen su logotipo y colores. Con esta ventaja, además, desaparece «Con GNZ»."}
         </p>
         <form action={setClubWhiteLabel}>

@@ -4,7 +4,7 @@
 
 Plataforma SaaS multi-tenant para la gestión de clubes deportivos (pádel, tenis, bádminton…).
 
-Estado: fases 1–12 terminadas; producción lista para activar con el primer club ([docs/LAUNCH.md](docs/LAUNCH.md)). Webs de club: W2 hecha y unificación (U1–U3) hecha: cada club es una sola web con su zona privada y «Gestión». Marca GNZ (logo vectorial animado en `src/components/brand`). Desplegado en https://sportsclub-swart.vercel.app.
+Estado: fases 1–12 terminadas; producción lista para activar con el primer club ([docs/LAUNCH.md](docs/LAUNCH.md)). Reorganización R1 hecha: los clubes ya no tienen web pública; cada club es una app privada con una sola barra superior por perfil. Marca GNZ (logo vectorial animado en `src/components/brand`). Desplegado en https://sportsclub-swart.vercel.app.
 
 ## Stack
 
@@ -27,7 +27,7 @@ Next.js 16 (App Router, Cache Components) · React 19 · TypeScript estricto · 
 src/
   app/            páginas y rutas (Next.js): (auth), clubs, invite, platform y club/[club]: la web de cada club, con (site) pública y (app) privada (mi-zona, entrenamientos, avisos, reservas, torneos, pagos, gestion/…). Direcciones en src/core/tenant/paths.ts
   core/           env, sesión, contexto del club y permisos, clientes de base de datos, marca blanca, errores
-  modules/        un directorio por área: auth, account, platform, invitations, members, permissions, branding, players, groups, catalogs, site (web pública del club); registry.ts = menú
+  modules/        un directorio por área: auth, account, platform, invitations, members, permissions, branding, players, groups, catalogs, site (cabecera, inicio y portada del club); registry.ts = menú
   components/ui/  componentes shadcn/ui
   hooks/
 supabase/

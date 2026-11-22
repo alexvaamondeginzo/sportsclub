@@ -21,8 +21,7 @@ type Tile = {
  * «Hoy»: the first thing on the club home, different for each person.
  * - Families and players: their next training (with «va / no va»), what
  *   they have to pay and unread notices.
- * - Staff: what needs attention (late payments, new trial requests,
- *   notices, invitations) and today's sessions with «Pasar lista».
+ * - Staff: what needs attention (late payments, notices, invitations) and today's sessions with «Pasar lista».
  * Everything is read with the person's own session, so RLS decides what
  * they see; each tile only appears when they have the permission.
  */
@@ -38,7 +37,7 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
   const treasuryStaff = ctx.modules.has("treasury") && can(ctx, "treasury.read.all");
   const training = ctx.modules.has("training");
 
-  const [sessions, unread, summary, trials, invitations, players, familyData] = await Promise.all([
+  const [sessions, unread, summary, invitations, players, familyData] = await Promise.all([
     training
       ? supabase
           .rpc("club_sessions", {
@@ -57,14 +56,6 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
           })
           .maybeSingle()
           .then((r) => r.data)
-      : Promise.resolve(null),
-    can(ctx, "site.manage")
-      ? supabase
-          .from("trial_requests")
-          .select("id", { count: "exact", head: true })
-          .eq("club_id", ctx.clubId)
-          .eq("status", "new")
-          .then((r) => r.count ?? 0)
       : Promise.resolve(null),
     can(ctx, "members.manage")
       ? supabase
@@ -191,15 +182,6 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
       detail: late === 0 ? "Todo al día" : `${late} ${late === 1 ? "jugador" : "jugadores"}`,
       href: `${base}/pagos/charges?estado=abiertos`,
       alert: late > 0,
-    });
-  }
-  if (trials !== null) {
-    tiles.push({
-      label: "Solicitudes de prueba",
-      value: String(trials),
-      detail: trials === 1 ? "Nueva, sin contestar" : trials > 0 ? "Nuevas, sin contestar" : "Ninguna nueva",
-      href: `${base}/gestion/web/solicitudes`,
-      alert: trials > 0,
     });
   }
   // Staff: notices only when there is something to read (the list below shows them).

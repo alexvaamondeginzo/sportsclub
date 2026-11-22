@@ -24,7 +24,7 @@ async function audit(page: Page, path: string) {
 }
 
 test("public screens", async ({ page }) => {
-  for (const path of ["/login", "/signup", "/club/padel-sur"]) await audit(page, path);
+  for (const path of ["/login", "/signup", "/"]) await audit(page, path);
 });
 
 test("the club as its admin", async ({ page }) => {

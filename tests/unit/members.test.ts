@@ -3,13 +3,13 @@ import { PERMISSIONS } from "@/core/auth/roles";
 import { describeActivity, type ActivityRow } from "@/modules/members/activity";
 import { groupMembers } from "@/modules/members/queries";
 import { readMemberRoles } from "@/modules/members/schemas";
-import { ADMIN_ONLY_PERMISSIONS, PERMISSION_GROUPS } from "@/modules/permissions/catalog";
+import { ADMIN_ONLY_PERMISSIONS, PERMISSION_GROUPS, RETIRED_PERMISSIONS } from "@/modules/permissions/catalog";
 import { togglePermissionSchema } from "@/modules/permissions/schemas";
 
 describe("permission catalogue", () => {
   it("lists every permission exactly once", () => {
     const listed = PERMISSION_GROUPS.flatMap((g) => g.items.map((i) => i.key));
-    expect([...listed].sort()).toEqual([...PERMISSIONS].sort());
+    expect([...listed].sort()).toEqual(PERMISSIONS.filter((p) => !(RETIRED_PERMISSIONS as readonly string[]).includes(p)).sort());
     expect(new Set(listed).size).toBe(listed.length);
   });
 

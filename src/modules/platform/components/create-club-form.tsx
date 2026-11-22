@@ -65,7 +65,7 @@ export function CreateClubForm() {
           setSlugTouched(true);
           setSlug(e.target.value.toLowerCase());
         }}
-        hint={<>La web del club estará en /club/{slug || "direccion-del-club"}</>}
+        hint={<>La app del club estará en /club/{slug || "direccion-del-club"}</>}
         required
         state={state}
       />

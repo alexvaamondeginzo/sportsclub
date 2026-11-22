@@ -68,11 +68,6 @@ export const PERMISSION_GROUPS: ReadonlyArray<{
     ],
   },
   {
-    id: "site",
-    label: "Web del club",
-    items: [{ key: "site.manage", label: "Web pública: textos, noticias, patrocinadores y solicitudes de prueba" }],
-  },
-  {
     id: "admin",
     label: "Administración (solo administradores)",
     items: [
@@ -92,4 +87,7 @@ export const CUSTOMIZABLE_ROLES = ["coach", "assistant"] as const satisfies read
 export type CustomizableRole = (typeof CUSTOMIZABLE_ROLES)[number];
 
 /** Permissions only admins hold (mirrors permissions.assignable = false). */
+/** Still in the database but no longer used by any screen (the clubs' public website was removed). */
+export const RETIRED_PERMISSIONS = ["site.manage"] as const satisfies readonly Permission[];
+
 export const ADMIN_ONLY_PERMISSIONS = ["club.manage", "members.manage", "audit.read"] as const satisfies readonly Permission[];

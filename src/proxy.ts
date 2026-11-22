@@ -3,7 +3,7 @@ import { refreshSession } from "@/core/db/proxy-session";
 import { legacyClubPath } from "@/core/tenant/paths";
 
 export async function proxy(request: NextRequest) {
-  // The club app used to live at /c/<slug>/…: send old links and bookmarks to its place in the club's website.
+  // Old addresses (/c/<slug>/… and the removed public club pages): send them to their place in the club's app.
   const moved = legacyClubPath(request.nextUrl.pathname);
   if (moved) {
     const url = request.nextUrl.clone();

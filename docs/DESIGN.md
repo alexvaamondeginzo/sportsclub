@@ -1,6 +1,6 @@
 # Sistema de diseño
 
-> **Desde la unificación (fases U1–U3, noviembre 2026)**, todo lo que pertenece a un club (su web pública, «Mi zona» y «Gestión», bajo `/club/<club>`) usa el aspecto **claro** de la web: fondo `#f4f4f2`, tarjetas blancas, texto `#111`, gris de apoyo `#5c5c5c` (6:1) y el color del club como `--site-brand` (ajustado a AA sobre blanco), `--site-brand-deep` (degradados) y `--site-brand-light` (sobre las franjas oscuras). Los componentes usan los tokens semánticos (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`…), que la clase `.site` (y `body:has(.site)`, para menús y diálogos) redefine en claro. La cabecera única es `ClubHeader`. Lo que sigue describe el estilo **oscuro**, que se mantiene en la consola de plataforma y en las pantallas de acceso.
+> **Desde la unificación (fases U1–U3, noviembre 2026)**, todo lo que pertenece a un club (su app privada, bajo `/club/<club>`) usa el aspecto **claro**: fondo `#f4f4f2`, tarjetas blancas, texto `#111`, gris de apoyo `#5c5c5c` (6:1) y el color del club como `--site-brand` (ajustado a AA sobre blanco), `--site-brand-deep` (degradados) y `--site-brand-light` (sobre las franjas oscuras). Los componentes usan los tokens semánticos (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`…), que la clase `.site` (y `body:has(.site)`, para menús y diálogos) redefine en claro. La cabecera única es `ClubHeader`: **una sola barra** con el escudo, todas las secciones que puede abrir esa persona (en el orden de `src/modules/registry.ts`) y el menú de cuenta («Mi cuenta», «Ajustes del club» para el admin, «Cambiar de club», «Cerrar sesión»). Sin segunda fila y sin buscador. Por debajo de 1280 px las secciones se abren desde el lateral y en el móvil hay además una barra inferior con las cuatro primeras y «Más». Desde R1 (noviembre 2026) los clubes **no tienen web pública**: `/club/<club>` y sus antiguas páginas (escuela, noticias, privacidad) llevan a «Inicio». Lo que sigue describe el estilo **oscuro**, que se mantiene en la consola de plataforma y en las pantallas de acceso.
 
 > **Marca GNZ (noviembre 2026).** Las pantallas propias de la plataforma usan la paleta del logo: burdeos `#2d0b12`/`#3b121b`, crema `#f2e8dc` (texto, 14,8:1), dorado `#d2bb91` (botones y acentos, 9,6:1) y gris cálido `#b8a093` (apoyo, 7,3:1). El logo es vectorial (`GnzLogo`, trazado del vídeo de marca) con versión oscura y clara; su animación (la pelota bota, caen G, N y Z, la pelota se queda como punto) se reproduce en la pantalla de acceso, la consola de plataforma, al abrir la app instalada (`AppSplash`, una vez por sesión) y en el «Con GNZ» de los clubes al aparecer en pantalla. Respeta «reducir movimiento». Los valores de color de abajo (blanco y negro) quedan como referencia histórica.
 
@@ -52,7 +52,7 @@ Se sirven desde el propio proyecto (`@fontsource/*`), subconjunto latino.
 
 - Todas las páginas usan Partial Prerendering: el armazón llega al instante y lo que depende de la sesión se transmite después, dentro de `Suspense`.
 - Los datos públicos del club van cacheados con `"use cache"` y etiquetas por club (ver `docs/SECURITY.md`).
-- Las fotos de portada y noticias se sirven con `next/image` (AVIF/WebP, tamaño según la pantalla; la portada con `preload`). Las fotos subidas tienen nombre único, así que se cachean 30 días sin riesgo de ver una versión antigua.
+- La foto de portada de «Inicio» (se sube en *Ajustes del club*) se sirve con `next/image` (AVIF/WebP, tamaño según la pantalla; la portada con `preload`). Las fotos subidas tienen nombre único, así que se cachean 30 días sin riesgo de ver una versión antigua.
 - Nada de librerías pesadas en el navegador sin necesidad: el cliente de Supabase se carga solo al subir una imagen y zod no llega a las páginas (constantes compartidas en `statuses.ts`, `audience.ts`, `timezones.ts`; `src/core/env.ts` valida a mano).
 - Medición: Moto G4 con la CPU 4× más lenta, compilación de producción (ver el informe de la fase).
 
@@ -64,10 +64,6 @@ Un mismo nombre en el menú, el título y los mensajes:
 - **Tipo de cuota**: lo que se cobra cada periodo (p. ej. «Cuota mensual escuela, 30 €»).
 - **Recibo**: lo que debe un jugador por un concepto y una fecha (antes «cargo»).
 - **Justificante de pago**: el documento de un pago ya hecho (antes «recibo»).
-
-## Búsqueda rápida
-
-Quien tiene acceso a Gestión ve «Buscar» en la cabecera, o pulsa Ctrl+K (⌘K en Mac): jugadores y grupos por nombre (sin importar las tildes, con los permisos de cada uno) y atajos a las acciones que puede hacer. Componente `src/modules/site/components/command-palette.tsx`, búsqueda en `src/modules/search/actions.ts`.
 
 ## Inicio por persona (fase I2)
 

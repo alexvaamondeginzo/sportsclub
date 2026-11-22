@@ -4,7 +4,7 @@ import { createAdminClient } from "@/core/db/admin";
 import { publicEnv } from "@/core/env";
 import { sendEmails } from "./send";
 import { buildReminderEmails, type ReminderRow } from "./reminders";
-import { announcementEmail, invitationEmail, treasuryDigestEmail, trialRequestEmail } from "./templates";
+import { announcementEmail, invitationEmail, treasuryDigestEmail } from "./templates";
 
 export type { ReminderRow } from "./reminders";
 
@@ -78,33 +78,6 @@ export async function emailAnnouncement(input: { announcementId: string; slug: s
   }
 }
 
-/**
- * Tells the club about a new trial request: to its public contact
- * address, or to its admins when it has none. Runs after the response.
- */
-export async function notifyTrialRequest(input: { slug: string; playerName: string; waitlisted: boolean }): Promise<void> {
-  try {
-    const admin = createAdminClient();
-    const { data: club } = await admin.from("clubs").select("id, club_branding(display_name, contact_email)").eq("slug", input.slug).maybeSingle();
-    if (!club) return;
-    const brand = Array.isArray(club.club_branding) ? club.club_branding[0] : club.club_branding;
-    let to: string[] = brand?.contact_email ? [brand.contact_email] : [];
-    if (to.length === 0) {
-      const { data: admins } = await admin.from("club_members").select("user_id").eq("club_id", club.id).eq("role", "admin").eq("status", "active");
-      for (const a of admins ?? []) {
-        const { data } = await admin.auth.admin.getUserById(a.user_id);
-        if (data.user?.email) to.push(data.user.email);
-      }
-      to = to.slice(0, 5);
-    }
-    if (to.length === 0) return;
-    const url = new URL(`/club/${input.slug}/gestion/web/solicitudes`, publicEnv().NEXT_PUBLIC_SITE_URL).toString();
-    const mail = trialRequestEmail({ clubName: brand?.display_name ?? "Tu club", playerName: input.playerName, waitlisted: input.waitlisted, url });
-    await sendEmails(to.map((address) => ({ to: address, ...mail })));
-  } catch (err) {
-    console.error("trial request email failed", { error: err instanceof Error ? err.name : "unknown" });
-  }
-}
 
 // ---------------------------------------------------------------------
 // Payments (automation A): rows come from cron_payment_reminders() and
