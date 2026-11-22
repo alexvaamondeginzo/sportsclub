@@ -15,6 +15,8 @@ import { ConsentRow, type ConsentState } from "@/modules/players/components/cons
 import { FamilyInviteForm, GuardianRow, PendingFamilyInvitation } from "@/modules/players/components/family";
 import { PlayerForm } from "@/modules/players/components/player-form";
 import { PlayerStatusControl } from "@/modules/players/components/player-status";
+import { ConfirmPlayer, PlayerNoteForm } from "@/modules/players/components/player-extras";
+import { deletePlayerNote } from "@/modules/players/actions";
 import { getCatalogs } from "@/modules/players/queries";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { PlayerAttendance } from "@/modules/training/components/player-attendance";
@@ -70,7 +72,35 @@ async function Player({
   const category = catalogs.categories.find((c) => c.id === p.category_id);
   const level = catalogs.levels.find((l) => l.id === p.level_id);
   const groupNames = new Map(catalogs.groups.map((g) => [g.id, g.name]));
-  const groups = (rosters ?? []).map((r) => ({ id: r.group_id, name: groupNames.get(r.group_id) ?? "Grupo" }));
+  const groups = (rosters ?? []).map((r) => ({ id: r.group_id, name: groupNames.get(r.group_id) ?? ctx.terms.group }));
+
+  // Coaches of the player's groups, the current fee (admin) and the coaches' observations (staff).
+  const groupIds = groups.map((g) => g.id);
+  const treasuryAdmin = ctx.modules.has("treasury") && can(ctx, "treasury.read.all");
+  const staffSees = can(ctx, "players.read.all") || can(ctx, "players.read.assigned");
+  const today = new Date().toISOString().slice(0, 10);
+  const [{ data: groupCoaches }, { data: fees }, { data: notes }] = await Promise.all([
+    groupIds.length ? supabase.from("group_coaches").select("group_id, member_id, is_lead").in("group_id", groupIds) : Promise.resolve({ data: [] as { group_id: string; member_id: string; is_lead: boolean }[] }),
+    treasuryAdmin
+      ? supabase.from("player_fee_plans").select("custom_amount_cents, starts_on, ends_on, fee_plans(name, amount_cents)").eq("player_id", p.id).lte("starts_on", today).or(`ends_on.is.null,ends_on.gte.${today}`)
+      : Promise.resolve({ data: null }),
+    staffSees
+      ? supabase.from("player_notes").select("id, body, created_at, author_id").eq("player_id", p.id).order("created_at", { ascending: false }).limit(50)
+      : Promise.resolve({ data: null }),
+  ]);
+  const memberIds = [...new Set((groupCoaches ?? []).map((c) => c.member_id))];
+  const { data: coachMembers } = memberIds.length ? await supabase.from("club_members").select("id, user_id").in("id", memberIds) : { data: [] as { id: string; user_id: string }[] };
+  const peopleIds = [...new Set([...(coachMembers ?? []).map((m) => m.user_id), ...(notes ?? []).map((n) => n.author_id).filter((x): x is string => !!x)])];
+  const { data: people } = peopleIds.length ? await supabase.from("profiles").select("id, full_name").in("id", peopleIds) : { data: [] as { id: string; full_name: string }[] };
+  const personName = new Map((people ?? []).map((x) => [x.id, x.full_name]));
+  const memberName = new Map((coachMembers ?? []).map((m) => [m.id, personName.get(m.user_id) ?? ""]));
+  const coachesOf = (groupId: string) =>
+    (groupCoaches ?? [])
+      .filter((c) => c.group_id === groupId)
+      .sort((a, b) => Number(b.is_lead) - Number(a.is_lead))
+      .map((c) => memberName.get(c.member_id))
+      .filter(Boolean)
+      .join(", ");
 
   // Names of whoever recorded a consent, when this viewer may see them.
   const granters = [...new Set((consents ?? []).map((c) => c.granted_by).filter((x): x is string => !!x))];
@@ -102,6 +132,7 @@ async function Player({
             Ficha creada. Ahora puedes invitar a su familia y registrar los consentimientos.
           </p>
         ) : null}
+        {p.status === "trial" && writer ? <ConfirmPlayer slug={ctx.slug} playerId={p.id} name={p.first_name} /> : null}
         <PageHeader title={name}>
           <div className="flex flex-wrap items-center gap-2">
             {p.status !== "active" ? <Badge variant="destructive">{PLAYER_STATUS_LABELS[p.status]}</Badge> : <Badge>Activo</Badge>}
@@ -114,7 +145,7 @@ async function Player({
             { l: "Edad", v: age !== null ? `${age}` : "—" },
             { l: "Nacimiento", v: p.birth_date ? formatDate(`${p.birth_date}T12:00:00Z`, ctx.timezone) : "—" },
             { l: "En el club desde", v: formatDate(`${p.joined_on}T12:00:00Z`, ctx.timezone) },
-            { l: "Grupos", v: groups.length ? String(groups.length) : "—" },
+            { l: ctx.terms.groups, v: groups.length ? String(groups.length) : "—" },
           ].map((s, i) => (
             <div key={s.l} className={i % 2 === 1 || i === 2 ? "min-w-0 border-l border-border pl-6" : "min-w-0 pr-4"}>
               <dd className="figure text-[clamp(2.5rem,5vw,4rem)]">{s.v}</dd>
@@ -165,9 +196,11 @@ async function Player({
       )}
 
       <section aria-labelledby="t-grupos" className="grid gap-8">
-        <SectionTitle id="t-grupos">Grupos</SectionTitle>
+        <SectionTitle id="t-grupos">{ctx.terms.groups} y entrenador</SectionTitle>
         {groups.length === 0 ? (
-          <p className="text-muted-foreground">No está en ningún grupo.{staffView ? " Añádelo desde la página del grupo." : ""}</p>
+          <p className="text-muted-foreground">
+            No está en ningún {ctx.terms.group.toLowerCase()}.{staffView ? ` Añádelo desde la página del ${ctx.terms.group.toLowerCase()}.` : ""}
+          </p>
         ) : (
           <ul className="border-t border-border">
             {groups.map((g) => (
@@ -179,11 +212,78 @@ async function Player({
                 ) : (
                   <span className="display text-3xl">{g.name}</span>
                 )}
+                <p className="mt-1 text-muted-foreground">{coachesOf(g.id) ? `Entrenador: ${coachesOf(g.id)}` : "Sin entrenador asignado"}</p>
               </li>
             ))}
           </ul>
         )}
       </section>
+
+      {treasuryAdmin ? (
+        <section aria-labelledby="t-cuota" className="grid gap-6">
+          <SectionTitle
+            id="t-cuota"
+            action={
+              <Link href={`/club/${ctx.slug}/pagos/players/${p.id}`} className="display text-lg text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+                Cambiar cuota
+              </Link>
+            }
+          >
+            Tipo de cuota
+          </SectionTitle>
+          {(fees ?? []).length === 0 ? (
+            <p className="text-muted-foreground">Sin cuota asignada.</p>
+          ) : (
+            <ul className="border-t border-border">
+              {(fees ?? []).map((f, i) => {
+                const plan = Array.isArray(f.fee_plans) ? f.fee_plans[0] : f.fee_plans;
+                const cents = f.custom_amount_cents ?? plan?.amount_cents ?? 0;
+                return (
+                  <li key={i} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border py-4">
+                    <span className="display text-2xl">{plan?.name ?? "Cuota"}</span>
+                    <span className="tabular-nums">
+                      {(cents / 100).toLocaleString("es-ES", { style: "currency", currency: "EUR" })}
+                      {f.custom_amount_cents !== null ? " (importe propio)" : ""}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+      ) : null}
+
+      {staffSees ? (
+        <section aria-labelledby="t-obs" className="grid gap-6">
+          <SectionTitle id="t-obs">Observaciones del entrenador</SectionTitle>
+          <p className="-mt-2 max-w-2xl text-sm text-muted-foreground">Solo las ve el equipo técnico del club, nunca la familia.</p>
+          <PlayerNoteForm slug={ctx.slug} playerId={p.id} />
+          {(notes ?? []).length > 0 ? (
+            <ul className="max-w-3xl border-t border-border">
+              {(notes ?? []).map((n) => (
+                <li key={n.id} className="grid gap-1 border-b border-border py-4">
+                  <p className="whitespace-pre-line">{n.body}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+                    <span>
+                      {(n.author_id && personName.get(n.author_id)) || "Alguien del club"} · {formatDate(n.created_at, ctx.timezone)}
+                    </span>
+                    {n.author_id === me?.id || writer ? (
+                      <form action={deletePlayerNote}>
+                        <input type="hidden" name="slug" value={ctx.slug} />
+                        <input type="hidden" name="playerId" value={p.id} />
+                        <input type="hidden" name="noteId" value={n.id} />
+                        <button type="submit" className="underline underline-offset-4 hover:text-foreground">
+                          Borrar
+                        </button>
+                      </form>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
 
       {ctx.modules.has("training") && !staffView && groups.length > 0 ? <FamilyUpcoming ctx={ctx} playerId={p.id} /> : null}
       {ctx.modules.has("training") ? <PlayerAttendance ctx={ctx} playerId={p.id} /> : null}

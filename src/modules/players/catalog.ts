@@ -1,9 +1,10 @@
 /** Labels and the texts families accept. Mirrors the enums in migration 0500/1300. */
 
-export const PLAYER_STATUSES = ["active", "inactive", "left"] as const;
+export const PLAYER_STATUSES = ["active", "trial", "inactive", "left"] as const;
 export type PlayerStatus = (typeof PLAYER_STATUSES)[number];
 export const PLAYER_STATUS_LABELS: Record<PlayerStatus, string> = {
   active: "Activo",
+  trial: "A prueba",
   inactive: "Inactivo",
   left: "Baja",
 };

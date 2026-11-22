@@ -13,7 +13,7 @@ import { getSessionUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { friendlyDbError } from "@/core/errors/db";
 import { fail, ok, type ActionResult } from "@/core/errors/result";
-import { authorizeClubAction, getTenantContext } from "@/core/tenant/context";
+import { authorizeClubAction, can, getTenantContext } from "@/core/tenant/context";
 import { parseForm } from "@/lib/forms";
 import { CONSENT_VERSION } from "./catalog";
 import { MAX_IMPORT_ROWS } from "./import";
@@ -315,4 +315,59 @@ export async function inviteAllFamilies(_prev: ActionResult | null, formData: Fo
   const n = items.length;
   if (sent === n) return ok(n === 1 ? "Listo: 1 invitación enviada por correo. Caduca en 7 días." : `Listo: ${n} invitaciones enviadas por correo. Caducan en 7 días.`);
   return ok(`${n === 1 ? "1 invitación creada" : `${n} invitaciones creadas`}, pero solo han salido ${sent} correos. Reenvía las que falten desde la ficha de cada jugador.`);
+}
+
+// ------------------------------------------------------------------ trial and observations
+
+/** «Confirmar alta»: a player on trial becomes an active player of the club. */
+export async function confirmPlayer(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(playerRefSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, writer);
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("players")
+    .update({ status: "active" })
+    .eq("id", parsed.data.playerId)
+    .eq("club_id", ctx.clubId)
+    .eq("status", "trial")
+    .select("first_name")
+    .maybeSingle();
+  if (error) return fail(friendlyDbError(error));
+  if (!data) return fail("Este jugador ya no está a prueba.");
+  revalidatePath(path(ctx.slug), "layout");
+  updateTag(clubTag(ctx.clubId));
+  return ok(`Alta confirmada: ${data.first_name} ya es jugador del club.`);
+}
+
+const noteSchema = playerRefSchema.extend({ body: z.string().trim().min(1, "Escribe la observación.").max(1000, "Como mucho 1000 caracteres.") });
+
+/** A coach's observation about a player (staff only; families never see them). */
+export async function addPlayerNote(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(noteSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, { module: "players" });
+  if (!ctx || !(can(ctx, "players.read.all") || can(ctx, "players.read.assigned"))) return fail(NOT_ALLOWED);
+  const user = await getSessionUser();
+  if (!user) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  // RLS checks that this person coaches the player (or sees every player).
+  const { error } = await supabase.from("player_notes").insert({ club_id: ctx.clubId, player_id: parsed.data.playerId, author_id: user.id, body: parsed.data.body });
+  if (error) return fail(friendlyDbError(error));
+  revalidatePath(path(ctx.slug, parsed.data.playerId));
+  return ok("Observación guardada.");
+}
+
+const noteRefSchema = playerRefSchema.extend({ noteId: z.uuid() });
+
+export async function deletePlayerNote(formData: FormData): Promise<void> {
+  const parsed = parseForm(noteRefSchema, formData);
+  if (parsed.error) return;
+  const ctx = await authorizeClubAction(parsed.data.slug, { module: "players" });
+  if (!ctx) return;
+  const supabase = await createClient();
+  // RLS: only the author or someone who manages players.
+  await supabase.from("player_notes").delete().eq("id", parsed.data.noteId).eq("club_id", ctx.clubId);
+  revalidatePath(path(ctx.slug, parsed.data.playerId));
 }

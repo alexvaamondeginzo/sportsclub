@@ -55,7 +55,7 @@ async function Players({
   const lvl = new Map(catalogs.levels.map((l) => [l.id, l.name]));
   const grp = new Map(catalogs.groups.map((g) => [g.id, g.name]));
   const base = `/club/${ctx.slug}/gestion/jugadores`;
-  const filtered = filters.q || filters.category || filters.level || filters.group || filters.status !== "active";
+  const filtered = filters.q || filters.category || filters.level || filters.group || filters.status !== "current";
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
@@ -139,6 +139,7 @@ async function Players({
         <label className="grid gap-1">
           <span className="text-sm text-muted-foreground">Estado</span>
           <select name="estado" defaultValue={filters.status} className={select}>
+            <option value="current">Activos y a prueba</option>
             {PLAYER_STATUSES.map((s) => (
               <option key={s} value={s}>
                 {PLAYER_STATUS_LABELS[s]}

@@ -1677,6 +1677,49 @@ export type Database = {
           },
         ];
       };
+      player_notes: {
+        Row: {
+          author_id: string | null;
+          body: string;
+          club_id: string;
+          created_at: string;
+          id: string;
+          player_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          body: string;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          player_id: string;
+        };
+        Update: {
+          author_id?: string | null;
+          body?: string;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          player_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "player_notes_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "player_notes_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
       players: {
         Row: {
           birth_date: string | null;
@@ -3414,7 +3457,7 @@ export type Database = {
         | "card_external"
         | "online"
         | "other";
-      player_status: "active" | "inactive" | "left";
+      player_status: "trial" | "active" | "inactive" | "left";
       rsvp_response: "yes" | "no";
       session_status: "scheduled" | "cancelled" | "completed";
       sponsor_tier: "main" | "gold" | "partner";
@@ -3601,7 +3644,7 @@ export const Constants = {
         "online",
         "other",
       ],
-      player_status: ["active", "inactive", "left"],
+      player_status: ["trial", "active", "inactive", "left"],
       rsvp_response: ["yes", "no"],
       session_status: ["scheduled", "cancelled", "completed"],
       sponsor_tier: ["main", "gold", "partner"],

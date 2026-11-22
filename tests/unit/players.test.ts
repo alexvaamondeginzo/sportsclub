@@ -89,12 +89,14 @@ describe("player filters", () => {
   const rows = [
     { first_name: "Lucía", last_name: "Pérez", status: "active", category_id: "c1", level_id: null, group_ids: ["g1"] },
     { first_name: "Mateo", last_name: "Rey", status: "left", category_id: null, level_id: "l1", group_ids: [] },
+    { first_name: "Iker", last_name: "Paz", status: "trial", category_id: "c1", level_id: null, group_ids: ["g1"] },
   ];
-  it("defaults to active players and searches without accents", () => {
-    expect(applyFilters(rows, readFilters({})).map((r) => r.first_name)).toEqual(["Lucía"]);
+  it("defaults to active players and those on trial, and searches without accents", () => {
+    expect(applyFilters(rows, readFilters({})).map((r) => r.first_name)).toEqual(["Lucía", "Iker"]);
+    expect(applyFilters(rows, readFilters({ estado: "trial" })).map((r) => r.first_name)).toEqual(["Iker"]);
     expect(applyFilters(rows, readFilters({ q: "lucia perez" }))).toHaveLength(1);
     expect(applyFilters(rows, readFilters({ estado: "all", categoria: "none" })).map((r) => r.first_name)).toEqual(["Mateo"]);
-    expect(applyFilters(rows, readFilters({ grupo: "g1" }))).toHaveLength(1);
-    expect(readFilters({ estado: "hack" }).status).toBe("active");
+    expect(applyFilters(rows, readFilters({ grupo: "g1" }))).toHaveLength(2);
+    expect(readFilters({ estado: "hack" }).status).toBe("current");
   });
 });

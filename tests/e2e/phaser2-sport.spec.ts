@@ -27,3 +27,20 @@ test("the sport picks the app's words", async ({ page }) => {
   await page.getByRole("button", { name: "Guardar deporte" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Deporte guardado: Pádel." })).toBeVisible();
 });
+
+test("a player on trial, «Confirmar alta» and the coach's observations", async ({ page }) => {
+  await login(page, USERS.adminB.email, `${APP}/gestion/jugadores`);
+  await page.getByRole("link", { name: "Rey, Mateo" }).click();
+  await page.getByRole("combobox", { name: "Estado" }).selectOption({ label: "A prueba" });
+  await page.getByRole("button", { name: "Guardar estado" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Estado guardado." })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Mateo está a prueba")).toBeVisible();
+  await page.getByRole("button", { name: "Confirmar alta" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Alta confirmada: Mateo ya es jugador del club." })).toBeVisible();
+
+  await page.getByLabel("Nueva observación").fill("Buen trabajo en la red.");
+  await page.getByRole("button", { name: "Guardar observación" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Observación guardada." })).toBeVisible();
+  await expect(page.getByText("Buen trabajo en la red.")).toBeVisible();
+});
