@@ -338,7 +338,8 @@ export async function confirmPlayer(_prev: ActionResult | null, formData: FormDa
   if (!data) return fail("Este jugador ya no está a prueba.");
   revalidatePath(path(ctx.slug), "layout");
   updateTag(clubTag(ctx.clubId));
-  return ok(`Alta confirmada: ${data.first_name} ya es jugador del club.`);
+  // The trial panel disappears with the new status: the file says it at the top.
+  redirect(`${path(ctx.slug, parsed.data.playerId)}?alta=1`);
 }
 
 const noteSchema = playerRefSchema.extend({ body: z.string().trim().min(1, "Escribe la observación.").max(1000, "Como mucho 1000 caracteres.") });

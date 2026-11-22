@@ -41,7 +41,7 @@ async function Player({
   searchParams: PageProps<"/club/[club]/gestion/jugadores/[playerId]">["searchParams"];
 }) {
   const { club, playerId } = await params;
-  const { created } = await searchParams;
+  const { created, alta } = await searchParams;
   const ctx = await requireTenant(club);
   if (!ctx.modules.has("players") || !z.uuid().safeParse(playerId).success) notFound();
 
@@ -130,6 +130,11 @@ async function Player({
         {created ? (
           <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
             Ficha creada. Ahora puedes invitar a su familia y registrar los consentimientos.
+          </p>
+        ) : null}
+        {alta && p.status === "active" ? (
+          <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+            Alta confirmada: {p.first_name} ya es jugador del club.
           </p>
         ) : null}
         {p.status === "trial" && writer ? <ConfirmPlayer slug={ctx.slug} playerId={p.id} name={p.first_name} /> : null}
