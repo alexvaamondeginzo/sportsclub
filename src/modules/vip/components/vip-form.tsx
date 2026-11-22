@@ -3,13 +3,22 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { FormMessage, SubmitButton, TextField } from "@/components/forms/form-controls";
+import type { ActionResult } from "@/core/errors/result";
 import { submitVipLead } from "../actions";
 
 const SPORTS = ["Fútbol", "Fútbol sala", "Baloncesto", "Balonmano", "Voleibol", "Tenis", "Pádel", "Bádminton", "Atletismo", "Natación", "Lucha canaria", "Rugby", "Hockey", "Gimnasia", "Ciclismo", "Artes marciales"];
 
 /** «GNZ for VIP Clubs»: the few details the team needs to write back. */
 export function VipForm() {
-  const [state, action] = useActionState(submitVipLead, null);
+  // If the site was updated while the page was open, the old page can no longer
+  // reach the server: say so plainly instead of showing the error page.
+  const [state, action] = useActionState(async (prev: ActionResult | null, formData: FormData): Promise<ActionResult> => {
+    try {
+      return await submitVipLead(prev, formData);
+    } catch {
+      return { ok: false, error: "La página se ha actualizado mientras la tenías abierta. Recárgala y vuelve a enviarlo, por favor." };
+    }
+  }, null);
   const [consent, setConsent] = useState(false);
 
   if (state?.ok) {
