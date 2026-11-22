@@ -7,7 +7,8 @@ import { clubTag } from "@/modules/site/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { invitationUrl } from "@/core/auth/invitations";
-import { emailInvitation, emailRenewedInvitation } from "@/core/email/notify";
+import { emailInvitation, emailInvitations, emailRenewedInvitation } from "@/core/email/notify";
+import { emailConfigured } from "@/core/email/send";
 import { getSessionUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { friendlyDbError } from "@/core/errors/db";
@@ -287,4 +288,31 @@ export async function importPlayers(input: unknown): Promise<ActionResult<{ coun
   revalidatePath(path(ctx.slug), "layout");
   updateTag(clubTag(ctx.clubId));
   return ok(`${count ?? parsed.data.players.length} jugadores importados.`, { count: count ?? parsed.data.players.length });
+}
+
+// ------------------------------------------------------------------ bulk invitations
+
+/**
+ * Invites every family still missing (players with e-mail, no family
+ * linked, no open invitation). Siblings sharing an e-mail get one
+ * invitation; adults are invited as themselves.
+ */
+export async function inviteAllFamilies(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const slug = String(formData.get("slug") ?? "");
+  const ctx = await authorizeClubAction(slug, writer);
+  if (!ctx) return fail(NOT_ALLOWED);
+  if (!emailConfigured()) return fail("El envío de correos no está configurado todavía. Invita a cada familia desde su ficha y copia el enlace.");
+  if (!(await allowAction("invite"))) return fail(TOO_MANY);
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("invite_pending_families", { p_club: ctx.clubId });
+  if (error) return fail(friendlyDbError(error));
+  const items = (data ?? []).filter((r) => r.token).map((r) => ({ email: r.email, role: r.role, url: invitationUrl(r.token!) }));
+  if (items.length === 0) return ok("No queda ninguna familia por invitar.");
+  // No revalidation: the page would re-render without this panel and the
+  // message would vanish. The next visit no longer shows these families.
+  const sent = await emailInvitations({ clubName: ctx.branding.displayName, items });
+  const n = items.length;
+  if (sent === n) return ok(n === 1 ? "Listo: 1 invitación enviada por correo. Caduca en 7 días." : `Listo: ${n} invitaciones enviadas por correo. Caducan en 7 días.`);
+  return ok(`${n === 1 ? "1 invitación creada" : `${n} invitaciones creadas`}, pero solo han salido ${sent} correos. Reenvía las que falten desde la ficha de cada jugador.`);
 }

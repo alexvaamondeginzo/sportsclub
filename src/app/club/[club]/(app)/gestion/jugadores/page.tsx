@@ -14,6 +14,7 @@ import { notFound } from "next/navigation";
 import { ageOn, PLAYER_STATUS_LABELS, PLAYER_STATUSES } from "@/modules/players/catalog";
 import { applyFilters, readFilters } from "@/modules/players/filters";
 import { getCatalogs } from "@/modules/players/queries";
+import { InviteFamilies } from "@/modules/players/components/invite-families";
 
 export const metadata: Metadata = { title: "Jugadores" };
 
@@ -40,7 +41,13 @@ async function Players({
   if (!ctx.modules.has("players") || !(can(ctx, "players.read.all") || can(ctx, "players.read.assigned"))) notFound();
 
   const supabase = await createClient();
-  const [{ data }, catalogs] = await Promise.all([supabase.rpc("club_player_list", { p_club: ctx.clubId }), getCatalogs(ctx.clubId)]);
+  const writer = can(ctx, "players.write");
+  const [{ data }, catalogs, { data: pendingFamilies }] = await Promise.all([
+    supabase.rpc("club_player_list", { p_club: ctx.clubId }),
+    getCatalogs(ctx.clubId),
+    writer ? supabase.rpc("invite_pending_families", { p_club: ctx.clubId, p_dry_run: true }) : Promise.resolve({ data: null }),
+  ]);
+  const toInvite = pendingFamilies ?? [];
   const all = data ?? [];
   const filters = readFilters(sp);
   const rows = applyFilters(all, filters);
@@ -48,7 +55,6 @@ async function Players({
   const lvl = new Map(catalogs.levels.map((l) => [l.id, l.name]));
   const grp = new Map(catalogs.groups.map((g) => [g.id, g.name]));
   const base = `/club/${ctx.slug}/gestion/jugadores`;
-  const writer = can(ctx, "players.write");
   const filtered = filters.q || filters.category || filters.level || filters.group || filters.status !== "active";
 
   return (
@@ -82,6 +88,10 @@ async function Players({
         <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
           Ficha eliminada.
         </p>
+      ) : null}
+
+      {writer && toInvite.length > 0 ? (
+        <InviteFamilies slug={ctx.slug} families={toInvite.length} players={toInvite.reduce((n, r) => n + r.player_count, 0)} />
       ) : null}
 
       <AutoFilterForm className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))_auto] lg:items-end" role="search" aria-label="Filtrar jugadores">

@@ -107,6 +107,7 @@ El superadministrador de plataforma **no ve datos de clubes** por la API: gestio
 | `set_role_permission`, `reset_role_permissions` | `members.manage` | Cambia un permiso de un rol personalizable, o lo devuelve a los valores por defecto |
 | `club_activity(club, antes_de, límite)` | `audit.read` | Registro de actividad de miembros, invitaciones, permisos y ajustes, con nombres |
 | `invite_family(club, jugador, correo, rol, parentesco, gestiona, avisos)` | `players.write` y módulo de jugadores | Invitación de tutor (o del propio jugador adulto) vinculada a una ficha; sustituye la pendiente para esa persona y jugador |
+| `invite_pending_families(club, solo_contar, límite)` | `players.write` y módulo de jugadores | Invita de golpe a las familias que faltan: jugadores activos con correo, sin familia vinculada ni invitación abierta. Hermanos con el mismo correo → una invitación; mayores de 18 → invitación propia. `solo_contar` no escribe nada (para el aviso de la lista). Máx. 200 por llamada |
 | `player_family(club, jugador)` | Quien pueda ver al jugador | Tutores y cuenta propia; las invitaciones pendientes solo para `players.write`. **Un tutor solo se ve a sí mismo**, no los datos de contacto de los otros tutores |
 | `club_player_list(club)` | Según RLS | Jugadores visibles con sus grupos y número de tutores |
 | `club_staff_members(club)` | `groups.manage` | Equipo técnico con su id de miembro, para asignarlo a grupos |

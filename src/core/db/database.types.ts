@@ -3096,6 +3096,15 @@ export type Database = {
         };
         Returns: string;
       };
+      invite_pending_families: {
+        Args: { p_club: string; p_dry_run?: boolean; p_limit?: number };
+        Returns: {
+          email: string;
+          player_count: number;
+          role: string;
+          token: string;
+        }[];
+      };
       leave_club: { Args: { p_club: string }; Returns: undefined };
       mark_announcement_read: {
         Args: { p_announcement: string };

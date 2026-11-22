@@ -25,6 +25,22 @@ export async function emailInvitation(input: { email: string; clubName: string; 
   }
 }
 
+/** Many invitations in one go (Resend batches of 100). Returns how many left. Never throws. */
+export async function emailInvitations(input: { clubName: string; items: { email: string; role: string; url: string }[] }): Promise<number> {
+  try {
+    const mails = input.items.map((it) => {
+      const roleLabel = isRole(it.role) ? ROLE_LABELS[it.role] : "Miembro";
+      return { to: it.email, ...invitationEmail({ clubName: input.clubName, roleLabel, url: it.url, validDays: INVITATION_DAYS }) };
+    });
+    const key = input.items.length ? `invs:${input.items[0].url.slice(-24)}` : undefined;
+    const res = await sendEmails(mails.map((m, i) => (i === 0 && key ? { ...m, idempotencyKey: key } : m)));
+    return res.sent;
+  } catch (err) {
+    console.error("invitation emails failed", { error: err instanceof Error ? err.name : "unknown" });
+    return 0;
+  }
+}
+
 /** After a new link: looks up who the invitation is for and sends it again. */
 export async function emailRenewedInvitation(input: { invitationId: string; clubName: string; url: string }): Promise<boolean> {
   try {
