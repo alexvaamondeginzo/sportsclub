@@ -145,7 +145,7 @@ async function SetupSteps({ ctx }: { ctx: TenantContext }) {
       : Promise.resolve({ count: null }),
   ]);
   const staff = new Set(
-    (members ?? []).filter((m) => m.status === "active" && ["admin", "coach", "assistant"].includes(m.role)).map((m) => m.user_id),
+    (members ?? []).filter((m) => m.status === "active" && ["admin", "coach"].includes(m.role)).map((m) => m.user_id),
   ).size;
   const steps = [
     {

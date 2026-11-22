@@ -6,9 +6,8 @@ import { ROLE_LABELS, STAFF_ROLES, type Role } from "@/core/auth/roles";
 import { setMemberRoles } from "../actions";
 
 const ROLE_HELP: Record<(typeof STAFF_ROLES)[number], string> = {
-  admin: "Todo el club: ajustes, miembros, permisos y registro de actividad.",
-  coach: "Sus grupos: jugadores, sesiones, asistencia y avisos.",
-  assistant: "Apoyo en sus grupos: ver jugadores y pasar lista.",
+  admin: "Todo el club: jugadores, entrenamientos, cuotas, avisos, equipo y ajustes.",
+  coach: "Solo sus grupos: jugadores, sesiones, asistencia, avisos y sus horas.",
 };
 
 export function MemberRolesForm({

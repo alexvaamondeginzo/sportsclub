@@ -40,7 +40,7 @@ select tests.login_as('platform');
 select is((select array_agg(kind) from public.account_deletion_blockers()), array['sole_platform_admin'], 'nor the only platform admin');
 select tests.logout();
 select tests.login_as('admin_a');
-select public.create_invitation(tests.id('club_a'), 'coach_a2@test.local', 'assistant');
+select public.create_invitation(tests.id('club_a'), 'coach_a2@test.local', 'admin');
 select tests.logout();
 select tests.login_as('coach_a2');
 select is((select count(*) from public.account_deletion_blockers()), 0::bigint, 'a coach has nothing blocking');

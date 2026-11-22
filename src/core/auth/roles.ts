@@ -1,14 +1,13 @@
-export const ROLES = ["admin", "coach", "assistant", "player", "guardian"] as const;
+export const ROLES = ["admin", "coach", "player", "guardian"] as const;
 export type Role = (typeof ROLES)[number];
 
-export const STAFF_ROLES = ["admin", "coach", "assistant"] as const satisfies readonly Role[];
+export const STAFF_ROLES = ["admin", "coach"] as const satisfies readonly Role[];
 
 export const ROLE_LABELS: Record<Role, string> = {
   admin: "Administrador",
   coach: "Entrenador",
-  assistant: "Entrenador asistente",
   player: "Jugador",
-  guardian: "Tutor legal",
+  guardian: "Familia",
 };
 
 export function isRole(value: unknown): value is Role {

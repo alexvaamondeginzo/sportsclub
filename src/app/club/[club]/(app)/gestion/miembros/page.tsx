@@ -55,11 +55,8 @@ async function Members({
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
-      <PageHeader title="Miembros" description={`Las personas con acceso a ${ctx.branding.displayName} y su rol.`}>
+      <PageHeader title="Equipo" description={`Las personas con acceso a ${ctx.branding.displayName} y su perfil: administrador, entrenador o jugador / familia.`}>
         <div className="flex flex-wrap gap-3">
-          <Button asChild variant="outline">
-            <Link href={`${base}/gestion/miembros/roles`}>Roles y permisos</Link>
-          </Button>
           {can(ctx, "audit.read") ? (
             <Button asChild variant="outline">
               <Link href={`${base}/gestion/miembros/activity`}>Actividad</Link>

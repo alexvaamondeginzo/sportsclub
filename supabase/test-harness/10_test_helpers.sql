@@ -114,7 +114,7 @@ grant execute on all functions in schema tests to authenticated, anon;
 --   assistant_a, guardian_a, player_a
 --
 --   group_a1: kid_a1 (guardian_a), adult_a (player_a)
---             coaches: coach_a (lead), assistant_a
+--             coaches: coach_a (lead), assistant_a (a second coach)
 --   group_a2: kid_a2 · coach: coach_a2
 --   group_b1: kid_b1 (guardian_b)
 -- ---------------------------------------------------------------------
@@ -147,7 +147,7 @@ begin
   perform tests.member('m_admin_a',     'club_a', 'admin_a',     'admin');
   perform tests.member('m_coach_a',     'club_a', 'coach_a',     'coach');
   perform tests.member('m_coach_a2',    'club_a', 'coach_a2',    'coach');
-  perform tests.member('m_assistant_a', 'club_a', 'assistant_a', 'assistant');
+  perform tests.member('m_assistant_a', 'club_a', 'assistant_a', 'coach');  -- a second coach of group_a1 (was «assistant» before R2)
   perform tests.member('m_guardian_a',  'club_a', 'guardian_a',  'guardian');
   perform tests.member('m_player_a',    'club_a', 'player_a',    'player');
   perform tests.member('m_admin_b',     'club_b', 'admin_b',     'admin');

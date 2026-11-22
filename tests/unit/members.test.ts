@@ -3,24 +3,13 @@ import { PERMISSIONS } from "@/core/auth/roles";
 import { describeActivity, type ActivityRow } from "@/modules/members/activity";
 import { groupMembers } from "@/modules/members/queries";
 import { readMemberRoles } from "@/modules/members/schemas";
-import { ADMIN_ONLY_PERMISSIONS, PERMISSION_GROUPS, RETIRED_PERMISSIONS } from "@/modules/permissions/catalog";
-import { togglePermissionSchema } from "@/modules/permissions/schemas";
+import { PERMISSION_GROUPS, RETIRED_PERMISSIONS } from "@/modules/permissions/catalog";
 
 describe("permission catalogue", () => {
   it("lists every permission exactly once", () => {
     const listed = PERMISSION_GROUPS.flatMap((g) => g.items.map((i) => i.key));
     expect([...listed].sort()).toEqual(PERMISSIONS.filter((p) => !(RETIRED_PERMISSIONS as readonly string[]).includes(p)).sort());
     expect(new Set(listed).size).toBe(listed.length);
-  });
-
-  it("refuses admin-only permissions and non-customisable roles", () => {
-    const base = { slug: "club", enabled: "true" };
-    for (const permission of ADMIN_ONLY_PERMISSIONS) {
-      expect(togglePermissionSchema.safeParse({ ...base, role: "coach", permission }).success).toBe(false);
-    }
-    expect(togglePermissionSchema.safeParse({ ...base, role: "admin", permission: "treasury.write" }).success).toBe(false);
-    expect(togglePermissionSchema.safeParse({ ...base, role: "guardian", permission: "players.read.all" }).success).toBe(false);
-    expect(togglePermissionSchema.parse({ ...base, role: "coach", permission: "treasury.read.all" }).enabled).toBe(true);
   });
 });
 

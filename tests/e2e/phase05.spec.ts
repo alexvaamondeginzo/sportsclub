@@ -4,7 +4,7 @@ import { USERS, login, logout } from "./fixtures";
 /**
  * Phase 5 story, after phase 4 (club A is suspended by then, so it runs
  * in club B, Pádel Sur): an admin invites a coach, renews the link,
- * changes roles and permissions, suspends, reactivates and removes the
+ * changes roles (the three profiles are fixed since R2), suspends, reactivates and removes the
  * coach, and every change shows up in the activity log.
  */
 test.describe.configure({ mode: "serial" });
@@ -43,11 +43,13 @@ test("the admin adds a second role and cannot edit their own", async ({ page }) 
   await login(page, USERS.adminB.email, `${APP}/gestion/miembros`);
   await page.getByRole("table").getByRole("link", { name: USERS.coachA.name }).click();
   await expect(page.getByRole("heading", { level: 1, name: USERS.coachA.name })).toBeVisible();
-  await page.getByRole("checkbox", { name: /Entrenador asistente/ }).check();
+  await page.getByRole("checkbox", { name: /^Administrador/ }).check();
   await page.getByRole("button", { name: "Guardar roles" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Roles guardados." })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("checkbox", { name: /Entrenador asistente/ })).toBeChecked();
+  await expect(page.getByRole("checkbox", { name: /^Administrador/ })).toBeChecked();
+  // Only two staff profiles; what each can do is fixed.
+  await expect(page.getByRole("checkbox")).toHaveCount(2);
 
   await page.goto(`${APP}/gestion/miembros`);
   await page.getByRole("table").getByRole("link", { name: new RegExp(USERS.adminB.name) }).click();
@@ -56,19 +58,9 @@ test("the admin adds a second role and cannot edit their own", async ({ page }) 
   await expect(page.getByRole("button", { name: "Suspender acceso" })).toHaveCount(0);
 });
 
-test("the admin customises what coaches can do", async ({ page }) => {
+test("there is no screen to customise permissions any more", async ({ page }) => {
   await login(page, USERS.adminB.email, `${APP}/gestion/miembros/roles`);
-  const sw = page.getByRole("switch", { name: "Entrenador: Ver recibos y pagos de todos" });
-  await expect(sw).toHaveAttribute("aria-checked", "false");
-  await sw.click();
-  await expect(sw).toHaveAttribute("aria-checked", "true");
-  await page.reload();
-  await expect(page.getByRole("switch", { name: "Entrenador: Ver recibos y pagos de todos" })).toHaveAttribute("aria-checked", "true");
-  // Admin-only permissions are not switches at all.
-  await expect(page.getByRole("switch", { name: /Invitar, cambiar roles/ })).toHaveCount(0);
-  await page.getByRole("button", { name: "Restablecer entrenador", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Permisos restablecidos" })).toBeVisible();
-  await expect(page.getByRole("switch", { name: "Entrenador: Ver recibos y pagos de todos" })).toHaveAttribute("aria-checked", "false");
+  await expect(page.getByRole("heading", { name: "No encontramos esta página" })).toBeVisible();
 });
 
 test("a suspended member loses access until reactivated", async ({ page }) => {
@@ -103,11 +95,10 @@ test("removing asks first, and every change is in the activity log", async ({ pa
 
   await page.goto(`${APP}/gestion/miembros/activity`);
   for (const text of [
-    `dio el rol de entrenador asistente a ${USERS.coachA.name}`,
+    `dio el rol de administrador a ${USERS.coachA.name}`,
     `suspendió el acceso de ${USERS.coachA.name}`,
     `reactivó el acceso de ${USERS.coachA.name}`,
     `quitó el rol de entrenador a ${USERS.coachA.name}`,
-    "permitió a Entrenador: «ver recibos y pagos de todos»",
   ]) {
     await expect(page.getByText(text).first()).toBeVisible();
   }

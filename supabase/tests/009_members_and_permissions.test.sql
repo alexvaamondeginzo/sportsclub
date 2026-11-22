@@ -1,7 +1,7 @@
 -- Phase 5: per-club permissions and member management (migration 1200).
 begin;
 set search_path = public, tap;
-select plan(42);
+select plan(33);
 select tests.seed();
 
 -- ---------------------------------------------------------------- matrix
@@ -15,50 +15,24 @@ select is((select count(*) from public.club_role_permissions crp join public.clu
           (select count(*) from public.role_permissions),
           'a new club gets the default permissions');
 
+-- R2: permissions are fixed per profile; nobody customises them any more.
 select tests.login_as('coach_a');
-select ok(not private.has_permission(tests.id('club_a'), 'treasury.read.all'), 'by default a coach cannot see the treasury');
+select ok(not private.has_permission(tests.id('club_a'), 'treasury.read.all'), 'a coach cannot see the treasury');
+select ok(private.has_permission(tests.id('club_a'), 'attendance.record.assigned'), 'a coach takes attendance in their groups');
 select throws_ok($$ select public.set_role_permission(tests.id('club_a'), 'coach', 'treasury.read.all', true) $$,
                  '42501', null, 'a coach cannot change permissions');
-select ok((select count(*) from public.club_permission_matrix(tests.id('club_a'))) > 0, 'members can read their club matrix');
 select tests.logout();
 
 select tests.login_as('admin_a');
-select lives_ok($$ select public.set_role_permission(tests.id('club_a'), 'coach', 'treasury.read.all', true) $$,
-                'an admin grants the treasury to coaches');
-select throws_ok($$ select public.set_role_permission(tests.id('club_a'), 'coach', 'members.manage', true) $$,
-                 '22023', null, 'member management cannot be granted to coaches');
-select throws_ok($$ select public.set_role_permission(tests.id('club_a'), 'coach', 'audit.read', true) $$,
-                 '22023', null, 'the audit log cannot be granted to coaches');
-select throws_ok($$ select public.set_role_permission(tests.id('club_a'), 'admin', 'treasury.write', false) $$,
-                 '22023', null, 'the admin role cannot be customised');
-select throws_ok($$ select public.set_role_permission(tests.id('club_a'), 'guardian', 'players.read.all', true) $$,
-                 '22023', null, 'guardians cannot be given staff permissions');
+select throws_ok($$ select public.set_role_permission(tests.id('club_a'), 'coach', 'treasury.read.all', true) $$,
+                 '22023', null, 'not even an admin can customise the coach profile');
+select throws_ok($$ select public.reset_role_permissions(tests.id('club_a'), 'coach') $$,
+                 '22023', null, 'there is nothing to reset');
 select throws_ok($$ insert into public.club_role_permissions (club_id, role_key, permission_key)
-                    values (tests.id('club_a'), 'assistant', 'treasury.write') $$,
-                 '42501', null, 'nobody writes the matrix directly');
-select ok((select bool_and(editable = false and enabled) from public.club_permission_matrix(tests.id('club_a')) where role_key = 'admin'),
-          'the matrix shows admin as all-on and locked');
-select tests.logout();
-
-select tests.login_as('coach_a');
-select ok(private.has_permission(tests.id('club_a'), 'treasury.read.all'), 'the change applies to the coaches of that club');
-select ok(public.my_club_context('tenis-norte') -> 'permissions' ? 'treasury.read.all', 'and to their app context');
-select tests.logout();
-
-select tests.login_as('admin_b');
-select throws_ok($$ select public.set_role_permission(tests.id('club_a'), 'coach', 'treasury.write', true) $$,
-                 '42501', null, 'another club''s admin cannot touch this matrix');
-select throws_ok($$ select * from public.club_permission_matrix(tests.id('club_a')) $$,
-                 '42501', null, 'nor read it');
-select is((select count(*) from public.club_role_permissions), (select count(*) from public.role_permissions),
-          'club B sees only its own, untouched matrix');
-select tests.logout();
-
-select tests.login_as('admin_a');
-select lives_ok($$ select public.reset_role_permissions(tests.id('club_a'), 'coach') $$, 'reset to defaults');
-select tests.logout();
-select tests.login_as('coach_a');
-select ok(not private.has_permission(tests.id('club_a'), 'treasury.read.all'), 'after the reset the coach loses the extra permission');
+                    values (tests.id('club_a'), 'coach', 'treasury.write') $$,
+                 '42501', null, 'nobody writes the permissions directly');
+select ok((select bool_and(not editable) from public.club_permission_matrix(tests.id('club_a'))), 'every permission is locked');
+select is((select count(*) from public.roles where key = 'assistant'), 0::bigint, 'the assistant role no longer exists');
 select tests.logout();
 
 -- ---------------------------------------------------------------- members

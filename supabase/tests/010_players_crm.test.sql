@@ -1,7 +1,7 @@
 -- Phase 6: player CRM (migration 1300).
 begin;
 set search_path = public, tap;
-select plan(31);
+select plan(30);
 select tests.seed();
 select tests.create_user('mum');
 
@@ -95,13 +95,9 @@ select throws_ok($$ select * from public.club_staff_members(tests.id('club_a')) 
                  'a coach cannot list staff for group assignment');
 select tests.logout();
 
-select tests.login_as('admin_a');
-select lives_ok($$ select public.set_role_permission(tests.id('club_a'), 'coach', 'players.write', true) $$,
-                'the club lets coaches manage players');
-select tests.logout();
 select tests.login_as('coach_a');
-select lives_ok($$ select public.invite_family(tests.id('club_a'), tests.id('kid_a1'), 'papa@test.local', 'guardian') $$,
-                'then a coach can invite a family');
+select throws_ok($$ select public.invite_family(tests.id('club_a'), tests.id('kid_a1'), 'papa@test.local', 'guardian') $$,
+                 '42501', null, 'with fixed profiles (R2) only the admin invites families');
 select is((select count(*) from public.invitations where role not in ('guardian', 'player')), 0::bigint,
           'but still sees no staff invitations');
 select tests.logout();

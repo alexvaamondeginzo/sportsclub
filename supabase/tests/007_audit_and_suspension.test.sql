@@ -5,7 +5,7 @@ select plan(10);
 select tests.seed();
 
 select tests.login_as('admin_a');
-update public.club_members set role = 'assistant' where id = tests.id('m_coach_a2');
+update public.club_members set role = 'admin' where id = tests.id('m_coach_a2');
 update public.players set last_name = 'Rey Gómez' where id = tests.id('kid_a2');
 select tests.logout();
 

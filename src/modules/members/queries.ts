@@ -20,7 +20,7 @@ export type Person = {
   joinedAt: string;
 };
 
-const ORDER: Record<string, number> = { admin: 0, coach: 1, assistant: 2, guardian: 3, player: 4 };
+const ORDER: Record<string, number> = { admin: 0, coach: 1, guardian: 2, player: 3 };
 
 /** club_member_list returns one row per role; the screens show one line per person. */
 export function groupMembers(rows: ReadonlyArray<MemberRow>): Person[] {

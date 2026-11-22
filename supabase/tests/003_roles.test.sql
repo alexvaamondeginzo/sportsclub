@@ -67,19 +67,19 @@ select isnt_empty(
 );
 select tests.logout();
 
--- ------------------------------------------------------------ assistant
+-- ------------------------------------------- a second coach of the group (R2: no more «assistant»)
 select tests.login_as('assistant_a');
-select is((select count(*) from public.players), 2::bigint, 'assistant sees the players of their group');
+select is((select count(*) from public.players), 2::bigint, 'a second coach sees the players of their group');
 select lives_ok(
   $$ insert into public.attendance (club_id, session_id, player_id, status, recorded_by)
      values (tests.id('club_a'), tests.id('session_a1'), tests.id('adult_a'), 'late', tests.id('assistant_a')) $$,
-  'assistant takes attendance'
+  'a second coach takes attendance'
 );
 select throws_ok(
   $$ insert into public.training_sessions (club_id, group_id, starts_at, ends_at)
-     values (tests.id('club_a'), tests.id('group_a1'), now() + interval '6 days', now() + interval '6 days 1 hour') $$,
+     values (tests.id('club_a'), tests.id('group_a2'), now() + interval '6 days', now() + interval '6 days 1 hour') $$,
   '42501', null,
-  'assistant cannot create sessions'
+  'a coach cannot create sessions for a group they do not coach'
 );
 select tests.logout();
 

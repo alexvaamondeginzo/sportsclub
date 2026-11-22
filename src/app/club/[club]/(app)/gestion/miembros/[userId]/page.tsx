@@ -80,14 +80,10 @@ async function Member({ params }: { params: PageProps<"/club/[club]/gestion/miem
       <section aria-labelledby="roles" className="panel grid gap-4 p-6 sm:p-8">
         <div>
           <h2 id="roles" className="text-[clamp(2rem,4vw,3rem)]">
-            Roles
+            Perfil
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Puede tener varios a la vez. Lo que puede hacer cada rol se ajusta en{" "}
-            <Link href={`/club/${ctx.slug}/gestion/miembros/roles`} className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
-              Roles y permisos
-            </Link>
-            .
+            Lo que puede hacer cada perfil es fijo: el administrador, todo el club; el entrenador, solo sus grupos.
           </p>
         </div>
         <MemberRolesForm slug={ctx.slug} userId={m.user_id} roles={staff} otherRoles={family} disabled={self} />

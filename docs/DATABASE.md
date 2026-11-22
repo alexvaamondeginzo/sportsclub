@@ -28,6 +28,7 @@ Proyecto independiente: no comparte nada con la app de Auria.
 | `club_site` (fase W2, `20261118000100`) | **Desde R1 sin pantallas, salvo `club_sites.hero_path` (foto de portada de «Inicio», en Ajustes del club); las tablas se conservan con sus datos hasta decidir borrarlas.** Era la web pública de cada club: `club_sites` (publicada o no, portada, secciones en orden, «quiénes somos» en español e inglés, redes, inglés activado, solicitudes activadas; se crea sola con cada club), `site_posts` (noticias con dirección única por club, borradores sin `published_at`, foto de portada en la carpeta del club), `sponsors` (principal, oro, colaborador; logotipo en la carpeta del club), `trial_requests` (solicitudes de prueba: nueva, contactada, prueba fijada, alta, lista de espera, descartada), `groups.capacity` y `groups.show_on_site`. `submit_trial_request` (solo el servidor): club y web públicos, grupo del club, lista de espera si el grupo está lleno, máximo 5 por hora por IP (cifrada) y 100 por hora por club. Las solicitudes se borran un año después de cerrarse y nunca duran más de dos. Permiso `site.manage` (admin por defecto) |
 | `brand_gnz` (`20261120000100`) | El plan único pasa a llamarse «GNZ» (antes «SportsClub»); precios, módulos y suscripciones no cambian |
 | `site_hero` (fase W2, `20261119000100`) | `club_sites.hero_path`: foto de portada de la web, solo en la carpeta del club (`<club>/hero-<marca de tiempo>.webp|jpg|png`). Quien tiene `site.manage` puede subir archivos `hero-` además de `news-` y `sponsor-` |
+| `three_profiles` (R2, `20261123000200`) | Tres perfiles fijos: asistentes → entrenadores, rol `assistant` eliminado, permisos de entrenador a los valores de la plataforma en todos los clubes y ninguno personalizable |
 | `1900_tournaments` (fase 10) | Torneos (módulo premium): individual o parejas; eliminatoria, liguilla, grupos + eliminatoria y americano; `enter_tournament` (familias, con cuota en Tesorería), `update_entry`, `withdraw_entry`, `set_tournament_status`, `save_draw` (el sorteo lo calcula la app), `record_result` / `clear_result` (el ganador avanza solo), `tournament_entry_list` (nombres cortos para otras familias); permisos `tournaments.manage` y `tournaments.results` |
 
 ## Las cinco reglas de aislamiento
@@ -42,9 +43,11 @@ Proyecto independiente: no comparte nada con la app de Auria.
 
 Un rol es un paquete de permisos. `role_permissions` guarda los **valores por defecto** de la plataforma; cada club tiene su propia copia en `club_role_permissions` (fase 5), que se crea al dar de alta el club y que el administrador puede ajustar. `private.has_permission` y `my_club_context` leen la copia del club.
 
+**Desde R2 (noviembre 2026) hay tres perfiles fijos**: Administrador (`admin`), Entrenador (`coach`) y Jugador / familia (`guardian` y `player`, separados por dentro por la protección de los menores). El rol `assistant` ya no existe (migración `20261123000200_three_profiles`: cada asistente pasó a entrenador con sus grupos, horas y perfil). Ningún rol es personalizable (`roles.customizable = false`), así que `set_role_permission` y `reset_role_permissions` responden 22023 y no hay pantalla de permisos. Lo de abajo describe los límites que siguen en la base de datos.
+
 Límites de la personalización (en la base de datos, no solo en la interfaz):
 
-- Solo se pueden cambiar los roles marcados `roles.customizable`: **entrenador** y **entrenador asistente**.
+- Solo se pueden cambiar los roles marcados `roles.customizable` (desde R2, ninguno).
 - Solo se pueden conceder permisos marcados `permissions.assignable`. `club.manage`, `members.manage` y `audit.read` son **exclusivos del administrador**: nadie puede darse más poder a sí mismo ni a otros.
 - El **administrador tiene siempre todos los permisos**, diga lo que diga la tabla, para que un club no pueda bloquearse.
 - Tutores y jugadores no reciben permisos generales; lo que ven sale de la propiedad (sus datos y los de sus hijos).

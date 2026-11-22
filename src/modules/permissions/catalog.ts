@@ -1,4 +1,4 @@
-import type { Permission, Role } from "@/core/auth/roles";
+import type { Permission } from "@/core/auth/roles";
 
 /**
  * How permissions are presented to club admins: grouped by area, in
@@ -82,12 +82,8 @@ export const PERMISSION_LABELS = Object.fromEntries(
   PERMISSION_GROUPS.flatMap((g) => g.items.map((i) => [i.key, i.label])),
 ) as Record<Permission, string>;
 
-/** Roles whose permissions a club can change (mirrors roles.customizable). */
-export const CUSTOMIZABLE_ROLES = ["coach", "assistant"] as const satisfies readonly Role[];
-export type CustomizableRole = (typeof CUSTOMIZABLE_ROLES)[number];
-
-/** Permissions only admins hold (mirrors permissions.assignable = false). */
 /** Still in the database but no longer used by any screen (the clubs' public website was removed). */
 export const RETIRED_PERMISSIONS = ["site.manage"] as const satisfies readonly Permission[];
 
+/** Permissions only admins hold (mirrors permissions.assignable = false). */
 export const ADMIN_ONLY_PERMISSIONS = ["club.manage", "members.manage", "audit.read"] as const satisfies readonly Permission[];

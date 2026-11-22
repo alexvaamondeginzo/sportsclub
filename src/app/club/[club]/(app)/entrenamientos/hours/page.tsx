@@ -43,7 +43,7 @@ async function Hours({
   const sp = await searchParams;
   const ctx = await requireTenant(club);
   const manager = can(ctx, "coaches.manage");
-  const coach = ctx.roles.includes("coach") || ctx.roles.includes("assistant");
+  const coach = ctx.roles.includes("coach");
   if (!ctx.modules.has("coaches") || (!manager && !coach)) notFound();
 
   const today = localDate(new Date(), ctx.timezone);
@@ -67,7 +67,7 @@ async function Hours({
   const myIds = new Set((mine ?? []).map((r) => r.id));
   const people = new Map<string, { name: string; role: string }>();
   for (const s of staff ?? []) {
-    if (s.role !== "coach" && s.role !== "assistant" && !myIds.has(s.member_id)) continue;
+    if (s.role !== "coach" && !myIds.has(s.member_id)) continue;
     const prev = people.get(s.member_id);
     const role = isRole(s.role) ? ROLE_LABELS[s.role] : s.role;
     people.set(s.member_id, { name: s.full_name || "Miembro del equipo", role: prev ? `${prev.role} · ${role}` : role });
