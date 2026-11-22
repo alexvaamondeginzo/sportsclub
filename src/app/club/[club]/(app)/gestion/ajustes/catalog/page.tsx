@@ -29,7 +29,7 @@ async function Catalog({ params }: { params: PageProps<"/club/[club]/gestion/aju
         <BackLink href={`/club/${ctx.slug}/gestion/ajustes`}>Ajustes del club</BackLink>
         <PageHeader
           title="Catálogos del club"
-          description="Categorías (por edad), niveles (por habilidad) y las sedes y pistas donde se entrena. Archivar no borra: lo que ya los usa los conserva."
+          description={`Categorías (por edad), niveles (por habilidad) y las sedes y ${ctx.terms.places} donde se entrena. Archivar no borra: lo que ya los usa los conserva.`}
         />
       </div>
       <section aria-labelledby="t-cat" className="grid gap-8">
@@ -55,7 +55,7 @@ async function Catalog({ params }: { params: PageProps<"/club/[club]/gestion/aju
         </div>
       </section>
       <section aria-labelledby="t-places" className="grid gap-8">
-        <SectionTitle id="t-places">Sedes y pistas</SectionTitle>
+        <SectionTitle id="t-places">Sedes y {ctx.terms.places}</SectionTitle>
         {places.venues.length === 0 ? <p className="text-muted-foreground">Todavía no hay sedes.</p> : null}
         <ul className="max-w-4xl border-t border-border">
           {places.venues.map((v) => (
@@ -98,7 +98,7 @@ async function Catalog({ params }: { params: PageProps<"/club/[club]/gestion/aju
         </ul>
         <div className="panel grid max-w-4xl gap-8 p-6 sm:p-8">
           <VenueForm slug={ctx.slug} />
-          <CourtForm slug={ctx.slug} venues={places.venues.filter((v) => v.active)} />
+          <CourtForm place={ctx.terms.place} slug={ctx.slug} venues={places.venues.filter((v) => v.active)} />
         </div>
       </section>
     </div>

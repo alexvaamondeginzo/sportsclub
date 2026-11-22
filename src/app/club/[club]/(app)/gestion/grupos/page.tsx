@@ -53,11 +53,11 @@ async function Groups({ params }: { params: PageProps<"/club/[club]/gestion/grup
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <PageHeader
-        title="Grupos"
+        title={ctx.terms.groups}
         description={
           manager
-            ? "Dónde y con quién entrena cada jugador. Los entrenadores ven a los jugadores de sus grupos."
-            : "Los grupos que entrenas."
+            ? `Dónde y con quién entrena cada jugador. Los entrenadores ven a los jugadores de sus ${ctx.terms.groups.toLowerCase()}.`
+            : `Los ${ctx.terms.groups.toLowerCase()} que entrenas.`
         }
       />
 

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { slugify } from "@/lib/text";
 import { createClub, inviteClubAdmin } from "../actions";
 import { TIMEZONES } from "../timezones";
+import { SPORTS, SPORT_TERMS } from "@/core/sports";
 
 export function CreateClubForm() {
   const [state, action] = useActionState(createClub, null);
@@ -75,6 +76,12 @@ export function CreateClubForm() {
         type="email"
         autoComplete="off"
         required
+        state={state}
+      />
+      <SelectField
+        name="sport"
+        label="Deporte"
+        options={[{ value: "", label: "Elige el deporte" }, ...SPORTS.map((s) => ({ value: s, label: SPORT_TERMS[s].label }))]}
         state={state}
       />
       <SelectField name="timezone" label="Zona horaria" options={TIMEZONES} defaultValue="Europe/Madrid" state={state} />

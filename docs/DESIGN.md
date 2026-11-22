@@ -73,6 +73,10 @@ La primera sección del inicio es **Hoy** (`src/modules/site/components/home-tod
 - **Equipo técnico y directiva**: tarjetas con lo que pide atención, solo las que cada uno puede ver (entrenamientos de hoy, recibos atrasados, solicitudes de prueba nuevas, avisos sin leer, invitaciones pendientes, jugadores activos) y la lista de sesiones de hoy con **Pasar lista** a un toque.
 - La guía de primeros pasos solo aparece mientras falte algo, con barra de progreso. «Tu club» es una cuadrícula compacta con las mismas secciones que el menú de cada persona; las familias no la ven.
 
+## Deporte del club
+
+Cada club tiene un deporte (`clubs.sport`, `src/core/sports.ts`). Cambia las palabras de la app: «campo» (fútbol, rugby), «pista» (fútbol sala, baloncesto, voleibol, raqueta, atletismo) o «gimnasio» (gimnasia); «Equipos» en los deportes de equipo y «Grupos» en el resto. Se usa `ctx.terms` en las pantallas; nunca se escribe «pista» a mano fuera de Reservas. A partir de R5 decidirá también si el club tiene Partidos, Torneos o Competiciones.
+
 ## Formularios (fase I3)
 
 - **Fechas siempre dd/mm/aaaa** (`src/components/forms/date-field.tsx`): el campo de fecha nativo sigue el idioma del navegador (a menudo mm/dd/yyyy). Se escriben los números y las barras salen solas, o se abre el calendario con el botón. El formulario sigue recibiendo yyyy-mm-dd. `TextField type="date"` lo usa automáticamente.

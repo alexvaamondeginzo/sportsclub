@@ -1,5 +1,6 @@
 "use client";
 
+import { cap } from "@/core/sports";
 import { useActionState, useState } from "react";
 import { FormMessage, SelectField, SubmitButton, TextField } from "@/components/forms/form-controls";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,8 @@ export function SessionForm({
   courts,
   coaches,
   submitLabel,
+  place = "pista",
+  group = "Grupo",
 }: {
   slug: string;
   sessionId?: string;
@@ -23,6 +26,9 @@ export function SessionForm({
   courts: Option[];
   coaches: Option[];
   submitLabel: string;
+  /** The sport's words: «pista»/«campo», «Grupo»/«Equipo». */
+  place?: string;
+  group?: string;
 }) {
   const [state, action] = useActionState(saveSession, null);
   return (
@@ -33,7 +39,7 @@ export function SessionForm({
       {sessionId ? (
         <input type="hidden" name="groupId" value={initial.groupId} />
       ) : (
-        <SelectField name="groupId" label="Grupo" defaultValue={initial.groupId} options={groups} state={state} />
+        <SelectField name="groupId" label={group} defaultValue={initial.groupId} options={groups} state={state} />
       )}
       <div className="grid gap-7 sm:grid-cols-3">
         <TextField name="day" label="Día" type="date" defaultValue={initial.day} required state={state} />
@@ -41,7 +47,7 @@ export function SessionForm({
         <TextField name="endTime" label="Termina" type="time" defaultValue={initial.endTime} required state={state} />
       </div>
       <div className="grid gap-7 sm:grid-cols-2">
-        <SelectField name="courtId" label="Pista" defaultValue={initial.courtId} options={[{ value: "", label: "Sin pista asignada" }, ...courts]} />
+        <SelectField name="courtId" label={cap(place)} defaultValue={initial.courtId} options={[{ value: "", label: `Sin ${place} asignad${place === "pista" ? "a" : "o"}` }, ...courts]} />
         <SelectField name="coachId" label="Entrenador de esta sesión" defaultValue={initial.coachId} options={[{ value: "", label: "Los del grupo" }, ...coaches]} />
       </div>
       <TextField name="notes" label="Nota para el equipo técnico" defaultValue={initial.notes} placeholder="Opcional" state={state} />

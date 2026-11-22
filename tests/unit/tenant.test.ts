@@ -37,9 +37,20 @@ describe("parseTenantContext", () => {
     expect([...ctx.permissions]).not.toContain("something.new.from.db");
   });
 
-  it("rejects malformed data instead of guessing", () => {
-    expect(parseTenantContext({ ...raw, roles: ["superuser"] })).toBeNull();
+  it("ignores unknown roles (e.g. «assistant» before R2) and rejects malformed data", () => {
+    expect(parseTenantContext({ ...raw, roles: ["superuser", "coach"] })!.roles).toEqual(["coach"]);
     expect(parseTenantContext({ ...raw, club_id: "1" })).toBeNull();
+  });
+
+  it("reads the sport and its words; none chosen gives neutral words", () => {
+    const football = parseTenantContext({ ...raw, sport: "futbol" })!;
+    expect(football.sport).toBe("futbol");
+    expect(football.terms.place).toBe("campo");
+    expect(football.terms.group).toBe("Equipo");
+    const old = parseTenantContext(raw)!;
+    expect(old.sport).toBeNull();
+    expect(old.terms.place).toBe("pista");
+    expect(parseTenantContext({ ...raw, sport: "curling" })!.sport).toBeNull();
   });
 });
 

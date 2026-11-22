@@ -226,7 +226,7 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
       ) : null}
       {todays.length > 0 ? (
         <div className="grid gap-3">
-          <h3 className="display text-2xl text-muted-foreground">En la pista hoy</h3>
+          <h3 className="display text-2xl text-muted-foreground">En {ctx.terms.place === "pista" ? "la pista" : `el ${ctx.terms.place}`} hoy</h3>
           <ul className="border-t border-border">
             {todays.map((s) => {
               const done = s.recorded > 0;

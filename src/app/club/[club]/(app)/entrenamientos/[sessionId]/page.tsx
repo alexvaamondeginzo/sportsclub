@@ -112,6 +112,8 @@ async function Session({
             Solo cambia este día. Para cambiar todas las semanas, edita el horario en la página del grupo.
           </p>
           <SessionForm
+            place={ctx.terms.place}
+            group={ctx.terms.group}
             slug={ctx.slug}
             sessionId={s.id}
             groups={[]}

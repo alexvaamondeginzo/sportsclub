@@ -1,5 +1,6 @@
 "use server";
 
+import { cap } from "@/core/sports";
 import { revalidatePath, updateTag } from "next/cache";
 import { clubTag } from "@/modules/site/cache";
 import { createClient } from "@/core/db/server";
@@ -85,7 +86,8 @@ export async function addCourt(_prev: ActionResult | null, formData: FormData): 
   if (error) return fail(duplicate(error) ?? friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}`, "layout");
   updateTag(clubTag(ctx.clubId));
-  return ok(`Pista «${parsed.data.name}» creada.`);
+  const place = ctx.terms.place;
+  return ok(`${cap(place)} «${parsed.data.name}» cread${place === "pista" ? "a" : "o"}.`);
 }
 
 export async function setPlaceActive(formData: FormData): Promise<void> {

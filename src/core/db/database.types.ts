@@ -795,6 +795,7 @@ export type Database = {
           name: string;
           rsvp_close_hours: number;
           slug: string;
+          sport: string | null;
           sports: string[];
           status: Database["public"]["Enums"]["club_status"];
           timezone: string;
@@ -807,6 +808,7 @@ export type Database = {
           name: string;
           rsvp_close_hours?: number;
           slug: string;
+          sport?: string | null;
           sports?: string[];
           status?: Database["public"]["Enums"]["club_status"];
           timezone?: string;
@@ -818,6 +820,7 @@ export type Database = {
           name?: string;
           rsvp_close_hours?: number;
           slug?: string;
+          sport?: string | null;
           sports?: string[];
           status?: Database["public"]["Enums"]["club_status"];
           timezone?: string;
@@ -3001,6 +3004,7 @@ export type Database = {
           p_name: string;
           p_plan_key?: string;
           p_slug: string;
+          p_sport?: string;
           p_timezone?: string;
         };
         Returns: {

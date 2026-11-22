@@ -5,6 +5,7 @@ import { z } from "zod";
 import { requireUser } from "@/core/auth/session";
 import { MODULES, PERMISSIONS, ROLES, type ModuleKey, type Permission, type Role } from "@/core/auth/roles";
 import { createClient } from "@/core/db/server";
+import { isSport, sportTerms, type Sport, type SportTerms } from "@/core/sports";
 
 /**
  * Everything a club page needs about "me in this club". It comes from
@@ -16,6 +17,10 @@ export type TenantContext = {
   slug: string;
   name: string;
   timezone: string;
+  /** Null until the admin chooses it (clubs created before R2). */
+  sport: Sport | null;
+  /** The words of this club's sport: «campo» or «pista», «Equipo» or «Grupo»… */
+  terms: SportTerms;
   roles: Role[];
   permissions: ReadonlySet<Permission>;
   modules: ReadonlySet<ModuleKey>;
@@ -38,7 +43,10 @@ const contextSchema = z.object({
   slug: z.string(),
   name: z.string(),
   timezone: z.string(),
-  roles: z.array(z.enum(ROLES)),
+  // Before migration 20261123000300 the key is missing.
+  sport: z.string().nullable().optional(),
+  // Unknown roles are ignored (e.g. «assistant» before migration 20261123000200).
+  roles: z.array(z.string()).transform((list) => list.filter((r): r is Role => (ROLES as readonly string[]).includes(r))),
   // Unknown keys are ignored (a newer database must not break an older app).
   permissions: z.array(z.string()).transform((list) =>
     list.filter((p): p is Permission => (PERMISSIONS as readonly string[]).includes(p)),
@@ -70,6 +78,8 @@ export function parseTenantContext(raw: unknown): TenantContext | null {
     slug: c.slug,
     name: c.name,
     timezone: c.timezone,
+    sport: isSport(c.sport) ? c.sport : null,
+    terms: sportTerms(c.sport),
     roles: c.roles,
     permissions: new Set(c.permissions),
     modules: new Set(c.modules),

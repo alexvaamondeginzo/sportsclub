@@ -149,6 +149,11 @@ async function SetupSteps({ ctx }: { ctx: TenantContext }) {
   ).size;
   const steps = [
     {
+      done: ctx.sport !== null,
+      label: "Elige el deporte del club",
+      href: "/gestion/ajustes",
+    },
+    {
       done: ctx.branding.primaryColor !== DEFAULT_BRAND.primary,
       label: "Pon los colores y el logo de tu club",
       href: "/gestion/ajustes",
@@ -186,9 +191,9 @@ async function SetupSteps({ ctx }: { ctx: TenantContext }) {
       <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
         <div className="h-full rounded-full bg-foreground" style={{ width: `${(done / steps.length) * 100}%` }} />
       </div>
-      <ol className="mt-6 grid gap-3 md:grid-cols-3">
+      <ol className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         {steps.map((s, i) => (
-          <li key={s.href}>
+          <li key={s.label}>
             <Link
               href={`/club/${ctx.slug}${s.href}`}
               className={`group site-card site-lift flex h-full items-center gap-4 rounded-[1.1rem] p-5`}

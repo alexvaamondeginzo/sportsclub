@@ -11,11 +11,12 @@ test.describe.configure({ mode: "serial" });
 
 const links: Record<string, string> = {};
 
-async function createClub(page: Page, name: string, slug: string, adminEmail: string) {
+async function createClub(page: Page, name: string, slug: string, adminEmail: string, sport: string) {
   await page.goto("/platform");
   await page.getByRole("textbox", { name: "Nombre del club" }).fill(name);
   await expect(page.getByRole("textbox", { name: "Dirección" })).toHaveValue(slug); // suggested from the name
   await page.getByRole("textbox", { name: "Correo del primer administrador" }).fill(adminEmail);
+  await page.getByRole("combobox", { name: "Deporte" }).selectOption({ label: sport });
   await page.getByRole("button", { name: "Crear club" }).click();
   const link = page.getByRole("textbox", { name: "Enlace de invitación para el primer administrador" });
   await expect(link).toBeVisible();
@@ -40,8 +41,8 @@ test("wrong password shows a plain message", async ({ page }) => {
 test("the platform admin creates two clubs", async ({ page }) => {
   await login(page, USERS.platform.email);
   await expect(page.getByRole("link", { name: /Consola de la plataforma/ })).toBeVisible();
-  links.a = await createClub(page, "Club Tenis Norte", "club-tenis-norte", USERS.adminA.email);
-  links.b = await createClub(page, "Pádel Sur", "padel-sur", USERS.adminB.email);
+  links.a = await createClub(page, "Club Tenis Norte", "club-tenis-norte", USERS.adminA.email, "Tenis");
+  links.b = await createClub(page, "Pádel Sur", "padel-sur", USERS.adminB.email, "Pádel");
   await page.goto("/platform");
   await expect(page.getByRole("link", { name: "Club Tenis Norte" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Pádel Sur" })).toBeVisible();

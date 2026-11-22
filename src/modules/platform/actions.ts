@@ -23,7 +23,7 @@ export async function createClub(
   if (!(await isPlatformAdmin())) return fail(NOT_ALLOWED);
   const parsed = parseForm(createClubSchema, formData);
   if (parsed.error) return parsed.error;
-  const { name, slug, adminEmail, timezone } = parsed.data;
+  const { name, slug, adminEmail, timezone, sport } = parsed.data;
 
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("create_club", {
@@ -32,6 +32,7 @@ export async function createClub(
     p_admin_email: adminEmail,
     p_plan_key: "base",
     p_timezone: timezone,
+    p_sport: sport,
   });
   const row = Array.isArray(data) ? data[0] : null;
   if (error || !row) return fail(friendlyDbError(error));

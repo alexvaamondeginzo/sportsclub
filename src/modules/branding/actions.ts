@@ -10,6 +10,7 @@ import { parseForm } from "@/lib/forms";
 import { z } from "zod";
 import { CLUB_ASSETS_BUCKET, isClubLogoPath } from "@/core/branding/assets";
 import { brandingSchema } from "./schemas";
+import { isSport, SPORT_TERMS } from "@/core/sports";
 
 export async function updateBranding(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
   const parsed = parseForm(brandingSchema, formData);
@@ -97,4 +98,19 @@ export async function saveCoverPhoto(_prev: ActionResult | null, formData: FormD
   revalidatePath(`/club/${ctx.slug}`, "layout");
   updateTag(clubTag(ctx.clubId));
   return ok(path ? "Foto de portada guardada." : "Foto de portada quitada.");
+}
+
+/** The club's sport (one per club). It changes the app's words. */
+export async function saveSport(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const slug = formData.get("slug");
+  const sport = formData.get("sport");
+  if (!isSport(sport)) return fail("Elige el deporte del club.", { sport: ["Elige el deporte del club."] });
+  const ctx = await authorizeClubAction(slug, { permission: "club.manage" });
+  if (!ctx) return fail("No tienes permiso para cambiar los ajustes de este club.");
+  const supabase = await createClient();
+  const { error } = await supabase.from("clubs").update({ sport }).eq("id", ctx.clubId);
+  if (error) return fail(friendlyDbError(error));
+  revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
+  return ok(`Deporte guardado: ${SPORT_TERMS[sport].label}.`);
 }

@@ -25,7 +25,8 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
       .filter((e) => e.place === "bar")
       .map((e) => ({
         id: e.id,
-        label: e.label,
+        // The sport's word: «Equipos» for team sports, «Grupos» for the rest.
+        label: e.id === "groups" ? ctx.terms.groups : e.label,
         href: `/club/${ctx.slug}${e.path}`,
         icon: e.icon,
         badge: e.id === "comms" ? (unread ?? 0) : undefined,

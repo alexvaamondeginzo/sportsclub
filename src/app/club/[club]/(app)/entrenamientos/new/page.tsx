@@ -52,6 +52,8 @@ async function NewSession({
       <BackLink href={`/club/${ctx.slug}/entrenamientos`}>Entrenamientos</BackLink>
       <PageHeader title="Sesión extra" description="Un entrenamiento fuera del horario semanal: un refuerzo, un partido amistoso, una recuperación." />
       <SessionForm
+        place={ctx.terms.place}
+        group={ctx.terms.group}
         slug={ctx.slug}
         groups={groups.map((g) => ({ value: g.id, label: g.name }))}
         initial={{

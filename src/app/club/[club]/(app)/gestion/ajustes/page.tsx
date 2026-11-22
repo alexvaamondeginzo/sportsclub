@@ -9,6 +9,7 @@ import { clubAssetUrl } from "@/core/branding/assets";
 import { BrandingForm } from "@/modules/branding/components/branding-form";
 import { LogoUploader } from "@/modules/branding/components/logo-uploader";
 import { CoverPhotoForm } from "@/modules/branding/components/cover-photo-form";
+import { SportForm } from "@/modules/branding/components/sport-form";
 import { getCoverPhoto } from "@/modules/site/public";
 
 export const metadata: Metadata = { title: "Ajustes del club" };
@@ -29,13 +30,20 @@ async function Settings({ params }: { params: PageProps<"/club/[club]/gestion/aj
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <PageHeader
         title="Ajustes del club"
-        description="Logotipo, foto de portada, nombre, colores y datos de contacto. Se aplican a toda la aplicación de tu club y a la app instalada en el móvil."
+        description="Deporte, logotipo, foto de portada, nombre, colores y datos de contacto. Se aplican a toda la aplicación de tu club y a la app instalada en el móvil."
       />
       <div className="flex flex-wrap gap-3">
         <Button asChild variant="outline" className="h-auto min-h-12 max-w-full py-3 whitespace-normal">
-          <Link href={`/club/${ctx.slug}/gestion/ajustes/catalog`}>Catálogos: categorías, niveles, sedes y pistas</Link>
+          <Link href={`/club/${ctx.slug}/gestion/ajustes/catalog`}>Catálogos: categorías, niveles, sedes y {ctx.terms.places}</Link>
         </Button>
       </div>
+      <section aria-labelledby="t-sport" className="grid gap-8">
+        <SectionTitle id="t-sport">Deporte</SectionTitle>
+        <p className="-mt-4 max-w-2xl text-muted-foreground">
+          Cambia las palabras de la app: {ctx.terms.place}, {ctx.terms.groups.toLowerCase()}… Más adelante también decidirá si tenéis partidos o torneos.
+        </p>
+        <SportForm slug={ctx.slug} sport={ctx.sport} />
+      </section>
       <section aria-labelledby="t-logo" className="grid gap-8">
         <SectionTitle id="t-logo">Logotipo</SectionTitle>
         <LogoUploader

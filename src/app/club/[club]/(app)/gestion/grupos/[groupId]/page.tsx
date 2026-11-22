@@ -129,11 +129,11 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
               </p>
               <div className="border-t border-border">
                 {(schedules ?? []).map((sc) => (
-                  <ScheduleForm key={sc.id} slug={ctx.slug} groupId={group.id} schedule={sc} courts={courtOptions(places, sc.court_id)} today={localDate(new Date(), ctx.timezone)} />
+                  <ScheduleForm key={sc.id} place={ctx.terms.place} slug={ctx.slug} groupId={group.id} schedule={sc} courts={courtOptions(places, sc.court_id)} today={localDate(new Date(), ctx.timezone)} />
                 ))}
               </div>
               <div className="panel p-6 sm:p-8">
-                <ScheduleForm slug={ctx.slug} groupId={group.id} courts={courtOptions(places)} today={localDate(new Date(), ctx.timezone)} />
+                <ScheduleForm place={ctx.terms.place} slug={ctx.slug} groupId={group.id} courts={courtOptions(places)} today={localDate(new Date(), ctx.timezone)} />
               </div>
             </>
           ) : (schedules ?? []).length === 0 ? (

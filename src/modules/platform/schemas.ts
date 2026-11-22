@@ -1,3 +1,4 @@
+import { SPORTS } from "@/core/sports";
 import { z } from "zod";
 import { MODULES } from "@/core/auth/roles";
 import { emailSchema } from "@/modules/auth/schemas";
@@ -16,6 +17,7 @@ export const createClubSchema = z.object({
   slug: slugSchema,
   adminEmail: emailSchema,
   timezone: z.enum(TIMEZONES.map((t) => t.value) as [string, ...string[]], { error: "Elige una zona horaria." }),
+  sport: z.enum(SPORTS, { error: "Elige el deporte del club." }),
 });
 
 export const clubIdSchema = z.uuid();

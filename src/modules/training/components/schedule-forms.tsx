@@ -1,5 +1,6 @@
 "use client";
 
+import { cap } from "@/core/sports";
 import { useActionState } from "react";
 import { FormMessage, SelectField, SubmitButton, TextField } from "@/components/forms/form-controls";
 import { Button } from "@/components/ui/button";
@@ -14,12 +15,15 @@ export function ScheduleForm({
   schedule,
   courts,
   today,
+  place = "pista",
 }: {
   slug: string;
   groupId: string;
   schedule?: { id: string; weekday: number; start_time: string; end_time: string; court_id: string | null; valid_from: string; valid_until: string | null };
   courts: Option[];
   today: string;
+  /** The sport's word: «pista», «campo», «gimnasio». */
+  place?: string;
 }) {
   const [state, action] = useActionState(saveSchedule, null);
   return (
@@ -31,7 +35,7 @@ export function ScheduleForm({
         <SelectField name="weekday" label="Día" defaultValue={String(schedule?.weekday ?? 1)} options={WEEKDAYS.map((d, i) => ({ value: String(i + 1), label: d }))} />
         <TextField name="startTime" label="Empieza" type="time" defaultValue={schedule?.start_time.slice(0, 5) ?? "18:00"} required state={state} />
         <TextField name="endTime" label="Termina" type="time" defaultValue={schedule?.end_time.slice(0, 5) ?? "19:30"} required state={state} />
-        <SelectField name="courtId" label="Pista" defaultValue={schedule?.court_id ?? ""} options={[{ value: "", label: "Sin pista asignada" }, ...courts]} />
+        <SelectField name="courtId" label={cap(place)} defaultValue={schedule?.court_id ?? ""} options={[{ value: "", label: `Sin ${place} asignad${place === "pista" ? "a" : "o"}` }, ...courts]} />
         <TextField name="validFrom" label="Desde" type="date" defaultValue={schedule?.valid_from ?? today} required state={state} />
         <TextField name="validUntil" label="Hasta (opcional)" type="date" defaultValue={schedule?.valid_until ?? ""} state={state} />
         <div className="flex gap-2 md:col-span-2">
