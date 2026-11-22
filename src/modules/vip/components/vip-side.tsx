@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * The right side of the home: quiet at first, just one question. When the
+ * The right side of the home: at first only the slogan. When the
  * visitor scrolls on this side (or follows the link from the left on a
  * phone), the rest fades in. The two sides share the same background and
  * neither shows a scrollbar, so the page reads as one.
@@ -22,11 +22,14 @@ export function VipSide({ children }: { children: React.ReactNode }) {
       className="no-scrollbar relative lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain"
     >
       <div className="flex flex-col justify-end px-6 pt-4 pb-16 md:px-12 lg:min-h-dvh lg:justify-center lg:pb-8">
-        <p className="max-w-sm text-xl text-muted-foreground">¿Y si tu club tuviera su propia web?</p>
+        <h2 id="vip-title" className="max-w-xl text-[clamp(2.75rem,4.6vw,4.75rem)] leading-[0.92]">
+          Diferénciate: tu propia web, <span className="text-primary">100 % a medida.</span>
+        </h2>
+        <p className="mt-6 max-w-md text-lg text-muted-foreground">Hecha para tu club, con tu escudo y tus colores. Sin plantillas y sin líos.</p>
         <a
           href="#vip-more"
           onClick={() => setShown(true)}
-          className="mt-3 inline-flex w-fit items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          className="mt-8 inline-flex w-fit items-center gap-2 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         >
           Baja por aquí y te lo contamos
           <ChevronDown className="size-4" aria-hidden />

@@ -40,11 +40,7 @@ export default function Home() {
       </section>
 
       <VipSide>
-        <h2 id="vip-title" className="max-w-xl text-[clamp(2.5rem,4vw,4rem)] leading-[0.95]">
-          Diferénciate: tu propia web, 100 % a medida.
-        </h2>
-        <p className="mt-6 max-w-md text-lg text-muted-foreground">Hecha para tu club, con tu escudo y tus colores. Sin plantillas y sin líos.</p>
-        <ul className="mt-10 grid max-w-md gap-4 text-lg">
+        <ul className="grid max-w-md gap-4 text-lg">
           <li>Es la web de tu club: tu escudo, tus colores, tu nombre.</li>
           <li>La hacemos contigo, pensando en tu deporte y en tu gente.</li>
           <li>Hablamos por WhatsApp, como con cualquiera del club.</li>
