@@ -3184,6 +3184,7 @@ export type Database = {
         }[];
       };
       leave_club: { Args: { p_club: string }; Returns: undefined };
+      load_sport_categories: { Args: { p_club: string }; Returns: number };
       mark_announcement_read: {
         Args: { p_announcement: string };
         Returns: undefined;

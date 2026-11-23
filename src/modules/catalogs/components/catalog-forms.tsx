@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { FormMessage, SubmitButton, TextField } from "@/components/forms/form-controls";
-import { saveCategory, saveLevel, setCatalogActive } from "../actions";
+import { loadSportCategories, saveCategory, saveLevel, setCatalogActive } from "../actions";
 
 export function CategoryForm({
   slug,
@@ -74,5 +74,18 @@ export function LevelForm({ slug, level }: { slug: string; level?: { id: string;
       ) : null}
       <FormMessage state={state} />
     </div>
+  );
+}
+
+export function LoadSportCategories({ slug, sportLabel }: { slug: string; sportLabel: string }) {
+  const [state, action] = useActionState(loadSportCategories, null);
+  return (
+    <form action={action} className="flex flex-wrap items-center gap-4">
+      <input type="hidden" name="slug" value={slug} />
+      <SubmitButton variant="outline" pendingLabel="Cargando…">
+        Cargar categorías de {sportLabel.toLowerCase()}
+      </SubmitButton>
+      <FormMessage state={state} />
+    </form>
   );
 }

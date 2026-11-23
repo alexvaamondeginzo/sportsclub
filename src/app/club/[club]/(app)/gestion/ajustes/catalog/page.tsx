@@ -4,7 +4,7 @@ import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-hea
 import { Skeleton } from "@/components/ui/skeleton";
 import { requireClubPermission } from "@/core/tenant/context";
 import { setPlaceActive } from "@/modules/catalogs/actions";
-import { CategoryForm, LevelForm } from "@/modules/catalogs/components/catalog-forms";
+import { CategoryForm, LevelForm, LoadSportCategories } from "@/modules/catalogs/components/catalog-forms";
 import { CourtForm, VenueForm } from "@/modules/catalogs/components/place-forms";
 import { PendingButton, SubmitButton } from "@/components/forms/form-controls";
 import { getCatalogs, getPlaces } from "@/modules/players/queries";
@@ -34,6 +34,15 @@ async function Catalog({ params }: { params: PageProps<"/club/[club]/gestion/aju
       </div>
       <section aria-labelledby="t-cat" className="grid gap-8">
         <SectionTitle id="t-cat">Categorías</SectionTitle>
+        {ctx.sport ? (
+          <div className="grid max-w-4xl gap-4">
+            <p className="text-muted-foreground">
+              Vienen las habituales de {ctx.terms.label.toLowerCase()} en España. Las federaciones las cuentan por año de nacimiento y
+              temporada: cambia las edades si en tu federación son otras.
+            </p>
+            <LoadSportCategories slug={ctx.slug} sportLabel={ctx.terms.label} />
+          </div>
+        ) : null}
         <div className="max-w-4xl border-t border-border">
           {categories.map((c) => (
             <CategoryForm key={c.id} slug={ctx.slug} category={c} />

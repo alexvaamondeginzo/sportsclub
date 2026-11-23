@@ -83,6 +83,9 @@ La primera sección del inicio es **Hoy** (`src/modules/site/components/home-tod
 
 Cada club tiene un deporte (`clubs.sport`, `src/core/sports.ts`). Cambia las palabras de la app: «campo» (fútbol, rugby), «pista» (fútbol sala, baloncesto, voleibol, raqueta, atletismo) o «gimnasio» (gimnasia); «Equipos» en los deportes de equipo y «Grupos» en el resto. Se usa `ctx.terms` en las pantallas; nunca se escribe «pista» a mano fuera de Reservas. A partir de R5 decidirá también si el club tiene Partidos, Torneos o Competiciones.
 
+- Cada deporte trae sus categorías (fútbol: prebenjamín… sénior; baloncesto: babybasket… sénior; natación: prebenjamín… máster…). En Catálogos, «Cargar categorías de <deporte>» añade las que falten.
+- Natación: «piscina» y «Grupos»; sus pruebas y marcas llegan con Competiciones (R5).
+
 ## Formularios (fase I3)
 
 - **Fechas siempre dd/mm/aaaa** (`src/components/forms/date-field.tsx`): el campo de fecha nativo sigue el idioma del navegador (a menudo mm/dd/yyyy). Se escriben los números y las barras salen solas, o se abre el calendario con el botón. El formulario sigue recibiendo yyyy-mm-dd. `TextField type="date"` lo usa automáticamente.

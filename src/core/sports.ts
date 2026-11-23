@@ -3,7 +3,7 @@
  * has one; it picks the app's words and, from R5, whether the club plays
  * matches (team sports) or enters tournaments/competitions.
  */
-export const SPORTS = ["futbol", "futbol_sala", "baloncesto", "voleibol", "rugby", "badminton", "padel", "tenis", "atletismo", "gimnasia"] as const;
+export const SPORTS = ["futbol", "futbol_sala", "baloncesto", "voleibol", "rugby", "badminton", "padel", "tenis", "atletismo", "gimnasia", "natacion"] as const;
 export type Sport = (typeof SPORTS)[number];
 
 /** team: matches with call-ups · racket: tournaments, courts to book · individual: competitions by event, marks. */
@@ -36,6 +36,7 @@ export const SPORT_TERMS: Record<Sport, SportTerms> = {
   tenis: racket("Tenis"),
   atletismo: { label: "Atletismo", family: "individual", place: "pista", places: "pistas", group: "Grupo", groups: "Grupos", competition: "Competiciones" },
   gimnasia: { label: "Gimnasia", family: "individual", place: "gimnasio", places: "gimnasios", group: "Grupo", groups: "Grupos", competition: "Competiciones" },
+  natacion: { label: "Natación", family: "individual", place: "piscina", places: "piscinas", group: "Grupo", groups: "Grupos", competition: "Competiciones" },
 };
 
 /** Words for a club whose sport is not chosen yet: neutral ones. */

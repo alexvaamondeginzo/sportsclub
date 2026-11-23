@@ -22,6 +22,7 @@ test("the sport picks the app's words", async ({ page }) => {
   await expect(page.getByRole("status").filter({ hasText: "Deporte guardado: Fútbol." })).toBeVisible();
   await page.goto(`${APP}/gestion/ajustes/catalog`);
   await expect(page.getByRole("heading", { name: "Sedes y campos" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Cargar categorías de fútbol" })).toBeVisible();
   await page.goto(`${APP}/entrenamientos`);
   await expect(page.getByRole("main").getByRole("link", { name: "Equipos", exact: true })).toBeVisible();
 

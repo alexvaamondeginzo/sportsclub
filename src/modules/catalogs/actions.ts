@@ -101,3 +101,15 @@ export async function setPlaceActive(formData: FormData): Promise<void> {
   revalidatePath(`/club/${ctx.slug}`, "layout");
   updateTag(clubTag(ctx.clubId));
 }
+
+/** «Cargar categorías de <deporte>»: adds the sport's usual ones that the club does not have yet. */
+export async function loadSportCategories(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const ctx = await authorizeClubAction(formData.get("slug"), { permission: "club.manage" });
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("load_sport_categories", { p_club: ctx.clubId });
+  if (error) return fail(error.code === "22023" ? "Elige antes el deporte del club en Ajustes." : friendlyDbError(error));
+  revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
+  return ok(data ? `Añadidas ${data} categorías.` : "Ya tenías todas las categorías de tu deporte.");
+}
