@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { AuthShell } from "@/components/layout/auth-shell";
 import { Skeleton } from "@/components/ui/skeleton";
 import { safeNext } from "@/core/auth/redirect";
-import { SignInForm } from "@/modules/auth/components/auth-forms";
+import { GoogleSignIn, SignInForm } from "@/modules/auth/components/auth-forms";
 import { getPublicClub, slugFromPath } from "@/modules/branding/public";
 
 export const metadata: Metadata = { title: "Entrar" };
@@ -50,10 +50,17 @@ async function Form({ searchParams }: { searchParams: SP }) {
   const notice =
     sp.error === "link"
       ? "El enlace no es válido o ha caducado. Vuelve a intentarlo."
-      : sp.cuenta === "borrada"
+      : sp.error === "google"
+        ? "No hemos podido abrir Google ahora mismo. Vuelve a intentarlo o entra con tu correo."
+        : sp.cuenta === "borrada"
         ? "Tu cuenta se ha borrado. Gracias por haber usado la app."
         : undefined;
-  return <SignInForm next={next} email={email} notice={notice} />;
+  return (
+    <div className="grid gap-5">
+      <GoogleSignIn next={next} />
+      <SignInForm next={next} email={email} notice={notice} />
+    </div>
+  );
 }
 
 async function SignUpLink({ searchParams }: { searchParams: SP }) {

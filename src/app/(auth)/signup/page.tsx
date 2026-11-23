@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AuthShell } from "@/components/layout/auth-shell";
 import { safeNext } from "@/core/auth/redirect";
-import { SignUpForm } from "@/modules/auth/components/auth-forms";
+import { GoogleSignIn, SignUpForm } from "@/modules/auth/components/auth-forms";
 
 export const metadata: Metadata = { title: "Crear cuenta" };
 
@@ -29,7 +29,12 @@ async function Form({ searchParams }: { searchParams: PageProps<"/signup">["sear
   const sp = await searchParams;
   const next = typeof sp.next === "string" ? safeNext(sp.next) : undefined;
   const email = typeof sp.email === "string" ? sp.email : undefined;
-  return <SignUpForm next={next} email={email} />;
+  return (
+    <div className="grid gap-5">
+      <GoogleSignIn next={next} />
+      <SignUpForm next={next} email={email} />
+    </div>
+  );
 }
 
 async function LoginLink({ searchParams }: { searchParams: PageProps<"/signup">["searchParams"] }) {

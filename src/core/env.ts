@@ -17,6 +17,8 @@ export type PublicEnv = {
   NEXT_PUBLIC_SUPABASE_URL: string;
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: string;
   NEXT_PUBLIC_SITE_URL: string;
+  /** "on" once Google is set up in Supabase (Authentication → Providers): shows «Continuar con Google». */
+  NEXT_PUBLIC_GOOGLE_SIGNIN: boolean;
 };
 
 function isHttpUrl(value: string | undefined): value is string {
@@ -42,6 +44,7 @@ export function parsePublicEnv(raw: Record<string, string | undefined>): PublicE
     NEXT_PUBLIC_SUPABASE_URL: raw.NEXT_PUBLIC_SUPABASE_URL as string,
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: raw.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY as string,
     NEXT_PUBLIC_SITE_URL: site ?? "http://localhost:3000",
+    NEXT_PUBLIC_GOOGLE_SIGNIN: raw.NEXT_PUBLIC_GOOGLE_SIGNIN === "on",
   };
 }
 
@@ -52,6 +55,7 @@ export function publicEnv(): PublicEnv {
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    NEXT_PUBLIC_GOOGLE_SIGNIN: process.env.NEXT_PUBLIC_GOOGLE_SIGNIN,
   });
   return cached;
 }

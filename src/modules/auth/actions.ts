@@ -27,6 +27,23 @@ export async function signIn(_prev: ActionResult | null, formData: FormData): Pr
   redirect(safeNext(next));
 }
 
+/**
+ * «Continuar con Google»: Supabase sends the person to Google and back to
+ * /auth/confirm with a one-time code (PKCE, its verifier in a cookie set
+ * here). A new person gets an account; an existing one with the same
+ * confirmed e-mail is the same account.
+ */
+export async function signInWithGoogle(formData: FormData): Promise<void> {
+  const next = safeNext(formData.get("next"));
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: confirmUrl(next), queryParams: { prompt: "select_account" } },
+  });
+  if (error || !data.url) redirect(`/login?error=google${next !== "/clubs" ? `&next=${encodeURIComponent(next)}` : ""}`);
+  redirect(data.url);
+}
+
 export async function signUp(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
   const parsed = parseForm(signUpSchema, formData);
   if (parsed.error) return parsed.error;

@@ -11,6 +11,12 @@ describe("public env", () => {
       NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: KEY,
     });
     expect(env.NEXT_PUBLIC_SITE_URL).toBe("http://localhost:3000");
+    expect(env.NEXT_PUBLIC_GOOGLE_SIGNIN).toBe(false);
+  });
+
+  it("shows Google only when it is turned on", () => {
+    const on = parsePublicEnv({ NEXT_PUBLIC_SUPABASE_URL: "https://abcd.supabase.co", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: KEY, NEXT_PUBLIC_GOOGLE_SIGNIN: "on" });
+    expect(on.NEXT_PUBLIC_GOOGLE_SIGNIN).toBe(true);
   });
 
   it("names the missing variables without echoing values", () => {

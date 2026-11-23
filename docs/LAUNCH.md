@@ -33,8 +33,15 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
    | Change email address | Confirma tu nuevo correo | `email_change.html` |
    | Magic link | Entra en GNZ | `magic_link.html` |
 
-7. **Database → Backups**: en Pro hay copias diarias con 7 días de retención. No hace falta PITR (cuesta aparte) para empezar.
-8. **Project Settings → API**: apunta la *Project URL*, la *Publishable key* y la *Secret key*. Las vas a pegar en Vercel.
+   Mientras no estén pegadas, Supabase manda sus correos en inglés (por ejemplo, el de «He olvidado mi contraseña»). Las plantillas se pueden pegar ya; el SMTP propio (paso 5) espera al dominio verificado.
+7. **Entrar con Google** (opcional, cuando quieras activarlo):
+   - En [Google Cloud Console](https://console.cloud.google.com/) → crea un proyecto «GNZ» → **APIs y servicios → Pantalla de consentimiento de OAuth**: tipo *Externo*, nombre «GNZ», tu correo de soporte, dominio autorizado `TU-DOMINIO` y `supabase.co`; ámbitos `email`, `profile` y `openid`. Publica la app (no hace falta verificación para esos ámbitos).
+   - **Credenciales → Crear credenciales → ID de cliente de OAuth** → *Aplicación web*. *URI de redireccionamiento autorizados*: `https://<ref-del-proyecto>.supabase.co/auth/v1/callback` (sale en Supabase, en la ficha del proveedor Google).
+   - En Supabase → **Authentication → Providers → Google**: actívalo y pega el *Client ID* y el *Client secret* (solo ahí; nunca en el chat ni en git).
+   - En Vercel → Environment Variables: `NEXT_PUBLIC_GOOGLE_SIGNIN` = `on` y vuelve a desplegar. Aparece «Continuar con Google» en Entrar y Crear cuenta.
+   - Quien ya tenía cuenta con ese correo entra en la misma cuenta. Las invitaciones siguen pidiendo que el correo de Google sea el invitado.
+8. **Database → Backups**: en Pro hay copias diarias con 7 días de retención. No hace falta PITR (cuesta aparte) para empezar.
+9. **Project Settings → API**: apunta la *Project URL*, la *Publishable key* y la *Secret key*. Las vas a pegar en Vercel.
 
 ## 2. GitHub: migraciones a producción
 

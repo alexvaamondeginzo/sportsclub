@@ -39,6 +39,7 @@ Usos actuales (revisados):
 - Cada página de club obtiene el contexto con `my_club_context` (membresía verificada en la base de datos). Sin membresía, o sin el permiso de la página: **404**, igual que un club que no existe.
 - Cada Server Action llama a `authorizeClubAction` (sesión + membresía + permiso + módulo) aunque la interfaz ya haya ocultado el botón.
 - El destino tras el login (`next`) solo admite rutas internas (`safeNext`), para evitar redirecciones a otras webs.
+- **Entrar con Google**: OAuth de Supabase con PKCE (el verificador va en una cookie que pone el servidor); la vuelta pasa por `/auth/confirm`, que cambia el código por la sesión. El botón solo aparece con `NEXT_PUBLIC_GOOGLE_SIGNIN=on`. Supabase une la cuenta de Google con la existente del mismo correo confirmado; las invitaciones siguen exigiendo que el correo coincida. El cliente secreto de Google vive solo en el panel de Supabase.
 - Aceptar una invitación exige un correo **confirmado** e igual al invitado; el token solo se guarda como hash.
 - Los colores de marca se inyectan como CSS solo si son `#rrggbb` válidos.
 
