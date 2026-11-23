@@ -4,9 +4,12 @@ import { createAdminClient } from "@/core/db/admin";
 import { publicEnv } from "@/core/env";
 import { sendEmails } from "./send";
 import { buildReminderEmails, type ReminderRow } from "./reminders";
+import { buildTrainingEmails, type TrainingReminderRow } from "./training";
+import { signRsvpLink } from "@/core/security/signed-link";
 import { announcementEmail, invitationEmail, treasuryDigestEmail } from "./templates";
 
 export type { ReminderRow } from "./reminders";
+export type { TrainingReminderRow } from "./training";
 
 const INVITATION_DAYS = 7; // invitations.expires_at default
 
@@ -92,6 +95,19 @@ export async function sendPaymentReminders(rows: ReminderRow[]): Promise<number>
     return res.sent;
   } catch (err) {
     console.error("payment reminders failed", { error: err instanceof Error ? err.name : "unknown" });
+    return 0;
+  }
+}
+
+/** Morning "¿Vienes?" e-mails with Va / No va links. Never throws. */
+export async function sendTrainingReminders(rows: TrainingReminderRow[]): Promise<number> {
+  try {
+    const emails = buildTrainingEmails(rows, publicEnv().NEXT_PUBLIC_SITE_URL, (d) => signRsvpLink(d));
+    const res = await sendEmails(emails.map((e) => ({ to: e.to, idempotencyKey: e.idempotencyKey, ...e.mail })));
+    if (res.failed) console.error("training reminders partly failed", { failed: res.failed, sent: res.sent });
+    return res.sent;
+  } catch (err) {
+    console.error("training reminders failed", { error: err instanceof Error ? err.name : "unknown" });
     return 0;
   }
 }

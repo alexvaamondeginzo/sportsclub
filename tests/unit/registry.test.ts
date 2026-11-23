@@ -23,7 +23,7 @@ describe("club navigation", () => {
   });
 
   it("shows the premium modules to everyone in a club that has them", () => {
-    expect(ids([], ["bookings", "tournaments"])).toEqual(["home", "bookings", "tournaments"]);
+    expect(ids([], ["bookings", "tournaments"])).toEqual(["home", "tournaments", "bookings"]);
     expect(ids([], [])).toEqual(["home"]);
   });
 

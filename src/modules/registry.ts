@@ -15,8 +15,12 @@ export type NavEntry = {
   module?: ModuleKey;
   anyPermission?: Permission[];
   built: boolean;
-  /** "bar": the top bar; "account": the account menu (club settings). */
-  place: "bar" | "account";
+  /**
+   * "bar": the top bar; "account": the account menu (club settings);
+   * "training": a button on the Entrenamientos page (in the bar only when
+   * the club has no training module).
+   */
+  place: "bar" | "account" | "training";
 };
 
 export const NAV: NavEntry[] = [
@@ -32,16 +36,6 @@ export const NAV: NavEntry[] = [
     place: "bar",
   },
   {
-    id: "groups",
-    label: "Grupos",
-    path: "/gestion/grupos",
-    icon: "layers",
-    module: "players",
-    anyPermission: ["groups.manage", "groups.roster.assigned", "players.read.assigned", "players.read.all"],
-    built: true,
-    place: "bar",
-  },
-  {
     id: "training",
     label: "Entrenamientos",
     path: "/entrenamientos",
@@ -50,6 +44,8 @@ export const NAV: NavEntry[] = [
     built: true,
     place: "bar",
   },
+  { id: "tournaments", label: "Torneos", path: "/torneos", icon: "trophy", module: "tournaments", built: true, place: "bar" },
+  { id: "bookings", label: "Reservas", path: "/reservas", icon: "court", module: "bookings", built: true, place: "bar" },
   {
     id: "treasury",
     label: "Pagos",
@@ -61,8 +57,16 @@ export const NAV: NavEntry[] = [
     place: "bar",
   },
   { id: "comms", label: "Avisos", path: "/avisos", icon: "megaphone", module: "comms", built: true, place: "bar" },
-  { id: "bookings", label: "Reservas", path: "/reservas", icon: "court", module: "bookings", built: true, place: "bar" },
-  { id: "tournaments", label: "Torneos", path: "/torneos", icon: "trophy", module: "tournaments", built: true, place: "bar" },
+  {
+    id: "groups",
+    label: "Grupos",
+    path: "/gestion/grupos",
+    icon: "layers",
+    module: "players",
+    anyPermission: ["groups.manage", "groups.roster.assigned", "players.read.assigned", "players.read.all"],
+    built: true,
+    place: "training",
+  },
   {
     id: "members",
     label: "Equipo",

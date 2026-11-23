@@ -29,7 +29,7 @@ async function Calendar({ params }: { params: PageProps<"/club/[club]/entrenamie
   const today = localDate(new Date(), ctx.timezone);
   const [{ data: closures }, { data: clubRow }] = await Promise.all([
     supabase.from("club_closures").select("id, starts_on, ends_on, reason").eq("club_id", ctx.clubId).gte("ends_on", today).order("starts_on"),
-    supabase.from("clubs").select("rsvp_close_hours").eq("id", ctx.clubId).maybeSingle(),
+    supabase.from("clubs").select("rsvp_close_hours, training_reminders").eq("id", ctx.clubId).maybeSingle(),
   ]);
   const d = (iso: string) => formatDate(`${iso}T12:00:00Z`, ctx.timezone);
 
@@ -72,11 +72,12 @@ async function Calendar({ params }: { params: PageProps<"/club/[club]/entrenamie
 
       {can(ctx, "club.manage") ? (
         <section aria-labelledby="t-deadline" className="grid gap-8">
-          <SectionTitle id="t-deadline">Plazo para avisar</SectionTitle>
+          <SectionTitle id="t-deadline">Convocatoria</SectionTitle>
           <p className="max-w-3xl text-muted-foreground">
-            Se cuenta con que cada jugador va. Las familias avisan si no puede ir, hasta este momento.
+            Se cuenta con que cada jugador va. Las familias avisan si no puede ir, hasta este momento. Si activas el correo,
+            esa misma mañana les llega un «¿Vienes?» con dos botones (Va / No va) que funcionan sin entrar en la app.
           </p>
-          <DeadlineForm slug={ctx.slug} hours={clubRow?.rsvp_close_hours ?? 0} />
+          <DeadlineForm slug={ctx.slug} hours={clubRow?.rsvp_close_hours ?? 0} reminders={clubRow?.training_reminders ?? false} />
         </section>
       ) : null}
     </div>

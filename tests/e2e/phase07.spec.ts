@@ -74,6 +74,18 @@ test("the coach sees the answer and takes attendance; hours only count once the 
   await expect(page.getByText("No hay horas este mes.")).toBeVisible();
 });
 
+test("R3: someone comes to try; the coach adds them from the list, on trial and present", async ({ page }) => {
+  await login(page, USERS.coachA.email, sessionUrl);
+  await page.getByRole("button", { name: "Añadir jugador a prueba" }).click();
+  await page.getByRole("textbox", { name: "Nombre" }).fill("Iker");
+  await page.getByRole("textbox", { name: "Apellidos" }).fill("Prueba");
+  await page.getByRole("button", { name: "Añadir", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Iker está en la lista, a prueba y presente." })).toBeVisible();
+  const row = page.getByRole("listitem").filter({ hasText: "Prueba, Iker" });
+  await expect(row.getByText("A prueba")).toBeVisible();
+  await expect(page.getByRole("group", { name: "Asistencia de Iker Prueba" }).getByRole("button", { name: "Presente" })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("the admin sees attendance and closes the day: the session is cancelled", async ({ page }) => {
   await login(page, USERS.adminB.email, `${APP}/entrenamientos/attendance?desde=${tomorrow}&hasta=${tomorrow}`);
   await expect(page.getByRole("row").filter({ hasText: "Pérez, Lucía" })).toBeVisible();

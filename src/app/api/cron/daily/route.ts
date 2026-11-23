@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { connection, NextResponse } from "next/server";
 import { createAdminClient } from "@/core/db/admin";
-import { sendPaymentReminders, sendTreasuryDigests } from "@/core/email/notify";
+import { sendPaymentReminders, sendTrainingReminders, sendTreasuryDigests } from "@/core/email/notify";
 import { emailConfigured } from "@/core/email/send";
 import { serverEnv } from "@/core/env.server";
 
@@ -22,7 +22,8 @@ const noStore = { "cache-control": "no-store" };
  *   - clears old rate-limit counters;
  *   - then e-mails payment reminders to families (3 days before, 3 and
  *     10 days late) and, on Mondays, a summary to whoever manages
- *     payments. Skipped entirely while e-mail is not configured, so no
+ *     payments, and the "¿Vienes?" e-mail for today's training (clubs
+ *     that turned it on, players with no answer yet). Skipped entirely while e-mail is not configured, so no
  *     reminder is marked as sent without leaving.
  * Vercel sends `Authorization: Bearer $CRON_SECRET`; anything else gets a 401.
  * Each step runs even if the other fails; both are idempotent.
@@ -45,18 +46,28 @@ export async function GET(req: Request) {
   // After the charges of the period exist, so new ones are included.
   let reminders = 0;
   let digests = 0;
+  let training = 0;
   let mailError = false;
   if (emailConfigured()) {
-    const [rem, dig] = await Promise.all([admin.rpc("cron_payment_reminders"), admin.rpc("cron_treasury_digest")]);
+    const [rem, dig, tr] = await Promise.all([
+      admin.rpc("cron_payment_reminders"),
+      admin.rpc("cron_treasury_digest"),
+      admin.rpc("cron_training_reminders"),
+    ]);
     if (rem.error) console.error("[cron/daily] reminders:", rem.error.message);
     if (dig.error) console.error("[cron/daily] digest:", dig.error.message);
-    mailError = !!rem.error || !!dig.error;
-    [reminders, digests] = await Promise.all([sendPaymentReminders(rem.data ?? []), sendTreasuryDigests(dig.data ?? [])]);
+    if (tr.error) console.error("[cron/daily] training:", tr.error.message);
+    mailError = !!rem.error || !!dig.error || !!tr.error;
+    [reminders, digests, training] = await Promise.all([
+      sendPaymentReminders(rem.data ?? []),
+      sendTreasuryDigests(dig.data ?? []),
+      sendTrainingReminders(tr.data ?? []),
+    ]);
   }
 
   const ok = !sessions.error && !charges.error && !cleanup.error && !mailError;
   return NextResponse.json(
-    { ok, sessions: sessions.data ?? null, charges: charges.data ?? null, reminders, digests },
+    { ok, sessions: sessions.data ?? null, charges: charges.data ?? null, reminders, digests, training },
     { status: ok ? 200 : 500, headers: noStore },
   );
 }

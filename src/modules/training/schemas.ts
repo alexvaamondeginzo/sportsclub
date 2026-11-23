@@ -70,7 +70,11 @@ export const closureSchema = z
 
 export const closureRefSchema = z.object({ slug: z.string(), closureId: z.uuid() });
 
-export const rsvpDeadlineSchema = z.object({ slug: z.string(), hours: z.coerce.number().int().min(0).max(72) });
+export const rsvpDeadlineSchema = z.object({
+  slug: z.string(),
+  hours: z.coerce.number().int().min(0).max(72),
+  reminders: z.enum(["on", "off"]).default("off"),
+});
 
 export const hoursSchema = z.object({
   slug: z.string(),
@@ -87,3 +91,11 @@ export const hoursEditSchema = z.object({
 });
 
 export const hoursRefSchema = z.object({ slug: z.string(), hoursId: z.uuid() });
+
+export const trialPlayerSchema = z.object({
+  slug: z.string(),
+  sessionId: z.uuid(),
+  firstName: z.string({ error: "Escribe el nombre." }).trim().min(1, { error: "Escribe el nombre." }).max(80, { error: "Máximo 80 caracteres." }),
+  lastName: z.string({ error: "Escribe los apellidos." }).trim().min(1, { error: "Escribe los apellidos." }).max(120, { error: "Máximo 120 caracteres." }),
+  phone: z.string().trim().max(32, { error: "Máximo 32 caracteres." }).optional(),
+});

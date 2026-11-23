@@ -799,6 +799,7 @@ export type Database = {
           sports: string[];
           status: Database["public"]["Enums"]["club_status"];
           timezone: string;
+          training_reminders: boolean;
           updated_at: string;
         };
         ComputedFields: never;
@@ -812,6 +813,7 @@ export type Database = {
           sports?: string[];
           status?: Database["public"]["Enums"]["club_status"];
           timezone?: string;
+          training_reminders?: boolean;
           updated_at?: string;
         };
         Update: {
@@ -824,6 +826,7 @@ export type Database = {
           sports?: string[];
           status?: Database["public"]["Enums"]["club_status"];
           timezone?: string;
+          training_reminders?: boolean;
           updated_at?: string;
         };
         Relationships: [];
@@ -2843,6 +2846,15 @@ export type Database = {
           kind: string;
         }[];
       };
+      add_trial_player: {
+        Args: {
+          p_first: string;
+          p_last: string;
+          p_phone?: string;
+          p_session: string;
+        };
+        Returns: string;
+      };
       am_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       announcement_email_recipients: {
         Args: { p_announcement: string };
@@ -3092,6 +3104,25 @@ export type Database = {
           user_id: string;
         }[];
       };
+      cron_training_reminders: {
+        Args: { p_now?: string };
+        Returns: {
+          club_id: string;
+          club_name: string;
+          email: string;
+          ends_at: string;
+          full_name: string;
+          group_name: string;
+          place: string;
+          player_id: string;
+          player_name: string;
+          session_id: string;
+          slug: string;
+          starts_at: string;
+          timezone: string;
+          user_id: string;
+        }[];
+      };
       cron_treasury_digest: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -3269,6 +3300,29 @@ export type Database = {
         Args: { p_club: string; p_role: string };
         Returns: undefined;
       };
+      rsvp_by_link: {
+        Args: {
+          p_player: string;
+          p_response: Database["public"]["Enums"]["rsvp_response"];
+          p_session: string;
+          p_user: string;
+        };
+        Returns: undefined;
+      };
+      rsvp_link_info: {
+        Args: { p_player: string; p_session: string; p_user: string };
+        Returns: {
+          allowed: boolean;
+          club_name: string;
+          group_name: string;
+          is_open: boolean;
+          player_name: string;
+          response: Database["public"]["Enums"]["rsvp_response"];
+          slug: string;
+          starts_at: string;
+          timezone: string;
+        }[];
+      };
       save_draw: {
         Args: { p_groups?: Json; p_matches: Json; p_tournament: string };
         Returns: number;
@@ -3297,6 +3351,7 @@ export type Database = {
           notes: string;
           player_id: string;
           rsvp: Database["public"]["Enums"]["rsvp_response"];
+          trial: boolean;
         }[];
       };
       set_club_module: {

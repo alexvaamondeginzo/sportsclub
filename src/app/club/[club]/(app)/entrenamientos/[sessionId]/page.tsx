@@ -83,7 +83,7 @@ async function Session({
       {canRecord && s.status !== "cancelled" ? (
         <section aria-labelledby="t-list" className="grid gap-8">
           <SectionTitle id="t-list">Pasar lista</SectionTitle>
-          <AttendanceTaker slug={ctx.slug} sessionId={s.id} roster={roster ?? []} />
+          <AttendanceTaker slug={ctx.slug} sessionId={s.id} roster={roster ?? []} canAdd={s.status === "scheduled"} />
         </section>
       ) : null}
 

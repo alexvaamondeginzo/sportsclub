@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { addDays, dayLabel, isIsoDate, localDate, localTime, mondayOf, weekLabel } from "@/modules/training/time";
 import { getCatalogs } from "@/modules/players/queries";
+import { visibleNav } from "@/modules/registry";
 
 export const metadata: Metadata = { title: "Entrenamientos" };
 
@@ -61,6 +62,8 @@ async function Training({
   const groupIds = new Set((data ?? []).map((s) => s.group_id));
   const groups = catalogs.groups.filter((g) => g.active && (groupIds.has(g.id) || can(ctx, "training.manage.all")));
   const canAdd = can(ctx, "training.manage.all") || can(ctx, "training.manage.assigned");
+  const seesGroups = visibleNav(ctx).some((e) => e.id === "groups");
+  const admin = ctx.roles.includes("admin");
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
@@ -75,12 +78,17 @@ async function Training({
                 <Link href={`${base}/new${group ? `?grupo=${group}` : ""}`}>Sesión extra</Link>
               </Button>
             ) : null}
+            {seesGroups ? (
+              <Button asChild variant="outline">
+                <Link href={`/club/${ctx.slug}/gestion/grupos`}>{admin ? ctx.terms.groups : `Mis ${ctx.terms.groups.toLowerCase()}`}</Link>
+              </Button>
+            ) : null}
             <Button asChild variant="outline">
               <Link href={`${base}/attendance`}>Asistencia</Link>
             </Button>
             {ctx.modules.has("coaches") ? (
               <Button asChild variant="outline">
-                <Link href={`${base}/hours`}>Horas</Link>
+                <Link href={`${base}/hours`}>{admin ? "Horas" : "Mis horas"}</Link>
               </Button>
             ) : null}
             {can(ctx, "training.manage.all") ? (
@@ -134,7 +142,7 @@ async function Training({
         {sessions.length === 0 ? (
           <p className="panel p-8 text-lg text-muted-foreground">
             No hay entrenamientos esta semana.
-            {canAdd ? " Los horarios de cada grupo se configuran en su página de Grupos; las sesiones se crean solas." : ""}
+            {canAdd ? ` Los horarios se configuran en la página de cada ${ctx.terms.group.toLowerCase()} (botón «${ctx.terms.groups}»); las sesiones se crean solas.` : ""}
           </p>
         ) : (
           <ol className="border-t border-border">

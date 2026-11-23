@@ -31,6 +31,7 @@ Usos actuales (revisados):
 | Dónde | Para qué | Límite |
 | --- | --- | --- |
 | `src/modules/invitations/queries.ts` | Mostrar de qué club es una invitación antes de iniciar sesión | Lee una sola invitación por el hash del token; devuelve nombre del club, rol y correo (que la página enmascara) |
+| `src/modules/training/rsvp-link.ts`, `answerByLink` (R3) | Responder «Va / No va» desde el correo sin iniciar sesión | Solo tras validar la firma del enlace; llama a `rsvp_link_info` / `rsvp_by_link`, que vuelven a comprobar que esa persona responde por ese jugador y que la convocatoria sigue abierta |
 
 ## Sesión y acceso (fase 4)
 
@@ -66,6 +67,8 @@ Usos actuales (revisados):
 - Una sesión pasa a «hecha» solo si ya ha empezado (o empieza en menos de una hora), aunque se pase lista antes.
 - Las horas automáticas del equipo técnico se apuntan una vez por sesión y persona, y se borran si la sesión se cancela. Las añadidas a mano se quedan.
 - **Trabajo diario** (`/api/cron/daily`, Vercel Cron a las 03:00 UTC): solo responde con la cabecera `Authorization: Bearer $CRON_SECRET` (comparación en tiempo constante); sin `CRON_SECRET` configurado responde 401 siempre. Llama a `cron_generate_sessions` y `cron_generate_charges`, que solo puede ejecutar `service_role`. La ruta queda fuera del proxy de sesión.
+- **Correo «¿Vienes?» (R3)**: cada botón lleva un enlace `/r/<token>` firmado con HMAC-SHA256 (clave derivada de `SUPABASE_SECRET_KEY` con la etiqueta `gnz:rsvp-link:v1`; comparación en tiempo constante). El token fija sesión, jugador y destinatario, y caduca cuando empieza la sesión; cambiar cualquier dato invalida la firma. Abrir el enlace no guarda nada (los antivirus de correo abren enlaces): la respuesta se guarda al pulsar un botón. La página no se indexa y no envía `Referer`. La base de datos vuelve a comprobar que la persona sigue respondiendo por el jugador (familia con gestión o el propio jugador, ambos activos) y que la convocatoria no ha cerrado. Si se cambia `SUPABASE_SECRET_KEY`, los enlaces ya enviados dejan de valer.
+- **Jugadores a prueba desde la lista (R3)**: `add_trial_player` exige poder pasar lista en esa sesión (todo el club o los grupos que entrena) y que la sesión esté programada.
 
 ## Avisos, reservas y torneos (fase 10)
 

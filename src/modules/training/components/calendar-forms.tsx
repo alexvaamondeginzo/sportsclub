@@ -22,10 +22,10 @@ export function ClosureForm({ slug, today }: { slug: string; today: string }) {
 
 const HOURS = [0, 1, 2, 3, 6, 12, 24, 48];
 
-export function DeadlineForm({ slug, hours }: { slug: string; hours: number }) {
+export function DeadlineForm({ slug, hours, reminders }: { slug: string; hours: number; reminders: boolean }) {
   const [state, action] = useActionState(setRsvpDeadline, null);
   return (
-    <form action={action} className="grid max-w-2xl gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+    <form action={action} className="grid max-w-3xl gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
       <input type="hidden" name="slug" value={slug} />
       <SelectField
         name="hours"
@@ -36,10 +36,19 @@ export function DeadlineForm({ slug, hours }: { slug: string; hours: number }) {
           label: h === 0 ? "Hasta que empieza la sesión" : `Hasta ${h} ${h === 1 ? "hora" : "horas"} antes`,
         }))}
       />
+      <SelectField
+        name="reminders"
+        label="Correo «¿Vienes?» el día del entrenamiento"
+        defaultValue={reminders ? "on" : "off"}
+        options={[
+          { value: "off", label: "No enviar" },
+          { value: "on", label: "Enviar a quien no haya respondido" },
+        ]}
+      />
       <SubmitButton variant="outline" pendingLabel="Guardando…">
-        Guardar plazo
+        Guardar
       </SubmitButton>
-      <div className="sm:col-span-2">
+      <div className="sm:col-span-3">
         <FormMessage state={state} />
       </div>
     </form>

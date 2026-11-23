@@ -4,7 +4,9 @@ import { revalidatePath, updateTag } from "next/cache";
 import { clubTag } from "@/modules/site/cache";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/core/auth/session";
+import { createAdminClient } from "@/core/db/admin";
 import { createClient } from "@/core/db/server";
+import { readRsvpLink } from "@/core/security/signed-link";
 import { friendlyDbError } from "@/core/errors/db";
 import { fail, ok, type ActionResult } from "@/core/errors/result";
 import { authorizeClubAction, getTenantContext } from "@/core/tenant/context";
@@ -23,6 +25,7 @@ import {
   scheduleSchema,
   sessionRefSchema,
   sessionSchema,
+  trialPlayerSchema,
 } from "./schemas";
 
 const NOT_ALLOWED = "No tienes permiso para gestionar los entrenamientos de este grupo.";
@@ -190,6 +193,33 @@ export async function saveAttendance(input: unknown): Promise<ActionResult> {
   return ok("Lista guardada.");
 }
 
+/**
+ * Someone comes to try: add them from the list, on trial, in the session's
+ * group and marked present. The database checks the caller takes this
+ * group's attendance and refuses a duplicate name.
+ */
+export async function addTrialPlayer(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(trialPlayerSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, training);
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("add_trial_player", {
+    p_session: parsed.data.sessionId,
+    p_first: parsed.data.firstName,
+    p_last: parsed.data.lastName,
+    p_phone: parsed.data.phone || undefined,
+  });
+  if (error) {
+    if (error.code === "23505") return fail("Ya hay un jugador con ese nombre y apellidos. Si es el mismo, añádelo al grupo desde su ficha.");
+    if (error.code === "42501") return fail("No puedes añadir jugadores a esta sesión.");
+    return fail(friendlyDbError(error));
+  }
+  revalidatePath(`/club/${ctx.slug}`, "layout");
+  updateTag(clubTag(ctx.clubId));
+  return ok(`${parsed.data.firstName} está en la lista, a prueba y presente.`);
+}
+
 // ------------------------------------------------------------------ families
 
 /** "Attends unless they say no": a "no" row; changing their mind removes it. */
@@ -256,13 +286,16 @@ export async function setRsvpDeadline(_prev: ActionResult | null, formData: Form
   const parsed = parseForm(rsvpDeadlineSchema, formData);
   if (parsed.error) return parsed.error;
   const ctx = await authorizeClubAction(parsed.data.slug, { permission: "club.manage" });
-  if (!ctx) return fail("Solo los administradores cambian el plazo.");
+  if (!ctx) return fail("Solo los administradores cambian la convocatoria.");
   const supabase = await createClient();
-  const { error } = await supabase.from("clubs").update({ rsvp_close_hours: parsed.data.hours }).eq("id", ctx.clubId);
+  const { error } = await supabase
+    .from("clubs")
+    .update({ rsvp_close_hours: parsed.data.hours, training_reminders: parsed.data.reminders === "on" })
+    .eq("id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));
   revalidatePath(`/club/${ctx.slug}`, "layout");
   updateTag(clubTag(ctx.clubId));
-  return ok("Plazo guardado.");
+  return ok("Convocatoria guardada.");
 }
 
 // ------------------------------------------------------------------ coach hours
@@ -310,4 +343,28 @@ export async function deleteHours(formData: FormData): Promise<void> {
   await supabase.from("coach_hours").delete().eq("id", parsed.data.hoursId).eq("club_id", ctx.clubId);
   revalidatePath(`/club/${ctx.slug}`, "layout");
   updateTag(clubTag(ctx.clubId));
+}
+
+/**
+ * Answers a "¿Vienes?" e-mail without signing in. The token is the only
+ * credential: signed by us, bound to one person, player and session, and
+ * valid until the session starts. The database re-checks everything.
+ */
+export async function answerByLink(_prev: ActionResult<"yes" | "no"> | null, formData: FormData): Promise<ActionResult<"yes" | "no">> {
+  const link = readRsvpLink(formData.get("token"));
+  const answer = formData.get("answer");
+  if (!link) return fail("Este enlace ya no sirve: la convocatoria ha pasado o el enlace está incompleto.");
+  if (answer !== "yes" && answer !== "no") return fail("Elige «Va» o «No va».");
+  const { error } = await createAdminClient().rpc("rsvp_by_link", {
+    p_session: link.s,
+    p_player: link.p,
+    p_user: link.u,
+    p_response: answer,
+  });
+  if (error) {
+    if (error.code === "22023") return fail("La convocatoria de este entrenamiento ya está cerrada. Si hay un cambio, avisa al entrenador.");
+    if (error.code === "42501") return fail("Este enlace ya no es válido para ti. Entra en la app del club para responder.");
+    return fail("No hemos podido guardar la respuesta. Vuelve a intentarlo en un momento.");
+  }
+  return ok(answer === "yes" ? "¡Apuntado! El entrenador ya sabe que va." : "Anotado. El entrenador ya sabe que no va.", answer);
 }

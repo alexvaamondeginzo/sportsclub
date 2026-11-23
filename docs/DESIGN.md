@@ -44,9 +44,15 @@ Se sirven desde el propio proyecto (`@fontsource/*`), subconjunto latino.
 
 ## Navegación
 
-- **Escritorio**: barra lateral negra de 104 px con iconos de trazo fino; el nombre de cada sección sale como una pestaña negra al pasar el ratón o con el teclado. Arriba a la derecha, el nombre del club en un bloque blanco, y a su lado Mi cuenta y Cerrar sesión.
-- **Móvil**: barra superior negra; el menú ocupa toda la pantalla con los nombres en grande.
-- **Portada del club**: pista a pantalla completa con el nombre del club enorme, y una franja blanca con las secciones de la página que se queda fija al bajar. La foto de portada propia del club queda para más adelante; mientras, la pista con sus colores hace de portada.
+- **Una sola barra superior** (desde R1) con las secciones que la persona puede abrir, en este orden: Inicio, Jugadores, Entrenamientos, Torneos, Reservas, Pagos, Avisos, Equipo. Los ajustes del club van en el menú de la cuenta. Sin buscador.
+- **Grupos / Equipos** (R3) se abren desde Entrenamientos (botón con la palabra del deporte; «Mis grupos» / «Mis equipos» para el entrenador). Si el club no tiene el módulo de entrenamientos, siguen en la barra.
+- **Móvil**: las cuatro primeras secciones abajo y el resto en «Más».
+
+## Pasar lista (R3)
+
+- Cuatro botones por jugador; el elegido se colorea: Presente blanco, Tarde ámbar, Justificado gris con borde, Falta rojo. Así se ve de un vistazo quién falta.
+- «Añadir jugador a prueba» al final de la lista: nombre, apellidos y teléfono opcional. Queda en el grupo con la etiqueta «A prueba».
+- Correo «¿Vienes?»: se activa en Entrenamientos → Días sin entrenamiento → Convocatoria. Llega la mañana del entrenamiento a quien no ha respondido, con «Va» y «No va»; la página del enlace pide confirmar con un botón.
 
 ## Rendimiento
 

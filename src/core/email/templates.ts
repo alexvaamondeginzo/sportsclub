@@ -237,3 +237,53 @@ export function vipLeadEmail(input: {
   );
   return { subject, html, text };
 }
+
+export type TrainingItem = {
+  playerName: string;
+  groupName: string;
+  when: string; // already formatted in the club's time zone, e.g. "hoy a las 18:00"
+  place: string | null;
+  yesUrl: string;
+  noUrl: string;
+};
+
+/** Morning "¿Vienes?" e-mail: one block per player and session, two buttons each. */
+export function trainingReminderEmail(input: { clubName: string; recipientName: string | null; items: TrainingItem[] }): Rendered {
+  const { clubName, recipientName, items } = input;
+  const names = [...new Set(items.map((i) => i.playerName.split(" ")[0]))];
+  const subject = oneLine(
+    names.length === 1 ? `¿Va ${names[0]} hoy al entrenamiento?` : `¿Vais hoy al entrenamiento? (${names.join(", ")})`,
+  );
+  const greeting = recipientName ? `Hola, ${recipientName.split(" ")[0]}:` : "Hola:";
+  const pill = (url: string, label: string, dark: boolean) =>
+    `<a href="${escapeHtml(url)}" style="display:inline-block;margin:0 8px 8px 0;padding:12px 20px;border-radius:999px;font-weight:bold;text-decoration:none;${dark ? "background:#111;color:#fff" : "background:#fff;color:#111;border:2px solid #111"}">${escapeHtml(label)}</a>`;
+  const blocks = items
+    .map(
+      (i) => `<div style="margin:0 0 20px;padding:0 0 16px;border-bottom:1px solid #eee">
+<p style="margin:0 0 4px;font-size:16px;font-weight:bold">${escapeHtml(i.playerName)}</p>
+<p style="margin:0 0 12px;font-size:14px;color:#444">${escapeHtml(i.groupName)} · ${escapeHtml(i.when)}${i.place ? ` · ${escapeHtml(i.place)}` : ""}</p>
+${pill(i.yesUrl, "Va", true)}${pill(i.noUrl, "No va", false)}
+</div>`,
+    )
+    .join("");
+  const html = layout(
+    clubName,
+    `<p style="margin:0 0 12px;font-size:16px">${escapeHtml(greeting)}</p>
+<p style="margin:0 0 20px;font-size:16px;line-height:1.5">Hoy hay entrenamiento. Toca un botón para que el entrenador sepa quién va; no hace falta entrar en la app.</p>
+${blocks}`,
+    "Puedes cambiar la respuesta hasta que cierre la convocatoria. Te escribimos porque figuras como familiar o deportista en el club.",
+  );
+  const text = [
+    greeting,
+    "",
+    "Hoy hay entrenamiento. Responde con un enlace:",
+    "",
+    ...items.flatMap((i) => [
+      `${i.playerName} · ${i.groupName} · ${i.when}${i.place ? ` · ${i.place}` : ""}`,
+      `  Va: ${i.yesUrl}`,
+      `  No va: ${i.noUrl}`,
+      "",
+    ]),
+  ].join("\n");
+  return { subject, html, text };
+}

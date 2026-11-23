@@ -22,7 +22,8 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
     multipleClubs: (myClubs?.length ?? 0) > 1,
     settingsHref: settings ? `/club/${ctx.slug}${settings.path}` : null,
     items: nav
-      .filter((e) => e.place === "bar")
+      // Groups live inside Entrenamientos; without that module they keep a place in the bar.
+      .filter((e) => e.place === "bar" || (e.place === "training" && !ctx.modules.has("training")))
       .map((e) => ({
         id: e.id,
         // The sport's word: «Equipos» for team sports, «Grupos» for the rest.
