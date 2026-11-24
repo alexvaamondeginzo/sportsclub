@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * GNZ for VIP Clubs: the second half of the public home. A club leaves its
+ * MAGMA for VIP Clubs: the second half of the public home. A club leaves its
  * details; empty fields are explained; the request is stored (the e-mail to
  * the team is sent when e-mail is configured). Fictitious data only.
  */

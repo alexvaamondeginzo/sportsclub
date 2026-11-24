@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { publicEnv } from "@/core/env";
 
-/** Only GNZ's home and legal pages are for search engines; every club's app is private. */
+/** Only MAGMA's home and legal pages are for search engines; every club's app is private. */
 // Read at request time: the site URL comes from the deployment's environment.
 export default async function robots(): Promise<MetadataRoute.Robots> {
   await connection();

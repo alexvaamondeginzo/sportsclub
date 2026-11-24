@@ -1,4 +1,4 @@
-# Base de datos de GNZ (fase 2)
+# Base de datos de MAGMA (fase 2)
 
 Estado: **diseñada y probada en local, sin aplicar a ningún proyecto de Supabase.**
 Proyecto independiente: no comparte nada con la app de Auria.
@@ -26,7 +26,7 @@ Proyecto independiente: no comparte nada con la app de Auria.
 | `1700_announcements` (fase 10) | Avisos: quién ha leído cada uno (`announcement_reads`, cada persona marca los suyos), destinatarios previstos (`announcement_audience`), avisos fijados, `my_announcements`, `my_unread_announcements`, `announcement_readers`, `mark_announcement_read` |
 | `1800_bookings` (fase 10) | Reservas de pistas (módulo premium): normas por club (`booking_settings`), `court_bookings` con restricción de exclusión (dos reservas nunca se solapan), los entrenamientos bloquean su pista, `book_court`, `cancel_booking`, `court_day` (sin nombres ajenos), `my_bookings`; permiso `bookings.manage` |
 | `club_site` (fase W2, `20261118000100`) | **Desde R1 sin pantallas, salvo `club_sites.hero_path` (foto de portada de «Inicio», en Ajustes del club); las tablas se conservan con sus datos hasta decidir borrarlas.** Era la web pública de cada club: `club_sites` (publicada o no, portada, secciones en orden, «quiénes somos» en español e inglés, redes, inglés activado, solicitudes activadas; se crea sola con cada club), `site_posts` (noticias con dirección única por club, borradores sin `published_at`, foto de portada en la carpeta del club), `sponsors` (principal, oro, colaborador; logotipo en la carpeta del club), `trial_requests` (solicitudes de prueba: nueva, contactada, prueba fijada, alta, lista de espera, descartada), `groups.capacity` y `groups.show_on_site`. `submit_trial_request` (solo el servidor): club y web públicos, grupo del club, lista de espera si el grupo está lleno, máximo 5 por hora por IP (cifrada) y 100 por hora por club. Las solicitudes se borran un año después de cerrarse y nunca duran más de dos. Permiso `site.manage` (admin por defecto) |
-| `brand_gnz` (`20261120000100`) | El plan único pasa a llamarse «GNZ» (antes «SportsClub»); precios, módulos y suscripciones no cambian |
+| `brand_gnz` (`20261120000100`) | El plan único pasa a llamarse «MAGMA» (antes «SportsClub»); precios, módulos y suscripciones no cambian |
 | `site_hero` (fase W2, `20261119000100`) | `club_sites.hero_path`: foto de portada de la web, solo en la carpeta del club (`<club>/hero-<marca de tiempo>.webp|jpg|png`). Quien tiene `site.manage` puede subir archivos `hero-` además de `news-` y `sponsor-` |
 | `three_profiles` (R2, `20261123000200`) | Tres perfiles fijos: asistentes → entrenadores, rol `assistant` eliminado, permisos de entrenador a los valores de la plataforma en todos los clubes y ninguno personalizable |
 | `club_sport` (R2, `20261123000300`) | `clubs.sport`: un deporte por club (fútbol, fútbol sala, baloncesto, voleibol, rugby, bádminton, pádel, tenis, atletismo, gimnasia). Se lee de la lista antigua `sports` cuando está claro; si no, queda vacío y lo elige la administración en Ajustes. `create_club` recibe `p_sport`; `my_club_context` lo devuelve |
@@ -34,6 +34,8 @@ Proyecto independiente: no comparte nada con la app de Auria.
 | `training_r3` (R3, `20261123000600`) | `add_trial_player`: quien pasa lista en la sesión añade a alguien que viene a probar (queda «a prueba», en el grupo y presente; nombre repetido → 23505). `session_roster` devuelve `trial`. `clubs.training_reminders` (correo «¿Vienes?» el día del entrenamiento, apagado por defecto). `cron_training_reminders`: a las 03:00 UTC, para las sesiones de ese día con la convocatoria abierta, una fila por jugador sin respuesta y por persona que responde por él (familia que gestiona y recibe avisos, o el propio jugador); cada envío queda en `private.training_reminders` para no repetirlo (se borra a los 60 días). `rsvp_link_info` / `rsvp_by_link`: leen y guardan la respuesta de un enlace firmado; solo `service_role` |
 | `google_names` (`20261123000700`) | El perfil toma el nombre de `full_name` o, si no viene, de `name` (lo que manda Google al entrar con Google) |
 | `sport_categories` (`20261123000800`) | Natación (`natacion`) como deporte. `private.sport_categories`: las categorías habituales de cada deporte en España, por edad. Un club con deporte y sin categorías las recibe solas (al crearse, al elegir deporte y, al aplicar la migración, los que ya existían); `load_sport_categories` (admin) añade las que falten sin tocar las propias |
+| `competitions` (`20261124000100`) | R5. Módulo `competitions` (en el plan) y permiso `competitions.manage` (administración y entrenadores). `games` (partidos: rival, casa/fuera, fecha, equipo, estado `game_status`, resultado obligatorio si está jugado) y `game_players` (convocado, titular, minutos, goles/puntos, asistencias, tarjetas). `meets` (competiciones; piscina de 25 o 50 m en natación) y `meet_results` (una marca por deportista y prueba: tiempo en ms o distancia en cm). Calendario y resultados para todo el club; filas de cada jugador solo para quien puede verlo (`can_see_player`) |
+| `brand_magma` (`20261124000200`) | El plan único pasa a llamarse «MAGMA» y queda sin precio (`monthly_price_cents` null) mientras se decide cómo se vende |
 | `1900_tournaments` (fase 10) | Torneos (módulo premium): individual o parejas; eliminatoria, liguilla, grupos + eliminatoria y americano; `enter_tournament` (familias, con cuota en Tesorería), `update_entry`, `withdraw_entry`, `set_tournament_status`, `save_draw` (el sorteo lo calcula la app), `record_result` / `clear_result` (el ganador avanza solo), `tournament_entry_list` (nombres cortos para otras familias); permisos `tournaments.manage` y `tournaments.results` |
 
 ## Las cinco reglas de aislamiento
@@ -198,7 +200,7 @@ Migración `20261121000100_payment_reminders`. El cron nocturno (`/api/cron/dail
 - Las dos funciones solo las ejecuta el servidor (`service_role`); las tablas de registro están en el esquema `private`. El registro se borra pasado un año (`cron_cleanup`).
 - Pruebas: `supabase/tests/021_payment_reminders.test.sql` y `tests/unit/email.test.ts`.
 
-## GNZ for VIP Clubs (solicitudes desde la página de inicio)
+## MAGMA for VIP Clubs (solicitudes desde la página de inicio)
 
 Migración `20261122000100_vip_leads`. La mitad derecha de la página de inicio es para clubes que quieren una web 100 % a medida: dejan club, deporte, localidad, nombre, correo y WhatsApp.
 
@@ -216,4 +218,4 @@ Migración `20261122000100_vip_leads`. La mitad derecha de la página de inicio 
 - Aplicar las migraciones con la Supabase CLI a un proyecto nuevo en la UE (fase 3).
 - Políticas de Storage (logos públicos por `club_id/`, documentos privados).
 - Fuera del MVP: `player_history`, `coach_availability`, reservas, torneos, inventario.
-- Precio (decidido en la fase 12): un único plan `base` («GNZ»), 49 €/mes con IVA incluido, todos los módulos construidos y sin límite de jugadores. Quitar la marca GNZ es un extra de +25 € que activa la plataforma; el descuento de los clubes fundadores va en la factura.
+- Precio: un único plan `base` («MAGMA») con todos los módulos y sin límite de jugadores; sin precio en la app desde noviembre de 2026 (venta por club, por decidir). Quitar la marca MAGMA es un extra de +25 € que activa la plataforma; el descuento de los clubes fundadores va en la factura.

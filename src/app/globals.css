@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * GNZ design tokens: burgundy, cream and gold on the platform's own screens;
- * club pages switch to their light look under .site
+ * MAGMA design tokens: black, warm white and magma orange everywhere —
+ * the platform's own screens and every club's app (.site) alike.
  *
  * Idea: very little on screen, very large type. Pure black frames
  * everything, white carries the actions (buttons, the section bar, the
@@ -37,26 +37,26 @@
   --radius: 1rem;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
-  /* GNZ: deep burgundy, cream text, gold accents (from the brand film). */
-  --rail: #2d0b12;
-  --background: #2d0b12;
-  --foreground: #f2e8dc;
+  /* MAGMA: black #0b0b0c, warm white #f7f6f3, magma orange #ff6a1a (6,7:1 on black). */
+  --rail: #0b0b0c;
+  --background: #0b0b0c;
+  --foreground: #f7f6f3;
   --card: transparent;
-  --card-foreground: #f2e8dc;
-  --popover: #3b121b;
-  --popover-foreground: #f2e8dc;
-  --primary: #d2bb91;
-  --primary-foreground: #2d0b12;
-  --secondary: rgb(242 232 220 / 0.1);
-  --secondary-foreground: #f2e8dc;
-  --muted: rgb(242 232 220 / 0.06);
-  --muted-foreground: #b8a093;
-  --accent: rgb(242 232 220 / 0.07);
-  --accent-foreground: #f2e8dc;
-  --destructive: #ff8a80;
-  --border: rgb(242 232 220 / 0.16);
-  --input: rgb(242 232 220 / 0.32);
-  --ring: #d2bb91;
+  --card-foreground: #f7f6f3;
+  --popover: #161618;
+  --popover-foreground: #f7f6f3;
+  --primary: #ff6a1a;
+  --primary-foreground: #0b0b0c;
+  --secondary: rgb(247 246 243 / 0.1);
+  --secondary-foreground: #f7f6f3;
+  --muted: rgb(247 246 243 / 0.06);
+  --muted-foreground: #a1a1a6;
+  --accent: rgb(247 246 243 / 0.07);
+  --accent-foreground: #f7f6f3;
+  --destructive: #ff7b72;
+  --border: rgb(247 246 243 / 0.14);
+  --input: rgb(247 246 243 / 0.3);
+  --ring: #ff6a1a;
 
   --chart-1: #ffffff;
   --chart-2: var(--brand-primary);
@@ -111,18 +111,18 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
-    background: #2d0b12;
+    background: #0b0b0c;
   }
   body {
     @apply bg-background text-foreground antialiased;
   }
   body:not(:has(.site)) {
-    background-image: radial-gradient(90% 70% at 50% 0%, #3b121b 0%, #2d0b12 70%);
+    background-image: radial-gradient(90% 70% at 50% 0%, #19191b 0%, #0b0b0c 70%);
     background-attachment: fixed;
   }
   ::selection {
-    background: #d2bb91;
-    color: #2d0b12;
+    background: #ff6a1a;
+    color: #0b0b0c;
   }
   h1,
   h2,
@@ -144,86 +144,62 @@
   button:focus-visible,
   [tabindex]:focus-visible,
   summary:focus-visible {
-    outline: 2px solid #d2bb91;
+    outline: 2px solid #ff6a1a;
     outline-offset: 3px;
   }
 }
 
 /*
- * Public club websites: light and elegant (white cards with soft
- * shadows on a very light warm grey, dark brand blocks). Everything
- * inside .site gets the light tokens, so shared components (buttons,
- * inputs) follow. The brand comes in as --site-brand (readable on white,
- * carries white text) and --site-brand-deep (end of gradients).
+ * Club app (.site): the same black as the rest of MAGMA. Cards are a
+ * shade lighter than the page and carry a hairline; the club's colour
+ * comes in as --site-brand (fills with white text), --site-brand-deep
+ * (end of gradients) and --site-brand-light (text and lines on black).
  */
 html:has(.site),
 body:has(.site) {
-  background: #f4f4f2;
+  background: #0b0b0c;
 }
 /* Menus and dialogs are drawn at the end of <body>, outside .site: on a
-   club page they take the same light tokens. */
+   club page they take the same tokens. */
 .site,
 body:has(.site) {
-  color-scheme: light;
-  --background: #f4f4f2;
-  --foreground: #111111;
-  --card: #ffffff;
-  --card-foreground: #111111;
-  --popover: #ffffff;
-  --popover-foreground: #111111;
-  --primary: #111111;
-  --primary-foreground: #ffffff;
-  --secondary: #ecece8;
-  --secondary-foreground: #111111;
-  --muted: #ecece8;
-  --muted-foreground: #5c5c5c;
-  --accent: #ecece8;
-  --accent-foreground: #111111;
-  --destructive: #b42318;
-  --border: #e3e3df;
-  --input: #cfcfca;
-  --ring: #111111;
+  color-scheme: dark;
+  --background: #0b0b0c;
+  --foreground: #f7f6f3;
+  --card: #141416;
+  --card-foreground: #f7f6f3;
+  --popover: #161618;
+  --popover-foreground: #f7f6f3;
+  --primary: #ff6a1a;
+  --primary-foreground: #0b0b0c;
+  --secondary: #1d1d20;
+  --secondary-foreground: #f7f6f3;
+  --muted: #1a1a1d;
+  --muted-foreground: #a1a1a6;
+  --accent: #1d1d20;
+  --accent-foreground: #f7f6f3;
+  --destructive: #ff7b72;
+  --border: rgb(247 246 243 / 0.12);
+  --input: rgb(247 246 243 / 0.28);
+  --ring: #ff6a1a;
   background: var(--background);
   color: var(--foreground);
 }
-/* The members' area and «Gestión» share the website's light look: the
-   shared utilities below were drawn for black, so they get light values here. */
 .site {
-  --brand-primary: var(--site-brand, #0f6e5c);
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --brand-primary: var(--site-brand-light, #ff6a1a);
 }
 .site .panel {
-  background: #fff;
-  box-shadow: 0 0 0 1px #e3e3df, 0 10px 28px -18px rgb(0 0 0 / 0.18);
-}
-.site .court-line {
-  background-image: linear-gradient(#111, #111);
-}
-.site .field:hover {
-  border-bottom-color: #8a8a85;
-}
-.site .field:focus-visible {
-  border-bottom-color: #111;
-  box-shadow: 0 1px 0 0 #111;
+  background: #141416;
+  box-shadow: inset 0 0 0 1px rgb(247 246 243 / 0.1);
 }
 .site select.field option {
-  background: #fff;
-  color: #111;
-}
-.site a:focus-visible,
-.site button:focus-visible,
-.site [tabindex]:focus-visible,
-.site summary:focus-visible {
-  outline-color: #111;
-}
-.site ::selection {
-  background: var(--site-brand, #111);
-  color: #fff;
+  background: #161618;
+  color: #f7f6f3;
 }
 .site-card {
-  background: #fff;
+  background: #141416;
   border-radius: 1.25rem;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 14px 34px -16px rgb(0 0 0 / 0.18);
+  box-shadow: inset 0 0 0 1px rgb(247 246 243 / 0.1);
 }
 .site-hero {
   color: #fff;
@@ -236,7 +212,7 @@ body:has(.site) {
   font-size: 0.875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #5c5c5c;
+  color: #a1a1a6;
 }
 .site-glass {
   background: rgb(255 255 255 / 0.12);
@@ -308,7 +284,7 @@ body:has(.site) {
 }
 .site-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.05), 0 28px 50px -24px rgb(0 0 0 / 0.35);
+  box-shadow: inset 0 0 0 1px rgb(247 246 243 / 0.18), 0 28px 50px -24px rgb(0 0 0 / 0.8);
 }
 
 @layer components {
@@ -363,8 +339,8 @@ body:has(.site) {
     border-bottom-color: rgb(255 255 255 / 0.6);
   }
   .field:focus-visible {
-    border-bottom-color: #ffffff;
-    box-shadow: 0 1px 0 0 #ffffff;
+    border-bottom-color: #ff6a1a;
+    box-shadow: 0 1px 0 0 #ff6a1a;
     outline: none;
   }
   .field[aria-invalid="true"] {
@@ -418,105 +394,68 @@ body:has(.site) {
 }
 
 /*
- * GNZ logo animation (from the brand film): the ball bounces in from the
- * left, G, N and Z drop one after another, the ball settles as the dot,
- * then the lines open and "for clubs" appears. Units are the SVG's own.
+ * MAGMA logo animation: the letters rise from the ground one after
+ * another, the G turns into place and the volcano draws itself on its
+ * bar; then the tagline appears.
  */
-.gnz-logo > g {
+.magma-logo path,
+.magma-logo g {
   transform-box: fill-box;
 }
-.gnz-play .gnz-ball {
-  animation: gnz-ball 1.6s cubic-bezier(0.33, 0, 0.3, 1) both;
+.magma-play .magma-l {
+  animation: magma-rise 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) both;
 }
-.gnz-play .gnz-g,
-.gnz-play .gnz-n,
-.gnz-play .gnz-z {
-  transform-origin: 50% 100%;
-  animation: gnz-drop 0.6s cubic-bezier(0.2, 0.8, 0.25, 1.15) both;
+.magma-play .magma-l2 {
+  animation-delay: 0.08s;
 }
-.gnz-play .gnz-g {
-  animation-delay: 0.42s;
+.magma-play .magma-l3 {
+  animation-delay: 0.24s;
 }
-.gnz-play .gnz-n {
-  animation-delay: 0.72s;
+.magma-play .magma-l4 {
+  animation-delay: 0.32s;
 }
-.gnz-play .gnz-z {
-  animation-delay: 1.02s;
+.magma-play .magma-g {
+  transform-origin: 50% 50%;
+  animation: magma-turn 0.9s cubic-bezier(0.3, 0.9, 0.3, 1.1) 0.12s both;
 }
-.gnz-play .gnz-line-l {
-  transform-origin: 100% 50%;
-  animation: gnz-line 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.55s both;
+.magma-play .magma-volcano {
+  stroke-dasharray: 1;
+  animation: magma-draw 0.7s ease-out 0.85s both;
 }
-.gnz-play .gnz-line-r {
-  transform-origin: 0% 50%;
-  animation: gnz-line 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1.55s both;
+.magma-play .magma-tagline {
+  animation: magma-fade 0.5s ease-out 1.25s both;
 }
-.gnz-play .gnz-tagline {
-  animation: gnz-fade 0.45s ease-out 1.75s both;
-}
-@keyframes gnz-ball {
-  0% {
-    transform: translate(-1900px, -520px);
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  22% {
-    transform: translate(-1360px, 0);
-  }
-  36% {
-    transform: translate(-960px, -320px);
-  }
-  50% {
-    transform: translate(-560px, 0);
-  }
-  62% {
-    transform: translate(-300px, -170px);
-  }
-  74% {
-    transform: translate(-80px, 0);
-  }
-  83% {
-    transform: translate(0, -48px);
-  }
-  91% {
-    transform: translate(0, 0) scale(1.1, 0.88);
-  }
-  100% {
-    transform: translate(0, 0);
-    opacity: 1;
-  }
-}
-@keyframes gnz-drop {
-  0% {
-    transform: translateY(-440px) rotate(-14deg);
-    opacity: 0;
-  }
-  55% {
-    opacity: 1;
-  }
-  75% {
-    transform: translateY(24px) rotate(1deg);
-  }
-  100% {
-    transform: translateY(0) rotate(0);
-    opacity: 1;
-  }
-}
-@keyframes gnz-line {
+@keyframes magma-rise {
   from {
-    transform: scaleX(0);
+    transform: translateY(70%);
+    opacity: 0;
   }
 }
-@keyframes gnz-fade {
+@keyframes magma-turn {
+  0% {
+    transform: translateY(60%) rotate(-180deg) scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes magma-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes magma-fade {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(20%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .gnz-play * {
+  .magma-play * {
     animation: none !important;
   }
 }

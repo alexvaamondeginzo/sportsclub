@@ -33,7 +33,7 @@ export type TenantContext = {
     contactPhone: string | null;
     address: string | null;
     website: string | null;
-    /** Premium: hide "con GNZ". Switched on by the platform only. */
+    /** Premium: hide "con MAGMA". Switched on by the platform only. */
     whiteLabel: boolean;
   };
 };

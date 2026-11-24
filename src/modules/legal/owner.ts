@@ -1,5 +1,5 @@
 /**
- * Who runs GNZ, for the legal pages (LSSI art. 10, GDPR art. 13).
+ * Who runs MAGMA, for the legal pages (LSSI art. 10, GDPR art. 13).
  * Set in Vercel: LEGAL_NAME, LEGAL_TAX_ID, LEGAL_ADDRESS, LEGAL_EMAIL.
  * Missing values show as a bracketed placeholder so a gap is obvious.
  */

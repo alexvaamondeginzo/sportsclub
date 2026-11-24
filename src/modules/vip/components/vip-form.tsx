@@ -8,7 +8,7 @@ import { submitVipLead } from "../actions";
 
 const SPORTS = ["Fútbol", "Fútbol sala", "Baloncesto", "Balonmano", "Voleibol", "Tenis", "Pádel", "Bádminton", "Atletismo", "Natación", "Lucha canaria", "Rugby", "Hockey", "Gimnasia", "Ciclismo", "Artes marciales"];
 
-/** «GNZ for VIP Clubs»: the few details the team needs to write back. */
+/** «MAGMA for VIP Clubs»: the few details the team needs to write back. */
 export function VipForm() {
   // If the site was updated while the page was open, the old page can no longer
   // reach the server: say so plainly instead of showing the error page.

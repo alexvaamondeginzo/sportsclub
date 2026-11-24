@@ -5,15 +5,15 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "GNZ for clubs",
-    template: "%s · GNZ",
+    default: "MAGMA · gestión de clubes deportivos",
+    template: "%s · MAGMA",
   },
   description: "Gestión de clubes deportivos: jugadores, entrenamientos, asistencia y cuotas.",
   robots: { index: false, follow: false }, // until launch
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#0b0b0c",
   colorScheme: "dark",
 };
 

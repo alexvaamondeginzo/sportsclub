@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <OwnerMissing owner={o} />
 
       <h2>1. Quién trata tus datos</h2>
-      <p>En GNZ hay dos situaciones distintas:</p>
+      <p>En MAGMA hay dos situaciones distintas:</p>
       <ul>
         <li>
           <strong>Tu cuenta</strong> (nombre, correo, contraseña y los clubes a los que perteneces): el responsable es {o.name}, NIF {o.taxId},
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Lo que gestiona cada club</strong> (fichas de jugadores, familias, autorizaciones, asistencia, cuotas y pagos, reservas, torneos y
-          avisos): el responsable es <strong>el club</strong>. GNZ solo trata esos datos por encargo del club y siguiendo sus instrucciones, con
+          avisos): el responsable es <strong>el club</strong>. MAGMA solo trata esos datos por encargo del club y siguiendo sus instrucciones, con
           un contrato de encargado del tratamiento (artículo 28 del RGPD). Para ejercer tus derechos sobre esos datos, dirígete al club; si nos
           escribes a nosotros, se lo trasladamos.
         </li>
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           inscripciones y resultados de torneos; avisos enviados y leídos.
         </li>
         <li>
-          Solicitudes de «GNZ for VIP Clubs» (desde la página de inicio): nombre del club, deporte, localidad, nombre de la persona de contacto,
+          Solicitudes de «MAGMA for VIP Clubs» (desde la página de inicio): nombre del club, deporte, localidad, nombre de la persona de contacto,
           correo y WhatsApp.
         </li>
         <li>
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        GNZ no cobra pagos en línea ni guarda datos de tarjetas. Los clubes no deben guardar en la app datos de salud ni otros datos de
+        MAGMA no cobra pagos en línea ni guarda datos de tarjetas. Los clubes no deben guardar en la app datos de salud ni otros datos de
         categorías especiales.
       </p>
 
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
             <td>Interés legítimo en un servicio seguro (art. 6.1.f)</td>
           </tr>
           <tr>
-            <td>Contactar con un club que pide una web a medida (GNZ for VIP Clubs), por correo o WhatsApp, solo sobre esa solicitud</td>
+            <td>Contactar con un club que pide una web a medida (MAGMA for VIP Clubs), por correo o WhatsApp, solo sobre esa solicitud</td>
             <td>Consentimiento, que se puede retirar en cualquier momento (art. 6.1.a)</td>
           </tr>
           <tr>
@@ -135,10 +135,10 @@ export default function PrivacyPage() {
       <ul>
         <li>Tu cuenta: mientras la mantengas. Si la borras, se elimina en el momento.</li>
         <li>
-          Los datos de un club: mientras el club use GNZ. Cuando termina, el club puede descargarlos y se borran en un máximo de 30 días, salvo
+          Los datos de un club: mientras el club use MAGMA. Cuando termina, el club puede descargarlos y se borran en un máximo de 30 días, salvo
           lo que la ley obligue a conservar.
         </li>
-        <li>Solicitudes de GNZ for VIP Clubs: hasta un año desde el último contacto, salvo que el club pase a ser cliente o pida antes que se borren.</li>
+        <li>Solicitudes de MAGMA for VIP Clubs: hasta un año desde el último contacto, salvo que el club pase a ser cliente o pida antes que se borren.</li>
         <li>Contadores contra abusos: 2 días. Registros del servidor: los días que guarda el proveedor de alojamiento.</li>
         <li>Facturas a los clubes: los plazos que marca la ley (en general, 6 años).</li>
       </ul>

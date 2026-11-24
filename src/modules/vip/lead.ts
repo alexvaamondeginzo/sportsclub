@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * «GNZ for VIP Clubs»: what a club leaves on the public home so the GNZ
+ * «MAGMA for VIP Clubs»: what a club leaves on the public home so the MAGMA
  * team can contact it. Pure helpers, shared by the action and the tests.
  */
 
@@ -41,7 +41,7 @@ export type VipLead = Omit<z.infer<typeof vipLeadSchema>, "consent">;
 export function whatsappMessage(l: VipLead): string {
   const first = l.contactName.split(/\s+/)[0];
   return [
-    `Hola, ${first}. Somos Alex y Aarón, de GNZ.`,
+    `Hola, ${first}. Somos Alex y Aarón, de MAGMA.`,
     `Hemos recibido vuestra solicitud para la web de ${l.clubName}.`,
     "Nos gustaría hacer una llamada corta, de unos 15 minutos, para conocer el club y ver qué necesitáis. ¿Qué día y hora os vienen bien esta semana?",
   ].join("\n\n");

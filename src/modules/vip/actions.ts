@@ -24,7 +24,7 @@ async function visitorHash(): Promise<string> {
 
 const DONE = "Te escribimos pronto por WhatsApp.";
 
-/** «GNZ for VIP Clubs»: a club leaves its details from the public home. */
+/** «MAGMA for VIP Clubs»: a club leaves its details from the public home. */
 export async function submitVipLead(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
   const raw = formToObject(formData);
   // A filled honeypot is a bot: answer as if it worked and store nothing.

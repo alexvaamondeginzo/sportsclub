@@ -1,10 +1,10 @@
-# GNZ for clubs
+# MAGMA, gestión de clubes deportivos
 
-(Antes «SportsClub»; el código, el repositorio y los proyectos de Supabase/Vercel conservan el nombre interno `sportsclub`.)
+(Antes «GNZ» y «SportsClub»; el código, el repositorio y los proyectos de Supabase/Vercel conservan el nombre interno `sportsclub`.)
 
-Plataforma SaaS multi-tenant para la gestión de clubes deportivos (pádel, tenis, bádminton…).
+Plataforma SaaS multi-tenant para la gestión de clubes deportivos de todos los deportes: equipo (partidos con convocatoria y estadísticas), raqueta (torneos y reservas) y marca (natación y atletismo, con marcas personales).
 
-Estado: fases 1–12 terminadas; producción lista para activar con el primer club ([docs/LAUNCH.md](docs/LAUNCH.md)). Reorganización R1 hecha: los clubes ya no tienen web pública; cada club es una app privada con una sola barra superior por perfil. Marca GNZ (logo vectorial animado en `src/components/brand`). Desplegado en https://sportsclub-swart.vercel.app.
+Estado: fases 1–12 terminadas; producción lista para activar con el primer club ([docs/LAUNCH.md](docs/LAUNCH.md)). Reorganización R1 hecha: los clubes ya no tienen web pública; cada club es una app privada con una sola barra superior por perfil. Marca MAGMA (logo vectorial animado en `src/components/brand`). Desplegado en https://sportsclub-swart.vercel.app.
 
 ## Stack
 

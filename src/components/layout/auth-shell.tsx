@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GnzLogo } from "@/components/brand/gnz-logo";
+import { MagmaLogo } from "@/components/brand/magma-logo";
 import { PoweredBy } from "@/components/brand/powered-by";
 import { Wordmark } from "@/components/brand/wordmark";
 import { BrandStyleTag } from "@/core/branding/brand-style-tag";
@@ -10,7 +10,7 @@ export type AuthClub = { displayName: string; logoUrl: string | null; primaryCol
 
 /**
  * Frame for sign-in, sign-up and password screens: the form on the
- * left and, on desktop, the GNZ logo playing its animation on the right
+ * left and, on desktop, the MAGMA logo playing its animation on the right
  * (on phones the small logo at the top plays it). From a club's link the
  * screen wears the club's name and colours instead.
  */
@@ -54,8 +54,8 @@ export function AuthShell({
           </nav>
         </div>
       </main>
-      <aside aria-hidden className="relative hidden items-center justify-center overflow-hidden lg:flex" style={{ background: club?.whiteLabel ? "radial-gradient(80% 70% at 50% 40%, color-mix(in srgb, var(--brand-fill) 55%, #000), #000 80%)" : "radial-gradient(70% 60% at 50% 45%, #44151f 0%, #2d0b12 75%)" }}>
-        {club?.whiteLabel ? null : <GnzLogo tone="dark" tagline animate title={null} className="w-[min(70%,30rem)]" />}
+      <aside aria-hidden className="relative hidden items-center justify-center overflow-hidden lg:flex" style={{ background: club?.whiteLabel ? "radial-gradient(80% 70% at 50% 40%, color-mix(in srgb, var(--brand-fill) 55%, #000), #000 80%)" : "radial-gradient(70% 60% at 50% 45%, #1a1a1c 0%, #0b0b0c 75%)" }}>
+        {club?.whiteLabel ? null : <MagmaLogo tone="dark" tagline animate title={null} className="w-[min(70%,30rem)]" />}
       </aside>
     </div>
   );

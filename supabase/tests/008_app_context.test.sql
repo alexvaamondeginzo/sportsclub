@@ -27,7 +27,7 @@ select ok(public.my_club_context('tenis-norte') -> 'permissions' ? 'training.man
 select ok(not (public.my_club_context('tenis-norte') -> 'permissions' ? 'treasury.read.all'),
   'and not permissions I do not have');
 select is(public.my_club_context('tenis-norte') -> 'modules',
-  '["players", "coaches", "training", "treasury", "comms", "bookings", "tournaments"]'::jsonb,
+  '["players", "coaches", "training", "treasury", "comms", "bookings", "competitions", "tournaments"]'::jsonb,
   'context returns the enabled, available modules in order');
 select is(public.my_club_context('tenis-norte') #>> '{branding,display_name}', 'Club Tenis Norte',
   'context returns the branding');

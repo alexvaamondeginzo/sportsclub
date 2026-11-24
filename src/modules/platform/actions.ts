@@ -95,7 +95,7 @@ export async function inviteClubAdmin(
 
 const whiteLabelSchema = z.object({ clubId: z.uuid(), enabled: z.enum(["true", "false"]).transform((v) => v === "true") });
 
-/** Premium perk: hide "con GNZ" in a club's app, public page and sign-in screens. */
+/** Premium perk: hide "con MAGMA" in a club's app, public page and sign-in screens. */
 export async function setClubWhiteLabel(formData: FormData): Promise<void> {
   if (!(await isPlatformAdmin())) return;
   const parsed = parseForm(whiteLabelSchema, formData);

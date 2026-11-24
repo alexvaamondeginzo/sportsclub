@@ -59,7 +59,7 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/club/[clu
 function ClubCredit() {
   return (
     <p className="mx-auto max-w-[1240px] px-5 pb-8 text-muted-foreground md:px-8 print:hidden">
-      <PoweredBy tone="light" />
+      <PoweredBy tone="dark" />
     </p>
   );
 }
@@ -67,7 +67,7 @@ function ClubCredit() {
 function ShellSkeleton() {
   return (
     <div className="min-h-dvh" aria-busy="true">
-      <div className="flex h-20 items-center gap-3 border-b border-[#e3e3df] bg-white px-5 md:px-8">
+      <div className="flex h-20 items-center gap-3 border-b border-border bg-[#0b0b0c] px-5 md:px-8">
         <Skeleton className="size-11" />
         <Skeleton className="h-7 w-48" />
       </div>

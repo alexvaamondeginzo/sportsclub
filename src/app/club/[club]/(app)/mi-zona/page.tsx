@@ -14,7 +14,7 @@ import { ageOn } from "@/modules/players/catalog";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 import { UnreadAnnouncements } from "@/modules/announcements/components/unread-announcements";
-import { visibleNav } from "@/modules/registry";
+import { navLabel, visibleNav } from "@/modules/registry";
 import { BrandArt } from "@/modules/site/components/brand-art";
 import { HomeToday } from "@/modules/site/components/home-today";
 import { getCoverPhoto } from "@/modules/site/public";
@@ -37,6 +37,7 @@ const DESCRIPTIONS: Record<string, string> = {
   comms: "Comunicados a grupos y familias",
   bookings: "Pistas, horarios y normas del club",
   tournaments: "Inscripciones, cuadros y resultados",
+  competitions: "Convocatorias, resultados, estadísticas y marcas",
   members: "Accesos, roles y permisos",
   settings: "Nombre, colores y logo",
 };
@@ -78,7 +79,7 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
             {admin ? (
               <Link
                 href={`/club/${ctx.slug}/gestion/miembros`}
-                className="inline-flex min-h-12 items-center rounded-full bg-white px-6 font-semibold text-[#111] transition hover:bg-white/90"
+                className="inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground transition hover:bg-primary/85"
               >
                 Invitar al equipo
               </Link>
@@ -117,7 +118,7 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
                         }
                       >
                         <span className={`display min-w-0 text-[clamp(1.6rem,3vw,2.2rem)] break-words ${lead ? "text-white" : ""}`}>
-                          {entry.label}
+                          {navLabel(entry, ctx.terms)}
                         </span>
                         <span className={`mt-1 flex items-end justify-between gap-2 text-sm ${lead ? "text-white/85" : "text-muted-foreground"}`}>
                           {DESCRIPTIONS[entry.id] ?? ""}

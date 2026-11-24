@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { normalizePhone, vipLeadSchema, whatsappLink, whatsappMessage } from "@/modules/vip/lead";
 
-describe("GNZ for VIP Clubs", () => {
+describe("MAGMA for VIP Clubs", () => {
   it("turns any way of writing a phone into a WhatsApp number", () => {
     expect(normalizePhone("600 11 12 22")).toBe("34600111222");
     expect(normalizePhone("+34 600-111-222")).toBe("34600111222");

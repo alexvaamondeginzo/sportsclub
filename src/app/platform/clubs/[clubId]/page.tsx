@@ -78,14 +78,14 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
         </h2>
         <p className="max-w-2xl text-muted-foreground">
           {brand?.whiteLabel
-            ? "Activada: el club no muestra «Con GNZ» en su app ni al entrar."
-            : "Todos los clubes ponen su logotipo y colores. Con esta ventaja, además, desaparece «Con GNZ»."}
+            ? "Activada: el club no muestra «Con MAGMA» en su app ni al entrar."
+            : "Todos los clubes ponen su logotipo y colores. Con esta ventaja, además, desaparece «Con MAGMA»."}
         </p>
         <form action={setClubWhiteLabel}>
           <input type="hidden" name="clubId" value={club.club_id} />
           <input type="hidden" name="enabled" value={brand?.whiteLabel ? "false" : "true"} />
           <SubmitButton variant={brand?.whiteLabel ? "outline" : "default"}>
-            {brand?.whiteLabel ? "Volver a mostrar «Con GNZ»" : "Quitar «Con GNZ»"}
+            {brand?.whiteLabel ? "Volver a mostrar «Con MAGMA»" : "Quitar «Con MAGMA»"}
           </SubmitButton>
         </form>
       </section>

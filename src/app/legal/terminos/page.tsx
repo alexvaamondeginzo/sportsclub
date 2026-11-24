@@ -13,17 +13,17 @@ export default function TermsPage() {
       <p>Última actualización: {LEGAL_UPDATED}.</p>
       <OwnerMissing owner={o} />
 
-      <h2>1. Qué es GNZ</h2>
+      <h2>1. Qué es MAGMA</h2>
       <p>
-        GNZ es una aplicación web para gestionar clubes deportivos: jugadores y familias, entrenamientos y asistencia, cuotas y recibos,
+        MAGMA es una aplicación web para gestionar clubes deportivos: jugadores y familias, entrenamientos y asistencia, cuotas y recibos,
         avisos y, según el plan, reservas de pistas y torneos. La presta {o.name} (NIF {o.taxId}), en adelante «nosotros».
       </p>
 
       <h2>2. Quién la usa</h2>
       <ul>
         <li>
-          <strong>Los clubes</strong> contratan el servicio por suscripción. Las condiciones de cada club (plan, precio, duración) son las de su
-          contrato o su factura; estos términos las completan.
+          <strong>Los clubes</strong> contratan el servicio. Las condiciones de cada club (precio, forma de pago, duración) son las de su contrato o
+          su factura; estos términos las completan.
         </li>
         <li>
           <strong>Las personas</strong> (administración, entrenadores, familias, jugadores) entran por invitación de un club. Usar la cuenta
@@ -42,7 +42,7 @@ export default function TermsPage() {
         <li>Tener base legal para los datos que introduce y, para los menores, la autorización de su familia.</li>
         <li>No guardar datos de salud ni otros de categorías especiales, ni contenido ilegal u ofensivo.</li>
         <li>Dar a cada persona solo el acceso que necesita y retirarlo cuando deja el club.</li>
-        <li>Pagar la suscripción en los plazos acordados.</li>
+        <li>Pagar el servicio en los plazos acordados.</li>
       </ul>
 
       <h2>5. Uso aceptable</h2>
@@ -60,15 +60,15 @@ export default function TermsPage() {
       <h2>7. Disponibilidad y cambios</h2>
       <p>
         Hacemos lo razonable para que el servicio funcione de forma continua y segura, con copias de seguridad diarias, pero puede haber cortes
-        por mantenimiento o por causas ajenas. Podemos mejorar o cambiar funciones; si quitamos algo importante de un plan contratado, lo
+        por mantenimiento o por causas ajenas. Podemos mejorar o cambiar funciones; si quitamos algo importante de lo contratado, lo
         avisaremos con 30 días de antelación.
       </p>
 
       <h2>8. Precio, impago y baja</h2>
       <ul>
-        <li>La suscripción se factura por mes o por año, según lo acordado, con el IVA que corresponda.</li>
+        <li>El precio y la forma de pago son los acordados con cada club, con el IVA que corresponda.</li>
         <li>Si una factura queda sin pagar 15 días después de avisar, podemos suspender el acceso del club hasta que se pague.</li>
-        <li>El club puede darse de baja cuando quiera, con efecto al final del periodo ya pagado.</li>
+        <li>El club puede dejar el servicio cuando quiera, en las condiciones de su contrato.</li>
       </ul>
 
       <h2>9. Responsabilidad</h2>

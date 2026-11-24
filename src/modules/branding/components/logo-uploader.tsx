@@ -117,7 +117,7 @@ export function LogoUploader({
         <p className="display text-xl text-muted-foreground">Así se verá</p>
         <div className="flex items-center gap-5">
           {/* The club's header, as on its website. */}
-          <div className="flex h-20 w-72 max-w-full items-center gap-3 rounded-xl border border-[#e3e3df] bg-white px-4 text-[#111]">
+          <div className="flex h-20 w-72 max-w-full items-center gap-3 rounded-xl border border-border bg-[#0b0b0c] px-4 text-foreground">
             {shown ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={shown} alt="" className="size-11 shrink-0 object-contain" />

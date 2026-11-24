@@ -1141,6 +1141,135 @@ export type Database = {
           },
         ];
       };
+      game_players: {
+        Row: {
+          assists: number;
+          club_id: string;
+          game_id: string;
+          goals: number;
+          minutes: number | null;
+          player_id: string;
+          red_cards: number;
+          starter: boolean;
+          yellow_cards: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          assists?: number;
+          club_id: string;
+          game_id: string;
+          goals?: number;
+          minutes?: number | null;
+          player_id: string;
+          red_cards?: number;
+          starter?: boolean;
+          yellow_cards?: number;
+        };
+        Update: {
+          assists?: number;
+          club_id?: string;
+          game_id?: string;
+          goals?: number;
+          minutes?: number | null;
+          player_id?: string;
+          red_cards?: number;
+          starter?: boolean;
+          yellow_cards?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "game_players_club_id_game_id_fkey";
+            columns: ["club_id", "game_id"];
+            isOneToOne: false;
+            referencedRelation: "games";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "game_players_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      games: {
+        Row: {
+          club_id: string;
+          competition: string | null;
+          created_at: string;
+          created_by: string | null;
+          group_id: string | null;
+          id: string;
+          is_home: boolean;
+          notes: string | null;
+          opponent: string;
+          place: string | null;
+          score_against: number | null;
+          score_for: number | null;
+          starts_at: string;
+          status: Database["public"]["Enums"]["game_status"];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          competition?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          group_id?: string | null;
+          id?: string;
+          is_home?: boolean;
+          notes?: string | null;
+          opponent: string;
+          place?: string | null;
+          score_against?: number | null;
+          score_for?: number | null;
+          starts_at: string;
+          status?: Database["public"]["Enums"]["game_status"];
+          updated_at?: string;
+        };
+        Update: {
+          club_id?: string;
+          competition?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          group_id?: string | null;
+          id?: string;
+          is_home?: boolean;
+          notes?: string | null;
+          opponent?: string;
+          place?: string | null;
+          score_against?: number | null;
+          score_for?: number | null;
+          starts_at?: string;
+          status?: Database["public"]["Enums"]["game_status"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "games_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "games_club_id_group_id_fkey";
+            columns: ["club_id", "group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "games_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       group_coaches: {
         Row: {
           club_id: string;
@@ -1396,6 +1525,113 @@ export type Database = {
             columns: ["club_id"];
             isOneToOne: false;
             referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      meet_results: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          distance_cm: number | null;
+          event: string;
+          id: string;
+          meet_id: string;
+          player_id: string;
+          position: number | null;
+          time_ms: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          distance_cm?: number | null;
+          event: string;
+          id?: string;
+          meet_id: string;
+          player_id: string;
+          position?: number | null;
+          time_ms?: number | null;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          distance_cm?: number | null;
+          event?: string;
+          id?: string;
+          meet_id?: string;
+          player_id?: string;
+          position?: number | null;
+          time_ms?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "meet_results_club_id_meet_id_fkey";
+            columns: ["club_id", "meet_id"];
+            isOneToOne: false;
+            referencedRelation: "meets";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "meet_results_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      meets: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          held_on: string;
+          id: string;
+          name: string;
+          notes: string | null;
+          place: string | null;
+          pool_length: number | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          held_on: string;
+          id?: string;
+          name: string;
+          notes?: string | null;
+          place?: string | null;
+          pool_length?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          held_on?: string;
+          id?: string;
+          name?: string;
+          notes?: string | null;
+          place?: string | null;
+          pool_length?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "meets_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "meets_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
             referencedColumns: ["id"];
           },
         ];
@@ -3503,6 +3739,7 @@ export type Database = {
         | "one_off"
         | "other";
       fee_periodicity: "monthly" | "quarterly" | "yearly" | "one_off";
+      game_status: "scheduled" | "played" | "cancelled";
       guardian_relationship: "mother" | "father" | "legal_guardian" | "other";
       match_stage: "knockout" | "group" | "league" | "americano";
       match_status: "pending" | "played" | "walkover" | "bye";
@@ -3689,6 +3926,7 @@ export const Constants = {
         "other",
       ],
       fee_periodicity: ["monthly", "quarterly", "yearly", "one_off"],
+      game_status: ["scheduled", "played", "cancelled"],
       guardian_relationship: ["mother", "father", "legal_guardian", "other"],
       match_stage: ["knockout", "group", "league", "americano"],
       match_status: ["pending", "played", "walkover", "bye"],

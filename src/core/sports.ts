@@ -1,5 +1,5 @@
 /**
- * The sports GNZ supports (mirrors the check on clubs.sport). Each club
+ * The sports MAGMA supports (mirrors the check on clubs.sport). Each club
  * has one; it picks the app's words and, from R5, whether the club plays
  * matches (team sports) or enters tournaments/competitions.
  */

@@ -1,4 +1,4 @@
-import { GnzLogo } from "@/components/brand/gnz-logo";
+import { MagmaLogo } from "@/components/brand/magma-logo";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -14,8 +14,8 @@ export default function StatusPage() {
       <header className="flex items-end justify-between gap-6 border-b border-white/15 pb-8">
         <div>
           <h1>
-            <span className="sr-only">GNZ</span>
-            <GnzLogo tone="dark" title={null} className="w-40" />
+            <span className="sr-only">MAGMA</span>
+            <MagmaLogo tone="dark" title={null} className="w-40" />
           </h1>
           <p className="mt-4 max-w-md text-base text-muted-foreground">
             Gestión de clubes deportivos: jugadores, entrenamientos, asistencia y cuotas, cada club con su propia

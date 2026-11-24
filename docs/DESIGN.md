@@ -1,9 +1,10 @@
 # Sistema de diseño
 
-> **Desde la unificación (fases U1–U3, noviembre 2026)**, todo lo que pertenece a un club (su app privada, bajo `/club/<club>`) usa el aspecto **claro**: fondo `#f4f4f2`, tarjetas blancas, texto `#111`, gris de apoyo `#5c5c5c` (6:1) y el color del club como `--site-brand` (ajustado a AA sobre blanco), `--site-brand-deep` (degradados) y `--site-brand-light` (sobre las franjas oscuras). Los componentes usan los tokens semánticos (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`…), que la clase `.site` (y `body:has(.site)`, para menús y diálogos) redefine en claro. La cabecera única es `ClubHeader`: **una sola barra** con el escudo, todas las secciones que puede abrir esa persona (en el orden de `src/modules/registry.ts`) y el menú de cuenta («Mi cuenta», «Ajustes del club» para el admin, «Cambiar de club», «Cerrar sesión»). Sin segunda fila y sin buscador. Por debajo de 1280 px las secciones se abren desde el lateral y en el móvil hay además una barra inferior con las cuatro primeras y «Más». Desde R1 (noviembre 2026) los clubes **no tienen web pública**: `/club/<club>` y sus antiguas páginas (escuela, noticias, privacidad) llevan a «Inicio». Lo que sigue describe el estilo **oscuro**, que se mantiene en la consola de plataforma y en las pantallas de acceso.
-
-> **Marca GNZ (noviembre 2026).** Las pantallas propias de la plataforma usan la paleta del logo: burdeos `#2d0b12`/`#3b121b`, crema `#f2e8dc` (texto, 14,8:1), dorado `#d2bb91` (botones y acentos, 9,6:1) y gris cálido `#b8a093` (apoyo, 7,3:1). El logo es vectorial (`GnzLogo`, trazado del vídeo de marca) con versión oscura y clara; su animación (la pelota bota, caen G, N y Z, la pelota se queda como punto) se reproduce en la pantalla de acceso, la consola de plataforma, al abrir la app instalada (`AppSplash`, una vez por sesión) y en el «Con GNZ» de los clubes al aparecer en pantalla. Respeta «reducir movimiento». Los valores de color de abajo (blanco y negro) quedan como referencia histórica.
-
+> **MAGMA (noviembre 2026).** Toda la app, también la de cada club (`.site`), usa el **fondo negro** `#0b0b0c`, texto blanco cálido `#f7f6f3`, gris de apoyo `#a1a1a6` (7,6:1) y el **naranja magma** `#ff6a1a` (6,7:1 sobre negro) para el botón principal, el foco y los acentos. Las tarjetas de los clubes (`.panel`, `.site-card`) son un gris un punto más claro (`#141416`) con una línea fina. El color del club entra como `--site-brand` (rellenos con texto blanco), `--site-brand-deep` (degradados) y `--site-brand-light` (texto y líneas sobre negro: sección activa del menú). La cabecera única es `ClubHeader` (una sola barra con las secciones de esa persona, en el orden de `src/modules/registry.ts`).
+>
+> **Logo.** `MagmaLogo` (`src/components/brand/magma-logo.tsx`, trazados en `magma-paths.ts`): MAGMA en Space Grotesk Regular con la **G invertida en naranja** y el **volcán** sobre su barra; con `tagline` añade «gestión de clubes deportivos»; con `mark` dibuja solo la G (icono, favicon). La animación (las letras suben desde el suelo, la G gira y el volcán se dibuja) suena al entrar, en la consola de plataforma, al abrir la app instalada y en el «Con MAGMA» del pie. Respeta «reducir movimiento». Los iconos (`src/app/icon.svg`, `apple-icon.png`, `favicon.ico`) son la G naranja sobre negro.
+>
+> Lo que sigue es la referencia histórica del primer estilo (blanco y negro); los componentes siguen las mismas reglas de forma.
 
 Blanco y negro, inspirado en la web de un gran club de fútbol: muy pocos elementos en pantalla, tipografía condensada enorme en mayúsculas, contornos finos en lugar de cajas grises, y el color del club solo donde identifica al club.
 
@@ -84,7 +85,16 @@ La primera sección del inicio es **Hoy** (`src/modules/site/components/home-tod
 Cada club tiene un deporte (`clubs.sport`, `src/core/sports.ts`). Cambia las palabras de la app: «campo» (fútbol, rugby), «pista» (fútbol sala, baloncesto, voleibol, raqueta, atletismo) o «gimnasio» (gimnasia); «Equipos» en los deportes de equipo y «Grupos» en el resto. Se usa `ctx.terms` en las pantallas; nunca se escribe «pista» a mano fuera de Reservas. A partir de R5 decidirá también si el club tiene Partidos, Torneos o Competiciones.
 
 - Cada deporte trae sus categorías (fútbol: prebenjamín… sénior; baloncesto: babybasket… sénior; natación: prebenjamín… máster…). En Catálogos, «Cargar categorías de <deporte>» añade las que falten.
-- Natación: «piscina» y «Grupos»; sus pruebas y marcas llegan con Competiciones (R5).
+- Natación: «piscina» y «Grupos»; sus pruebas y marcas, en Competiciones (R5).
+
+## Competición (R5)
+
+Módulo `competitions`, incluido en el plan. La sección de la barra cambia de nombre según el deporte (`navLabel`):
+
+- **Partidos** (deportes de equipo): rival, casa/fuera, fecha, lugar, competición y equipo. En cada partido: **convocatoria** con titulares (por defecto los jugadores del equipo; «Ver todos» para traer a otros), **resultado** y **estadísticas** de cada convocado: minutos, goles o puntos, asistencias y tarjetas (no en baloncesto ni voleibol). **Estadísticas** reúne la temporada: balance V-E-D, goles a favor y en contra, racha actual y mejor racha, últimos 5, gráfica de resultados partido a partido y gráficas de minutos, goles, asistencias y titularidades por jugador (filtrable por equipo).
+- **Competiciones** (natación y atletismo): cada competición (en natación, con piscina de 25 o 50 m) lleva las **marcas** de sus deportistas por prueba (tiempo o distancia; se escriben como en las actas: «1:02.34», «5,42»). Se marca la «Mejor marca» y **Marcas personales** muestra la mejor de cada uno por prueba (y piscina) con su evolución. Gimnasia: de momento sin pruebas.
+- Deportes de raqueta: su competición siguen siendo los **Torneos**.
+- Todo el club ve el calendario y los resultados; convocatoria, estadísticas y marcas de cada jugador solo las ve quien puede ver a ese jugador (dirección, sus entrenadores y su familia). Escriben administración y entrenadores (`competitions.manage`).
 
 ## Formularios (fase I3)
 

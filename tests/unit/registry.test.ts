@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ModuleKey, Permission } from "@/core/auth/roles";
-import { NAV, visibleNav } from "@/modules/registry";
+import { NAV, navLabel, visibleNav } from "@/modules/registry";
 
 const ids = (perms: Permission[], modules: ModuleKey[]) =>
   visibleNav({ permissions: new Set(perms), modules: new Set(modules) }).map((e) => e.id);
@@ -30,6 +30,21 @@ describe("club navigation", () => {
   it("shows treasury only to who can read it, never to families or coaches by default", () => {
     expect(ids(["treasury.read.all"], ["treasury"])).toContain("treasury");
     expect(ids([], ["treasury"])).not.toContain("treasury");
+  });
+
+  it("shows the competition section to team and individual sports, not to racket sports (they have Torneos)", () => {
+    const withSport = (family: "team" | "racket" | "individual") =>
+      visibleNav({ permissions: new Set(), modules: new Set(["competitions"]), terms: { family } }).map((e) => e.id);
+    expect(withSport("team")).toContain("competitions");
+    expect(withSport("individual")).toContain("competitions");
+    expect(withSport("racket")).not.toContain("competitions");
+    expect(ids([], [])).not.toContain("competitions");
+  });
+
+  it("names the competition section after the sport", () => {
+    const entry = NAV.find((e) => e.id === "competitions")!;
+    expect(navLabel(entry, { groups: "Equipos", competition: "Partidos" })).toBe("Partidos");
+    expect(navLabel(entry, { groups: "Grupos", competition: "Competiciones" })).toBe("Competiciones");
   });
 
   it("has unique ids and paths", () => {

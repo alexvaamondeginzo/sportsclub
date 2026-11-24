@@ -26,7 +26,7 @@ function layout(clubName: string, inner: string, footer: string): string {
 }
 
 function button(url: string, label: string): string {
-  return `<p style="margin:28px 0 8px"><a href="${escapeHtml(url)}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:bold">${escapeHtml(label)}</a></p>
+  return `<p style="margin:28px 0 8px"><a href="${escapeHtml(url)}" style="display:inline-block;background:#ff6a1a;color:#0b0b0c;text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:bold">${escapeHtml(label)}</a></p>
 <p style="margin:0;font-size:12px;color:#666;word-break:break-all">${escapeHtml(url)}</p>`;
 }
 
@@ -178,7 +178,7 @@ export function treasuryDigestEmail(input: {
 ${cell(`Atrasados (${overdueCount})`, formatCents(overdueCents))}
 ${cell(`Vencen esta semana (${weekCount})`, formatCents(weekCents))}
 </tr></table>
-<p style="margin:16px 0 0;font-size:14px;color:#555">GNZ ha enviado ${remindersSent} ${remindersSent === 1 ? "recordatorio" : "recordatorios"} a familias en los últimos 7 días.</p>
+<p style="margin:16px 0 0;font-size:14px;color:#555">MAGMA ha enviado ${remindersSent} ${remindersSent === 1 ? "recordatorio" : "recordatorios"} a familias en los últimos 7 días.</p>
 ${button(url, "Ver los pagos")}`,
     "Recibes este resumen los lunes porque gestionas los pagos del club. Se desactiva junto con los recordatorios en Pagos › Ajustes.",
   );
@@ -186,7 +186,7 @@ ${button(url, "Ver los pagos")}`,
 }
 
 // ---------------------------------------------------------------------
-// GNZ for VIP Clubs: a request for the GNZ team
+// MAGMA for VIP Clubs: a request for the MAGMA team
 // ---------------------------------------------------------------------
 
 export function vipLeadEmail(input: {
@@ -221,7 +221,7 @@ export function vipLeadEmail(input: {
     `Ver en la consola: ${consoleUrl}`,
   ].join("\n");
   const html = layout(
-    "GNZ for VIP Clubs",
+    "MAGMA for VIP Clubs",
     `<p style="margin:0 0 16px;font-size:16px;line-height:1.5"><strong>${escapeHtml(contactName)}</strong> quiere una web a medida para <strong>${escapeHtml(clubName)}</strong>.</p>
 <table role="presentation" style="width:100%;border-collapse:collapse">${rows
       .map(
@@ -233,7 +233,7 @@ export function vipLeadEmail(input: {
 <p style="margin:0 0 6px;font-size:13px;color:#555">Se abrirá con este mensaje ya escrito; revísalo y envíalo:</p>
 <blockquote style="margin:0 0 20px;padding:12px 16px;border-left:3px solid #1f8f4e;background:#f6f6f6;font-size:14px;line-height:1.5;white-space:pre-line">${escapeHtml(whatsappText)}</blockquote>
 <p style="margin:0;font-size:14px;color:#555;line-height:1.5">Para contestar por correo, responde a este mensaje: llega a ${escapeHtml(email)}.</p>`,
-    `Solicitud enviada desde la página de inicio de GNZ. <a href="${escapeHtml(consoleUrl)}" style="color:#555">Ver todas en la consola</a>.`,
+    `Solicitud enviada desde la página de inicio de MAGMA. <a href="${escapeHtml(consoleUrl)}" style="color:#555">Ver todas en la consola</a>.`,
   );
   return { subject, html, text };
 }

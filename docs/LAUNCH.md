@@ -1,12 +1,12 @@
 # Lanzamiento a producción
 
-Guía paso a paso para abrir GNZ al primer club real. Todo el código está listo. Lo que falta son cuentas, pagos y datos que solo puedes poner tú. **Las claves secretas se pegan solo en los paneles de Supabase, GitHub, Vercel, Resend y Sentry, nunca en un chat ni en el repositorio.**
+Guía paso a paso para abrir MAGMA al primer club real. Todo el código está listo. Lo que falta son cuentas, pagos y datos que solo puedes poner tú. **Las claves secretas se pegan solo en los paneles de Supabase, GitHub, Vercel, Resend y Sentry, nunca en un chat ni en el repositorio.**
 
-El proyecto de Auria (`badminton` en Vercel) **no se toca** en ningún paso. GNZ tiene su propio equipo de Vercel y su propia organización de Supabase.
+El proyecto de Auria (`badminton` en Vercel) **no se toca** en ningún paso. MAGMA tiene su propio equipo de Vercel y su propia organización de Supabase.
 
 ## 0. Antes de empezar (decisiones)
 
-- [x] Precio decidido: plan único de 49 €/mes con IVA incluido, todo incluido y sin límite de jugadores; sin la marca GNZ, +25 €; 50 % el primer año para los 5 primeros clubes (en la factura). Ya está en la base de datos.
+- [x] Precio decidido: plan único de 49 €/mes con IVA incluido, todo incluido y sin límite de jugadores; sin la marca MAGMA, +25 €; 50 % el primer año para los 5 primeros clubes (en la factura). Ya está en la base de datos.
 - [ ] Dominio comprado (p. ej. en Vercel → *Domains*, o en otro registrador).
 - [ ] Datos del titular: nombre o razón social, NIF, domicilio y correo de contacto.
 - [ ] Textos legales revisados por un abogado: `/legal/privacidad`, `/legal/terminos`, `/legal/aviso-legal` y el «Contrato de encargado del tratamiento (borrador)».
@@ -16,13 +16,13 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
 
 ## 1. Supabase: proyecto de producción
 
-1. Crea una **organización nueva** («GNZ Producción») con el plan **Pro**. El plan se paga por organización: así `sportsclub-dev` sigue gratis en la suya.
+1. Crea una **organización nueva** («MAGMA Producción») con el plan **Pro**. El plan se paga por organización: así `sportsclub-dev` sigue gratis en la suya.
 2. **New project** → nombre `sportsclub-prod`, región **West EU (Ireland)** (`eu-west-1`), la misma que desarrollo y que las funciones de Vercel. Guarda la contraseña de la base de datos en tu gestor de contraseñas.
 3. **Authentication → URL Configuration**: *Site URL* = `https://TU-DOMINIO`. En *Redirect URLs*, añade `https://TU-DOMINIO/**`.
 4. **Authentication → Providers → Email**: deja activado *Confirm email*. Contraseña: mínimo 10 caracteres, con minúsculas, mayúsculas y números (lo mismo que pide la app). Activa **Leaked password protection** (solo en Pro).
 5. **Authentication → Emails → SMTP Settings** (después del paso 4 de esta guía, Resend): activa *Custom SMTP*.
    - Host `smtp.resend.com`, puerto `465`, usuario `resend`, contraseña = la API key de Resend.
-   - Remitente `no-responder@TU-DOMINIO`, nombre `GNZ`.
+   - Remitente `no-responder@TU-DOMINIO`, nombre `MAGMA`.
    - Sube *Rate limit* de correos a 100 por hora.
 6. **Authentication → Emails → Templates**: copia el HTML de `supabase/templates/` con estos asuntos:
 
@@ -31,11 +31,11 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
    | Confirm signup | Confirma tu correo | `confirmation.html` |
    | Reset password | Cambia tu contraseña | `recovery.html` |
    | Change email address | Confirma tu nuevo correo | `email_change.html` |
-   | Magic link | Entra en GNZ | `magic_link.html` |
+   | Magic link | Entra en MAGMA | `magic_link.html` |
 
    Mientras no estén pegadas, Supabase manda sus correos en inglés (por ejemplo, el de «He olvidado mi contraseña»). Las plantillas se pueden pegar ya; el SMTP propio (paso 5) espera al dominio verificado.
 7. **Entrar con Google** (opcional, cuando quieras activarlo):
-   - En [Google Cloud Console](https://console.cloud.google.com/) → crea un proyecto «GNZ» → **APIs y servicios → Pantalla de consentimiento de OAuth**: tipo *Externo*, nombre «GNZ», tu correo de soporte, dominio autorizado `TU-DOMINIO` y `supabase.co`; ámbitos `email`, `profile` y `openid`. Publica la app (no hace falta verificación para esos ámbitos).
+   - En [Google Cloud Console](https://console.cloud.google.com/) → crea un proyecto «MAGMA» → **APIs y servicios → Pantalla de consentimiento de OAuth**: tipo *Externo*, nombre «MAGMA», tu correo de soporte, dominio autorizado `TU-DOMINIO` y `supabase.co`; ámbitos `email`, `profile` y `openid`. Publica la app (no hace falta verificación para esos ámbitos).
    - **Credenciales → Crear credenciales → ID de cliente de OAuth** → *Aplicación web*. *URI de redireccionamiento autorizados*: `https://<ref-del-proyecto>.supabase.co/auth/v1/callback` (sale en Supabase, en la ficha del proveedor Google).
    - En Supabase → **Authentication → Providers → Google**: actívalo y pega el *Client ID* y el *Client secret* (solo ahí; nunca en el chat ni en git).
    - En Vercel → Environment Variables: `NEXT_PUBLIC_GOOGLE_SIGNIN` = `on` y vuelve a desplegar. Aparece «Continuar con Google» en Entrar y Crear cuenta.
@@ -55,7 +55,7 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
 
 ## 3. Vercel: equipo propio en Pro
 
-1. **Crea un equipo nuevo** («GNZ») en el plan Pro. No renombres ni cambies el equipo actual, porque ahí vive Auria.
+1. **Crea un equipo nuevo** («MAGMA») en el plan Pro. No renombres ni cambies el equipo actual, porque ahí vive Auria.
 2. En el equipo actual, proyecto `sportsclub` → **Settings → General → Transfer project** → al equipo nuevo. Solo ese proyecto, nunca `badminton`.
 3. En el equipo nuevo → **Settings → Git**: da acceso al repositorio `sportsclub` en la integración de GitHub. No quites el de Auria.
 4. **Settings → Environment Variables**. *Production* lleva los valores de producción; *Preview* sigue con los de desarrollo.
@@ -68,7 +68,7 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
    | `NEXT_PUBLIC_SITE_URL` | `https://TU-DOMINIO` | Enlaces de los correos |
    | `CRON_SECRET` | 32+ caracteres aleatorios nuevos | *Sensitive* |
    | `RESEND_API_KEY` | API key de Resend | *Sensitive* |
-   | `EMAIL_FROM` | `GNZ <avisos@TU-DOMINIO>` | Dominio verificado en Resend |
+   | `EMAIL_FROM` | `MAGMA <avisos@TU-DOMINIO>` | Dominio verificado en Resend |
    | `SENTRY_DSN` | DSN de Sentry | |
    | `LEGAL_NAME`, `LEGAL_TAX_ID`, `LEGAL_ADDRESS`, `LEGAL_EMAIL` | Datos del titular | Salen en `/legal/*` |
 

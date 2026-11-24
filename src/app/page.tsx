@@ -5,8 +5,8 @@ import { VipForm } from "@/modules/vip/components/vip-form";
 import { VipSide } from "@/modules/vip/components/vip-side";
 
 /**
- * Public home, in two halves. Left: GNZ, the subscription platform (sign
- * in or create an account). Right: GNZ for VIP Clubs, for clubs that want
+ * Public home, in two halves. Left: MAGMA, the subscription platform (sign
+ * in or create an account). Right: MAGMA for VIP Clubs, for clubs that want
  * a website made entirely to measure; they leave their details and the
  * team writes to them. On a computer each side scrolls on its own (the
  * mouse over the right side moves only that side) and the right side stays
@@ -32,7 +32,7 @@ export default function Home() {
 
         </div>
         <footer className="flex gap-6 border-t border-border pt-5 text-sm text-muted-foreground">
-          <span>GNZ for clubs · en desarrollo</span>
+          <span>MAGMA · en desarrollo</span>
           <Link href="/status" className="underline-offset-4 hover:underline">
             Estado del servicio
           </Link>

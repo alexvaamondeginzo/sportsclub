@@ -36,7 +36,7 @@ test("a club has no public page: its address asks to sign in, with the club's br
   await expect(page).toHaveURL(/\/login\?next=%2Fclub%2Fpadel-sur%2Fmi-zona/);
   await expect(page.getByText("Accede a Pádel Sur.")).toBeVisible();
   await expect(page.getByRole("main").locator("img")).toBeVisible();
-  await expect(page.getByText("Con GNZ")).toBeVisible();
+  await expect(page.getByText("Con MAGMA")).toBeVisible();
   // No member or player data before signing in.
   await expect(page.getByText(/Lucía|Pérez/)).toHaveCount(0);
 });
@@ -67,10 +67,10 @@ test("club pages link the club's manifest and icon, for members only", async ({ 
 test("the platform turns on the premium white-label: our brand disappears", async ({ page }) => {
   await login(page, USERS.platform.email, "/platform");
   await page.getByRole("link", { name: "Pádel Sur" }).click();
-  await page.getByRole("button", { name: "Quitar «Con GNZ»" }).click();
-  await expect(page.getByRole("button", { name: "Volver a mostrar «Con GNZ»" })).toBeVisible();
+  await page.getByRole("button", { name: "Quitar «Con MAGMA»" }).click();
+  await expect(page.getByRole("button", { name: "Volver a mostrar «Con MAGMA»" })).toBeVisible();
   await logout(page);
   await page.goto(PUBLIC);
   await expect(page.getByText("Accede a Pádel Sur.")).toBeVisible();
-  await expect(page.getByText("Con GNZ")).toHaveCount(0);
+  await expect(page.getByText("Con MAGMA")).toHaveCount(0);
 });

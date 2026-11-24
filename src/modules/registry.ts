@@ -1,4 +1,5 @@
 import type { ModuleKey, Permission } from "@/core/auth/roles";
+import type { SportTerms } from "@/core/sports";
 
 /**
  * Navigation of a club, built from data: an entry shows only when the
@@ -44,6 +45,8 @@ export const NAV: NavEntry[] = [
     built: true,
     place: "bar",
   },
+  // R5: «Partidos» (equipo) o «Competiciones» (natación, atletismo, gimnasia). Los deportes de raqueta usan Torneos.
+  { id: "competitions", label: "Competición", path: "/competicion", icon: "trophy", module: "competitions", built: true, place: "bar" },
   { id: "tournaments", label: "Torneos", path: "/torneos", icon: "trophy", module: "tournaments", built: true, place: "bar" },
   { id: "bookings", label: "Reservas", path: "/reservas", icon: "court", module: "bookings", built: true, place: "bar" },
   {
@@ -87,11 +90,24 @@ export const NAV: NavEntry[] = [
   },
 ];
 
-export function visibleNav(ctx: { permissions: ReadonlySet<Permission>; modules: ReadonlySet<ModuleKey> }): NavEntry[] {
+export function visibleNav(ctx: {
+  permissions: ReadonlySet<Permission>;
+  modules: ReadonlySet<ModuleKey>;
+  terms?: Pick<SportTerms, "family">;
+}): NavEntry[] {
   return NAV.filter(
     (e) =>
       e.built &&
+      // Raqueta: su competición son los Torneos.
+      (e.id !== "competitions" || (ctx.terms?.family ?? "racket") !== "racket") &&
       (!e.module || ctx.modules.has(e.module)) &&
       (!e.anyPermission || e.anyPermission.some((p) => ctx.permissions.has(p))),
   );
+}
+
+/** The sport's words in the menu: «Equipos»/«Grupos», «Partidos»/«Competiciones». */
+export function navLabel(e: NavEntry, terms: Pick<SportTerms, "groups" | "competition">): string {
+  if (e.id === "groups") return terms.groups;
+  if (e.id === "competitions") return terms.competition;
+  return e.label;
 }

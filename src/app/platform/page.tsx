@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { GnzLogo } from "@/components/brand/gnz-logo";
+import { MagmaLogo } from "@/components/brand/magma-logo";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -19,9 +19,9 @@ export default function PlatformPage() {
       {/* The brand animation greets you on the console. */}
       <div
         className="-mt-6 flex items-center justify-center overflow-hidden rounded-[2rem] px-6 py-14 ring-1 ring-border md:py-20"
-        style={{ background: "radial-gradient(70% 90% at 50% 40%, #44151f 0%, #2d0b12 80%)" }}
+        style={{ background: "radial-gradient(70% 90% at 50% 40%, #1a1a1c 0%, #0b0b0c 80%)" }}
       >
-        <GnzLogo tone="dark" tagline animate title="GNZ for clubs" className="w-[min(100%,26rem)]" />
+        <MagmaLogo tone="dark" tagline animate title="MAGMA, gestión de clubes deportivos" className="w-[min(100%,26rem)]" />
       </div>
       <section aria-labelledby="clubs">
         <h1 id="clubs" className="text-[clamp(3.25rem,8vw,7rem)]">
@@ -35,7 +35,7 @@ export default function PlatformPage() {
         <h2 id="vip" className="text-[clamp(2.25rem,5vw,3.75rem)]">
           Clubes VIP interesados
         </h2>
-        <p className="mt-4 text-lg text-muted-foreground">Lo que dejan en la parte «GNZ for VIP Clubs» de la página de inicio. También llega por correo.</p>
+        <p className="mt-4 text-lg text-muted-foreground">Lo que dejan en la parte «MAGMA for VIP Clubs» de la página de inicio. También llega por correo.</p>
         <Suspense fallback={<Skeleton className="mt-6 h-40 w-full" />}>
           <VipLeads />
         </Suspense>
@@ -45,7 +45,7 @@ export default function PlatformPage() {
           Dar de alta un club
         </h2>
         <p className="mt-4 text-lg text-muted-foreground">
-          Se crea con el plan GNZ (49 €/mes, IVA incluido, todo incluido) y 30 días de prueba, y se genera la invitación para su primer administrador.
+          Se crea con todas las funciones de MAGMA y se genera la invitación para su primer administrador.
         </p>
         <div className="mt-10">
           <CreateClubForm />

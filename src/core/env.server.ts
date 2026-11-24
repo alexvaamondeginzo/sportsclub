@@ -8,11 +8,11 @@ import { z } from "zod";
 const serverSchema = z.object({
   SUPABASE_SECRET_KEY: z.string().min(20),
   RESEND_API_KEY: z.string().min(10).optional(),
-  // "GNZ <avisos@tu-dominio.es>": a sender on a domain verified in
+  // "MAGMA <avisos@tu-dominio.es>": a sender on a domain verified in
   // Resend. Checked where it is used, so a typo only turns e-mail off.
   EMAIL_FROM: z.string().optional(),
   CRON_SECRET: z.string().min(32).optional(),
-  // Where requests from «GNZ for VIP Clubs» arrive (the GNZ team's inbox).
+  // Where requests from «MAGMA for VIP Clubs» arrive (the MAGMA team's inbox).
   LEADS_EMAIL: z.email().default("avlab.main@gmail.com"),
 });
 

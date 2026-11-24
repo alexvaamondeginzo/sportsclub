@@ -3,7 +3,7 @@ import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import type { TenantContext } from "@/core/tenant/context";
-import { visibleNav } from "@/modules/registry";
+import { navLabel, visibleNav } from "@/modules/registry";
 import type { HeaderMember } from "./components/club-header";
 
 /** The one top bar of a club for this person: only the sections they can open, plus club settings in the account menu. */
@@ -26,8 +26,8 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
       .filter((e) => e.place === "bar" || (e.place === "training" && !ctx.modules.has("training")))
       .map((e) => ({
         id: e.id,
-        // The sport's word: «Equipos» for team sports, «Grupos» for the rest.
-        label: e.id === "groups" ? ctx.terms.groups : e.label,
+        // The sport's words: «Equipos»/«Grupos», «Partidos»/«Competiciones».
+        label: navLabel(e, ctx.terms),
         href: `/club/${ctx.slug}${e.path}`,
         icon: e.icon,
         badge: e.id === "comms" ? (unread ?? 0) : undefined,

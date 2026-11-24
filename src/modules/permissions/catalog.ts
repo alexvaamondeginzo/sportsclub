@@ -68,6 +68,11 @@ export const PERMISSION_GROUPS: ReadonlyArray<{
     ],
   },
   {
+    id: "competitions",
+    label: "Competición",
+    items: [{ key: "competitions.manage", label: "Crear partidos y competiciones, convocar y apuntar resultados y marcas" }],
+  },
+  {
     id: "admin",
     label: "Administración (solo administradores)",
     items: [

@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { GnzLogo } from "./gnz-logo";
+import { MagmaLogo } from "./magma-logo";
 
-const KEY = "gnz-splash";
+const KEY = "magma-splash";
 
 /**
  * When the app is opened from its icon (installed, standalone mode), the
- * GNZ animation plays on a burgundy screen once per session, then fades.
+ * MAGMA animation plays on a black screen once per session, then fades.
  * In a normal browser tab nothing shows. A tap skips it.
  */
 export function AppSplash() {
@@ -41,9 +41,9 @@ export function AppSplash() {
       role="presentation"
       onClick={() => setState("off")}
       className={`fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-400 ${state === "leaving" ? "opacity-0" : "opacity-100"}`}
-      style={{ background: "radial-gradient(70% 60% at 50% 45%, #44151f 0%, #2d0b12 75%)" }}
+      style={{ background: "radial-gradient(70% 60% at 50% 45%, #1a1a1c 0%, #0b0b0c 75%)" }}
     >
-      <GnzLogo tone="dark" tagline animate title="GNZ for clubs" className="w-[min(72vw,26rem)]" />
+      <MagmaLogo tone="dark" tagline animate title="MAGMA, gestión de clubes deportivos" className="w-[min(78vw,30rem)]" />
     </div>
   );
 }

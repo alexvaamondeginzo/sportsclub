@@ -64,9 +64,9 @@ select throws_ok($$ select * from public.create_club('Mal', 'mal-tz', 'x@test.lo
 select tests.logout();
 
 select is((select count(*) from public.club_modules cm join public.clubs c on c.id = cm.club_id where c.slug = 'club-nuevo'),
-  7::bigint, 'the new club gets the modules of its plan (everything that is built)');
+  8::bigint, 'the new club gets the modules of its plan (everything that is built)');
 
-select is((select monthly_price_cents from public.plans where key = 'base'), 4900, 'one plan: 49 € a month, VAT included');
+select is((select monthly_price_cents from public.plans where key = 'base'), null::integer, 'one plan, price not decided yet (MAGMA)');
 select ok((select max_players is null and is_public from public.plans where key = 'base'), 'with no player limit, and public');
 
 select tests.create_user('boss');
