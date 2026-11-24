@@ -34,6 +34,7 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTri
 import { initials } from "@/lib/text";
 import { cn } from "@/lib/utils";
 import { signOut } from "@/modules/auth/actions";
+import { Volcano } from "@/modules/volcano/components/volcano";
 
 const ICONS = {
   home: Home,
@@ -64,6 +65,8 @@ export type HeaderMember = {
   settingsHref: string | null;
   /** Every section this person can open, in the order of the bar. */
   items: MemberNavItem[];
+  /** Volcano, the assistant (null when the club has it switched off). */
+  volcano: { firstName: string | null; suggestions: string[] } | null;
 };
 
 type Props = {
@@ -107,7 +110,10 @@ export function ClubHeader({ slug, clubName, logoUrl, member }: Props) {
   return (
     <>
       <header className="border-b border-border bg-[#0b0b0c] text-foreground print:hidden">
-        <div className="mx-auto flex min-h-20 max-w-[1440px] items-center gap-x-6 px-5 py-3 md:px-8">
+        <div className="mx-auto flex min-h-20 max-w-[1440px] items-center gap-x-3 px-5 py-3 sm:gap-x-6 md:px-8">
+          {member.volcano ? (
+            <Volcano club={slug} placeName={clubName} firstName={member.volcano.firstName} suggestions={member.volcano.suggestions} />
+          ) : null}
           <Link href={home} className="flex min-w-0 items-center gap-3">
             <HeaderCrest clubName={clubName} logoUrl={logoUrl} />
             <span className="display truncate text-[1.6rem] leading-none uppercase xl:max-w-[15rem]">{clubName}</span>

@@ -20,4 +20,4 @@ export function legalOwner(env: Record<string, string | undefined> = process.env
 }
 
 /** Last substantive change of the texts; shown on each page. */
-export const LEGAL_UPDATED = "6 de noviembre de 2026";
+export const LEGAL_UPDATED = "24 de noviembre de 2026";

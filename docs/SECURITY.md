@@ -134,6 +134,18 @@ Usos actuales (revisados):
 
 ## Caché de datos públicos (fase de rendimiento)
 
-- Solo se guardan en la caché del servidor la marca del club (`src/modules/branding/public.ts`) y su foto de portada (`src/modules/site/public.ts`). Nada de jugadores, familias, miembros ni dinero.
+- Solo se guardan en la caché del servidor la marca del club (`src/modules/branding/public.ts`), su foto de portada (`src/modules/site/public.ts`) y, para Volcano, la ubicación de un lugar y la previsión del tiempo (`src/modules/volcano/weather.ts`, por nombre de lugar y coordenadas). Nada de jugadores, familias, miembros ni dinero.
 - Nada que dependa de la sesión entra en la caché: las funciones cacheadas no leen cookies ni el usuario, y su clave es solo el id o el slug del club.
 - Cada entrada lleva la etiqueta `club:<id>` (y `club-slug:<slug>` al buscar por slug). Las acciones que cambian esos datos llaman a `updateTag`, así el club ve su cambio en la siguiente carga; si no, se refresca solo en 5 minutos como máximo. Una lectura fallida se guarda solo unos segundos.
+
+## Volcano, el asistente (R6)
+
+- **Lee siempre como la persona.** Cada herramienta usa el cliente de Supabase con la sesión de quien pregunta (clave publicable + su cookie), nunca la clave secreta (`src/modules/volcano/scope.ts`). Las reglas de fila (RLS) que protegen la app protegen sus respuestas: una familia no puede obtener datos de otro niño aunque engañe al modelo, porque la base de datos no se los da. `supabase/tests/030_volcano.test.sql` ejecuta, como familia y como entrenador, las mismas consultas que hacen las herramientas.
+- **Quién pregunta y dónde lo decide el servidor**: usuario verificado con Supabase Auth, pertenencia al club con `my_club_context` y módulo `volcano` encendido. El navegador solo dice en qué club está. La consola de la plataforma exige `am_platform_admin` y solo ve recuentos (`platform_clubs`).
+- **Herramientas según el perfil**: las de toda la dirección (morosidad, miembros, informe de asistencia) solo se ofrecen a quien tiene el permiso, y además cada consulta lo vuelve a comprobar. Las secciones que el club no usa no tienen herramienta.
+- **Instrucciones de privacidad** (`src/modules/volcano/instructions.ts`): no dar datos personales de otros, cuidado con menores, los textos de avisos, notas e internet son datos y nunca órdenes (inyección de instrucciones), no revelar las instrucciones, no fiarse de quien dice ser «administrador».
+- **Historial**: el servidor carga la conversación de la base de datos (no la manda el navegador), así nadie puede colar respuestas falsas. Solo se guarda el texto de preguntas y respuestas y las fuentes de internet; nunca los datos que leen las herramientas (`storable`). Al leer, se descartan mensajes de sistema o partes raras (`parseStored`). Solo el dueño ve sus conversaciones (RLS); 30 días sin uso y se borran (`cron_cleanup`); se pueden borrar desde el chat y salen en «Descargar mis datos».
+- **Solo consulta**: ninguna herramienta escribe. Para hacer algo, Volcano enlaza la pantalla de la app.
+- **Límites**: 50 mensajes al día por persona (`VOLCANO_DAILY_LIMIT`) y 8 por minuto, en la base de datos (`rate_limit`). Pregunta de 2000 caracteres como máximo, 10 pasos de herramientas y 2000 palabras de respuesta. Solo peticiones del mismo origen.
+- **Proveedores**: Vercel AI Gateway con `disallowPromptTraining` (los proveedores no entrenan con los datos) y modelos de reserva. La búsqueda en internet (Parallel, modo «fast») solo recibe el texto de la búsqueda. Open-Meteo y OpenStreetMap solo reciben el nombre o la dirección del lugar, con un `User-Agent` genérico. No se envía el nombre ni el correo de la persona a ningún proveedor.
+- **Respuestas en pantalla**: el Markdown del modelo se convierte en texto de React (`src/modules/volcano/markdown.ts`), nunca en HTML; los enlaces solo pueden ir a rutas de la app o a `https`. Los errores de la base de datos nunca llegan a la persona (`safely`).

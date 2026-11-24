@@ -71,10 +71,21 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
    | `EMAIL_FROM` | `MAGMA <avisos@TU-DOMINIO>` | Dominio verificado en Resend |
    | `SENTRY_DSN` | DSN de Sentry | |
    | `LEGAL_NAME`, `LEGAL_TAX_ID`, `LEGAL_ADDRESS`, `LEGAL_EMAIL` | Datos del titular | Salen en `/legal/*` |
+   | `VOLCANO_DAILY_LIMIT` (opcional) | Mensajes de Volcano por persona y día | Por defecto 50 |
+   | `VOLCANO_MODEL`, `VOLCANO_FALLBACK_MODELS`, `VOLCANO_WEB_SEARCH` (opcionales) | Modelo, modelos de reserva y búsqueda web | Ver `.env.example` |
 
 5. **Settings → Domains** → añade `TU-DOMINIO` (y `www` con redirección) y sigue las instrucciones de DNS.
 6. **Settings → Deployment Protection**: deja los *Preview* protegidos con *Vercel Authentication*, para que las versiones de prueba no sean públicas.
 7. Haz *Redeploy* de producción y abre `https://TU-DOMINIO/status`: los tres puntos tienen que salir en verde.
+
+## 3b. Volcano (asistente con IA)
+
+1. En el equipo de Vercel → **AI Gateway**: actívalo y añade un método de pago o créditos (se paga por uso; Vercel regala un pequeño crédito mensual para probar. Volcano usa Haiku, el modelo más barato de Claude, con Sonnet de reserva, y la búsqueda web gratuita de Parallel; una pregunta normal cuesta menos de un céntimo). Pon un **límite de gasto** mensual y un aviso por correo.
+2. En Vercel no hace falta ninguna clave: el proyecto se identifica solo (OIDC). Solo para probar en tu ordenador: **AI Gateway → API Keys → Create** y pégala en `.env.local` como `AI_GATEWAY_API_KEY` (nunca en el repositorio ni en un chat).
+3. Aplica la migración `20261125000100_volcano.sql` (paso 2): activa el módulo en todos los clubes y crea la tabla de conversaciones.
+4. Haz *Redeploy* y abre Volcano en un club: la primera pregunta debe responder. Si dice «todavía no está conectado», el AI Gateway no está activo en ese equipo.
+5. Para apagarlo en un club: consola de la plataforma → el club → Módulos → Volcano → «Desactivar».
+6. Antes de abrirlo a familias, avisa del cambio en la política de privacidad (sección «Volcano» y proveedores nuevos) y revísala con el abogado.
 
 ## 4. Resend: correo
 

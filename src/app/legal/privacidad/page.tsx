@@ -42,6 +42,10 @@ export default function PrivacyPage() {
           correo y WhatsApp.
         </li>
         <li>
+          Conversaciones con <strong>Volcano</strong>, el asistente de la app: el texto de tus preguntas y de sus respuestas. Para responder, Volcano
+          consulta los datos del club con tus mismos permisos, sin ver nada que tú no puedas ver; esos datos no se guardan en la conversación.
+        </li>
+        <li>
           Registros técnicos: historial de cambios dentro de cada club (quién cambió qué y cuándo), contadores de uso para frenar abusos y registros
           del servidor sin el contenido de lo que haces.
         </li>
@@ -65,6 +69,10 @@ export default function PrivacyPage() {
             <td>Ejecución del contrato (art. 6.1.b)</td>
           </tr>
           <tr>
+            <td>Volcano: responder las preguntas que le haces sobre tu club y el deporte, y guardar la conversación para que puedas retomarla</td>
+            <td>Ejecución del contrato (art. 6.1.b)</td>
+          </tr>
+          <tr>
             <td>Seguridad: proteger las cuentas, frenar abusos, registrar cambios y corregir errores</td>
             <td>Interés legítimo en un servicio seguro (art. 6.1.f)</td>
           </tr>
@@ -78,7 +86,10 @@ export default function PrivacyPage() {
           </tr>
         </tbody>
       </table>
-      <p>No usamos tus datos para publicidad, no los vendemos, no hacemos perfiles y no tomamos decisiones automatizadas sobre ti.</p>
+      <p>
+        No usamos tus datos para publicidad, no los vendemos, no hacemos perfiles y no tomamos decisiones automatizadas sobre ti. Volcano solo
+        informa: no cambia nada en la app ni decide nada por ti, y puede equivocarse.
+      </p>
 
       <h2>4. Menores</h2>
       <p>
@@ -120,6 +131,21 @@ export default function PrivacyPage() {
             <td>Unión Europea (Irlanda); empresa de EE. UU.</td>
           </tr>
           <tr>
+            <td>Vercel AI Gateway, con Anthropic (y OpenAI solo si Anthropic falla)</td>
+            <td>Generar las respuestas de Volcano. Reciben la pregunta, el contexto necesario para responderla y los datos del club que Volcano consulta con tus permisos. Sin usarlos para entrenar modelos.</td>
+            <td>EE. UU.</td>
+          </tr>
+          <tr>
+            <td>Parallel (a través de Vercel AI Gateway)</td>
+            <td>Búsquedas en internet de Volcano. Solo recibe el texto de la búsqueda, nunca datos del club</td>
+            <td>EE. UU.</td>
+          </tr>
+          <tr>
+            <td>Open-Meteo y OpenStreetMap (Nominatim)</td>
+            <td>Previsión del tiempo y ubicación de una instalación. Solo reciben el nombre o la dirección del lugar, nunca quién pregunta</td>
+            <td>Suiza y Reino Unido (con decisión de adecuación de la UE)</td>
+          </tr>
+          <tr>
             <td>Sentry</td>
             <td>Avisos de errores técnicos, sin datos personales</td>
             <td>Unión Europea</td>
@@ -139,6 +165,10 @@ export default function PrivacyPage() {
           lo que la ley obligue a conservar.
         </li>
         <li>Solicitudes de MAGMA for VIP Clubs: hasta un año desde el último contacto, salvo que el club pase a ser cliente o pida antes que se borren.</li>
+        <li>
+          Conversaciones con Volcano: 30 días desde la última vez que usas cada una; puedes borrarlas antes desde el propio chat. Nadie del club,
+          tampoco la administración, puede leerlas.
+        </li>
         <li>Contadores contra abusos: 2 días. Registros del servidor: los días que guarda el proveedor de alojamiento.</li>
         <li>Facturas a los clubes: los plazos que marca la ley (en general, 6 años).</li>
       </ul>

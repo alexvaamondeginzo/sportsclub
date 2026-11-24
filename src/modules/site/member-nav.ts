@@ -4,6 +4,7 @@ import { getSessionUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import type { TenantContext } from "@/core/tenant/context";
 import { navLabel, visibleNav } from "@/modules/registry";
+import { volcanoSuggestions } from "@/modules/volcano/suggestions";
 import type { HeaderMember } from "./components/club-header";
 
 /** The one top bar of a club for this person: only the sections they can open, plus club settings in the account menu. */
@@ -16,7 +17,20 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
   ]);
   const nav = visibleNav(ctx);
   const settings = nav.find((e) => e.place === "account");
+  const volcano = ctx.modules.has("volcano")
+    ? {
+        firstName: user?.fullName ? user.fullName.split(" ")[0] : null,
+        suggestions: volcanoSuggestions({
+          roles: ctx.roles,
+          modules: ctx.modules,
+          family: ctx.terms.family,
+          place: ctx.terms.place,
+          canSeeTreasury: ctx.modules.has("treasury") && ctx.permissions.has("treasury.read.all"),
+        }),
+      }
+    : null;
   return {
+    volcano,
     userLabel: user?.fullName || user?.email || "",
     roleLabel: ctx.roles.map((r) => ROLE_LABELS[r]).join(" · "),
     multipleClubs: (myClubs?.length ?? 0) > 1,
