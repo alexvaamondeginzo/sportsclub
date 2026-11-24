@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDistance, formatTime, parseDistance, parseTime, sportEvents } from "@/modules/competitions/events";
+import { formatDistance, formatScore, formatTime, isBetter, parseDistance, parseScore, parseTime, sportEvents } from "@/modules/competitions/events";
 import { isPersonalBest, personalBests, playerTotals, streakText, teamRecord, type ResultRow } from "@/modules/competitions/stats";
 
 describe("marks", () => {
@@ -33,10 +33,21 @@ describe("marks", () => {
     expect(formatDistance(1205)).toBe("12,05 m");
   });
 
-  it("has events for swimming and athletics, none for gymnastics yet", () => {
+  it("has events for swimming, athletics and gymnastics", () => {
     expect(sportEvents("natacion").some((e) => e.key === "100_libre")).toBe(true);
     expect(sportEvents("atletismo").find((e) => e.key === "longitud")?.kind).toBe("distance");
-    expect(sportEvents("gimnasia")).toEqual([]);
+    expect(sportEvents("gimnasia").find((e) => e.key === "suelo")?.kind).toBe("score");
+    expect(sportEvents("futbol")).toEqual([]);
+  });
+
+  it("reads and writes gymnastics scores; the higher one is better", () => {
+    expect(parseScore("13,450")).toBe(13450);
+    expect(parseScore("13.45")).toBe(13450);
+    expect(parseScore("9,8")).toBe(9800);
+    expect(parseScore("abc")).toBeNull();
+    expect(parseScore("0")).toBeNull();
+    expect(formatScore(13450)).toBe("13,450");
+    expect(isBetter({ time_ms: null, distance_cm: null, score_milli: 13500 }, { time_ms: null, distance_cm: null, score_milli: 13450 })).toBe(true);
   });
 });
 

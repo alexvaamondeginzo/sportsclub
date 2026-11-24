@@ -9,7 +9,7 @@ import { formatDate } from "@/lib/dates";
 import { requireCompetitions } from "@/modules/competitions/access";
 import { fullName } from "@/modules/competitions/catalog";
 import { MarkTrend } from "@/modules/competitions/components/charts";
-import { findEvent, formatMark, sportEvents, usesPool } from "@/modules/competitions/events";
+import { findEvent, formatMark, markValue, sportEvents, usesPool } from "@/modules/competitions/events";
 import { personalBests } from "@/modules/competitions/stats";
 
 export const metadata: Metadata = { title: "Marcas personales" };
@@ -37,7 +37,7 @@ async function Bests({
   const [{ data: results }, { data: players }] = await Promise.all([
     supabase
       .from("meet_results")
-      .select("id, player_id, event, time_ms, distance_cm, meet_id, meets!inner(name, held_on, pool_length)")
+      .select("id, player_id, event, time_ms, distance_cm, score_milli, meet_id, meets!inner(name, held_on, pool_length)")
       .eq("club_id", ctx.clubId),
     supabase.from("players").select("id, first_name, last_name").eq("club_id", ctx.clubId).order("first_name"),
   ]);
@@ -102,7 +102,7 @@ async function Bests({
                 <span className="figure text-4xl text-primary">{formatMark(b)}</span>
                 <MarkTrend
                   kind={event?.kind ?? "time"}
-                  points={history.map((r) => ({ label: d(r.held_on), value: r.time_ms ?? r.distance_cm ?? 0, text: formatMark(r) }))}
+                  points={history.map((r) => ({ label: d(r.held_on), value: markValue(r), text: formatMark(r) }))}
                 />
               </li>
             );

@@ -1,0 +1,29 @@
+# Clubes de demostración
+
+Un club por deporte (`demo-futbol`, `demo-tenis`, `demo-natacion`…) con datos de ejemplo de todo lo que usa ese deporte, para ver la app desde cada perfil. Todo es inventado y el nombre del club lleva «Demo».
+
+## Qué trae cada club
+
+- Temporada 2026/27, sus categorías, niveles, sede y campos/pistas/calles.
+- Dos grupos con horario (dos días por semana), 19 jugadores (uno «a prueba»), sesiones de las últimas cinco semanas con asistencia y de las dos próximas con respuestas, un día cerrado (Navidad) y una sesión suspendida.
+- Cuotas: mensual, matrícula y licencia; septiembre y octubre pagados, noviembre a medias; descuento de hermanos en la cuota de Marta.
+- Avisos (uno fijado y uno para un solo grupo).
+- **Deportes de equipo** (fútbol, fútbol sala, baloncesto, voleibol, rugby): 16 partidos (12 jugados con convocatoria, titulares y estadísticas; uno próximo con convocatoria; otro sin ella). Sin torneos ni reservas.
+- **Raqueta** (bádminton, pádel, tenis): liga social terminada con todos sus resultados, torneo de Navidad con inscripción abierta, normas de reserva y pistas reservadas. Sin Competición.
+- **Marcas** (natación, atletismo, gimnasia): cuatro competiciones con marcas que mejoran (natación con piscina de 25 y 50 m; gimnasia con notas por aparato) y una próxima.
+
+## Cuentas
+
+Se crean a mano en Supabase → Authentication → **Add user → Create new user**, marcando **Auto Confirm User** y con la contraseña que decidáis (no se guarda en ningún sitio del repo):
+
+| Correo | Perfil |
+| --- | --- |
+| `avlab.main+<deporte>directiva@gmail.com` | Administrador del club |
+| `avlab.main+<deporte>entrenador@gmail.com` | Entrenador de los dos grupos |
+| `avlab.main+<deporte>jugador@gmail.com` | Jugador (Daniel Ortega) y familiar de su hermana Marta |
+
+`<deporte>`: `futbol`, `futbolsala`, `baloncesto`, `voleibol`, `rugby`, `badminton`, `padel`, `tenis`, `atletismo`, `gimnasia`, `natacion`. Los correos con `+…` llegan al buzón de `avlab.main@gmail.com`, que además entra como administrador en todos los clubes demo.
+
+## Crear o repetir
+
+Ejecutar `supabase/demo/demo_clubs.sql` en el SQL Editor de Supabase (o con `psql`). Crea los clubes que falten y enlaza las cuentas que existan; al final lista qué cuentas faltan. Se puede repetir cuantas veces haga falta: no duplica nada.

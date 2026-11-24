@@ -44,7 +44,7 @@ async function Meet({
     // All the visible marks of the club: they say which ones here are personal bests.
     supabase
       .from("meet_results")
-      .select("id, player_id, event, time_ms, distance_cm, position, meet_id, meets!inner(held_on, pool_length)")
+      .select("id, player_id, event, time_ms, distance_cm, score_milli, position, meet_id, meets!inner(held_on, pool_length)")
       .eq("club_id", ctx.clubId),
     supabase.from("players").select("id, first_name, last_name, status").eq("club_id", ctx.clubId).order("first_name"),
   ]);
@@ -56,7 +56,7 @@ async function Meet({
   const events = sportEvents(ctx.sport);
   const order = new Map(events.map((e, i) => [e.key, i]));
   const byEvent = new Map<string, typeof here>();
-  for (const r of [...here].sort((a, b) => (a.position ?? 999) - (b.position ?? 999) || (a.time_ms ?? 0) - (b.time_ms ?? 0) || (b.distance_cm ?? 0) - (a.distance_cm ?? 0))) {
+  for (const r of [...here].sort((a, b) => (a.position ?? 999) - (b.position ?? 999) || (a.time_ms ?? 0) - (b.time_ms ?? 0) || (b.distance_cm ?? 0) - (a.distance_cm ?? 0) || (b.score_milli ?? 0) - (a.score_milli ?? 0))) {
     byEvent.set(r.event, [...(byEvent.get(r.event) ?? []), r]);
   }
   const eventKeys = [...byEvent.keys()].sort((a, b) => (order.get(a) ?? 999) - (order.get(b) ?? 999));

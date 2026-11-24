@@ -9,7 +9,7 @@ import { fail, ok, type ActionResult } from "@/core/errors/result";
 import { authorizeClubAction } from "@/core/tenant/context";
 import { formToObject, parseForm } from "@/lib/forms";
 import { zonedToUtc } from "@/modules/bookings/slots";
-import { findEvent, parseDistance, parseTime } from "./events";
+import { findEvent, parseMark } from "./events";
 import { gameSchema, markSchema, meetSchema, resultSchema } from "./schemas";
 
 const manage = { module: "competitions", permission: "competitions.manage" } as const;
@@ -209,11 +209,10 @@ export async function addMark(_prev: ActionResult | null, formData: FormData): P
   if (!ctx) return fail(NOT_ALLOWED);
   const event = findEvent(ctx.sport, d.event);
   if (!event) return fail("Revisa los campos marcados.", { event: ["Elige la prueba."] });
-  const value = event.kind === "time" ? parseTime(d.mark) : parseDistance(d.mark);
+  const value = parseMark(event.kind, d.mark);
   if (value === null) {
-    return fail("Revisa los campos marcados.", {
-      mark: [event.kind === "time" ? "Escribe el tiempo así: 34.56 o 1:02.34" : "Escribe la marca en metros, así: 5.42"],
-    });
+    const hint = { time: "Escribe el tiempo así: 34.56 o 1:02.34", distance: "Escribe la marca en metros, así: 5.42", score: "Escribe la nota así: 13,450" };
+    return fail("Revisa los campos marcados.", { mark: [hint[event.kind]] });
   }
   const supabase = await createClient();
   const { error } = await supabase.from("meet_results").insert({
@@ -223,6 +222,7 @@ export async function addMark(_prev: ActionResult | null, formData: FormData): P
     event: event.key,
     time_ms: event.kind === "time" ? value : null,
     distance_cm: event.kind === "distance" ? value : null,
+    score_milli: event.kind === "score" ? value : null,
     position: d.position,
   });
   if (error) {

@@ -1,7 +1,7 @@
 -- R5: partidos con convocatoria y estadísticas; competiciones con marcas (migración 20261124000100).
 begin;
 set search_path = public, tap;
-select plan(22);
+select plan(24);
 select tests.seed();
 
 select ok(exists (select 1 from public.club_modules where club_id = tests.id('club_a') and module_key = 'competitions' and enabled),
@@ -69,6 +69,14 @@ select throws_ok($$
   insert into public.meet_results (club_id, meet_id, player_id, event, time_ms, distance_cm)
   values (tests.id('club_a'), '00000000-0000-0000-0000-00000000bb01', tests.id('kid_a2'), '50_libre', 30000, 500)
 $$, '23514', null, 'a mark is a time or a distance, not both');
+select lives_ok($$
+  insert into public.meet_results (club_id, meet_id, player_id, event, score_milli)
+  values (tests.id('club_a'), '00000000-0000-0000-0000-00000000bb01', tests.id('kid_a2'), 'suelo', 13450)
+$$, 'a gymnastics score is a mark too');
+select throws_ok($$
+  insert into public.meet_results (club_id, meet_id, player_id, event, time_ms, score_milli)
+  values (tests.id('club_a'), '00000000-0000-0000-0000-00000000bb01', tests.id('kid_a2'), 'salto', 30000, 13000)
+$$, '23514', null, 'but never together with a time');
 select throws_ok($$
   insert into public.meet_results (club_id, meet_id, player_id, event, time_ms)
   values (tests.id('club_a'), '00000000-0000-0000-0000-00000000bb01', tests.id('kid_a1'), '50_libre', 33000)

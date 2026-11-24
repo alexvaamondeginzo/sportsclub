@@ -3,13 +3,15 @@ import type { Sport } from "@/core/sports";
 /**
  * Pruebas de los deportes de marca. La clave se guarda en
  * meet_results.event; el nombre solo se muestra. «time»: gana el menor
- * tiempo; «distance»: gana la mayor distancia o altura.
+ * tiempo; «distance»: gana la mayor distancia o altura; «score»: gana la
+ * mayor puntuación (gimnasia).
  */
-export type EventKind = "time" | "distance";
+export type EventKind = "time" | "distance" | "score";
 export type SportEvent = { key: string; label: string; kind: EventKind };
 
 const t = (key: string, label: string): SportEvent => ({ key, label, kind: "time" });
 const d = (key: string, label: string): SportEvent => ({ key, label, kind: "distance" });
+const sc = (key: string, label: string): SportEvent => ({ key, label, kind: "score" });
 
 const SWIM: SportEvent[] = [
   t("50_libre", "50 libre"),
@@ -67,9 +69,29 @@ const ATHLETICS: SportEvent[] = [
   d("martillo", "Lanzamiento de martillo"),
 ];
 
-const BY_SPORT: Partial<Record<Sport, SportEvent[]>> = { natacion: SWIM, atletismo: ATHLETICS };
+// Gimnasia artística (femenina y masculina) y rítmica: nota por aparato y general.
+const GYM: SportEvent[] = [
+  sc("suelo", "Suelo"),
+  sc("salto", "Salto"),
+  sc("asimetricas", "Barras asimétricas"),
+  sc("barra_equilibrio", "Barra de equilibrio"),
+  sc("caballo_arcos", "Caballo con arcos"),
+  sc("anillas", "Anillas"),
+  sc("paralelas", "Paralelas"),
+  sc("barra_fija", "Barra fija"),
+  sc("general_artistica", "Concurso general (artística)"),
+  sc("manos_libres", "Manos libres (rítmica)"),
+  sc("aro", "Aro"),
+  sc("pelota", "Pelota"),
+  sc("mazas", "Mazas"),
+  sc("cinta", "Cinta"),
+  sc("cuerda", "Cuerda"),
+  sc("general_ritmica", "Concurso general (rítmica)"),
+];
 
-/** The events of a sport (empty when it has no marks yet, e.g. gymnastics). */
+const BY_SPORT: Partial<Record<Sport, SportEvent[]>> = { natacion: SWIM, atletismo: ATHLETICS, gimnasia: GYM };
+
+/** The events of a sport (empty for team and racket sports). */
 export function sportEvents(sport: Sport | null): SportEvent[] {
   return (sport && BY_SPORT[sport]) || [];
 }
@@ -137,17 +159,40 @@ export function formatDistance(cm: number): string {
   return `${Math.floor(cm / 100)},${String(cm % 100).padStart(2, "0")} m`;
 }
 
-export type Mark = { time_ms: number | null; distance_cm: number | null };
+/** «13.45», «13,450», «9,8» → milésimas (13450). Notas de 0,001 a 99,999. */
+export function parseScore(input: string): number | null {
+  const m = /^(\d{1,2})(?:[.,](\d{1,3}))?$/.exec(input.trim().replace(/\s+/g, ""));
+  if (!m) return null;
+  const v = Number(m[1]) * 1000 + Number((m[2] ?? "0").padEnd(3, "0"));
+  return v > 0 && v <= 99_999 ? v : null;
+}
+
+/** 13450 → «13,450». */
+export function formatScore(milli: number): string {
+  return `${Math.floor(milli / 1000)},${String(milli % 1000).padStart(3, "0")}`;
+}
+
+export type Mark = { time_ms: number | null; distance_cm: number | null; score_milli?: number | null };
 
 export function formatMark(m: Mark): string {
   if (m.time_ms !== null) return formatTime(m.time_ms);
   if (m.distance_cm !== null) return formatDistance(m.distance_cm);
+  if (m.score_milli != null) return formatScore(m.score_milli);
   return "—";
 }
 
-/** Is `a` better than `b`? Times: lower; distances: higher. */
+/** The number a mark is compared by (its unit depends on the event). */
+export const markValue = (m: Mark): number => m.time_ms ?? m.distance_cm ?? m.score_milli ?? 0;
+
+/** Is `a` better than `b`? Times: lower; distances and scores: higher. */
 export function isBetter(a: Mark, b: Mark): boolean {
   if (a.time_ms !== null && b.time_ms !== null) return a.time_ms < b.time_ms;
   if (a.distance_cm !== null && b.distance_cm !== null) return a.distance_cm > b.distance_cm;
+  if (a.score_milli != null && b.score_milli != null) return a.score_milli > b.score_milli;
   return false;
+}
+
+/** Parses what the coach typed for an event of this kind. */
+export function parseMark(kind: EventKind, input: string): number | null {
+  return kind === "time" ? parseTime(input) : kind === "distance" ? parseDistance(input) : parseScore(input);
 }

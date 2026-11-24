@@ -114,7 +114,7 @@ export function SeasonChart({
 }
 
 /** Evolución de las marcas de una prueba (la mejor marca, arriba). */
-export function MarkTrend({ points, kind }: { points: { label: string; value: number; text: string }[]; kind: "time" | "distance" }) {
+export function MarkTrend({ points, kind }: { points: { label: string; value: number; text: string }[]; kind: "time" | "distance" | "score" }) {
   if (points.length < 2) return null;
   const W = 320;
   const H = 90;

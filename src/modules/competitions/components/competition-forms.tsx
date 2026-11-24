@@ -345,7 +345,7 @@ export function MarkForm({
   slug: string;
   meetId: string;
   players: Option[];
-  events: { value: string; label: string; kind: "time" | "distance" }[];
+  events: { value: string; label: string; kind: "time" | "distance" | "score" }[];
 }) {
   const [state, action] = useActionState(addMark, null);
   const [event, setEvent] = useState(events[0]?.value ?? "");
@@ -359,8 +359,8 @@ export function MarkForm({
         <SelectField name="event" label="Prueba" value={event} onChange={(e) => setEvent(e.target.value)} options={events} state={state} />
         <TextField
           name="mark"
-          label={kind === "time" ? "Tiempo" : "Marca (m)"}
-          placeholder={kind === "time" ? "1:02.34" : "5.42"}
+          label={kind === "time" ? "Tiempo" : kind === "distance" ? "Marca (m)" : "Nota"}
+          placeholder={kind === "time" ? "1:02.34" : kind === "distance" ? "5.42" : "13,450"}
           inputMode="decimal"
           autoComplete="off"
           required

@@ -1539,6 +1539,7 @@ export type Database = {
           meet_id: string;
           player_id: string;
           position: number | null;
+          score_milli: number | null;
           time_ms: number | null;
         };
         ComputedFields: never;
@@ -1551,6 +1552,7 @@ export type Database = {
           meet_id: string;
           player_id: string;
           position?: number | null;
+          score_milli?: number | null;
           time_ms?: number | null;
         };
         Update: {
@@ -1562,6 +1564,7 @@ export type Database = {
           meet_id?: string;
           player_id?: string;
           position?: number | null;
+          score_milli?: number | null;
           time_ms?: number | null;
         };
         Relationships: [
