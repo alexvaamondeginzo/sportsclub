@@ -395,11 +395,10 @@ body:has(.site) {
 
 /*
  * MAGMA logo animation: the letters rise from the ground one after
- * another, the G turns into place and the volcano draws itself on its
+ * another, the orange ring draws itself and the volcano comes up on its
  * bar; then the tagline appears.
  */
-.magma-logo path,
-.magma-logo g {
+.magma-logo path {
   transform-box: fill-box;
 }
 .magma-play .magma-l {
@@ -414,13 +413,12 @@ body:has(.site) {
 .magma-play .magma-l4 {
   animation-delay: 0.32s;
 }
-.magma-play .magma-g {
-  transform-origin: 50% 50%;
-  animation: magma-turn 0.9s cubic-bezier(0.3, 0.9, 0.3, 1.1) 0.12s both;
+.magma-play .magma-arc {
+  stroke-dasharray: 1;
+  animation: magma-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
 }
 .magma-play .magma-volcano {
-  stroke-dasharray: 1;
-  animation: magma-draw 0.7s ease-out 0.85s both;
+  animation: magma-rise 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) 0.8s both;
 }
 .magma-play .magma-tagline {
   animation: magma-fade 0.5s ease-out 1.25s both;
@@ -429,15 +427,6 @@ body:has(.site) {
   from {
     transform: translateY(70%);
     opacity: 0;
-  }
-}
-@keyframes magma-turn {
-  0% {
-    transform: translateY(60%) rotate(-180deg) scale(0.6);
-    opacity: 0;
-  }
-  60% {
-    opacity: 1;
   }
 }
 @keyframes magma-draw {
