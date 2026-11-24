@@ -4,10 +4,11 @@ import { Wordmark } from "@/components/brand/wordmark";
 import { signOut } from "@/modules/auth/actions";
 
 /** Top bar for pages outside a club (club picker, platform console, account). */
-export function AppHeader({ email, children }: { email?: string; children?: React.ReactNode }) {
+export function AppHeader({ email, children, leading }: { email?: string; children?: React.ReactNode; leading?: React.ReactNode }) {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-[#0b0b0c]/95 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-[1400px] items-center gap-6 px-5 md:px-12">
+        {leading}
         <Wordmark href="/clubs" />
         <nav className="flex flex-1 items-center gap-4">{children}</nav>
         {email ? (

@@ -33,7 +33,8 @@ select is_empty(
   $$ select c.table_name::text from information_schema.columns c
        join information_schema.tables t on t.table_schema = c.table_schema and t.table_name = c.table_name
       where c.table_schema = 'public' and c.column_name = 'club_id' and t.table_type = 'BASE TABLE'
-        and c.is_nullable = 'YES' and c.table_name <> 'audit_log' $$,
+        -- volcano_chats: personal (one owner); club_id null = the platform console's assistant.
+        and c.is_nullable = 'YES' and c.table_name not in ('audit_log', 'volcano_chats') $$,
   'club_id is NOT NULL in every tenant table'
 );
 

@@ -4,11 +4,11 @@
 
 Plataforma SaaS multi-tenant para la gestión de clubes deportivos de todos los deportes: equipo (partidos con convocatoria y estadísticas), raqueta (torneos y reservas) y marca (natación y atletismo, con marcas personales).
 
-Estado: fases 1–12 terminadas; producción lista para activar con el primer club ([docs/LAUNCH.md](docs/LAUNCH.md)). Reorganización R1 hecha: los clubes ya no tienen web pública; cada club es una app privada con una sola barra superior por perfil. Marca MAGMA (logo vectorial animado en `src/components/brand`). Desplegado en https://sportsclub-swart.vercel.app.
+Estado: fases 1–12 terminadas; producción lista para activar con el primer club ([docs/LAUNCH.md](docs/LAUNCH.md)). Reorganización R1 hecha: los clubes ya no tienen web pública; cada club es una app privada con una sola barra superior por perfil. Marca MAGMA (logo vectorial animado en `src/components/brand`). **Volcano** (R6): asistente con IA en la barra de cada club, que responde con los datos que cada persona ya puede ver (agenda, partidos, lugar y tiempo, pagos, avisos…) y con conocimiento general de deporte y gestión de clubes. Desplegado en https://sportsclub-swart.vercel.app.
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components) · React 19 · TypeScript estricto · Tailwind CSS 4 · shadcn/ui · Supabase (PostgreSQL, Auth, Storage, RLS) · Zod · Vitest · pgTAP · GitHub Actions · Vercel y Supabase en Irlanda (UE).
+Next.js 16 (App Router, Cache Components) · React 19 · AI SDK 7 + Vercel AI Gateway (Volcano) · TypeScript estricto · Tailwind CSS 4 · shadcn/ui · Supabase (PostgreSQL, Auth, Storage, RLS) · Zod · Vitest · pgTAP · GitHub Actions · Vercel y Supabase en Irlanda (UE).
 
 ## Comandos
 

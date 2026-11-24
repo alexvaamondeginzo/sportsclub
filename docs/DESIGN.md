@@ -96,6 +96,14 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - Deportes de raqueta: su competición siguen siendo los **Torneos**.
 - Todo el club ve el calendario y los resultados; convocatoria, estadísticas y marcas de cada jugador solo las ve quien puede ver a ese jugador (dirección, sus entrenadores y su familia). Escriben administración y entrenadores (`competitions.manage`).
 
+## Volcano, el asistente (R6)
+
+- Botón pequeño con el volcán y la palabra «Volcano» (en el móvil solo el icono) **arriba a la izquierda** de la barra de cada club, delante del escudo, y en la cabecera de la consola de la plataforma. Al tocarlo, el chat se abre desde la izquierda: panel de 28 rem en el ordenador, pantalla completa en el móvil.
+- Saludo con el nombre, cuatro preguntas sugeridas según el perfil, el deporte y las secciones del club (`src/modules/volcano/suggestions.ts`), y el campo para escribir (Intro envía, Mayús+Intro salta de línea). Mientras consulta, dice qué está mirando («Consultando el calendario…», «Consultando el tiempo…»). Las respuestas llevan negritas, listas, enlaces «Cómo llegar» a Google Maps, enlaces a la pantalla de la app (cierran el panel) y las fuentes de internet como etiquetas.
+- «Conversaciones guardadas» (reloj) y «Nueva conversación» (+) en la cabecera del panel; cada conversación se puede borrar, o todas. Debajo del campo, siempre: usa solo lo que tú puedes ver y puede equivocarse.
+- El código del chat se descarga solo al abrir el panel (`next/dynamic`), así no pesa en el resto de páginas.
+- Sin clave del AI Gateway, el panel abre igual y explica que se está terminando de conectar.
+
 ## Formularios (fase I3)
 
 - **Fechas siempre dd/mm/aaaa** (`src/components/forms/date-field.tsx`): el campo de fecha nativo sigue el idioma del navegador (a menudo mm/dd/yyyy). Se escriben los números y las barras salen solas, o se abre el calendario con el botón. El formulario sigue recibiendo yyyy-mm-dd. `TextField type="date"` lo usa automáticamente.

@@ -3053,6 +3053,52 @@ export type Database = {
         };
         Relationships: [];
       };
+      volcano_chats: {
+        Row: {
+          club_id: string | null;
+          created_at: string;
+          id: string;
+          messages: NonNullable<Json>;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id?: string | null;
+          created_at?: string;
+          id?: string;
+          messages?: NonNullable<Json>;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Update: {
+          club_id?: string | null;
+          created_at?: string;
+          id?: string;
+          messages?: NonNullable<Json>;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "volcano_chats_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "volcano_chats_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       player_balances: {
