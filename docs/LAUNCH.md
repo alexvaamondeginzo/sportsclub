@@ -80,7 +80,7 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
 
 ## 3b. Volcano (asistente con IA)
 
-1. En el equipo de Vercel → **AI Gateway**: actívalo y añade un método de pago o créditos (se paga por uso; una pregunta normal cuesta céntimos). Pon un **límite de gasto** mensual y un aviso por correo.
+1. En el equipo de Vercel → **AI Gateway**: actívalo y añade un método de pago o créditos (se paga por uso; Vercel regala un pequeño crédito mensual para probar. Volcano usa Haiku, el modelo más barato de Claude, con Sonnet de reserva, y la búsqueda web gratuita de Parallel; una pregunta normal cuesta menos de un céntimo). Pon un **límite de gasto** mensual y un aviso por correo.
 2. En Vercel no hace falta ninguna clave: el proyecto se identifica solo (OIDC). Solo para probar en tu ordenador: **AI Gateway → API Keys → Create** y pégala en `.env.local` como `AI_GATEWAY_API_KEY` (nunca en el repositorio ni en un chat).
 3. Aplica la migración `20261125000100_volcano.sql` (paso 2): activa el módulo en todos los clubes y crea la tabla de conversaciones.
 4. Haz *Redeploy* y abre Volcano en un club: la primera pregunta debe responder. Si dice «todavía no está conectado», el AI Gateway no está activo en ese equipo.

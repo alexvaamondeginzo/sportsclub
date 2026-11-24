@@ -131,12 +131,12 @@ export default function PrivacyPage() {
             <td>Unión Europea (Irlanda); empresa de EE. UU.</td>
           </tr>
           <tr>
-            <td>Vercel AI Gateway, con Anthropic (y OpenAI solo si el anterior falla)</td>
+            <td>Vercel AI Gateway, con Anthropic (y OpenAI solo si Anthropic falla)</td>
             <td>Generar las respuestas de Volcano. Reciben la pregunta, el contexto necesario para responderla y los datos del club que Volcano consulta con tus permisos. Sin usarlos para entrenar modelos.</td>
             <td>EE. UU.</td>
           </tr>
           <tr>
-            <td>Perplexity (a través de Vercel AI Gateway)</td>
+            <td>Parallel (a través de Vercel AI Gateway)</td>
             <td>Búsquedas en internet de Volcano. Solo recibe el texto de la búsqueda, nunca datos del club</td>
             <td>EE. UU.</td>
           </tr>

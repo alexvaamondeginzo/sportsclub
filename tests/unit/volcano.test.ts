@@ -322,3 +322,18 @@ describe("volcano · failures", () => {
     expect(() => one({ data: null, error: { code: "42501", message: "no" } })).toThrow("no");
   });
 });
+
+describe("volcano · cost", () => {
+  it("uses the cheaper model first, with stronger ones as fallback", async () => {
+    const { volcanoModels } = await import("@/modules/volcano/config");
+    const before = { m: process.env.VOLCANO_MODEL, f: process.env.VOLCANO_FALLBACK_MODELS };
+    delete process.env.VOLCANO_MODEL;
+    delete process.env.VOLCANO_FALLBACK_MODELS;
+    expect(volcanoModels()).toEqual({ main: "anthropic/claude-haiku-5.5", fallbacks: ["anthropic/claude-sonnet-5.5", "openai/gpt-5.5"] });
+    process.env.VOLCANO_MODEL = "anthropic/claude-sonnet-5.5";
+    expect(volcanoModels().fallbacks).toEqual(["openai/gpt-5.5"]);
+    if (before.m === undefined) delete process.env.VOLCANO_MODEL;
+    else process.env.VOLCANO_MODEL = before.m;
+    if (before.f !== undefined) process.env.VOLCANO_FALLBACK_MODELS = before.f;
+  });
+});

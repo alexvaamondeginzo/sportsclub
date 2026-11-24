@@ -30,7 +30,8 @@ import { weatherTool } from "./tools/weather";
  */
 export function volcanoTools(scope: VolcanoScope): ToolSet {
   const web: ToolSet = webSearchEnabled()
-    ? { web_search: gateway.tools.perplexitySearch({ maxResults: 6, searchLanguageFilter: ["es", "en"], maxTokens: 12_000 }) }
+    ? // Parallel in «fast» mode, set here (not by the model), is free on AI Gateway.
+      { web_search: gateway.tools.parallelSearch({ mode: "fast", maxResults: 6, location: "es" }) }
     : {};
   if (scope.kind === "platform") {
     return { platform_overview: platformOverviewTool(scope), weather: weatherTool(scope), ...web };

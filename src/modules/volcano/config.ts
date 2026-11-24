@@ -9,8 +9,9 @@ import "server-only";
 
 /** Main model and, in order, the ones the Gateway tries if it fails. */
 export function volcanoModels(): { main: string; fallbacks: string[] } {
-  const main = process.env.VOLCANO_MODEL?.trim() || "anthropic/claude-sonnet-5.5";
-  const fallbacks = (process.env.VOLCANO_FALLBACK_MODELS ?? "anthropic/claude-haiku-5.5,openai/gpt-5.5")
+  // Haiku answers almost everything a club asks and costs much less; Sonnet steps in if it fails.
+  const main = process.env.VOLCANO_MODEL?.trim() || "anthropic/claude-haiku-5.5";
+  const fallbacks = (process.env.VOLCANO_FALLBACK_MODELS ?? "anthropic/claude-sonnet-5.5,openai/gpt-5.5")
     .split(",")
     .map((s) => s.trim())
     .filter((s) => s && s !== main);
@@ -28,7 +29,7 @@ export function volcanoConfigured(): boolean {
   return Boolean(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL === "1");
 }
 
-/** Web search (Perplexity through the Gateway). On by default; VOLCANO_WEB_SEARCH=off turns it off. */
+/** Web search (Parallel, free «fast» mode, through the Gateway). On by default; VOLCANO_WEB_SEARCH=off turns it off. */
 export function webSearchEnabled(): boolean {
   return (process.env.VOLCANO_WEB_SEARCH ?? "on").toLowerCase() !== "off";
 }
