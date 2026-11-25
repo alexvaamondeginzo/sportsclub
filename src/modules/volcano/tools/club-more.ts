@@ -11,8 +11,7 @@ const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "yyyy-mm-dd");
 /** Charges and payments the person can see: their family's, or (treasury) anyone's. */
 export function paymentsTool(scope: ClubScope) {
   return tool({
-    description:
-      "Recibos y pagos: lo pendiente (con vencimiento y si está atrasado), lo pagado recientemente y cómo pagar (IBAN, instrucciones del club). Una familia ve solo lo de sus jugadores; quien lleva los pagos puede filtrar por un jugador.",
+    description: "Recibos pendientes y pagados y cómo pagar (IBAN, instrucciones). Familias: solo lo suyo.",
     inputSchema: z.object({
       playerId: z.uuid().optional().describe("Solo un jugador."),
       includePaid: z.boolean().optional().describe("Incluir los últimos recibos pagados."),
@@ -55,8 +54,7 @@ export function paymentsTool(scope: ClubScope) {
 /** Treasury staff: how collections are going. */
 export function treasuryOverviewTool(scope: ClubScope) {
   return tool({
-    description:
-      "Solo para quien lleva los pagos del club: resumen de un periodo (debido, cobrado, atrasado, nº de pagos) y la lista de jugadores con recibos atrasados (morosidad) con importe y antigüedad.",
+    description: "Solo tesorería: resumen de cobros de un periodo y lista de morosos.",
     inputSchema: z.object({
       from: isoDay.optional().describe("Inicio del periodo (por defecto, día 1 del mes actual)."),
       to: isoDay.optional().describe("Fin del periodo (por defecto, hoy)."),
@@ -103,7 +101,7 @@ export function treasuryOverviewTool(scope: ClubScope) {
 /** Announcements the person received. */
 export function announcementsTool(scope: ClubScope) {
   return tool({
-    description: "Avisos del club que le han llegado a la persona (título, texto, autor, fecha, si está leído). Puede pedir solo los no leídos o buscar por palabra.",
+    description: "Avisos recibidos por la persona (texto, autor, fecha, leído). Puede filtrar no leídos o buscar.",
     inputSchema: z.object({
       unreadOnly: z.boolean().optional(),
       search: z.string().max(80).optional(),
@@ -139,8 +137,7 @@ export function announcementsTool(scope: ClubScope) {
 /** Court bookings: mine, the rules and what is free on a day. */
 export function bookingsTool(scope: ClubScope) {
   return tool({
-    description:
-      "Reservas de pistas: mis próximas reservas, las normas del club (horario, duración, antelación, cancelación) y la ocupación de un día (qué está libre). No reserva: para reservar, enlaza a la app.",
+    description: "Reservas: mis reservas, normas del club y ocupación de un día. No reserva.",
     inputSchema: z.object({ day: isoDay.optional().describe("Día a consultar (por defecto hoy).") }),
     execute: ({ day }) =>
       safely("bookings", async () => {
@@ -191,7 +188,7 @@ export function bookingsTool(scope: ClubScope) {
 /** Tournaments: open ones, dates, and the person's entries. */
 export function tournamentsTool(scope: ClubScope) {
   return tool({
-    description: "Torneos del club: estado, fechas, inscripción (si está abierta, hasta cuándo, precio) y las inscripciones de los jugadores de la persona. Con tournamentId, la lista de inscritos.",
+    description: "Torneos: estado, fechas, inscripción y precio; con tournamentId, inscritos.",
     inputSchema: z.object({ tournamentId: z.uuid().optional() }),
     execute: ({ tournamentId }) =>
       safely("tournaments", async () => {
@@ -249,8 +246,7 @@ export function tournamentsTool(scope: ClubScope) {
 /** Coaches and admins: attendance over a period. */
 export function attendanceReportTool(scope: ClubScope) {
   return tool({
-    description:
-      "Para entrenadores y administración: asistencia a los entrenamientos en un periodo (por defecto, últimos 30 días): sesiones, % de asistencia por sesión y jugadores con más faltas. Solo los grupos que la persona puede ver.",
+    description: "Staff: asistencia en un periodo (por defecto 30 días) por sesión y jugadores con más faltas.",
     inputSchema: z.object({ groupId: z.uuid().optional(), from: isoDay.optional(), to: isoDay.optional() }),
     execute: ({ groupId, from, to }) =>
       safely("attendance_report", async () => {
@@ -299,7 +295,7 @@ export function attendanceReportTool(scope: ClubScope) {
 /** Admins: the people of the club (staff and families with an account). */
 export function membersTool(scope: ClubScope) {
   return tool({
-    description: "Solo administración del club: personas con cuenta en el club (nombre, correo, perfil, estado). Puede buscar por nombre o filtrar por perfil.",
+    description: "Solo administración: personas con cuenta en el club (nombre, correo, perfil, estado).",
     inputSchema: z.object({
       query: z.string().max(80).optional(),
       role: z.enum(["admin", "coach", "guardian", "player"]).optional(),
@@ -327,7 +323,7 @@ export function membersTool(scope: ClubScope) {
 /** Team sports: the season so far. */
 export function teamStatsTool(scope: ClubScope) {
   return tool({
-    description: "Deportes de equipo: balance de la temporada (desde el 1 de agosto) de un equipo o del club: victorias, empates, derrotas, goles/puntos a favor y en contra, racha y últimos 5 resultados.",
+    description: "Deportes de equipo: balance de la temporada (V-E-D, goles, racha, últimos 5).",
     inputSchema: z.object({ groupId: z.uuid().optional(), from: isoDay.optional() }),
     execute: ({ groupId, from }) =>
       safely("team_stats", async () => {

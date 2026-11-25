@@ -14,8 +14,7 @@ export function weatherTool(scope: VolcanoScope) {
   const tz = scope.kind === "club" ? scope.ctx.timezone : "Europe/Madrid";
   const fallbackPlace = scope.kind === "club" ? scope.ctx.branding.address : null;
   return tool({
-    description:
-      "Previsión del tiempo (lluvia, temperatura, viento, UV) para un día y lugar, hasta 16 días vista. Pasa la dirección o el lugar del evento (del calendario) y la hora si la sabes; sin lugar usa la dirección del club. Úsala para «¿lloverá?», «¿hará frío?», «¿qué ropa llevo?», «¿se suspenderá por lluvia?».",
+    description: "Previsión del tiempo (hasta 16 días) para un día, hora y lugar del evento; sin lugar, la dirección del club.",
     inputSchema: z.object({
       date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe("Día (yyyy-mm-dd)."),
       time: z.string().regex(/^\d{2}:\d{2}$/).optional().describe("Hora local del evento (hh:mm)."),

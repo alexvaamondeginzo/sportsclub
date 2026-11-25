@@ -33,8 +33,7 @@ type Item = {
  */
 export function scheduleTool(scope: ClubScope) {
   return tool({
-    description:
-      "Calendario del club entre dos fechas (por defecto, de hoy a 14 días): entrenamientos, partidos (rival, casa/fuera, lugar, resultado si ya se jugó), competiciones, torneos y días sin entrenamiento (festivos, cierres). Cada evento trae lugar, enlace para llegar y enlace a la app. Marca con mine=true lo que afecta a la persona (sus jugadores o los grupos que entrena). Para fechas pasadas devuelve resultados. Máximo 120 días por consulta.",
+    description: "Calendario entre dos fechas (por defecto hoy+14 días, máx. 120): entrenamientos, partidos, competiciones, torneos y cierres, con lugar, enlace para llegar y resultados si ya pasó. mine=true si afecta a la persona.",
     inputSchema: z.object({
       from: isoDay.optional().describe("Primer día (yyyy-mm-dd, hora del club). Por defecto hoy."),
       to: isoDay.optional().describe("Último día incluido (yyyy-mm-dd). Por defecto from + 14 días."),
@@ -232,7 +231,7 @@ export function scheduleTool(scope: ClubScope) {
           .filter((i) => !input.groupId || i.kind === "closures" || i.groupId === input.groupId)
           .filter((i) => !input.onlyMine || i.mine)
           .sort((a, b) => (a.day + (a.time ?? "")).localeCompare(b.day + (b.time ?? "")));
-        const LIMIT = 80;
+        const LIMIT = 40;
         return {
           range: { from: range.from, to: range.to, fromWords: longDate(range.from), toWords: longDate(range.to) },
           today,

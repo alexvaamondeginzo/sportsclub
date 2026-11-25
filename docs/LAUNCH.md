@@ -71,7 +71,7 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
    | `EMAIL_FROM` | `MAGMA <avisos@TU-DOMINIO>` | Dominio verificado en Resend |
    | `SENTRY_DSN` | DSN de Sentry | |
    | `LEGAL_NAME`, `LEGAL_TAX_ID`, `LEGAL_ADDRESS`, `LEGAL_EMAIL` | Datos del titular | Salen en `/legal/*` |
-   | `VOLCANO_DAILY_LIMIT` (opcional) | Mensajes de Volcano por persona y día | Por defecto 50 |
+   | `VOLCANO_DAILY_LIMIT` (opcional) | Mensajes de Volcano por persona y día | Por defecto 15 |
    | `VOLCANO_MODEL`, `VOLCANO_FALLBACK_MODELS`, `VOLCANO_WEB_SEARCH` (opcionales) | Modelo, modelos de reserva y búsqueda web | Ver `.env.example` |
 
 5. **Settings → Domains** → añade `TU-DOMINIO` (y `www` con redirección) y sigue las instrucciones de DNS.
@@ -80,7 +80,8 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
 
 ## 3b. Volcano (asistente con IA)
 
-1. En el equipo de Vercel → **AI Gateway**: actívalo y añade un método de pago o créditos (se paga por uso; Vercel regala un pequeño crédito mensual para probar. Volcano usa Haiku, el modelo más barato de Claude, con Sonnet de reserva, y la búsqueda web gratuita de Parallel; una pregunta normal cuesta menos de un céntimo). Pon un **límite de gasto** mensual y un aviso por correo.
+1. En el equipo de Vercel → **AI Gateway**: actívalo **sin comprar créditos**. Vercel regala un crédito mensual (unos 5 $; compruébalo en el panel) y, mientras no compres créditos ni añadas pago, solo se gasta ese regalo: Volcano sale gratis. Si un mes se acaba, Volcano dice que ha agotado su cupo y vuelve cuando se renueva, sin cobrar nada. Si algún día compras créditos, pon antes un **límite de gasto** mensual.
+   - Coste aproximado: Volcano usa Gemini Flash-Lite (Claude Haiku solo si Gemini falla) y la búsqueda web gratuita de Parallel. Cada pregunta manda unos 10.000–18.000 tokens (instrucciones, herramientas y datos consultados), unos 0,2 céntimos con Flash-Lite: el crédito gratis da para más de mil preguntas al mes. Con 15 mensajes al día por persona como máximo (`VOLCANO_DAILY_LIMIT`).
 2. En Vercel no hace falta ninguna clave: el proyecto se identifica solo (OIDC). Solo para probar en tu ordenador: **AI Gateway → API Keys → Create** y pégala en `.env.local` como `AI_GATEWAY_API_KEY` (nunca en el repositorio ni en un chat).
 3. Aplica la migración `20261125000100_volcano.sql` (paso 2): activa el módulo en todos los clubes y crea la tabla de conversaciones.
 4. Haz *Redeploy* y abre Volcano en un club: la primera pregunta debe responder. Si dice «todavía no está conectado», el AI Gateway no está activo en ese equipo.
