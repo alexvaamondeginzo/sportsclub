@@ -9,10 +9,15 @@ import "server-only";
 
 /** Main model and, in order, the ones the Gateway tries if it fails. */
 export function volcanoModels(): { main: string; fallbacks: string[] } {
-  // Gemini Flash-Lite: the cheapest model that handles a club's questions well, so the
-  // Gateway's free monthly credit goes a long way. Claude Haiku only if Gemini fails.
-  const main = process.env.VOLCANO_MODEL?.trim() || "google/gemini-3.5-flash-lite";
-  const fallbacks = (process.env.VOLCANO_FALLBACK_MODELS ?? "anthropic/claude-haiku-5.5")
+  // Cheap models that handle a club's questions, cheapest first. On the Gateway's free
+  // credit only some models are allowed: a refused one makes the Gateway try the next,
+  // so the first free one answers. (Google, OpenAI and Mistral only: providers that
+  // do not train on the data.)
+  const main = process.env.VOLCANO_MODEL?.trim() || "google/gemini-2.5-flash-lite";
+  const fallbacks = (
+    process.env.VOLCANO_FALLBACK_MODELS ??
+    "google/gemini-3.1-flash-lite,openai/gpt-5-nano,openai/gpt-4.1-nano,openai/gpt-4o-mini,mistral/ministral-8b,mistral/mistral-small,google/gemini-2.5-flash,openai/gpt-5-mini"
+  )
     .split(",")
     .map((s) => s.trim())
     .filter((s) => s && s !== main);

@@ -329,9 +329,12 @@ describe("volcano · cost", () => {
     const before = { m: process.env.VOLCANO_MODEL, f: process.env.VOLCANO_FALLBACK_MODELS };
     delete process.env.VOLCANO_MODEL;
     delete process.env.VOLCANO_FALLBACK_MODELS;
-    expect(volcanoModels()).toEqual({ main: "google/gemini-3.5-flash-lite", fallbacks: ["anthropic/claude-haiku-5.5"] });
-    process.env.VOLCANO_MODEL = "anthropic/claude-haiku-5.5";
-    expect(volcanoModels().fallbacks).toEqual([]);
+    const m = volcanoModels();
+    expect(m.main).toBe("google/gemini-2.5-flash-lite");
+    expect(m.fallbacks[0]).toBe("google/gemini-3.1-flash-lite");
+    expect(m.fallbacks.every((id) => /^(google|openai|mistral)\//.test(id))).toBe(true);
+    process.env.VOLCANO_MODEL = "openai/gpt-5-nano";
+    expect(volcanoModels().fallbacks).not.toContain("openai/gpt-5-nano");
     if (before.m === undefined) delete process.env.VOLCANO_MODEL;
     else process.env.VOLCANO_MODEL = before.m;
     if (before.f !== undefined) process.env.VOLCANO_FALLBACK_MODELS = before.f;
@@ -345,6 +348,10 @@ describe("volcano · provider failures in plain words", () => {
     expect(classifyAiError(wrapped)).toBe("quota");
     expect(friendlyAiError(wrapped)).toContain("cupo gratuito de este mes");
     expect(classifyAiError({ type: "forbidden", statusCode: 403, message: "Budget exceeded" })).toBe("quota");
+    // The real message when a model is not on the free credit (seen in production).
+    const notFree = { statusCode: 403, message: "Free tier users do not have access to this model. Add AI Gateway credits at https://vercel.com/… to use it" };
+    expect(classifyAiError(notFree)).toBe("model_not_allowed");
+    expect(friendlyAiError(notFree)).toContain("plan gratuito");
   });
   it("tells apart not connected, busy and anything else", async () => {
     const { classifyAiError, friendlyAiError } = await import("@/modules/volcano/errors");
