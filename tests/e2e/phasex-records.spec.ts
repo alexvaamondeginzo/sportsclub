@@ -98,7 +98,7 @@ test("the board records an expense for a subsidy and opens the season report", a
   await page.getByRole("textbox", { name: "Importe (€)" }).fill("120,50");
   await page.getByRole("combobox", { name: "Categoría" }).selectOption("equipment");
   await page.getByRole("textbox", { name: "Concepto" }).fill("Pelotas de la temporada");
-  await page.getByRole("textbox", { name: /Subvención a la que se imputa/ }).fill("Cabildo · base");
+  await page.getByRole("combobox", { name: /Subvención a la que se imputa/ }).fill("Cabildo · base");
   await page.getByRole("button", { name: "Apuntar gasto" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Gasto apuntado." })).toBeVisible();
   await expect(page.getByRole("cell", { name: /Pelotas de la temporada/ })).toBeVisible();
