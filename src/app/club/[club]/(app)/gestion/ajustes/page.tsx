@@ -36,6 +36,12 @@ async function Settings({ params }: { params: PageProps<"/club/[club]/gestion/aj
         <Button asChild variant="outline" className="h-auto min-h-12 max-w-full py-3 whitespace-normal">
           <Link href={`/club/${ctx.slug}/gestion/ajustes/catalog`}>Catálogos: categorías, niveles, sedes y {ctx.terms.places}</Link>
         </Button>
+        <Button asChild variant="outline" className="h-auto min-h-12 max-w-full py-3 whitespace-normal">
+          <Link href={`/club/${ctx.slug}/gestion/memoria`}>Memoria de temporada</Link>
+        </Button>
+        <Button asChild variant="outline" className="h-auto min-h-12 max-w-full py-3 whitespace-normal">
+          <Link href={`/club/${ctx.slug}/proteccion`}>Protección de menores</Link>
+        </Button>
       </div>
       <section aria-labelledby="t-sport" className="grid gap-8">
         <SectionTitle id="t-sport">Deporte</SectionTitle>

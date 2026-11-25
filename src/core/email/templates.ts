@@ -287,3 +287,18 @@ ${blocks}`,
   ].join("\n");
   return { subject, html, text };
 }
+
+/** To the child protection delegate: something arrived. Never the content. */
+export function protectionRequestEmail(input: { clubName: string; url: string }): Rendered {
+  const { clubName, url } = input;
+  const subject = oneLine(`${clubName}: nueva petición de ayuda`);
+  const html = layout(
+    clubName,
+    `<h1 style="margin:0 0 16px;font-size:24px">Tienes una nueva petición de ayuda</h1>
+<p style="margin:0 0 14px;font-size:16px;line-height:1.5">Alguien del club ha pedido ayuda al delegado de protección. Por confidencialidad, el mensaje solo se puede leer dentro de la app.</p>
+${button(url, "Leer la petición")}`,
+    "Recibes este correo porque eres la persona que atiende las peticiones de ayuda de este club.",
+  );
+  const text = ["Tienes una nueva petición de ayuda.", "", "Por confidencialidad, el mensaje solo se puede leer en la app:", url].join("\n");
+  return { subject, html, text };
+}

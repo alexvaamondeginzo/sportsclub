@@ -433,6 +433,63 @@ begin
 end;
 $$;
 
+-- Fase 1 (Cabildo): sexo, municipio, emergencias, consentimientos, delegado
+-- de protección y gastos con subvención. Idempotente: solo rellena lo vacío.
+create or replace function pg_temp.enrich_club(p_sport text, p_key text)
+returns void
+language plpgsql as $$
+declare
+  v_club  uuid := (select id from public.clubs where slug = 'demo-' || replace(p_sport, '_', '-'));
+  v_coach uuid := pg_temp.uid('avlab.main+' || p_key || 'entrenador@gmail.com');
+  v_munis text[] := array['Arrecife', 'Arrecife', 'Teguise', 'Tías', 'San Bartolomé', 'Yaiza', 'Tinajo', 'Haría', 'Arrecife', 'Teguise'];
+  v_female text[] := array['Lucía','Martina','Sofía','Valeria','Paula','Carla','Noa','Irene','Vega','Alba','Nora','Lola','Marta'];
+  r record;
+  i int := 0;
+begin
+  if v_club is null then return; end if;
+  for r in select id, first_name, last_name from public.players where club_id = v_club and sex is null order by first_name, last_name loop
+    i := i + 1;
+    update public.players
+       set sex = case when first_name = any (v_female) then 'female' else 'male' end,
+           municipality = v_munis[1 + i % 10],
+           adapted = (first_name = 'Leo')
+     where id = r.id;
+    insert into public.player_care (player_id, club_id, emergency_name, emergency_phone)
+    values (r.id, v_club, 'Familia ' || split_part(r.last_name, ' ', 1), '600 100 ' || lpad(i::text, 3, '0'))
+    on conflict (player_id) do nothing;
+    insert into public.consents (club_id, player_id, kind, document_version, method)
+    select v_club, r.id, k::public.consent_kind, '2026-11-v1', 'paper'
+      from unnest(array['data_processing', 'image_rights', 'travel']) k
+     where (k <> 'image_rights' or i % 5 <> 0)
+       and not exists (select 1 from public.consents c where c.player_id = r.id and c.kind = k::public.consent_kind and c.revoked_at is null);
+  end loop;
+  -- Marta (the demo player's sister): allergy, with the health consent.
+  insert into public.consents (club_id, player_id, kind, document_version, method)
+  select v_club, p.id, 'health', '2026-11-v1', 'paper' from public.players p
+   where p.club_id = v_club and p.first_name = 'Marta' and p.last_name = 'Ortega Ruiz'
+     and not exists (select 1 from public.consents c where c.player_id = p.id and c.kind = 'health' and c.revoked_at is null);
+  update public.player_care pc set allergies = 'Frutos secos (lleva autoinyector en la mochila)'
+    from public.players p where p.id = pc.player_id and p.club_id = v_club and p.first_name = 'Marta' and p.last_name = 'Ortega Ruiz' and pc.allergies is null;
+  -- The coach is the club's child protection delegate.
+  if v_coach is not null then
+    update public.clubs set protection_delegate = (select id from public.club_members where club_id = v_club and user_id = v_coach and role = 'coach'),
+                            protection_email = 'proteccion@' || replace(p_sport, '_', '') || '.demo'
+     where id = v_club and protection_delegate is null;
+  end if;
+  -- Expenses of the season, some charged to the Cabildo's subsidy.
+  if not exists (select 1 from public.expenses where club_id = v_club) then
+    insert into public.expenses (club_id, spent_on, category, concept, supplier, amount_cents, method, subsidy_line, created_by)
+    values (v_club, date '2026-09-05', 'licenses', 'Licencias federativas de la temporada', 'Federación Insular', 76000, 'bank_transfer', 'Cabildo · deporte base 2026/27', null),
+           (v_club, date '2026-09-12', 'equipment', 'Material de entrenamiento', 'Deportes Timanfaya (demo)', 48550, 'card', 'Cabildo · deporte base 2026/27', null),
+           (v_club, date '2026-10-01', 'facilities', 'Alquiler de la instalación (octubre)', 'Ayuntamiento (demo)', 30000, 'bank_transfer', null, null),
+           (v_club, date '2026-10-18', 'travel', 'Guagua a la competición', 'Transportes demo', 22000, 'bank_transfer', 'Cabildo · deporte base 2026/27', null),
+           (v_club, date '2026-11-01', 'facilities', 'Alquiler de la instalación (noviembre)', 'Ayuntamiento (demo)', 30000, 'bank_transfer', null, null),
+           (v_club, date '2026-11-08', 'referees', 'Arbitrajes y jueces', 'Comité de árbitros', 18000, 'cash', null, null),
+           (v_club, date '2026-11-15', 'insurance', 'Seguro de responsabilidad civil', 'Seguros demo', 26000, 'direct_debit', null, null);
+  end if;
+end;
+$$;
+
 select pg_temp.build_club(s.sport, s.key, s.name)
   from (values ('futbol', 'futbol', 'CD Demo Fútbol'), ('futbol_sala', 'futbolsala', 'CD Demo Fútbol Sala'),
                ('baloncesto', 'baloncesto', 'CB Demo Baloncesto'), ('voleibol', 'voleibol', 'CV Demo Voleibol'),
@@ -442,6 +499,11 @@ select pg_temp.build_club(s.sport, s.key, s.name)
                ('natacion', 'natacion', 'Club Demo Natación')) as s(sport, key, name);
 
 select pg_temp.link_club(s.sport, s.key) as cuentas
+  from (values ('futbol', 'futbol'), ('futbol_sala', 'futbolsala'), ('baloncesto', 'baloncesto'), ('voleibol', 'voleibol'),
+               ('rugby', 'rugby'), ('badminton', 'badminton'), ('padel', 'padel'), ('tenis', 'tenis'),
+               ('atletismo', 'atletismo'), ('gimnasia', 'gimnasia'), ('natacion', 'natacion')) as s(sport, key);
+
+select pg_temp.enrich_club(s.sport, s.key)
   from (values ('futbol', 'futbol'), ('futbol_sala', 'futbolsala'), ('baloncesto', 'baloncesto'), ('voleibol', 'voleibol'),
                ('rugby', 'rugby'), ('badminton', 'badminton'), ('padel', 'padel'), ('tenis', 'tenis'),
                ('atletismo', 'atletismo'), ('gimnasia', 'gimnasia'), ('natacion', 'natacion')) as s(sport, key);

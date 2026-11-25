@@ -15,6 +15,7 @@ import {
   MoreHorizontal,
   Repeat,
   Settings,
+  ShieldCheck,
   Trophy,
   UserCog,
   UserRound,
@@ -63,6 +64,8 @@ export type HeaderMember = {
   multipleClubs: boolean;
   /** «Ajustes del club», in the account menu (admins only). */
   settingsHref: string | null;
+  /** «Protección y ayuda»: the club's child protection delegate and the help form (every member). */
+  protectionHref: string;
   /** Every section this person can open, in the order of the bar. */
   items: MemberNavItem[];
   /** Volcano, the assistant (null when the club has it switched off). */
@@ -184,6 +187,11 @@ function AccountMenu({ member }: { member: HeaderMember }) {
             </Link>
           </DropdownMenuItem>
         ) : null}
+        <DropdownMenuItem asChild>
+          <Link href={member.protectionHref}>
+            <ShieldCheck aria-hidden /> Protección y ayuda
+          </Link>
+        </DropdownMenuItem>
         {member.multipleClubs ? (
           <DropdownMenuItem asChild>
             <Link href="/clubs">
@@ -247,6 +255,9 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
               Ajustes del club
             </Link>
           ) : null}
+          <Link href={member.protectionHref} onClick={close} className="text-lg font-semibold">
+            Protección y ayuda
+          </Link>
           {member.multipleClubs ? (
             <Link href="/clubs" onClick={close} className="text-lg font-semibold">
               Cambiar de club

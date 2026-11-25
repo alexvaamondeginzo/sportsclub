@@ -35,6 +35,7 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
     roleLabel: ctx.roles.map((r) => ROLE_LABELS[r]).join(" · "),
     multipleClubs: (myClubs?.length ?? 0) > 1,
     settingsHref: settings ? `/club/${ctx.slug}${settings.path}` : null,
+    protectionHref: `/club/${ctx.slug}/proteccion`,
     items: nav
       // Groups live inside Entrenamientos; without that module they keep a place in the bar.
       .filter((e) => e.place === "bar" || (e.place === "training" && !ctx.modules.has("training")))

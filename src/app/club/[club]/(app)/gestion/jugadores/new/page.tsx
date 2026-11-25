@@ -28,7 +28,7 @@ async function NewPlayer({ params }: { params: PageProps<"/club/[club]/gestion/j
       <PageHeader title="Nuevo jugador" description="Solo los datos necesarios para la actividad deportiva: sin datos de salud ni documentos de identidad." />
       <PlayerForm
         slug={ctx.slug}
-        initial={{ firstName: "", lastName: "", birthDate: "", contactEmail: "", contactPhone: "", categoryId: "", levelId: "", joinedOn: "" }}
+        initial={{ firstName: "", lastName: "", birthDate: "", contactEmail: "", contactPhone: "", categoryId: "", levelId: "", joinedOn: "", sex: "", municipality: "", adapted: false }}
         categories={catalogs.categories}
         levels={catalogs.levels}
         submitLabel="Dar de alta"

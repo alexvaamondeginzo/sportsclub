@@ -10,6 +10,8 @@ import { authorizeClubAction } from "@/core/tenant/context";
 import { formToObject, parseForm } from "@/lib/forms";
 import { z } from "zod";
 import { formatEuros } from "./money";
+import { expenseRefSchema, expenseSchema } from "./expenses";
+import { DOCUMENTS_BUCKET } from "@/modules/documents/catalog";
 import {
   assignFeeSchema,
   assignmentRefSchema,
@@ -226,4 +228,75 @@ export async function saveTreasurySettings(_prev: ActionResult | null, formData:
   if (error) return fail(friendlyDbError(error));
   refresh(ctx.slug);
   return ok("Ajustes guardados.");
+}
+
+// ------------------------------------------------------------------ expenses
+
+/**
+ * A club expense, with its invoice when the browser has uploaded one
+ * (it becomes a document of the club, kind «invoice»).
+ */
+export async function saveExpense(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(expenseSchema, formData);
+  if (parsed.error) return parsed.error;
+  const d = parsed.data;
+  const [ctx, user] = await Promise.all([authorizeClubAction(d.slug, { permission: "treasury.write", module: "treasury" }), getSessionUser()]);
+  if (!ctx || !user) return fail("No tienes permiso para apuntar gastos en este club.");
+  const supabase = await createClient();
+
+  let documentId: string | null = null;
+  if (d.invoicePath) {
+    if (!d.invoicePath.startsWith(`${ctx.clubId}/`)) return fail("Sube la factura de nuevo.");
+    const { data: doc, error } = await supabase
+      .from("club_documents")
+      .insert({ club_id: ctx.clubId, owner: "expense", kind: "invoice", title: `Factura: ${d.concept}`.slice(0, 120), file_path: d.invoicePath, issued_on: d.spentOn, uploaded_by: user.id })
+      .select("id")
+      .single();
+    if (error || !doc) {
+      await supabase.storage.from(DOCUMENTS_BUCKET).remove([d.invoicePath]);
+      return fail(friendlyDbError(error));
+    }
+    documentId = doc.id;
+  }
+
+  const row = {
+    spent_on: d.spentOn,
+    category: d.category,
+    concept: d.concept,
+    supplier: d.supplier || null,
+    amount_cents: d.amount,
+    method: d.method,
+    subsidy_line: d.subsidyLine || null,
+    ...(documentId ? { document_id: documentId } : {}),
+  };
+  const { error, count } = d.expenseId
+    ? await supabase.from("expenses").update(row, { count: "exact" }).eq("id", d.expenseId).eq("club_id", ctx.clubId)
+    : await supabase.from("expenses").insert({ club_id: ctx.clubId, ...row }, { count: "exact" });
+  if (error || !count) {
+    // Leave no invoice behind for an expense that was not saved.
+    if (documentId) await supabase.from("club_documents").delete().eq("id", documentId);
+    if (d.invoicePath) await supabase.storage.from(DOCUMENTS_BUCKET).remove([d.invoicePath]);
+    return fail(error ? friendlyDbError(error) : "Ese gasto ya no está.");
+  }
+  revalidatePath(`/club/${ctx.slug}/pagos`, "layout");
+  return ok(d.expenseId ? "Gasto guardado." : "Gasto apuntado.");
+}
+
+export async function deleteExpense(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(expenseRefSchema, formData);
+  if (parsed.error) return parsed.error;
+  const ctx = await authorizeClubAction(parsed.data.slug, { permission: "treasury.write", module: "treasury" });
+  if (!ctx) return fail("No tienes permiso para borrar gastos.");
+  const supabase = await createClient();
+  const { data: e } = await supabase.from("expenses").select("document_id").eq("id", parsed.data.expenseId).eq("club_id", ctx.clubId).maybeSingle();
+  if (!e) return fail("Ese gasto ya no está.");
+  const { error } = await supabase.from("expenses").delete().eq("id", parsed.data.expenseId).eq("club_id", ctx.clubId);
+  if (error) return fail(friendlyDbError(error));
+  if (e.document_id) {
+    const { data: doc } = await supabase.from("club_documents").select("file_path").eq("id", e.document_id).maybeSingle();
+    await supabase.from("club_documents").delete().eq("id", e.document_id);
+    if (doc) await supabase.storage.from(DOCUMENTS_BUCKET).remove([doc.file_path]);
+  }
+  revalidatePath(`/club/${ctx.slug}/pagos`, "layout");
+  return ok("Gasto borrado.");
 }

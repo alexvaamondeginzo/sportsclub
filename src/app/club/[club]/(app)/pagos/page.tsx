@@ -84,6 +84,14 @@ async function Treasury({
           <Button asChild variant="outline">
             <Link href={`${base}/fees`}>Tipos de cuota</Link>
           </Button>
+          <Button asChild variant="outline">
+            <Link href={`${base}/gastos`}>Gastos</Link>
+          </Button>
+          {can(ctx, "club.manage") ? (
+            <Button asChild variant="outline">
+              <Link href={`/club/${ctx.slug}/gestion/memoria`}>Memoria</Link>
+            </Button>
+          ) : null}
           {can(ctx, "club.manage") ? (
             <Button asChild variant="outline">
               <Link href={`${base}/settings`}>Ajustes</Link>

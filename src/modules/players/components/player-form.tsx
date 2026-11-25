@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { FormMessage, SelectField, SubmitButton, TextField } from "@/components/forms/form-controls";
-import { ageOn, suggestedCategories, type CategoryLike } from "../catalog";
+import { ageOn, LANZAROTE_MUNICIPALITIES, SEX_LABELS, SEXES, suggestedCategories, type CategoryLike } from "../catalog";
 import { savePlayer } from "../actions";
 
 type Initial = {
@@ -14,6 +14,9 @@ type Initial = {
   categoryId: string;
   levelId: string;
   joinedOn: string;
+  sex: string;
+  municipality: string;
+  adapted: boolean;
 };
 
 export function PlayerForm({
@@ -90,6 +93,40 @@ export function PlayerForm({
           state={state}
         />
       </div>
+      <div className="grid gap-8 sm:grid-cols-2">
+        <SelectField
+          name="sex"
+          label="Sexo"
+          optional
+          defaultValue={initial.sex}
+          options={[{ value: "", label: "Sin indicar" }, ...SEXES.map((s) => ({ value: s, label: SEX_LABELS[s] }))]}
+          state={state}
+        />
+        <div className="grid gap-2">
+          <TextField
+            name="municipality"
+            label="Municipio"
+            optional
+            defaultValue={initial.municipality}
+            list="municipalities"
+            autoComplete="off"
+            hint="Donde vive. Sirve para las estadísticas del club y del Cabildo."
+            state={state}
+          />
+          <datalist id="municipalities">
+            {LANZAROTE_MUNICIPALITIES.map((m) => (
+              <option key={m} value={m} />
+            ))}
+          </datalist>
+        </div>
+      </div>
+      <label className="flex max-w-2xl items-start gap-3">
+        <input type="checkbox" name="adapted" defaultChecked={initial.adapted} className="mt-1 size-5 accent-foreground" />
+        <span>
+          <span className="font-medium">Deporte adaptado o inclusivo</span>
+          <span className="block text-sm text-muted-foreground">Márcalo si practica con alguna adaptación por discapacidad. Solo cuenta para las estadísticas de inclusión.</span>
+        </span>
+      </label>
       <fieldset className="grid gap-8">
         <legend className="display mb-6 text-3xl">Contacto</legend>
         <div className="grid gap-8 sm:grid-cols-2">

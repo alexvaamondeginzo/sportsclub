@@ -10,7 +10,8 @@ import { getSessionUser } from "@/core/auth/session";
 import { DEFAULT_BRAND } from "@/core/branding/theme";
 import { createClient } from "@/core/db/server";
 import { can, getTenantContext, requireTenant, type TenantContext } from "@/core/tenant/context";
-import { ageOn } from "@/modules/players/catalog";
+import { ageOn, CONSENT_KINDS } from "@/modules/players/catalog";
+import { expiryOf } from "@/modules/documents/catalog";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 import { UnreadAnnouncements } from "@/modules/announcements/components/unread-announcements";
@@ -229,12 +230,15 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
 
   const supabase = await createClient();
   // RLS returns exactly the players this person may see.
-  const [{ data: players }, { data: consents }] = await Promise.all([
+  const today = new Date().toISOString().slice(0, 10);
+  const [{ data: players }, { data: consents }, { data: docs }] = await Promise.all([
     supabase.from("players").select("id, first_name, last_name, birth_date, status").eq("club_id", ctx.clubId).order("first_name"),
     supabase.from("consents").select("player_id, kind").eq("club_id", ctx.clubId).is("revoked_at", null),
+    supabase.from("club_documents").select("player_id, expires_on").eq("club_id", ctx.clubId).eq("owner", "player").not("expires_on", "is", null),
   ]);
-  const given = new Map<string, number>();
-  for (const c of consents ?? []) given.set(c.player_id, (given.get(c.player_id) ?? 0) + 1);
+  const given = new Map<string, Set<string>>();
+  for (const c of consents ?? []) given.set(c.player_id, (given.get(c.player_id) ?? new Set()).add(c.kind));
+  const expiring = new Set((docs ?? []).filter((d) => d.player_id && expiryOf(d.expires_on, today) !== "ok").map((d) => d.player_id!));
 
   if (!family) return null;
 
@@ -249,7 +253,7 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
       ) : (
         <ul className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {mine.map((p) => {
-            const pending = 3 - (given.get(p.id) ?? 0);
+            const pending = CONSENT_KINDS.filter((k) => !given.get(p.id)?.has(k)).length;
             return (
               <li key={p.id}>
                 <Link
@@ -262,9 +266,11 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
                       {p.first_name} {p.last_name}
                     </span>
                     <span className="mt-3 flex items-center justify-between gap-3 text-sm text-muted-foreground">
-                      {pending > 0
-                        ? `${pending === 1 ? "1 consentimiento pendiente" : `${pending} consentimientos pendientes`}`
-                        : "Consentimientos al día"}
+                      {expiring.has(p.id)
+                        ? "Hay un documento caducado o a punto de caducar"
+                        : pending > 0
+                          ? `${pending === 1 ? "1 consentimiento pendiente" : `${pending} consentimientos pendientes`}`
+                          : "Consentimientos al día"}
                       <ArrowRight className="size-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
                     </span>
                   </span>

@@ -14,6 +14,10 @@ import { ageOn, CONSENT_AGE, CONSENT_KINDS, PLAYER_STATUS_LABELS, RELATIONSHIP_L
 import { ConsentRow, type ConsentState } from "@/modules/players/components/consents";
 import { FamilyInviteForm, GuardianRow, PendingFamilyInvitation } from "@/modules/players/components/family";
 import { PlayerForm } from "@/modules/players/components/player-form";
+import { CareForm } from "@/modules/players/components/care-form";
+import { DocumentList, type DocumentRow } from "@/modules/documents/components/document-list";
+import { DocumentUpload } from "@/modules/documents/components/document-upload";
+import { expiryOf, type DocumentKind } from "@/modules/documents/catalog";
 import { PlayerStatusControl } from "@/modules/players/components/player-status";
 import { ConfirmPlayer, PlayerNoteForm } from "@/modules/players/components/player-extras";
 import { deletePlayerNote } from "@/modules/players/actions";
@@ -51,7 +55,7 @@ async function Player({
   if (!p) notFound();
 
   const me = await getSessionUser();
-  const [catalogs, { data: family }, { data: consents }, { data: rosters }] = await Promise.all([
+  const [catalogs, { data: family }, { data: consents }, { data: rosters }, { data: care }, { data: docs }] = await Promise.all([
     getCatalogs(ctx.clubId),
     supabase.rpc("player_family", { p_club: ctx.clubId, p_player: p.id }),
     supabase
@@ -60,6 +64,12 @@ async function Player({
       .eq("player_id", p.id)
       .is("revoked_at", null),
     supabase.from("group_players").select("group_id").eq("player_id", p.id),
+    supabase.from("player_care").select("*").eq("player_id", p.id).maybeSingle(),
+    supabase
+      .from("club_documents")
+      .select("id, kind, title, issued_on, expires_on, uploaded_by")
+      .eq("player_id", p.id)
+      .order("created_at", { ascending: false }),
   ]);
 
   const writer = can(ctx, "players.write");
@@ -121,6 +131,18 @@ async function Player({
     ]),
   );
   const name = `${p.first_name} ${p.last_name}`;
+  const hasHealthConsent = byKind.has("health");
+  const canEditCare = writer || iManage;
+  const day = (d: string | null) => (d ? formatDate(`${d}T12:00:00Z`, ctx.timezone) : null);
+  const documentRows: DocumentRow[] = (docs ?? []).map((d) => ({
+    id: d.id,
+    kind: d.kind as DocumentKind,
+    title: d.title,
+    issued: day(d.issued_on),
+    expires: day(d.expires_on),
+    expiry: expiryOf(d.expires_on, today),
+    canDelete: writer || (iManage && d.uploaded_by === me?.id),
+  }));
   const back = staffView ? `/club/${ctx.slug}/gestion/jugadores` : `/club/${ctx.slug}/mi-zona`;
 
   return (
@@ -175,6 +197,9 @@ async function Player({
               categoryId: p.category_id ?? "",
               levelId: p.level_id ?? "",
               joinedOn: p.joined_on,
+              sex: p.sex ?? "",
+              municipality: p.municipality ?? "",
+              adapted: p.adapted,
             }}
             categories={catalogs.categories}
             levels={catalogs.levels}
@@ -199,6 +224,54 @@ async function Player({
           ) : null}
         </section>
       )}
+
+      <section aria-labelledby="t-care" className="grid gap-8">
+        <SectionTitle id="t-care">Emergencia y salud</SectionTitle>
+        <p className="-mt-4 max-w-2xl text-sm text-muted-foreground">
+          Solo lo ven la directiva, los entrenadores de {p.first_name} y su familia.
+        </p>
+        {canEditCare ? (
+          <CareForm
+            slug={ctx.slug}
+            playerId={p.id}
+            hasConsent={hasHealthConsent}
+            canConsent={iManage}
+            initial={{
+              emergencyName: care?.emergency_name ?? "",
+              emergencyPhone: care?.emergency_phone ?? "",
+              allergies: care?.allergies ?? "",
+              conditions: care?.conditions ?? "",
+              medication: care?.medication ?? "",
+              notes: care?.notes ?? "",
+            }}
+          />
+        ) : (
+          <dl className="grid max-w-3xl gap-6 sm:grid-cols-2">
+            {[
+              { l: "Contacto de emergencia", v: [care?.emergency_name, care?.emergency_phone].filter(Boolean).join(" · ") },
+              { l: "Alergias", v: care?.allergies },
+              { l: "Enfermedades o lesiones", v: care?.conditions },
+              { l: "Medicación", v: care?.medication },
+              { l: "Otras observaciones", v: care?.notes },
+            ].map((x) => (
+              <div key={x.l}>
+                <dt className="text-sm text-muted-foreground">{x.l}</dt>
+                <dd className={x.l === "Alergias" && x.v ? "mt-1 text-lg font-semibold" : "mt-1 text-lg"}>{x.v || "—"}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </section>
+
+      <section aria-labelledby="t-docs" className="grid gap-8">
+        <SectionTitle id="t-docs">Documentos</SectionTitle>
+        <DocumentList
+          slug={ctx.slug}
+          rows={documentRows}
+          empty={canEditCare ? "Aún no hay documentos. Sube el reconocimiento médico, la licencia o el seguro." : "Aún no hay documentos."}
+        />
+        {canEditCare ? <DocumentUpload slug={ctx.slug} clubId={ctx.clubId} owner="player" playerId={p.id} /> : null}
+      </section>
 
       <section aria-labelledby="t-grupos" className="grid gap-8">
         <SectionTitle id="t-grupos">{ctx.terms.groups} y entrenador</SectionTitle>

@@ -4,6 +4,7 @@ import { createAdminClient } from "@/core/db/admin";
 import { sendPaymentReminders, sendTrainingReminders, sendTreasuryDigests } from "@/core/email/notify";
 import { emailConfigured } from "@/core/email/send";
 import { serverEnv } from "@/core/env.server";
+import { DOCUMENTS_BUCKET } from "@/modules/documents/catalog";
 
 function authorized(req: Request, secret: string | undefined): boolean {
   if (!secret) return false;
@@ -19,7 +20,8 @@ const noStore = { "cache-control": "no-store" };
  *   - keeps 8 weeks of training sessions ahead for every schedule;
  *   - creates the charges of the current period (month, quarter, season)
  *     in clubs with automatic charges on;
- *   - clears old rate-limit counters;
+ *   - clears old rate-limit counters, and private files that never got
+ *     (or lost) their document, older than a day;
  *   - then e-mails payment reminders to families (3 days before, 3 and
  *     10 days late) and, on Mondays, a summary to whoever manages
  *     payments, and the "¿Vienes?" e-mail for today's training (clubs
@@ -41,6 +43,15 @@ export async function GET(req: Request) {
   ]);
   for (const [name, r] of [["sessions", sessions], ["charges", charges], ["cleanup", cleanup]] as const) {
     if (r.error) console.error(`[cron/daily] ${name}:`, r.error.message);
+  }
+  // Orphan private files go through the Storage API (deleting rows in SQL would leave the files).
+  let orphans = 0;
+  const { data: stray, error: strayError } = await admin.rpc("orphan_club_files", { p_limit: 500 });
+  if (strayError) console.error("[cron/daily] orphan files:", strayError.message);
+  else if (stray?.length) {
+    const { error } = await admin.storage.from(DOCUMENTS_BUCKET).remove(stray.map((f) => f.name));
+    if (error) console.error("[cron/daily] orphan files remove:", error.message);
+    else orphans = stray.length;
   }
 
   // After the charges of the period exist, so new ones are included.
@@ -67,7 +78,7 @@ export async function GET(req: Request) {
 
   const ok = !sessions.error && !charges.error && !cleanup.error && !mailError;
   return NextResponse.json(
-    { ok, sessions: sessions.data ?? null, charges: charges.data ?? null, reminders, digests, training },
+    { ok, sessions: sessions.data ?? null, charges: charges.data ?? null, reminders, digests, training, orphans },
     { status: ok ? 200 : 500, headers: noStore },
   );
 }

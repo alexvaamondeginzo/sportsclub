@@ -6,7 +6,7 @@ import { sendEmails } from "./send";
 import { buildReminderEmails, type ReminderRow } from "./reminders";
 import { buildTrainingEmails, type TrainingReminderRow } from "./training";
 import { signRsvpLink } from "@/core/security/signed-link";
-import { announcementEmail, invitationEmail, treasuryDigestEmail } from "./templates";
+import { announcementEmail, invitationEmail, protectionRequestEmail, treasuryDigestEmail } from "./templates";
 
 export type { ReminderRow } from "./reminders";
 export type { TrainingReminderRow } from "./training";
@@ -81,6 +81,20 @@ export async function emailAnnouncement(input: { announcementId: string; slug: s
   }
 }
 
+
+/** Tells whoever handles help requests that one arrived (never its content). Never throws. */
+export async function emailProtectionRequest(input: { clubId: string; slug: string; clubName: string; requestId: string }): Promise<void> {
+  try {
+    const admin = createAdminClient();
+    const { data: people, error } = await admin.rpc("protection_handler_emails", { p_request: input.requestId });
+    if (error || !people?.length) return;
+    const url = new URL(`/club/${input.slug}/proteccion/${input.requestId}`, publicEnv().NEXT_PUBLIC_SITE_URL).toString();
+    const mail = protectionRequestEmail({ clubName: input.clubName, url });
+    await sendEmails(people.map((p) => ({ to: p.email, ...mail, idempotencyKey: `help:${input.requestId}:${p.user_id}` })));
+  } catch (err) {
+    console.error("protection email failed", { error: err instanceof Error ? err.name : "unknown" });
+  }
+}
 
 // ---------------------------------------------------------------------
 // Payments (automation A): rows come from cron_payment_reminders() and

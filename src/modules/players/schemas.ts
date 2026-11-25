@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { emailSchema } from "@/modules/auth/schemas";
-import { CONSENT_KINDS, PLAYER_STATUSES, RELATIONSHIPS } from "./catalog";
+import { CONSENT_KINDS, PLAYER_STATUSES, RELATIONSHIPS, SEXES } from "./catalog";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, { error: "Usa el formato AAAA-MM-DD." });
 const pastDate = isoDate.refine((v) => !Number.isNaN(Date.parse(v)) && v >= "1900-01-01" && v <= new Date().toISOString().slice(0, 10), {
@@ -17,6 +17,9 @@ export const playerFieldsSchema = z
     categoryId: z.uuid().optional(),
     levelId: z.uuid().optional(),
     joinedOn: isoDate.optional(),
+    sex: z.enum(SEXES).optional(),
+    municipality: z.string().trim().max(80, { error: "Máximo 80 caracteres." }).optional(),
+    adapted: z.literal("on").optional(),
   });
 
 export const playerFormSchema = playerFieldsSchema.extend({ slug: z.string(), playerId: z.uuid().optional() });
@@ -48,3 +51,15 @@ export const consentSchema = playerRefSchema.extend({
 });
 
 export const consentRefSchema = playerRefSchema.extend({ consentId: z.uuid() });
+
+const careText = z.string().trim().max(1000, { error: "Máximo 1000 caracteres." }).optional();
+
+export const careSchema = playerRefSchema.extend({
+  emergencyName: z.string().trim().max(120, { error: "Máximo 120 caracteres." }).optional(),
+  emergencyPhone: z.string().trim().max(32, { error: "Máximo 32 caracteres." }).optional(),
+  allergies: careText,
+  conditions: careText,
+  medication: careText,
+  notes: careText,
+  healthConsent: z.literal("on").optional(),
+});

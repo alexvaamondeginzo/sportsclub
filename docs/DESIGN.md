@@ -49,6 +49,12 @@ Se sirven desde el propio proyecto (`@fontsource/*`), subconjunto latino.
 - **Grupos / Equipos** (R3) se abren desde Entrenamientos (botón con la palabra del deporte; «Mis grupos» / «Mis equipos» para el entrenador). Si el club no tiene el módulo de entrenamientos, siguen en la barra.
 - **Móvil**: las cuatro primeras secciones abajo y el resto en «Más».
 
+## Fase 1: lo que pide la administración
+
+- **Ficha**: sexo, municipio (sugiere los de Lanzarote) y deporte adaptado. «Emergencia y salud» y «Documentos» en la ficha; la familia los rellena desde su móvil.
+- **Protección y ayuda** (menú de la cuenta, para todos): quién es el delegado, 112 y Fundación ANAR, formulario «Pedir ayuda», protocolo del club, «Tu certificado» para el equipo técnico y, para la directiva, el cumplimiento (certificados en vigor) y la designación del delegado.
+- **Gastos** (Pagos → Gastos) con factura y subvención; **Memoria de temporada** (Ajustes o Pagos) imprimible y en CSV.
+
 ## Pasar lista (R3)
 
 - Cuatro botones por jugador; el elegido se colorea: Presente blanco, Tarde ámbar, Justificado gris con borde, Falta rojo. Así se ve de un vistazo quién falta.

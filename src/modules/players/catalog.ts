@@ -18,7 +18,14 @@ export const RELATIONSHIP_LABELS: Record<Relationship, string> = {
   other: "Otro",
 };
 
-export const CONSENT_KINDS = ["data_processing", "image_rights", "communications"] as const;
+export const SEXES = ["female", "male", "other"] as const;
+export type Sex = (typeof SEXES)[number];
+export const SEX_LABELS: Record<Sex, string> = { female: "Femenino", male: "Masculino", other: "Otro" };
+
+/** Suggested in the municipality field (any other can be typed). */
+export const LANZAROTE_MUNICIPALITIES = ["Arrecife", "Haría", "San Bartolomé", "Teguise", "Tías", "Tinajo", "Yaiza"] as const;
+
+export const CONSENT_KINDS = ["data_processing", "image_rights", "communications", "travel", "health"] as const;
 export type ConsentKind = (typeof CONSENT_KINDS)[number];
 
 /**
@@ -54,6 +61,24 @@ export const CONSENTS: Record<ConsentKind, { title: string; summary: string; tex
     text:
       "Acepto recibir avisos del club sobre entrenamientos, convocatorias, cuotas y actividades por correo electrónico y notificaciones de la aplicación. " +
       "Puedo darme de baja en cualquier momento.",
+    required: false,
+  },
+  travel: {
+    title: "Viajes y desplazamientos",
+    summary: "Ir con el club a partidos, competiciones y concentraciones fuera de su instalación.",
+    text:
+      "Autorizo al jugador a desplazarse con el club, acompañado por sus entrenadores o responsables, a partidos, competiciones, " +
+      "concentraciones y actividades fuera de la instalación habitual durante la temporada, en el medio de transporte que el club organice. " +
+      "El club avisará con antelación de cada salida. Puedo retirar esta autorización en cualquier momento.",
+    required: false,
+  },
+  health: {
+    title: "Datos de salud",
+    summary: "Alergias, enfermedades y medicación, para atenderle bien en el club.",
+    text:
+      "Autorizo al club a guardar los datos de salud que facilite (alergias, enfermedades, medicación y observaciones) con la única " +
+      "finalidad de atender al jugador durante la actividad deportiva. Solo los ven la directiva, sus entrenadores y su familia. " +
+      "Si retiro esta autorización, esos datos se borran; el contacto de emergencia se mantiene.",
     required: false,
   },
 };

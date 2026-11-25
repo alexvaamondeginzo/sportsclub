@@ -5,6 +5,7 @@ import { createClient } from "@/core/db/server";
 import { can, getTenantContext } from "@/core/tenant/context";
 import { CHARGE_STATUS_LABELS, FEE_KIND_LABELS, PAYMENT_METHOD_LABELS, type ChargeStatus, type FeeKind, type PaymentMethod } from "@/modules/treasury/money";
 import { isIsoDate, localDate } from "@/modules/training/time";
+import { EXPENSE_CATEGORY_LABELS, EXPENSE_METHOD_LABELS, type ExpenseCategory, type ExpenseMethod } from "@/modules/treasury/expenses";
 
 const cell = csvCell;
 /** 2550 → "25,50" (Excel in Spanish reads it as a number). */
@@ -22,12 +23,39 @@ export async function GET(req: Request, { params }: RouteContext<"/club/[club]/p
   const today = localDate(new Date(), ctx.timezone);
   const from = isIsoDate(url.searchParams.get("desde")) ? url.searchParams.get("desde")! : `${today.slice(0, 7)}-01`;
   const to = isIsoDate(url.searchParams.get("hasta")) ? url.searchParams.get("hasta")! : today;
-  const kind = url.searchParams.get("tipo") === "pagos" ? "pagos" : "cargos";
+  const tipo = url.searchParams.get("tipo");
+  const kind = tipo === "pagos" ? "pagos" : tipo === "gastos" ? "gastos" : "cargos";
   const supabase = await createClient();
 
   let header: string[];
   let lines: string[];
-  if (kind === "pagos") {
+  if (kind === "gastos") {
+    const line = url.searchParams.get("linea");
+    let q = supabase
+      .from("expenses")
+      .select("spent_on, concept, supplier, category, amount_cents, method, subsidy_line, document_id")
+      .eq("club_id", ctx.clubId)
+      .gte("spent_on", from)
+      .lte("spent_on", to)
+      .order("spent_on");
+    if (line && line.length <= 120) q = q.eq("subsidy_line", line);
+    const { data } = await q;
+    header = ["Fecha", "Concepto", "Proveedor", "Categoría", "Importe (€)", "Forma de pago", "Subvención", "Factura"];
+    lines = (data ?? []).map((e) =>
+      [
+        e.spent_on,
+        e.concept,
+        e.supplier,
+        EXPENSE_CATEGORY_LABELS[e.category as ExpenseCategory],
+        euros(e.amount_cents),
+        EXPENSE_METHOD_LABELS[e.method as ExpenseMethod],
+        e.subsidy_line,
+        e.document_id ? "Sí" : "No",
+      ]
+        .map(cell)
+        .join(";"),
+    );
+  } else if (kind === "pagos") {
     const { data } = await supabase.rpc("club_payments", { p_club: ctx.clubId, p_from: from, p_to: to });
     header = ["Justificante", "Fecha", "Jugador", "Concepto", "Importe (€)", "Forma de pago", "Referencia"];
     lines = (data ?? [])

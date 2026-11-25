@@ -18,6 +18,7 @@ import { parseForm } from "@/lib/forms";
 import { CONSENT_VERSION } from "./catalog";
 import { MAX_IMPORT_ROWS } from "./import";
 import {
+  careSchema,
   consentRefSchema,
   consentSchema,
   familyInvitationRefSchema,
@@ -42,6 +43,9 @@ function columns(d: z.infer<typeof playerFieldsSchema>) {
     contact_phone: d.contactPhone ?? null,
     category_id: d.categoryId ?? null,
     level_id: d.levelId ?? null,
+    sex: d.sex ?? null,
+    municipality: d.municipality || null,
+    adapted: d.adapted === "on",
     ...(d.joinedOn ? { joined_on: d.joinedOn } : {}),
   };
 }
@@ -371,4 +375,70 @@ export async function deletePlayerNote(formData: FormData): Promise<void> {
   // RLS: only the author or someone who manages players.
   await supabase.from("player_notes").delete().eq("id", parsed.data.noteId).eq("club_id", ctx.clubId);
   revalidatePath(path(ctx.slug, parsed.data.playerId));
+}
+
+// ------------------------------------------------------------------ emergency and health
+
+/**
+ * Emergency contact and health data. Health data need the «health»
+ * consent in force: the family gives it here by ticking the box; the
+ * board can only record it on paper (Consentimientos). The database
+ * enforces both rules.
+ */
+export async function saveCare(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(careSchema, formData);
+  if (parsed.error) return parsed.error;
+  const d = parsed.data;
+  const [ctx, user] = await Promise.all([getTenantContext(d.slug), getSessionUser()]);
+  if (!ctx || !user || !ctx.modules.has("players")) return fail("No se han podido guardar los datos.");
+  const supabase = await createClient();
+  const health = {
+    allergies: d.allergies || null,
+    conditions: d.conditions || null,
+    medication: d.medication || null,
+    notes: d.notes || null,
+  };
+  const hasHealth = Object.values(health).some(Boolean);
+
+  if (hasHealth && d.healthConsent === "on") {
+    const { data: active } = await supabase
+      .from("consents")
+      .select("id")
+      .eq("player_id", d.playerId)
+      .eq("kind", "health")
+      .is("revoked_at", null)
+      .maybeSingle();
+    if (!active) {
+      const { error } = await supabase.from("consents").insert({
+        club_id: ctx.clubId,
+        player_id: d.playerId,
+        kind: "health",
+        method: "app",
+        document_version: CONSENT_VERSION,
+        granted_by: user.id,
+      });
+      if (error && error.code !== "23505") {
+        return fail(error.code === "42501" ? "El consentimiento de salud lo da la familia (o el jugador si es mayor de edad)." : friendlyDbError(error));
+      }
+    }
+  }
+
+  const { error } = await supabase.from("player_care").upsert(
+    {
+      player_id: d.playerId,
+      club_id: ctx.clubId,
+      emergency_name: d.emergencyName || null,
+      emergency_phone: d.emergencyPhone || null,
+      ...health,
+      updated_by: user.id,
+    },
+    { onConflict: "player_id" },
+  );
+  if (error) {
+    if (error.code === "23514") return fail("Para guardar datos de salud hace falta el consentimiento de salud.", { healthConsent: ["Marca la casilla para dar el consentimiento."] });
+    if (error.code === "42501") return fail("No puedes cambiar estos datos.");
+    return fail(friendlyDbError(error));
+  }
+  revalidatePath(path(ctx.slug, d.playerId));
+  return ok("Datos guardados.");
 }
