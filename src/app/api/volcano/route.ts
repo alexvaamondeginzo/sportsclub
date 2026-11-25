@@ -2,6 +2,7 @@ import { consumeStream, createAgentUIStreamResponse, createIdGenerator, type UIM
 import { connection } from "next/server";
 import { createVolcanoAgent } from "@/modules/volcano/agent";
 import { HISTORY_FOR_MODEL, volcanoConfigured, volcanoLimits } from "@/modules/volcano/config";
+import { friendlyAiError } from "@/modules/volcano/errors";
 import { chatTitle } from "@/modules/volcano/format";
 import { resolveScope } from "@/modules/volcano/resolve";
 import { volcanoRequestSchema } from "@/modules/volcano/schemas";
@@ -85,7 +86,8 @@ export async function POST(req: Request) {
     consumeSseStream: consumeStream,
     onError: (error) => {
       console.error("[volcano] stream", error instanceof Error ? error.message : error);
-      return "Volcano no ha podido responder ahora mismo. Vuelve a intentarlo en un momento.";
+      // Out of free credit, not connected, busy… said plainly.
+      return friendlyAiError(error);
     },
     onEnd: async ({ messages: all }) => {
       try {

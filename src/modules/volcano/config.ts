@@ -9,9 +9,10 @@ import "server-only";
 
 /** Main model and, in order, the ones the Gateway tries if it fails. */
 export function volcanoModels(): { main: string; fallbacks: string[] } {
-  // Haiku answers almost everything a club asks and costs much less; Sonnet steps in if it fails.
-  const main = process.env.VOLCANO_MODEL?.trim() || "anthropic/claude-haiku-5.5";
-  const fallbacks = (process.env.VOLCANO_FALLBACK_MODELS ?? "anthropic/claude-sonnet-5.5,openai/gpt-5.5")
+  // Gemini Flash-Lite: the cheapest model that handles a club's questions well, so the
+  // Gateway's free monthly credit goes a long way. Claude Haiku only if Gemini fails.
+  const main = process.env.VOLCANO_MODEL?.trim() || "google/gemini-3.5-flash-lite";
+  const fallbacks = (process.env.VOLCANO_FALLBACK_MODELS ?? "anthropic/claude-haiku-5.5")
     .split(",")
     .map((s) => s.trim())
     .filter((s) => s && s !== main);
@@ -21,7 +22,8 @@ export function volcanoModels(): { main: string; fallbacks: string[] } {
 /** Messages per person and day (UTC day), and the short burst guard. */
 export function volcanoLimits(): { daily: number; burst: number; burstWindow: number } {
   const daily = Number.parseInt(process.env.VOLCANO_DAILY_LIMIT ?? "", 10);
-  return { daily: Number.isFinite(daily) && daily >= 1 && daily <= 10000 ? daily : 50, burst: 8, burstWindow: 60 };
+  // 15 a day per person: plenty for real use, and nobody eats the club's free credit alone.
+  return { daily: Number.isFinite(daily) && daily >= 1 && daily <= 10000 ? daily : 15, burst: 6, burstWindow: 60 };
 }
 
 /** Is there a way to reach the AI Gateway? (key, or Vercel's OIDC token at runtime) */
@@ -35,7 +37,7 @@ export function webSearchEnabled(): boolean {
 }
 
 /** How much of a conversation is sent back to the model (the rest stays saved and visible). */
-export const HISTORY_FOR_MODEL = 30;
+export const HISTORY_FOR_MODEL = 12;
 
 /** A question can be long, not a book. */
 export const MAX_QUESTION_CHARS = 2000;

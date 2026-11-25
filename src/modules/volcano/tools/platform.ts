@@ -7,8 +7,7 @@ import { must, safely } from "../scope";
 /** Platform console: the clubs on MAGMA (no personal data, only counts). */
 export function platformOverviewTool(scope: Extract<VolcanoScope, { kind: "platform" }>) {
   return tool({
-    description:
-      "Consola de la plataforma MAGMA: clubes dados de alta con su estado, plan, módulos, nº de miembros activos y jugadores, administradores e invitaciones pendientes. Solo recuentos, sin datos personales.",
+    description: "Consola: clubes de MAGMA con estado, plan, módulos y recuentos, sin datos personales.",
     inputSchema: z.object({ query: z.string().max(80).optional().describe("Parte del nombre o dirección del club.") }),
     execute: ({ query }) =>
       safely("platform_overview", async () => {

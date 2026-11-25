@@ -22,8 +22,7 @@ function markText(sport: ClubScope["ctx"]["sport"], r: { event: string; time_ms:
 /** A match: when, where, result and the call-up the person can see. */
 export function gameDetailsTool(scope: ClubScope) {
   return tool({
-    description:
-      "Detalle de un partido por su id (sácalo del calendario): rival, fecha, lugar con enlace para llegar, resultado, y la convocatoria con titulares y estadísticas de los jugadores que la persona puede ver (una familia solo ve la fila de su hijo).",
+    description: "Detalle de un partido (id del calendario): rival, fecha, lugar, resultado y convocatoria visible para la persona.",
     inputSchema: z.object({ gameId: z.uuid() }),
     execute: ({ gameId }) =>
       safely("game_details", async () => {
@@ -74,8 +73,7 @@ export function gameDetailsTool(scope: ClubScope) {
 /** A training session: when, where, coach and (for whoever takes the register) who is coming. */
 export function sessionDetailsTool(scope: ClubScope) {
   return tool({
-    description:
-      "Detalle de un entrenamiento por su id (sácalo del calendario): hora, lugar, entrenador, notas y, si la persona pasa lista en esa sesión, la lista con quién ha dicho que no viene y la asistencia apuntada. Las familias ven solo lo de sus jugadores.",
+    description: "Detalle de un entrenamiento (id del calendario): hora, lugar, entrenador y, si pasa lista, quién viene.",
     inputSchema: z.object({ sessionId: z.uuid() }),
     execute: ({ sessionId }) =>
       safely("session_details", async () => {
@@ -137,8 +135,7 @@ export function sessionDetailsTool(scope: ClubScope) {
 /** A swimming / athletics / gymnastics competition and its marks. */
 export function meetDetailsTool(scope: ClubScope) {
   return tool({
-    description:
-      "Detalle de una competición (natación, atletismo, gimnasia) por su id: fecha, lugar, piscina, y las marcas de los deportistas que la persona puede ver.",
+    description: "Detalle de una competición (id): fecha, lugar, piscina y marcas visibles.",
     inputSchema: z.object({ meetId: z.uuid() }),
     execute: ({ meetId }) =>
       safely("meet_details", async () => {
@@ -169,8 +166,7 @@ export function meetDetailsTool(scope: ClubScope) {
 /** Everything the person may see about one player. */
 export function playerProfileTool(scope: ClubScope) {
   return tool({
-    description:
-      "Ficha de un jugador por su id (de club_overview → myPlayers o de find_players): datos básicos, equipos, asistencia de los últimos 90 días, estadísticas de la temporada, marcas personales, recibos pendientes y, si quien pregunta es del equipo técnico o administración, contactos de la familia y observaciones de los entrenadores. Solo devuelve lo que la persona puede ver en la app.",
+    description: "Ficha de un jugador (id): equipos, asistencia 90 días, estadísticas, marcas, recibos pendientes y, para staff, familia y observaciones.",
     inputSchema: z.object({ playerId: z.uuid() }),
     execute: ({ playerId }) =>
       safely("player_profile", async () => {
@@ -315,8 +311,7 @@ export function playerProfileTool(scope: ClubScope) {
 /** Staff: search players by name (or list a group's). */
 export function findPlayersTool(scope: ClubScope) {
   return tool({
-    description:
-      "Busca jugadores por nombre o lista los de un equipo/grupo. Para administración y entrenadores devuelve los jugadores que pueden ver (entrenadores: los de sus grupos); para familias, solo los suyos. Devuelve id para usar en player_profile.",
+    description: "Busca jugadores por nombre o equipo (solo los que la persona puede ver). Devuelve id para player_profile.",
     inputSchema: z.object({
       query: z.string().max(80).optional().describe("Parte del nombre o apellido."),
       groupId: z.uuid().optional(),

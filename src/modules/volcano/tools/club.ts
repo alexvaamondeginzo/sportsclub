@@ -24,8 +24,7 @@ const MODULE_WORDS: Record<(typeof MODULES)[number], string> = {
 /** The club, the person and where things are: the first thing Volcano looks at. */
 export function clubOverviewTool(scope: ClubScope) {
   return tool({
-    description:
-      "Datos del club y de quien pregunta: nombre, deporte, contacto, dirección, instalaciones (sedes) con enlace para llegar, equipos/grupos con sus entrenadores, perfil y permisos de la persona, sus jugadores (hijos o ella misma) y enlaces a cada sección de la app. Úsala primero cuando la pregunta dependa del club o de la persona.",
+    description: "Club y persona: datos, contacto, instalaciones con enlace para llegar, equipos y entrenadores, perfil y permisos, sus jugadores y enlaces de la app.",
     inputSchema: z.object({}),
     execute: () =>
       safely("club_overview", async () => {

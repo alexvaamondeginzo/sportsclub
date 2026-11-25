@@ -329,11 +329,33 @@ describe("volcano · cost", () => {
     const before = { m: process.env.VOLCANO_MODEL, f: process.env.VOLCANO_FALLBACK_MODELS };
     delete process.env.VOLCANO_MODEL;
     delete process.env.VOLCANO_FALLBACK_MODELS;
-    expect(volcanoModels()).toEqual({ main: "anthropic/claude-haiku-5.5", fallbacks: ["anthropic/claude-sonnet-5.5", "openai/gpt-5.5"] });
-    process.env.VOLCANO_MODEL = "anthropic/claude-sonnet-5.5";
-    expect(volcanoModels().fallbacks).toEqual(["openai/gpt-5.5"]);
+    expect(volcanoModels()).toEqual({ main: "google/gemini-3.5-flash-lite", fallbacks: ["anthropic/claude-haiku-5.5"] });
+    process.env.VOLCANO_MODEL = "anthropic/claude-haiku-5.5";
+    expect(volcanoModels().fallbacks).toEqual([]);
     if (before.m === undefined) delete process.env.VOLCANO_MODEL;
     else process.env.VOLCANO_MODEL = before.m;
     if (before.f !== undefined) process.env.VOLCANO_FALLBACK_MODELS = before.f;
+  });
+});
+
+describe("volcano · provider failures in plain words", () => {
+  it("says when the free monthly credit is used up", async () => {
+    const { classifyAiError, friendlyAiError } = await import("@/modules/volcano/errors");
+    const wrapped = { name: "AI_RetryError", lastError: { name: "GatewayResponseError", statusCode: 402, message: "Insufficient credits" } };
+    expect(classifyAiError(wrapped)).toBe("quota");
+    expect(friendlyAiError(wrapped)).toContain("cupo gratuito de este mes");
+    expect(classifyAiError({ type: "forbidden", statusCode: 403, message: "Budget exceeded" })).toBe("quota");
+  });
+  it("tells apart not connected, busy and anything else", async () => {
+    const { classifyAiError, friendlyAiError } = await import("@/modules/volcano/errors");
+    expect(classifyAiError({ name: "GatewayAuthenticationError", type: "authentication_error", statusCode: 401 })).toBe("not_connected");
+    expect(classifyAiError(new Error("x", { cause: { type: "rate_limit_exceeded", statusCode: 429 } }))).toBe("busy");
+    expect(classifyAiError(new Error("socket hang up"))).toBe("other");
+    expect(friendlyAiError(null)).toContain("no ha podido responder");
+  });
+  it("keeps the prompt small (it is resent on every step)", async () => {
+    const { volcanoInstructions } = await import("@/modules/volcano/instructions");
+    const text = volcanoInstructions({ kind: "platform", nowLocal: "hoy", todayIso: "2026-11-25", personName: null, webSearch: true });
+    expect(text.length).toBeLessThan(4500);
   });
 });

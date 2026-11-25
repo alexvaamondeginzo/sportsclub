@@ -131,7 +131,7 @@ export default function PrivacyPage() {
             <td>Unión Europea (Irlanda); empresa de EE. UU.</td>
           </tr>
           <tr>
-            <td>Vercel AI Gateway, con Anthropic (y OpenAI solo si Anthropic falla)</td>
+            <td>Vercel AI Gateway, con Google (Gemini); Anthropic (Claude) solo si Gemini falla</td>
             <td>Generar las respuestas de Volcano. Reciben la pregunta, el contexto necesario para responderla y los datos del club que Volcano consulta con tus permisos. Sin usarlos para entrenar modelos.</td>
             <td>EE. UU.</td>
           </tr>
