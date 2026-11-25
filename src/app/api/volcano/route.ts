@@ -89,6 +89,10 @@ export async function POST(req: Request) {
       // Out of free credit, not connected, busy… said plainly.
       return friendlyAiError(error);
     },
+    // Which model answered and how many tokens it used (no content): to keep an eye on cost.
+    onStepEnd: ({ response, usage }) => {
+      console.info("[volcano] step", response.modelId, `in=${usage.inputTokens ?? "?"}`, `out=${usage.outputTokens ?? "?"}`);
+    },
     onEnd: async ({ messages: all }) => {
       try {
         await saveChat(scope.db, { id: chatId, clubId, title, messages: all });
