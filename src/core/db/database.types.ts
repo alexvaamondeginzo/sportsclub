@@ -1265,6 +1265,82 @@ export type Database = {
           },
         ];
       };
+      fantasy_positions: {
+        Row: {
+          club_id: string;
+          id: string;
+          player_id: string;
+          position: string;
+          valid_from: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          id?: string;
+          player_id: string;
+          position: string;
+          valid_from?: string;
+        };
+        Update: {
+          club_id?: string;
+          id?: string;
+          player_id?: string;
+          position?: string;
+          valid_from?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_positions_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "fantasy_positions_player_id_fkey";
+            columns: ["player_id"];
+            isOneToOne: false;
+            referencedRelation: "fantasy_profiles";
+            referencedColumns: ["player_id"];
+          },
+        ];
+      };
+      fantasy_profiles: {
+        Row: {
+          alias: string;
+          club_id: string;
+          created_at: string;
+          dorsal: number | null;
+          player_id: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          alias: string;
+          club_id: string;
+          created_at?: string;
+          dorsal?: number | null;
+          player_id: string;
+          updated_at?: string;
+        };
+        Update: {
+          alias?: string;
+          club_id?: string;
+          created_at?: string;
+          dorsal?: number | null;
+          player_id?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "fantasy_profiles_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
       fee_plans: {
         Row: {
           active: boolean;
@@ -3770,6 +3846,37 @@ export type Database = {
         Returns: string;
       };
       export_my_data: { Args: Record<PropertyKey, never>; Returns: Json };
+      fantasy_my_leagues: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          category: string;
+          sport: string;
+        }[];
+      };
+      fantasy_player_games: {
+        Args: { p_player: string };
+        Returns: {
+          breakdown: Json;
+          closed: boolean;
+          game_id: string;
+          opponent: string;
+          player_position: string;
+          score_against: number;
+          score_for: number;
+          starts_at: string;
+        }[];
+      };
+      fantasy_standings: {
+        Args: { p_category: string; p_sport: string };
+        Returns: {
+          alias: string;
+          club: string;
+          games: number;
+          mine: boolean;
+          points: number;
+          rank: number;
+        }[];
+      };
       generate_charges: {
         Args: { p_club: string; p_day?: string };
         Returns: number;

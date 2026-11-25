@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   CalendarDays,
   ChevronDown,
+  Gamepad2,
   Home,
   Layers,
   LayoutGrid,
@@ -48,6 +49,7 @@ const ICONS = {
   settings: Settings,
   court: LayoutGrid,
   trophy: Trophy,
+  gamepad: Gamepad2,
 } as const;
 
 export type MemberNavItem = {
