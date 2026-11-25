@@ -9,9 +9,9 @@ import { login, logout, USERS } from "./fixtures";
 const CLUB = "/club/padel-sur";
 const PDF = { name: "reconocimiento.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n") };
 
-async function openLucia(page: Page) {
-  await page.goto(`${CLUB}/gestion/jugadores`);
-  if (await page.getByRole("link", { name: "Pérez, Lucía" }).count()) {
+async function openLucia(page: Page, as: "staff" | "family") {
+  if (as === "staff") {
+    await page.goto(`${CLUB}/gestion/jugadores`);
     await page.getByRole("link", { name: "Pérez, Lucía" }).click();
   } else {
     await page.goto(`${CLUB}/mi-zona`);
@@ -24,7 +24,7 @@ test.describe.configure({ mode: "serial" });
 
 test("the family fills the emergency contact, health data with consent, and uploads the medical check", async ({ page }) => {
   await login(page, USERS.familyB.email, `${CLUB}/mi-zona`);
-  await openLucia(page);
+  await openLucia(page, "family");
   const care = page.locator("section", { has: page.getByRole("heading", { name: "Emergencia y salud" }) });
   await care.getByRole("textbox", { name: "Contacto de emergencia" }).fill("Fede Familia");
   await care.getByRole("textbox", { name: "Teléfono de emergencia" }).fill("600 111 222");
@@ -45,7 +45,7 @@ test("the family fills the emergency contact, health data with consent, and uplo
 
 test("her coach sees the allergy and the document, and uploads his own background check", async ({ page }) => {
   await login(page, USERS.coachA.email, `${CLUB}/gestion/jugadores`);
-  await openLucia(page);
+  await openLucia(page, "staff");
   await expect(page.getByText("Frutos secos")).toBeVisible();
   await expect(page.getByRole("link", { name: "Reconocimiento médico" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Subir documento" })).toHaveCount(0);
