@@ -9,6 +9,8 @@ export const USERS = {
   adminB: { email: "admin.sur@e2e.test", name: "Bea Sur" },
   familyB: { email: "familia.sur@e2e.test", name: "Fede Familia" },
   leaver: { email: "baja@e2e.test", name: "Berta Baja" },
+  cabildo: { email: "cabildo@e2e.test", name: "Carmen Cabildo" },
+  teacher: { email: "profe@e2e.test", name: "Pedro Profe" },
 } as const;
 
 export async function login(page: Page, email: string, next?: string) {

@@ -28,3 +28,14 @@ Se crean a mano en Supabase → Authentication → **Add user → Create new use
 ## Crear o repetir
 
 Ejecutar `supabase/demo/demo_clubs.sql` en el SQL Editor de Supabase (o con `psql`). Crea los clubes que falten y enlaza las cuentas que existan; al final lista qué cuentas faltan. Se puede repetir cuantas veces haga falta: no duplica nada.
+
+## Cabildo de demostración (fase 2)
+
+Después de `demo_clubs.sql`, ejecutar `supabase/demo/demo_cabildo.sql` (también se puede repetir). Crea «Cabildo de Lanzarote (demo)» en `/institucion/cabildo-demo`, con `avlab.main@gmail.com` como administración, y:
+
+- los 11 clubes demo vinculados (el panel muestra sus cifras y los gastos imputados a «Cabildo»);
+- tres instalaciones (Pabellón Insular Demo, Ciudad Deportiva Demo y Pistas de raqueta de Tías) con las franjas semanales de cada club, mantenimiento y Juegos Escolares los sábados;
+- seis centros educativos inventados, sin cuentas (se invitan desde Centros);
+- «Juegos Escolares 2026/27 (demo)» con inscripción abierta: fútbol sala alevín mixto, baloncesto infantil femenino y voleibol infantil mixto, con equipos de centros y de clubes, partidos jugados y por jugar, y un equipo pendiente de aceptar.
+
+Los certificados de los entrenadores no se cargan (son archivos): para que el panel cuente alguno, el entrenador lo sube desde Protección y ayuda → Tu certificado.

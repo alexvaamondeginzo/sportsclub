@@ -7,6 +7,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { createClient } from "@/core/db/server";
 import { CreateClubForm } from "@/modules/platform/components/create-club-form";
+import { INSTITUTION_KIND_LABELS, type InstitutionKind } from "@/modules/institutions/catalog";
+import { CreateInstitutionForm } from "@/modules/institutions/components/forms";
 import { ClubStatusBadge } from "@/modules/platform/components/status";
 import { whatsappLink } from "@/modules/vip/lead";
 import { VipStatus } from "@/modules/vip/components/vip-status";
@@ -30,6 +32,24 @@ export default function PlatformPage() {
         <Suspense fallback={<Skeleton className="mt-6 h-40 w-full" />}>
           <ClubTable />
         </Suspense>
+      </section>
+      <section aria-labelledby="inst">
+        <h2 id="inst" className="text-[clamp(2.25rem,5vw,3.75rem)]">
+          Instituciones
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
+          Cabildos, ayuntamientos y organismos públicos. Ven cifras agregadas de los clubes que se vinculan con ellos, gestionan sus instalaciones y
+          los Juegos Escolares. Nunca ven nombres de deportistas.
+        </p>
+        <Suspense fallback={<Skeleton className="mt-6 h-24 w-full" />}>
+          <InstitutionTable />
+        </Suspense>
+        <div className="mt-12 max-w-2xl">
+          <h3 className="text-3xl">Dar de alta una institución</h3>
+          <div className="mt-8">
+            <CreateInstitutionForm />
+          </div>
+        </div>
       </section>
       <section aria-labelledby="vip">
         <h2 id="vip" className="text-[clamp(2.25rem,5vw,3.75rem)]">
@@ -93,6 +113,48 @@ async function ClubTable() {
                 {c.admins > 0 ? (
                   <span className="text-sm text-muted-foreground">{c.admins === 1 ? "1 administrador" : `${c.admins} administradores`}</span>
                 ) : c.pending_admin_invites > 0 ? (
+                  <Badge variant="outline">Invitación pendiente</Badge>
+                ) : (
+                  <Badge variant="destructive">Sin administrador</Badge>
+                )}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+async function InstitutionTable() {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("platform_institutions");
+  if (error) return <p className="mt-6 text-destructive">No se han podido cargar las instituciones.</p>;
+  if (!data?.length) return <p className="mt-6 text-muted-foreground">Todavía no hay ninguna.</p>;
+  return (
+    <div className="mt-8">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Institución</TableHead>
+            <TableHead>Tipo</TableHead>
+            <TableHead className="text-right">Clubes vinculados</TableHead>
+            <TableHead>Administración</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {data.map((i) => (
+            <TableRow key={i.id}>
+              <TableCell>
+                <span className="display text-2xl">{i.name}</span>
+                <span className="mt-0.5 block text-xs text-muted-foreground">/institucion/{i.slug}</span>
+              </TableCell>
+              <TableCell>{INSTITUTION_KIND_LABELS[i.kind as InstitutionKind] ?? i.kind}</TableCell>
+              <TableCell className="figure text-right text-lg">{i.clubs}</TableCell>
+              <TableCell>
+                {i.admins > 0 ? (
+                  <span className="text-sm text-muted-foreground">{i.admins === 1 ? "1 administrador" : `${i.admins} administradores`}</span>
+                ) : i.pending_invites > 0 ? (
                   <Badge variant="outline">Invitación pendiente</Badge>
                 ) : (
                   <Badge variant="destructive">Sin administrador</Badge>

@@ -55,6 +55,14 @@ Se sirven desde el propio proyecto (`@fontsource/*`), subconjunto latino.
 - **Protección y ayuda** (menú de la cuenta, para todos): quién es el delegado, 112 y Fundación ANAR, formulario «Pedir ayuda», protocolo del club, «Tu certificado» para el equipo técnico y, para la directiva, el cumplimiento (certificados en vigor) y la designación del delegado.
 - **Gastos** (Pagos → Gastos) con factura y subvención; **Memoria de temporada** (Ajustes o Pagos) imprimible y en CSV.
 
+## Fase 2: instituciones
+
+- **Zona de la institución** (`/institucion/<slug>`): pestañas Panel, Instalaciones, Juegos Escolares, Centros y Equipo. Se entra desde «Tus clubes», con su propia tarjeta.
+- **Panel**: cifras grandes arriba, tablas por edad y sexo, municipio, deporte y club, y los gastos imputados a sus subvenciones. Curso escolar, año actual o anterior. Se imprime y se descarga en CSV. Explica siempre que no hay nombres y qué significa «<3».
+- **Instalaciones**: tarjeta por instalación con el % de ocupación; dentro, la semana tipo (días × espacios), la ocupación por club y el formulario para asignar franjas.
+- **Juegos Escolares**: edición → competiciones → equipos (aceptar), calendario con resultados y clasificación. El centro (`/centro/<id>`) y el club (`Juegos Escolares` en Ajustes) ven lo mismo en modo lectura y un «Inscribir un equipo» mientras está abierta.
+- En el club: «Instituciones» en Ajustes (vincular y desvincular) y «Horarios en instalaciones municipales» al final de Entrenamientos para el equipo técnico.
+
 ## Pasar lista (R3)
 
 - Cuatro botones por jugador; el elegido se colorea: Presente blanco, Tarde ámbar, Justificado gris con borde, Falta rojo. Así se ve de un vistazo quién falta.

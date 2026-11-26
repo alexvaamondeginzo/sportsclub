@@ -13,6 +13,7 @@ import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { addDays, dayLabel, isIsoDate, localDate, localTime, mondayOf, weekLabel } from "@/modules/training/time";
 import { getCatalogs } from "@/modules/players/queries";
 import { visibleNav } from "@/modules/registry";
+import { ClubMunicipalSlots } from "@/modules/institutions/components/club-slots";
 
 export const metadata: Metadata = { title: "Entrenamientos" };
 
@@ -209,6 +210,8 @@ async function Training({
           </ol>
         )}
       </section>
+
+      {staff ? <ClubMunicipalSlots clubId={ctx.clubId} timezone={ctx.timezone} today={today} /> : null}
     </div>
   );
 }

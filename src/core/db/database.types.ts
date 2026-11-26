@@ -596,6 +596,50 @@ export type Database = {
           },
         ];
       };
+      club_institution_links: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          institution_id: string;
+          linked_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          institution_id: string;
+          linked_by?: string | null;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          institution_id?: string;
+          linked_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "club_institution_links_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "club_institution_links_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "club_institution_links_linked_by_fkey";
+            columns: ["linked_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       club_members: {
         Row: {
           club_id: string;
@@ -1265,6 +1309,172 @@ export type Database = {
           },
         ];
       };
+      facilities: {
+        Row: {
+          address: string | null;
+          closes_at: string;
+          created_at: string;
+          id: string;
+          institution_id: string;
+          municipality: string | null;
+          name: string;
+          opens_at: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          address?: string | null;
+          closes_at?: string;
+          created_at?: string;
+          id?: string;
+          institution_id: string;
+          municipality?: string | null;
+          name: string;
+          opens_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          address?: string | null;
+          closes_at?: string;
+          created_at?: string;
+          id?: string;
+          institution_id?: string;
+          municipality?: string | null;
+          name?: string;
+          opens_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "facilities_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      facility_slots: {
+        Row: {
+          assigned_club: string | null;
+          created_at: string;
+          created_by: string | null;
+          ends_at: string;
+          id: string;
+          institution_id: string;
+          label: string | null;
+          notes: string | null;
+          space_id: string;
+          starts_at: string;
+          valid_from: string;
+          valid_to: string | null;
+          weekday: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          assigned_club?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          ends_at: string;
+          id?: string;
+          institution_id: string;
+          label?: string | null;
+          notes?: string | null;
+          space_id: string;
+          starts_at: string;
+          valid_from?: string;
+          valid_to?: string | null;
+          weekday: number;
+        };
+        Update: {
+          assigned_club?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          ends_at?: string;
+          id?: string;
+          institution_id?: string;
+          label?: string | null;
+          notes?: string | null;
+          space_id?: string;
+          starts_at?: string;
+          valid_from?: string;
+          valid_to?: string | null;
+          weekday?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "facility_slots_assigned_club_fkey";
+            columns: ["assigned_club"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "facility_slots_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "facility_slots_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "facility_slots_space_id_fkey";
+            columns: ["space_id"];
+            isOneToOne: false;
+            referencedRelation: "facility_spaces";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      facility_spaces: {
+        Row: {
+          created_at: string;
+          facility_id: string;
+          id: string;
+          institution_id: string;
+          name: string;
+          sort: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          facility_id: string;
+          id?: string;
+          institution_id: string;
+          name: string;
+          sort?: number;
+        };
+        Update: {
+          created_at?: string;
+          facility_id?: string;
+          id?: string;
+          institution_id?: string;
+          name?: string;
+          sort?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "facility_spaces_facility_id_fkey";
+            columns: ["facility_id"];
+            isOneToOne: false;
+            referencedRelation: "facilities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "facility_spaces_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       fantasy_positions: {
         Row: {
           club_id: string;
@@ -1644,6 +1854,155 @@ export type Database = {
             referencedColumns: ["club_id", "id"];
           },
         ];
+      };
+      institution_invitations: {
+        Row: {
+          accepted_at: string | null;
+          accepted_by: string | null;
+          created_at: string;
+          email: string;
+          expires_at: string;
+          id: string;
+          institution_id: string;
+          invited_by: string | null;
+          revoked_at: string | null;
+          role: string;
+          school_id: string | null;
+          token_hash: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accepted_at?: string | null;
+          accepted_by?: string | null;
+          created_at?: string;
+          email: string;
+          expires_at?: string;
+          id?: string;
+          institution_id: string;
+          invited_by?: string | null;
+          revoked_at?: string | null;
+          role: string;
+          school_id?: string | null;
+          token_hash: string;
+        };
+        Update: {
+          accepted_at?: string | null;
+          accepted_by?: string | null;
+          created_at?: string;
+          email?: string;
+          expires_at?: string;
+          id?: string;
+          institution_id?: string;
+          invited_by?: string | null;
+          revoked_at?: string | null;
+          role?: string;
+          school_id?: string | null;
+          token_hash?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "institution_invitations_accepted_by_fkey";
+            columns: ["accepted_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "institution_invitations_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "institution_invitations_invited_by_fkey";
+            columns: ["invited_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "institution_invitations_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      institution_members: {
+        Row: {
+          created_at: string;
+          id: string;
+          institution_id: string;
+          role: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          institution_id: string;
+          role?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          institution_id?: string;
+          role?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "institution_members_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "institution_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      institutions: {
+        Row: {
+          created_at: string;
+          id: string;
+          kind: string;
+          name: string;
+          slug: string;
+          status: string;
+          subsidy_keyword: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          name: string;
+          slug: string;
+          status?: string;
+          subsidy_keyword?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          kind?: string;
+          name?: string;
+          slug?: string;
+          status?: string;
+          subsidy_keyword?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
       };
       invitations: {
         Row: {
@@ -2585,6 +2944,368 @@ export type Database = {
           sort?: number;
         };
         Relationships: [];
+      };
+      school_competitions: {
+        Row: {
+          category: string;
+          created_at: string;
+          edition_id: string;
+          gender: string;
+          id: string;
+          institution_id: string;
+          points_draw: number;
+          points_loss: number;
+          points_win: number;
+          sport: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          created_at?: string;
+          edition_id: string;
+          gender: string;
+          id?: string;
+          institution_id: string;
+          points_draw?: number;
+          points_loss?: number;
+          points_win?: number;
+          sport: string;
+        };
+        Update: {
+          category?: string;
+          created_at?: string;
+          edition_id?: string;
+          gender?: string;
+          id?: string;
+          institution_id?: string;
+          points_draw?: number;
+          points_loss?: number;
+          points_win?: number;
+          sport?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "school_competitions_edition_id_fkey";
+            columns: ["edition_id"];
+            isOneToOne: false;
+            referencedRelation: "school_editions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_competitions_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      school_editions: {
+        Row: {
+          created_at: string;
+          ends_on: string;
+          id: string;
+          institution_id: string;
+          name: string;
+          notes: string | null;
+          registration_closes_on: string;
+          starts_on: string;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          ends_on: string;
+          id?: string;
+          institution_id: string;
+          name: string;
+          notes?: string | null;
+          registration_closes_on: string;
+          starts_on: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          ends_on?: string;
+          id?: string;
+          institution_id?: string;
+          name?: string;
+          notes?: string | null;
+          registration_closes_on?: string;
+          starts_on?: string;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "school_editions_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      school_matches: {
+        Row: {
+          away_score: number | null;
+          away_team: string;
+          competition_id: string;
+          created_at: string;
+          home_score: number | null;
+          home_team: string;
+          id: string;
+          institution_id: string;
+          place: string | null;
+          round: number;
+          space_id: string | null;
+          starts_at: string | null;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          away_score?: number | null;
+          away_team: string;
+          competition_id: string;
+          created_at?: string;
+          home_score?: number | null;
+          home_team: string;
+          id?: string;
+          institution_id: string;
+          place?: string | null;
+          round?: number;
+          space_id?: string | null;
+          starts_at?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          away_score?: number | null;
+          away_team?: string;
+          competition_id?: string;
+          created_at?: string;
+          home_score?: number | null;
+          home_team?: string;
+          id?: string;
+          institution_id?: string;
+          place?: string | null;
+          round?: number;
+          space_id?: string | null;
+          starts_at?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "school_matches_away_team_fkey";
+            columns: ["away_team"];
+            isOneToOne: false;
+            referencedRelation: "school_teams";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_matches_competition_id_fkey";
+            columns: ["competition_id"];
+            isOneToOne: false;
+            referencedRelation: "school_competitions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_matches_home_team_fkey";
+            columns: ["home_team"];
+            isOneToOne: false;
+            referencedRelation: "school_teams";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_matches_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_matches_space_id_fkey";
+            columns: ["space_id"];
+            isOneToOne: false;
+            referencedRelation: "facility_spaces";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      school_members: {
+        Row: {
+          created_at: string;
+          id: string;
+          institution_id: string;
+          school_id: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          institution_id: string;
+          school_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          institution_id?: string;
+          school_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "school_members_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_members_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_members_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      school_teams: {
+        Row: {
+          competition_id: string;
+          created_at: string;
+          created_by: string | null;
+          entrant_club: string | null;
+          female_count: number;
+          id: string;
+          institution_id: string;
+          male_count: number;
+          name: string;
+          school_id: string | null;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          competition_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          entrant_club?: string | null;
+          female_count?: number;
+          id?: string;
+          institution_id: string;
+          male_count?: number;
+          name: string;
+          school_id?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          competition_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          entrant_club?: string | null;
+          female_count?: number;
+          id?: string;
+          institution_id?: string;
+          male_count?: number;
+          name?: string;
+          school_id?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "school_teams_competition_id_fkey";
+            columns: ["competition_id"];
+            isOneToOne: false;
+            referencedRelation: "school_competitions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_teams_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_teams_entrant_club_fkey";
+            columns: ["entrant_club"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_teams_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "school_teams_school_id_fkey";
+            columns: ["school_id"];
+            isOneToOne: false;
+            referencedRelation: "schools";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      schools: {
+        Row: {
+          code: string | null;
+          created_at: string;
+          id: string;
+          institution_id: string;
+          kind: string;
+          municipality: string | null;
+          name: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          code?: string | null;
+          created_at?: string;
+          id?: string;
+          institution_id: string;
+          kind?: string;
+          municipality?: string | null;
+          name: string;
+          updated_at?: string;
+        };
+        Update: {
+          code?: string | null;
+          created_at?: string;
+          id?: string;
+          institution_id?: string;
+          kind?: string;
+          municipality?: string | null;
+          name?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "schools_institution_id_fkey";
+            columns: ["institution_id"];
+            isOneToOne: false;
+            referencedRelation: "institutions";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       seasons: {
         Row: {
@@ -3534,6 +4255,10 @@ export type Database = {
       };
     };
     Functions: {
+      accept_institution_invitation: {
+        Args: { p_token: string };
+        Returns: Json;
+      };
       accept_invitation: { Args: { p_token: string }; Returns: string };
       account_deletion_blockers: {
         Args: Record<PropertyKey, never>;
@@ -3763,6 +4488,16 @@ export type Database = {
           new_club_id: string;
         }[];
       };
+      create_institution: {
+        Args: {
+          p_admin_email: string;
+          p_kind: string;
+          p_name: string;
+          p_slug: string;
+          p_subsidy_keyword?: string;
+        };
+        Returns: string;
+      };
       create_invitation: {
         Args: {
           p_club: string;
@@ -3889,6 +4624,41 @@ export type Database = {
         Args: { p_club: string; p_from: string; p_to: string };
         Returns: number;
       };
+      institution_clubs: {
+        Args: { p_institution: string };
+        Returns: {
+          club_id: string;
+          linked_at: string;
+          name: string;
+          sport: string;
+        }[];
+      };
+      institution_invite: {
+        Args: {
+          p_email: string;
+          p_institution: string;
+          p_role: string;
+          p_school?: string;
+        };
+        Returns: string;
+      };
+      institution_people: {
+        Args: { p_institution: string };
+        Returns: {
+          email: string;
+          full_name: string;
+          kind: string;
+          role: string;
+          row_id: string;
+          school_id: string;
+          school_name: string;
+          user_id: string;
+        }[];
+      };
+      institution_report: {
+        Args: { p_from: string; p_institution: string; p_to: string };
+        Returns: Json;
+      };
       invite_family: {
         Args: {
           p_can_manage?: boolean;
@@ -3955,6 +4725,17 @@ export type Database = {
           slug: string;
         }[];
       };
+      my_institution_places: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          institution_name: string;
+          institution_slug: string;
+          kind: string;
+          role: string;
+          school_id: string;
+          school_name: string;
+        }[];
+      };
       my_unread_announcements: { Args: { p_club: string }; Returns: number };
       orphan_club_files: {
         Args: { p_limit?: number };
@@ -3978,6 +4759,19 @@ export type Database = {
           status: Database["public"]["Enums"]["club_status"];
           subscription: Database["public"]["Enums"]["subscription_status"];
           trial_ends_at: string;
+        }[];
+      };
+      platform_institutions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          admins: number;
+          clubs: number;
+          id: string;
+          kind: string;
+          name: string;
+          pending_invites: number;
+          slug: string;
+          status: string;
         }[];
       };
       platform_invite_admin: {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, Landmark, ShieldCheck } from "lucide-react";
 import { CourtLines } from "@/components/brand/court-lines";
 import { AppHeader } from "@/components/layout/app-header";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -24,12 +24,18 @@ export default function ClubsPage() {
 async function ClubPicker() {
   const user = await requireUser("/clubs");
   const supabase = await createClient();
-  const [{ data: clubs }, platform] = await Promise.all([supabase.rpc("my_clubs"), isPlatformAdmin()]);
+  const [{ data: clubs }, platform, { data: places }] = await Promise.all([supabase.rpc("my_clubs"), isPlatformAdmin(), supabase.rpc("my_institution_places")]);
+  const others = places ?? [];
   const list = clubs ?? [];
   const open = list.filter((c) => c.club_status !== "suspended");
 
   // One club and nothing else to choose: go straight in.
-  if (open.length === 1 && list.length === 1 && !platform) redirect(`/club/${open[0].slug}/mi-zona`);
+  if (open.length === 1 && list.length === 1 && !platform && others.length === 0) redirect(`/club/${open[0].slug}/mi-zona`);
+  // Only an institution or a school account: straight there.
+  if (list.length === 0 && !platform && others.length === 1) {
+    const only = others[0];
+    redirect(only.kind === "school" && only.school_id ? `/centro/${only.school_id}` : `/institucion/${only.institution_slug}`);
+  }
 
   return (
     <>
@@ -37,7 +43,7 @@ async function ClubPicker() {
       <main className="mx-auto max-w-[1400px] px-5 pt-14 pb-24 md:px-12 md:pt-24">
         <h1 className="text-[clamp(4rem,12vw,10rem)]">{user.fullName ? `Hola, ${user.fullName.split(" ")[0]}` : "Tus clubes"}</h1>
         <p className="mt-6 max-w-xl text-xl text-muted-foreground">
-          {list.length > 0 ? "Elige el club en el que quieres entrar." : "Todavía no perteneces a ningún club."}
+          {list.length > 0 || others.length > 0 ? "Elige dónde quieres entrar." : "Todavía no perteneces a ningún club."}
         </p>
 
         {list.length > 0 ? (
@@ -76,12 +82,36 @@ async function ClubPicker() {
               );
             })}
           </ul>
-        ) : (
+        ) : others.length > 0 ? null : (
           <p className="mt-4 max-w-xl text-lg text-white/80">
             Para entrar en un club, pide a su administrador que te envíe una invitación y abre el enlace desde esta misma
             cuenta.
           </p>
         )}
+
+        {others.length > 0 ? (
+          <ul className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((o) => {
+              const href = o.kind === "school" && o.school_id ? `/centro/${o.school_id}` : `/institucion/${o.institution_slug}`;
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="group relative isolate flex aspect-[4/3] max-w-full flex-col justify-end overflow-hidden rounded-2xl p-7 ring-1 ring-white/15 transition-shadow hover:ring-white"
+                  >
+                    <span aria-hidden className="absolute inset-0 -z-10" style={{ background: "radial-gradient(120% 120% at 100% 0%, #2a2a2e, #000 72%)" }} />
+                    <Landmark className="mb-auto size-10" aria-hidden strokeWidth={1} />
+                    <span className="display min-w-0 text-[clamp(2rem,3.5vw,3rem)] break-words">{o.kind === "school" ? o.school_name : o.institution_name}</span>
+                    <span className="mt-3 flex items-center justify-between gap-3 text-white/80">
+                      {o.kind === "school" ? `Juegos Escolares · ${o.institution_name}` : o.role === "admin" ? "Institución · administración" : "Institución · personal técnico"}
+                      <ArrowRight className="size-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
 
         {platform ? (
           <Link

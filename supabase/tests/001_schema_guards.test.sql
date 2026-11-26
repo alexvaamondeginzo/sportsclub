@@ -3,7 +3,7 @@
 -- mandatory club_id, privileges left to anon, unsafe definer functions.
 begin;
 set search_path = public, tap;
-select plan(11);
+select plan(12);
 
 select is_empty(
   $$ select c.relname::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -23,10 +23,21 @@ select is_empty(
       where t.table_schema = 'public' and t.table_type = 'BASE TABLE'
         and not exists (select 1 from information_schema.columns c
                          where c.table_schema = 'public' and c.table_name = t.table_name and c.column_name = 'club_id')
+        -- institution-scoped tables (fase 2) carry institution_id instead
+        and not exists (select 1 from information_schema.columns c
+                         where c.table_schema = 'public' and c.table_name = t.table_name and c.column_name = 'institution_id')
         and t.table_name not in ('clubs', 'profiles', 'platform_admins', 'roles', 'permissions',
                                  'role_permissions', 'modules', 'plans', 'plan_modules', 'push_subscriptions',
-                                 'vip_leads') $$,
-  'every table is either tenant-scoped (club_id) or in the global allow-list'
+                                 'vip_leads', 'institutions') $$,
+  'every table is tenant-scoped (club_id), institution-scoped (institution_id) or in the global allow-list'
+);
+
+select is_empty(
+  $$ select c.table_name::text from information_schema.columns c
+       join information_schema.tables t on t.table_schema = c.table_schema and t.table_name = c.table_name
+      where c.table_schema = 'public' and c.column_name = 'institution_id' and t.table_type = 'BASE TABLE'
+        and c.is_nullable = 'YES' $$,
+  'institution_id is NOT NULL in every institution table'
 );
 
 select is_empty(

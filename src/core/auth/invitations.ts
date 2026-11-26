@@ -16,3 +16,8 @@ export function hashInvitationToken(token: string): string {
 export function invitationUrl(token: string): string {
   return new URL(`/invite/${token}`, publicEnv().NEXT_PUBLIC_SITE_URL).toString();
 }
+
+/** Invitation to an institution's team or a school's account (fase 2). */
+export function institutionInvitationUrl(token: string): string {
+  return new URL(`/invite/i/${token}`, publicEnv().NEXT_PUBLIC_SITE_URL).toString();
+}

@@ -28,6 +28,18 @@ export async function emailInvitation(input: { email: string; clubName: string; 
   }
 }
 
+/** Invitation to an institution's team or to a school's account (fase 2). Never throws. */
+export async function emailInstitutionInvitation(input: { email: string; placeName: string; roleLabel: string; url: string }): Promise<boolean> {
+  try {
+    const mail = invitationEmail({ clubName: input.placeName, roleLabel: input.roleLabel, url: input.url, validDays: 14 });
+    const res = await sendEmails([{ to: input.email, ...mail, idempotencyKey: `iinv:${input.url.slice(-24)}` }]);
+    return res.sent === 1;
+  } catch (err) {
+    console.error("institution invitation email failed", { error: err instanceof Error ? err.name : "unknown" });
+    return false;
+  }
+}
+
 /** Many invitations in one go (Resend batches of 100). Returns how many left. Never throws. */
 export async function emailInvitations(input: { clubName: string; items: { email: string; role: string; url: string }[] }): Promise<number> {
   try {
