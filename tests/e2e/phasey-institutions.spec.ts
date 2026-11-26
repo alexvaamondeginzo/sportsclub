@@ -64,7 +64,7 @@ test("a club's board links the club; the institution sees its figures and no nam
 test("the institution gives the club a weekly slot and the club sees it", async ({ page }) => {
   await login(page, USERS.cabildo.email, `${INST}/instalaciones`);
   await page.getByRole("textbox", { name: "Nombre de la instalación" }).fill("Pabellón Insular");
-  await page.getByRole("textbox", { name: /Municipio/ }).fill("Arrecife");
+  await page.getByRole("combobox", { name: /Municipio/ }).fill("Arrecife");
   await page.getByRole("button", { name: "Añadir instalación" }).click();
   await page.getByRole("link", { name: /Pabellón Insular/ }).click();
   await page.getByRole("textbox", { name: "Nuevo espacio" }).fill("Pista 1");
