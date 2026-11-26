@@ -551,7 +551,14 @@ export function EnterTeamForm({ competitionId, entrant, defaultName }: { competi
 
 export function LinkInstitutionForm({ slug, institutions }: { slug: string; institutions: { id: string; label: string }[] }) {
   const [state, action] = useActionState(linkInstitution, null);
-  if (institutions.length === 0) return <p className="text-muted-foreground">No hay más instituciones con las que vincular el club.</p>;
+  if (institutions.length === 0) {
+    return (
+      <div className="grid gap-4">
+        <FormMessage state={state} />
+        <p className="text-muted-foreground">No hay más instituciones con las que vincular el club.</p>
+      </div>
+    );
+  }
   return (
     <form action={action} className="grid max-w-2xl gap-6" noValidate>
       <FormMessage state={state} />
