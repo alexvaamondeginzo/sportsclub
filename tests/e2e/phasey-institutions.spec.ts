@@ -183,7 +183,7 @@ test("the school sees the result; unlinking the club takes it out of the panel a
   await login(page, USERS.adminB.email, `${CLUB}/gestion/instituciones`);
   await page.getByRole("button", { name: "Desvincular" }).click();
   await page.getByRole("button", { name: "Sí, desvincular" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Club desvinculado." })).toBeVisible();
+  await expect(page.getByText("El club no está vinculado con ninguna institución.")).toBeVisible();
   await page.goto(`${CLUB}/entrenamientos`);
   await expect(page.getByRole("heading", { name: "Horarios en instalaciones municipales" })).toHaveCount(0);
   await logout(page);
