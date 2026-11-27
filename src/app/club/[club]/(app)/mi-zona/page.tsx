@@ -40,6 +40,7 @@ const DESCRIPTIONS: Record<string, string> = {
   tournaments: "Inscripciones, cuadros y resultados",
   competitions: "Convocatorias, resultados, estadísticas y marcas",
   fantasy: "Tu liga fantasy contra los jugadores de otros clubes",
+  stickers: "Tu álbum de cromos y el sobre de cada semana",
   members: "Accesos, roles y permisos",
   settings: "Nombre, colores y logo",
 };

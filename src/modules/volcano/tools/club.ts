@@ -17,6 +17,7 @@ const MODULE_WORDS: Record<(typeof MODULES)[number], string> = {
   tournaments: "Torneos",
   competitions: "Partidos / competiciones",
   fantasy: "Fantasy (liga entre clubes)",
+  stickers: "Cromos (álbum y sobres semanales)",
   volcano: "Volcano",
   inventory: "Material",
   medical: "Salud",

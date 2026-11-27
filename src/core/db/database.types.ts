@@ -2634,6 +2634,7 @@ export type Database = {
           left_on: string | null;
           level_id: string | null;
           municipality: string | null;
+          photo_path: string | null;
           sex: string | null;
           status: Database["public"]["Enums"]["player_status"];
           updated_at: string;
@@ -2655,6 +2656,7 @@ export type Database = {
           left_on?: string | null;
           level_id?: string | null;
           municipality?: string | null;
+          photo_path?: string | null;
           sex?: string | null;
           status?: Database["public"]["Enums"]["player_status"];
           updated_at?: string;
@@ -2675,6 +2677,7 @@ export type Database = {
           left_on?: string | null;
           level_id?: string | null;
           municipality?: string | null;
+          photo_path?: string | null;
           sex?: string | null;
           status?: Database["public"]["Enums"]["player_status"];
           updated_at?: string;
@@ -3502,6 +3505,210 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "clubs";
             referencedColumns: ["id"];
+          },
+        ];
+      };
+      sticker_cards: {
+        Row: {
+          active: boolean;
+          created_at: string;
+          facility_id: string | null;
+          id: string;
+          kind: string;
+          of_club_id: string | null;
+          player_id: string | null;
+          rarity: string;
+          sport: string | null;
+          subtitle: string | null;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          created_at?: string;
+          facility_id?: string | null;
+          id?: string;
+          kind: string;
+          of_club_id?: string | null;
+          player_id?: string | null;
+          rarity?: string;
+          sport?: string | null;
+          subtitle?: string | null;
+          title: string;
+        };
+        Update: {
+          active?: boolean;
+          created_at?: string;
+          facility_id?: string | null;
+          id?: string;
+          kind?: string;
+          of_club_id?: string | null;
+          player_id?: string | null;
+          rarity?: string;
+          sport?: string | null;
+          subtitle?: string | null;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sticker_cards_facility_id_fkey";
+            columns: ["facility_id"];
+            isOneToOne: false;
+            referencedRelation: "facilities";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sticker_cards_of_club_id_fkey";
+            columns: ["of_club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sticker_cards_player_id_fkey";
+            columns: ["player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sticker_collection: {
+        Row: {
+          card_id: string;
+          club_id: string;
+          copies: number;
+          first_at: string;
+          player_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          card_id: string;
+          club_id: string;
+          copies?: number;
+          first_at?: string;
+          player_id: string;
+        };
+        Update: {
+          card_id?: string;
+          club_id?: string;
+          copies?: number;
+          first_at?: string;
+          player_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sticker_collection_card_id_fkey";
+            columns: ["card_id"];
+            isOneToOne: false;
+            referencedRelation: "sticker_cards";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sticker_collection_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sticker_collection_player_id_fkey";
+            columns: ["player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sticker_pack_cards: {
+        Row: {
+          card_id: string;
+          club_id: string;
+          is_new: boolean;
+          pack_id: string;
+          slot: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          card_id: string;
+          club_id: string;
+          is_new: boolean;
+          pack_id: string;
+          slot: number;
+        };
+        Update: {
+          card_id?: string;
+          club_id?: string;
+          is_new?: boolean;
+          pack_id?: string;
+          slot?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sticker_pack_cards_card_id_fkey";
+            columns: ["card_id"];
+            isOneToOne: false;
+            referencedRelation: "sticker_cards";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sticker_pack_cards_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sticker_pack_cards_pack_id_fkey";
+            columns: ["pack_id"];
+            isOneToOne: false;
+            referencedRelation: "sticker_packs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sticker_packs: {
+        Row: {
+          club_id: string;
+          id: string;
+          of_players: number;
+          opened_at: string;
+          player_id: string;
+          points: number;
+          rank: number;
+          tier: number;
+          week_start: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          id?: string;
+          of_players: number;
+          opened_at?: string;
+          player_id: string;
+          points: number;
+          rank: number;
+          tier: number;
+          week_start: string;
+        };
+        Update: {
+          club_id?: string;
+          id?: string;
+          of_players?: number;
+          opened_at?: string;
+          player_id?: string;
+          points?: number;
+          rank?: number;
+          tier?: number;
+          week_start?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sticker_packs_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
           },
         ];
       };
@@ -4953,6 +5160,23 @@ export type Database = {
         };
         Returns: undefined;
       };
+      sticker_album: {
+        Args: { p_player: string };
+        Returns: {
+          card_id: string;
+          club_id: string;
+          color: string;
+          copies: number;
+          kind: string;
+          logo_path: string;
+          photo_path: string;
+          player_id: string;
+          rarity: string;
+          subtitle: string;
+          title: string;
+        }[];
+      };
+      sticker_open_pack: { Args: { p_player: string }; Returns: string };
       submit_trial_request: {
         Args: {
           p_birth_year: number;
@@ -5054,7 +5278,8 @@ export type Database = {
         | "image_rights"
         | "communications"
         | "travel"
-        | "health";
+        | "health"
+        | "stickers";
       consent_method: "app" | "paper";
       fee_kind:
         | "membership_fee"
@@ -5246,6 +5471,7 @@ export const Constants = {
         "communications",
         "travel",
         "health",
+        "stickers",
       ],
       consent_method: ["app", "paper"],
       fee_kind: [

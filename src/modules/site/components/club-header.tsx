@@ -7,6 +7,7 @@ import {
   CalendarDays,
   ChevronDown,
   Gamepad2,
+  GalleryVerticalEnd,
   Home,
   Layers,
   LayoutGrid,
@@ -50,6 +51,7 @@ const ICONS = {
   court: LayoutGrid,
   trophy: Trophy,
   gamepad: Gamepad2,
+  sticker: GalleryVerticalEnd,
 } as const;
 
 export type MemberNavItem = {

@@ -25,7 +25,7 @@ export const SEX_LABELS: Record<Sex, string> = { female: "Femenino", male: "Masc
 /** Suggested in the municipality field (any other can be typed). */
 export const LANZAROTE_MUNICIPALITIES = ["Arrecife", "Haría", "San Bartolomé", "Teguise", "Tías", "Tinajo", "Yaiza"] as const;
 
-export const CONSENT_KINDS = ["data_processing", "image_rights", "communications", "travel", "health"] as const;
+export const CONSENT_KINDS = ["data_processing", "image_rights", "communications", "travel", "health", "stickers"] as const;
 export type ConsentKind = (typeof CONSENT_KINDS)[number];
 
 /**
@@ -79,6 +79,15 @@ export const CONSENTS: Record<ConsentKind, { title: string; summary: string; tex
       "Autorizo al club a guardar los datos de salud que facilite (alergias, enfermedades, medicación y observaciones) con la única " +
       "finalidad de atender al jugador durante la actividad deportiva. Solo los ven la directiva, sus entrenadores y su familia. " +
       "Si retiro esta autorización, esos datos se borran; el contacto de emergencia se mantiene.",
+    required: false,
+  },
+  stickers: {
+    title: "Cromos de MAGMA",
+    summary: "Salir con foto y nombre en el álbum de cromos que ven los jugadores de otros clubes.",
+    text:
+      "Autorizo a que el jugador aparezca con su foto y su nombre (nombre e inicial del apellido) en los cromos digitales de MAGMA, " +
+      "que pueden ver los jugadores del Fantasy de otros clubes dentro de la aplicación. Sin esta autorización, su cromo solo muestra su alias " +
+      "del Fantasy y ninguna foto. Puedo retirar esta autorización en cualquier momento.",
     required: false,
   },
 };

@@ -26,6 +26,8 @@ import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { PlayerAttendance } from "@/modules/training/components/player-attendance";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 import { PlayerBalance } from "@/modules/treasury/components/player-balance";
+import { PlayerPhotoUploader } from "@/modules/stickers/components/photo-uploader";
+import { signPhotos } from "@/modules/stickers/photos";
 
 export const metadata: Metadata = { title: "Jugador" };
 
@@ -143,6 +145,8 @@ async function Player({
     expiry: expiryOf(d.expires_on, today),
     canDelete: writer || (iManage && d.uploaded_by === me?.id),
   }));
+  const photoUrl = writer && p.photo_path ? ((await signPhotos([p.photo_path])).get(p.photo_path) ?? null) : null;
+  const stickersConsent = (consents ?? []).some((c) => c.kind === "stickers" && !c.revoked_at);
   const back = staffView ? `/club/${ctx.slug}/gestion/jugadores` : `/club/${ctx.slug}/mi-zona`;
 
   return (
@@ -426,6 +430,13 @@ async function Player({
           </div>
         ) : null}
       </section>
+
+      {writer && ctx.modules.has("stickers") ? (
+        <section aria-labelledby="t-foto" className="grid gap-6">
+          <SectionTitle id="t-foto">Foto</SectionTitle>
+          <PlayerPhotoUploader slug={ctx.slug} playerId={p.id} photoUrl={photoUrl} consented={stickersConsent} />
+        </section>
+      ) : null}
 
       <section aria-labelledby="t-consent" className="grid gap-8">
         <SectionTitle id="t-consent">Consentimientos</SectionTitle>

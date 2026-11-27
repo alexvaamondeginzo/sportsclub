@@ -448,3 +448,37 @@ body:has(.site) {
     animation: none !important;
   }
 }
+
+/* MAGMA Cromos: legendary stickers shine; packs flip in one after another. */
+.sticker-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: sticker-shine 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sticker-shine {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+.sticker-reveal {
+  animation: sticker-reveal 0.6s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+@keyframes sticker-reveal {
+  from {
+    opacity: 0;
+    transform: rotateY(90deg) translateY(12%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker-shine::after,
+  .sticker-reveal {
+    animation: none;
+  }
+}

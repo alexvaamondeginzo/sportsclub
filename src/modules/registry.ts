@@ -13,7 +13,7 @@ export type NavEntry = {
   id: string;
   label: string;
   path: string; // relative to /club/[club]
-  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy" | "gamepad";
+  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy" | "gamepad" | "sticker";
   module?: ModuleKey;
   anyPermission?: Permission[];
   built: boolean;
@@ -50,6 +50,8 @@ export const NAV: NavEntry[] = [
   { id: "competitions", label: "Competición", path: "/competicion", icon: "trophy", module: "competitions", built: true, place: "bar" },
   // Liga fantasy entre clubes (de momento, fútbol y fútbol sala).
   { id: "fantasy", label: "Fantasy", path: "/fantasy", icon: "gamepad", module: "fantasy", built: true, place: "bar" },
+  // Álbum de cromos con sobres semanales según la jornada del Fantasy.
+  { id: "stickers", label: "Cromos", path: "/cromos", icon: "sticker", module: "stickers", built: true, place: "bar" },
   { id: "tournaments", label: "Torneos", path: "/torneos", icon: "trophy", module: "tournaments", built: true, place: "bar" },
   { id: "bookings", label: "Reservas", path: "/reservas", icon: "court", module: "bookings", built: true, place: "bar" },
   {
@@ -104,7 +106,8 @@ export function visibleNav(ctx: {
       e.built &&
       // Raqueta: su competición son los Torneos.
       (e.id !== "competitions" || (ctx.terms?.family ?? "racket") !== "racket") &&
-      (e.id !== "fantasy" || fantasySport(ctx.sport ?? null)) &&
+      ((e.id !== "fantasy" && e.id !== "stickers") || fantasySport(ctx.sport ?? null)) &&
+      (e.id !== "stickers" || ctx.modules.has("fantasy")) &&
       (!e.module || ctx.modules.has(e.module)) &&
       (!e.anyPermission || e.anyPermission.some((p) => ctx.permissions.has(p))),
   );
