@@ -8,7 +8,7 @@ import { grantConsent, revokeConsent } from "../actions";
 
 export type ConsentState = {
   id: string;
-  method: "app" | "paper";
+  method: "app" | "paper" | "online";
   grantedAt: string; // already formatted
   grantedBy: string | null;
   version: string;
@@ -56,7 +56,7 @@ export function ConsentRow({
           <p className="mt-1 text-muted-foreground">{c.summary}</p>
         </div>
         <p className={current ? "display text-xl" : "display text-xl text-muted-foreground"}>
-          {current ? (current.method === "paper" ? "Firmado en papel" : "Aceptado en la app") : "Pendiente"}
+          {current ? (current.method === "paper" ? "Firmado en papel" : current.method === "online" ? "Aceptado en la inscripción online" : "Aceptado en la app") : "Pendiente"}
         </p>
       </div>
 

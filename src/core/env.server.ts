@@ -14,6 +14,10 @@ const serverSchema = z.object({
   CRON_SECRET: z.string().min(32).optional(),
   // Where requests from «MAGMA for VIP Clubs» arrive (the MAGMA team's inbox).
   LEADS_EMAIL: z.email().default("avlab.main@gmail.com"),
+  // Web Push (fase 3): the private half of the VAPID pair. Without it, no notifications are sent.
+  VAPID_PRIVATE_KEY: z.string().regex(/^[A-Za-z0-9_-]{40,50}$/).optional(),
+  // Contact sent to the push services with each notification ("mailto:avisos@tu-dominio.es"). Defaults to LEADS_EMAIL.
+  VAPID_SUBJECT: z.string().regex(/^(mailto:[^\s@]+@[^\s@]+|https:\/\/\S+)$/).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;
@@ -36,6 +40,8 @@ export function serverEnv(): ServerEnv {
     EMAIL_FROM: process.env.EMAIL_FROM || undefined,
     CRON_SECRET: process.env.CRON_SECRET || undefined,
     LEADS_EMAIL: process.env.LEADS_EMAIL || undefined,
+    VAPID_PRIVATE_KEY: process.env.VAPID_PRIVATE_KEY || undefined,
+    VAPID_SUBJECT: process.env.VAPID_SUBJECT || undefined,
   });
   return cached;
 }

@@ -2,7 +2,10 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { clubTag } from "@/modules/site/cache";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
+import { pushSessionChange } from "@/core/push/notify";
+import { allowAction } from "@/core/security/rate-limit";
 import { getSessionUser } from "@/core/auth/session";
 import { createAdminClient } from "@/core/db/admin";
 import { createClient } from "@/core/db/server";
@@ -90,6 +93,10 @@ export async function saveSession(_prev: ActionResult | null, formData: FormData
   if (!ctx) return fail(NOT_ALLOWED);
 
   const supabase = await createClient();
+  // To tell families when an existing session moves (day, time or place).
+  const { data: before } = d.sessionId
+    ? await supabase.from("training_sessions").select("starts_at, ends_at, court_id, status").eq("id", d.sessionId).eq("club_id", ctx.clubId).maybeSingle()
+    : { data: null };
   const { data: id, error } = await supabase.rpc("save_session", {
     p_club: ctx.clubId,
     p_session: d.sessionId ?? (null as unknown as string),
@@ -106,6 +113,15 @@ export async function saveSession(_prev: ActionResult | null, formData: FormData
   revalidatePath(`/club/${ctx.slug}`, "layout");
   updateTag(clubTag(ctx.clubId));
   if (!d.sessionId) redirect(`/club/${ctx.slug}/entrenamientos/${id}?created=1`);
+  if (before && before.status === "scheduled") {
+    const { data: now } = await supabase.from("training_sessions").select("starts_at, ends_at, court_id").eq("id", d.sessionId).maybeSingle();
+    if (now && (now.starts_at !== before.starts_at || now.ends_at !== before.ends_at || now.court_id !== before.court_id)) {
+      const sessionId = d.sessionId;
+      if (await allowAction("pushChange")) {
+        after(() => pushSessionChange({ sessionId, slug: ctx.slug, clubName: ctx.branding.displayName, timezone: ctx.timezone, change: "changed" }));
+      }
+    }
+  }
   return ok("Sesión guardada.");
 }
 
@@ -125,6 +141,10 @@ export async function cancelSession(_prev: ActionResult | null, formData: FormDa
   if (!count) return fail(NOT_ALLOWED);
   revalidatePath(`/club/${ctx.slug}`, "layout");
   updateTag(clubTag(ctx.clubId));
+  const sessionId = parsed.data.sessionId;
+  if (await allowAction("pushChange")) {
+    after(() => pushSessionChange({ sessionId, slug: ctx.slug, clubName: ctx.branding.displayName, timezone: ctx.timezone, change: "cancelled" }));
+  }
   return ok("Sesión cancelada.");
 }
 

@@ -1,6 +1,7 @@
 "use server";
 
 import { after } from "next/server";
+import { pushAnnouncement } from "@/core/push/notify";
 import { emailAnnouncement } from "@/core/email/notify";
 import { emailConfigured } from "@/core/email/send";
 
@@ -46,10 +47,11 @@ export async function postAnnouncement(_prev: ActionResult | null, formData: For
   }
   revalidatePath(`/club/${ctx.slug}`, "layout");
   // E-mail copies go out after the response, so posting stays instant.
+  const announcementId = data;
   if (emailConfigured()) {
-    const announcementId = data;
     after(() => emailAnnouncement({ announcementId, slug: ctx.slug, clubName: ctx.branding.displayName }));
   }
+  after(() => pushAnnouncement({ announcementId, slug: ctx.slug, clubName: ctx.branding.displayName }));
   redirect(`/club/${ctx.slug}/avisos/${data}?enviado=1`);
 }
 

@@ -39,3 +39,9 @@ Después de `demo_clubs.sql`, ejecutar `supabase/demo/demo_cabildo.sql` (tambié
 - «Juegos Escolares 2026/27 (demo)» con inscripción abierta: fútbol sala alevín mixto, baloncesto infantil femenino y voleibol infantil mixto, con equipos de centros y de clubes, partidos jugados y por jugar, y un equipo pendiente de aceptar.
 
 Los certificados de los entrenadores no se cargan (son archivos): para que el panel cuente alguno, el entrenador lo sube desde Protección y ayuda → Tu certificado.
+
+## Familias (fase 3)
+
+`supabase/demo/demo_families.sql` (después de `demo_clubs.sql`, repetible) abre la inscripción online en los 11 clubes demo con una nota y deja dos solicitudes nuevas en cada uno (una en inglés). Para verlas: cuenta de directiva → Jugadores → «Inscripciones online». El formulario público está en `/inscripcion/demo-<deporte>` (y `?lang=en`).
+
+El carnet, el enlace de calendario y los avisos al móvil se crean desde cada cuenta (Mi semana): van firmados o ligados a un dispositivo, así que no se cargan por SQL. Los avisos necesitan las claves VAPID en Vercel (LAUNCH, paso 8).

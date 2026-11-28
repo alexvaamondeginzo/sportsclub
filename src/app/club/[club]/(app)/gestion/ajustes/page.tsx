@@ -48,6 +48,9 @@ async function Settings({ params }: { params: PageProps<"/club/[club]/gestion/aj
         <Button asChild variant="outline" className="h-auto min-h-12 max-w-full py-3 whitespace-normal">
           <Link href={`/club/${ctx.slug}/escolares`}>Juegos Escolares</Link>
         </Button>
+        <Button asChild variant="outline" className="h-auto min-h-12 max-w-full py-3 whitespace-normal">
+          <Link href={`/club/${ctx.slug}/gestion/inscripciones`}>Inscripción online</Link>
+        </Button>
       </div>
       <section aria-labelledby="t-sport" className="grid gap-8">
         <SectionTitle id="t-sport">Deporte</SectionTitle>

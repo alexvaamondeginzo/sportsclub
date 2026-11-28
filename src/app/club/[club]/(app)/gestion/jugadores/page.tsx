@@ -42,10 +42,13 @@ async function Players({
 
   const supabase = await createClient();
   const writer = can(ctx, "players.write");
-  const [{ data }, catalogs, { data: pendingFamilies }] = await Promise.all([
+  const [{ data }, catalogs, { data: pendingFamilies }, { count: newRegistrations }] = await Promise.all([
     supabase.rpc("club_player_list", { p_club: ctx.clubId }),
     getCatalogs(ctx.clubId),
     writer ? supabase.rpc("invite_pending_families", { p_club: ctx.clubId, p_dry_run: true }) : Promise.resolve({ data: null }),
+    writer
+      ? supabase.from("registration_requests").select("id", { count: "exact", head: true }).eq("club_id", ctx.clubId).eq("status", "new")
+      : Promise.resolve({ count: 0 }),
   ]);
   const toInvite = pendingFamilies ?? [];
   const all = data ?? [];
@@ -71,6 +74,11 @@ async function Players({
               </Button>
               <Button asChild variant="outline">
                 <Link href={`${base}/import`}>Importar</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href={`/club/${ctx.slug}/gestion/inscripciones`}>
+                  Inscripciones online{newRegistrations ? ` (${newRegistrations} nuevas)` : ""}
+                </Link>
               </Button>
             </>
           ) : null}

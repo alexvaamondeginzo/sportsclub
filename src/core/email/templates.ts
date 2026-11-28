@@ -15,8 +15,8 @@ function oneLine(s: string, max = 150): string {
   return t.length > max ? `${t.slice(0, max - 1)}…` : t;
 }
 
-function layout(clubName: string, inner: string, footer: string): string {
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
+function layout(clubName: string, inner: string, footer: string, lang: "es" | "en" = "es"): string {
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head>
 <body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial,Helvetica,sans-serif;color:#111">
 <div style="max-width:560px;margin:0 auto;padding:32px 20px">
 <p style="margin:0 0 24px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#555">${escapeHtml(clubName)}</p>
@@ -300,5 +300,57 @@ ${button(url, "Leer la petición")}`,
     "Recibes este correo porque eres la persona que atiende las peticiones de ayuda de este club.",
   );
   const text = ["Tienes una nueva petición de ayuda.", "", "Por confidencialidad, el mensaje solo se puede leer en la app:", url].join("\n");
+  return { subject, html, text };
+}
+
+// ---------------------------------------------------------------------
+// Online registration (fase 3): in the language the family used.
+// ---------------------------------------------------------------------
+
+export function registrationReceivedEmail(input: { lang: "es" | "en"; clubName: string; playerName: string }): Rendered {
+  const { lang, clubName, playerName } = input;
+  const en = lang === "en";
+  const subject = oneLine(en ? `${clubName}: registration received` : `${clubName}: hemos recibido la inscripción`);
+  const lines = en
+    ? [`We have received the registration of ${playerName} at ${clubName}.`, "", "The club will review it and, once approved, you will get an e-mail with your access to the club app."]
+    : [`Hemos recibido la inscripción de ${playerName} en ${clubName}.`, "", "El club la revisará y, cuando la apruebe, te llegará un correo con tu acceso a la app del club."];
+  const html = layout(
+    clubName,
+    `<h1 style="margin:0 0 12px;font-size:24px">${escapeHtml(en ? "Registration received" : "Inscripción recibida")}</h1>
+<p style="margin:0 0 12px;font-size:16px;line-height:1.5">${escapeHtml(lines[0])}</p>
+<p style="margin:0;font-size:16px;line-height:1.5">${escapeHtml(lines[2])}</p>`,
+    escapeHtml(en ? "If you did not fill in this form, ignore this e-mail." : "Si no has rellenado este formulario, ignora este correo."),
+    lang,
+  );
+  return { subject, html, text: lines.join("\n") };
+}
+
+export function registrationApprovedEmail(input: { lang: "es" | "en"; clubName: string; playerName: string; url: string; validDays: number; self: boolean }): Rendered {
+  const { lang, clubName, playerName, url, validDays, self } = input;
+  const en = lang === "en";
+  const subject = oneLine(en ? `Welcome to ${clubName}` : `Bienvenida a ${clubName}`);
+  const intro = en
+    ? self
+      ? `${clubName} has approved your registration.`
+      : `${clubName} has approved the registration of ${playerName}.`
+    : self
+      ? `${clubName} ha aprobado tu inscripción.`
+      : `${clubName} ha aprobado la inscripción de ${playerName}.`;
+  const next = en
+    ? "Create your account (or sign in) with this link to see training, notices and payments. The app is in Spanish."
+    : "Crea tu cuenta (o entra) con este enlace para ver entrenamientos, avisos y pagos.";
+  const footer = en
+    ? `The link is personal and expires in ${validDays} days. Use this same e-mail address.`
+    : `El enlace es personal y caduca en ${validDays} días. Usa este mismo correo.`;
+  const text = [intro, "", next, url, "", footer].join("\n");
+  const html = layout(
+    clubName,
+    `<h1 style="margin:0 0 12px;font-size:24px">${escapeHtml(en ? `Welcome to ${clubName}` : `Bienvenida a ${clubName}`)}</h1>
+<p style="margin:0 0 12px;font-size:16px;line-height:1.5">${escapeHtml(intro)}</p>
+<p style="margin:0;font-size:16px;line-height:1.5">${escapeHtml(next)}</p>
+${button(url, en ? "Open my access" : "Entrar en el club")}`,
+    escapeHtml(footer),
+    lang,
+  );
   return { subject, html, text };
 }

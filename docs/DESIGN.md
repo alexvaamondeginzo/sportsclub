@@ -55,6 +55,13 @@ Se sirven desde el propio proyecto (`@fontsource/*`), subconjunto latino.
 - **Protección y ayuda** (menú de la cuenta, para todos): quién es el delegado, 112 y Fundación ANAR, formulario «Pedir ayuda», protocolo del club, «Tu certificado» para el equipo técnico y, para la directiva, el cumplimiento (certificados en vigor) y la designación del delegado.
 - **Gastos** (Pagos → Gastos) con factura y subvención; **Memoria de temporada** (Ajustes o Pagos) imprimible y en CSV.
 
+## Fase 3: familias
+
+- **Mi semana** (barra, para familias y jugadores): lo pendiente arriba (pagos vencidos, autorización obligatoria que falta), la semana día a día con entrenamientos (con «va / no va»), partidos (con la convocatoria) y pagos que vencen, y abajo «Avisos en este móvil» y el enlace de calendario.
+- **Carnet**: una tarjeta por jugador con los colores del club y el QR; «Ver lo que sale al escanearlo» y renovar.
+- **Inscripción online** (`/inscripcion/<club>`, también `?lang=en`): con la marca del club; se elige quién inscribe, deportista, contacto y autorizaciones con su texto completo plegado. Es la única parte de la app en inglés.
+- **Inscripciones** (directiva, desde Jugadores y Ajustes): solicitudes nuevas con aprobar e invitar o descartar, el enlace y el QR para carteles, y abrir o cerrar con una nota.
+
 ## Fase 2: instituciones
 
 - **Zona de la institución** (`/institucion/<slug>`): pestañas Panel, Instalaciones, Juegos Escolares, Centros y Equipo. Se entra desde «Tus clubes», con su propia tarjeta.

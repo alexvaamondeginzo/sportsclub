@@ -6,7 +6,14 @@ import { sendEmails } from "./send";
 import { buildReminderEmails, type ReminderRow } from "./reminders";
 import { buildTrainingEmails, type TrainingReminderRow } from "./training";
 import { signRsvpLink } from "@/core/security/signed-link";
-import { announcementEmail, invitationEmail, protectionRequestEmail, treasuryDigestEmail } from "./templates";
+import {
+  announcementEmail,
+  invitationEmail,
+  protectionRequestEmail,
+  registrationApprovedEmail,
+  registrationReceivedEmail,
+  treasuryDigestEmail,
+} from "./templates";
 
 export type { ReminderRow } from "./reminders";
 export type { TrainingReminderRow } from "./training";
@@ -36,6 +43,35 @@ export async function emailInstitutionInvitation(input: { email: string; placeNa
     return res.sent === 1;
   } catch (err) {
     console.error("institution invitation email failed", { error: err instanceof Error ? err.name : "unknown" });
+    return false;
+  }
+}
+
+/** Online registration (fase 3): «we got it», in the family's language. Never throws. */
+export async function emailRegistrationReceived(input: { email: string; lang: "es" | "en"; clubName: string; playerName: string; requestId: string }): Promise<void> {
+  try {
+    const mail = registrationReceivedEmail({ lang: input.lang, clubName: input.clubName, playerName: input.playerName });
+    await sendEmails([{ to: input.email, ...mail, idempotencyKey: `reg:${input.requestId}` }]);
+  } catch (err) {
+    console.error("registration email failed", { error: err instanceof Error ? err.name : "unknown" });
+  }
+}
+
+/** Online registration approved: the access link, in the family's language. Never throws. */
+export async function emailRegistrationApproved(input: {
+  email: string;
+  lang: "es" | "en";
+  clubName: string;
+  playerName: string;
+  url: string;
+  self: boolean;
+}): Promise<boolean> {
+  try {
+    const mail = registrationApprovedEmail({ ...input, validDays: INVITATION_DAYS });
+    const res = await sendEmails([{ to: input.email, ...mail, idempotencyKey: `regok:${input.url.slice(-24)}` }]);
+    return res.sent === 1;
+  } catch (err) {
+    console.error("registration approval email failed", { error: err instanceof Error ? err.name : "unknown" });
     return false;
   }
 }

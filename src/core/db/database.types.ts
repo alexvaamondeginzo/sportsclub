@@ -296,6 +296,49 @@ export type Database = {
           },
         ];
       };
+      calendar_feeds: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          id: string;
+          last_used_at: string | null;
+          token_hash: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          last_used_at?: string | null;
+          token_hash: string;
+          user_id: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          last_used_at?: string | null;
+          token_hash?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "calendar_feeds_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "calendar_feeds_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       categories: {
         Row: {
           active: boolean;
@@ -916,6 +959,8 @@ export type Database = {
           protection_delegate: string | null;
           protection_email: string | null;
           protection_phone: string | null;
+          registration_note: string | null;
+          registrations_open: boolean;
           rsvp_close_hours: number;
           slug: string;
           sport: string | null;
@@ -934,6 +979,8 @@ export type Database = {
           protection_delegate?: string | null;
           protection_email?: string | null;
           protection_phone?: string | null;
+          registration_note?: string | null;
+          registrations_open?: boolean;
           rsvp_close_hours?: number;
           slug: string;
           sport?: string | null;
@@ -951,6 +998,8 @@ export type Database = {
           protection_delegate?: string | null;
           protection_email?: string | null;
           protection_phone?: string | null;
+          registration_note?: string | null;
+          registrations_open?: boolean;
           rsvp_close_hours?: number;
           slug?: string;
           sport?: string | null;
@@ -2425,6 +2474,36 @@ export type Database = {
           },
         ];
       };
+      player_cards: {
+        Row: {
+          club_id: string;
+          issued_at: string;
+          player_id: string;
+          version: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          issued_at?: string;
+          player_id: string;
+          version?: number;
+        };
+        Update: {
+          club_id?: string;
+          issued_at?: string;
+          player_id?: string;
+          version?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "player_cards_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
       player_care: {
         Row: {
           allergies: string | null;
@@ -2856,6 +2935,7 @@ export type Database = {
           created_at: string;
           endpoint: string;
           id: string;
+          last_used_at: string | null;
           p256dh: string;
           user_agent: string | null;
           user_id: string;
@@ -2866,6 +2946,7 @@ export type Database = {
           created_at?: string;
           endpoint: string;
           id?: string;
+          last_used_at?: string | null;
           p256dh: string;
           user_agent?: string | null;
           user_id: string;
@@ -2875,6 +2956,7 @@ export type Database = {
           created_at?: string;
           endpoint?: string;
           id?: string;
+          last_used_at?: string | null;
           p256dh?: string;
           user_agent?: string | null;
           user_id?: string;
@@ -2883,6 +2965,126 @@ export type Database = {
           {
             foreignKeyName: "push_subscriptions_user_id_fkey";
             columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      registration_requests: {
+        Row: {
+          applicant: string;
+          birth_date: string;
+          club_id: string;
+          consent_data: boolean;
+          consent_image: boolean;
+          consent_travel: boolean;
+          consent_version: string;
+          contact_email: string;
+          contact_name: string;
+          contact_phone: string | null;
+          created_at: string;
+          first_name: string;
+          group_id: string | null;
+          handled_at: string | null;
+          handled_by: string | null;
+          id: string;
+          lang: string;
+          last_name: string;
+          message: string | null;
+          municipality: string | null;
+          player_id: string | null;
+          relationship:
+            | Database["public"]["Enums"]["guardian_relationship"]
+            | null;
+          sex: string | null;
+          status: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          applicant?: string;
+          birth_date: string;
+          club_id: string;
+          consent_data: boolean;
+          consent_image?: boolean;
+          consent_travel?: boolean;
+          consent_version: string;
+          contact_email: string;
+          contact_name: string;
+          contact_phone?: string | null;
+          created_at?: string;
+          first_name: string;
+          group_id?: string | null;
+          handled_at?: string | null;
+          handled_by?: string | null;
+          id?: string;
+          lang?: string;
+          last_name: string;
+          message?: string | null;
+          municipality?: string | null;
+          player_id?: string | null;
+          relationship?:
+            | Database["public"]["Enums"]["guardian_relationship"]
+            | null;
+          sex?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Update: {
+          applicant?: string;
+          birth_date?: string;
+          club_id?: string;
+          consent_data?: boolean;
+          consent_image?: boolean;
+          consent_travel?: boolean;
+          consent_version?: string;
+          contact_email?: string;
+          contact_name?: string;
+          contact_phone?: string | null;
+          created_at?: string;
+          first_name?: string;
+          group_id?: string | null;
+          handled_at?: string | null;
+          handled_by?: string | null;
+          id?: string;
+          lang?: string;
+          last_name?: string;
+          message?: string | null;
+          municipality?: string | null;
+          player_id?: string | null;
+          relationship?:
+            | Database["public"]["Enums"]["guardian_relationship"]
+            | null;
+          sex?: string | null;
+          status?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "registration_requests_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "registration_requests_club_id_group_id_fkey";
+            columns: ["club_id", "group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "registration_requests_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "registration_requests_handled_by_fkey";
+            columns: ["handled_by"];
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
@@ -4501,6 +4703,10 @@ export type Database = {
           user_id: string;
         }[];
       };
+      approve_registration: {
+        Args: { p_group?: string; p_request: string };
+        Returns: Json;
+      };
       book_court: {
         Args: {
           p_club: string;
@@ -4512,6 +4718,27 @@ export type Database = {
           p_title?: string;
         };
         Returns: string;
+      };
+      calendar_feed_events: {
+        Args: { p_token: string };
+        Returns: {
+          cancelled: boolean;
+          club_name: string;
+          ends_at: string;
+          location: string;
+          starts_at: string;
+          timezone: string;
+          title: string;
+          uid: string;
+          updated_at: string;
+        }[];
+      };
+      callup_push_recipients: {
+        Args: { p_game: string; p_players: string[] };
+        Returns: {
+          first_name: string;
+          user_id: string;
+        }[];
       };
       cancel_booking: { Args: { p_booking: string }; Returns: undefined };
       clear_result: { Args: { p_match: string }; Returns: undefined };
@@ -5038,6 +5265,10 @@ export type Database = {
           phone: string;
         }[];
       };
+      purge_registration_requests: {
+        Args: Record<PropertyKey, never>;
+        Returns: number;
+      };
       rate_limit: {
         Args: { p_action: string; p_max: number; p_window: number };
         Returns: boolean;
@@ -5050,15 +5281,19 @@ export type Database = {
         Args: { p_invitation: string };
         Returns: string;
       };
+      registration_form: { Args: { p_slug: string }; Returns: Json };
+      reject_registration: { Args: { p_request: string }; Returns: undefined };
       remove_member: {
         Args: { p_club: string; p_user: string };
         Returns: undefined;
       };
+      renew_player_card: { Args: { p_player: string }; Returns: number };
       reopen_charge: { Args: { p_charge: string }; Returns: undefined };
       reset_role_permissions: {
         Args: { p_club: string; p_role: string };
         Returns: undefined;
       };
+      rotate_calendar_feed: { Args: { p_club: string }; Returns: string };
       rsvp_by_link: {
         Args: {
           p_player: string;
@@ -5104,6 +5339,12 @@ export type Database = {
       season_report: {
         Args: { p_club: string; p_from: string; p_to: string };
         Returns: Json;
+      };
+      session_push_recipients: {
+        Args: { p_session: string };
+        Returns: {
+          user_id: string;
+        }[];
       };
       session_roster: {
         Args: { p_session: string };
@@ -5177,6 +5418,29 @@ export type Database = {
         }[];
       };
       sticker_open_pack: { Args: { p_player: string }; Returns: string };
+      submit_registration: {
+        Args: {
+          p_applicant: string;
+          p_birth_date: string;
+          p_consent_image: boolean;
+          p_consent_travel: boolean;
+          p_consent_version: string;
+          p_contact_email: string;
+          p_contact_name: string;
+          p_contact_phone: string;
+          p_first_name: string;
+          p_group: string;
+          p_ip_hash: string;
+          p_lang: string;
+          p_last_name: string;
+          p_message: string;
+          p_municipality: string;
+          p_relationship: Database["public"]["Enums"]["guardian_relationship"];
+          p_sex: string;
+          p_slug: string;
+        };
+        Returns: string;
+      };
       submit_trial_request: {
         Args: {
           p_birth_year: number;
@@ -5251,6 +5515,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      verify_player_card: {
+        Args: { p_player: string; p_version: number };
+        Returns: Json;
+      };
       void_charge: {
         Args: {
           p_charge: string;
@@ -5280,7 +5548,7 @@ export type Database = {
         | "travel"
         | "health"
         | "stickers";
-      consent_method: "app" | "paper";
+      consent_method: "app" | "paper" | "online";
       fee_kind:
         | "membership_fee"
         | "license"
@@ -5473,7 +5741,7 @@ export const Constants = {
         "health",
         "stickers",
       ],
-      consent_method: ["app", "paper"],
+      consent_method: ["app", "paper", "online"],
       fee_kind: [
         "membership_fee",
         "license",

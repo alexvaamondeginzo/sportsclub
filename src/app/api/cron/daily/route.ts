@@ -3,6 +3,8 @@ import { connection, NextResponse } from "next/server";
 import { createAdminClient } from "@/core/db/admin";
 import { sendPaymentReminders, sendTrainingReminders, sendTreasuryDigests } from "@/core/email/notify";
 import { emailConfigured } from "@/core/email/send";
+import { pushPaymentReminders } from "@/core/push/notify";
+import { pushConfigured } from "@/core/push/send";
 import { serverEnv } from "@/core/env.server";
 import { DOCUMENTS_BUCKET } from "@/modules/documents/catalog";
 
@@ -22,7 +24,7 @@ const noStore = { "cache-control": "no-store" };
  *     in clubs with automatic charges on;
  *   - clears old rate-limit counters, and private files that never got
  *     (or lost) their document, older than a day;
- *   - then e-mails payment reminders to families (3 days before, 3 and
+ *   - then e-mails (and pushes to phones) payment reminders to families (3 days before, 3 and
  *     10 days late) and, on Mondays, a summary to whoever manages
  *     payments, and the "¿Vienes?" e-mail for today's training (clubs
  *     that turned it on, players with no answer yet). Skipped entirely while e-mail is not configured, so no
@@ -59,26 +61,34 @@ export async function GET(req: Request) {
   let digests = 0;
   let training = 0;
   let mailError = false;
-  if (emailConfigured()) {
-    const [rem, dig, tr] = await Promise.all([
-      admin.rpc("cron_payment_reminders"),
-      admin.rpc("cron_treasury_digest"),
-      admin.rpc("cron_training_reminders"),
-    ]);
+  let pushes = 0;
+  let reminderRows: Awaited<ReturnType<typeof admin.rpc<"cron_payment_reminders">>>["data"] = [];
+  // Computing the reminders marks them as sent, so only when some channel can carry them.
+  if (emailConfigured() || pushConfigured()) {
+    const rem = await admin.rpc("cron_payment_reminders");
     if (rem.error) console.error("[cron/daily] reminders:", rem.error.message);
+    mailError = !!rem.error;
+    reminderRows = rem.data ?? [];
+    if (emailConfigured()) reminders = await sendPaymentReminders(reminderRows ?? []);
+  }
+  if (emailConfigured()) {
+    const [dig, tr] = await Promise.all([admin.rpc("cron_treasury_digest"), admin.rpc("cron_training_reminders")]);
     if (dig.error) console.error("[cron/daily] digest:", dig.error.message);
     if (tr.error) console.error("[cron/daily] training:", tr.error.message);
-    mailError = !!rem.error || !!dig.error || !!tr.error;
-    [reminders, digests, training] = await Promise.all([
-      sendPaymentReminders(rem.data ?? []),
-      sendTreasuryDigests(dig.data ?? []),
-      sendTrainingReminders(tr.data ?? []),
-    ]);
+    mailError = mailError || !!dig.error || !!tr.error;
+    [digests, training] = await Promise.all([sendTreasuryDigests(dig.data ?? []), sendTrainingReminders(tr.data ?? [])]);
   }
+  // Phones last, with a deadline: a slow push service never holds up the e-mails above.
+  if (reminderRows?.length) {
+    pushes = await Promise.race([pushPaymentReminders(reminderRows), new Promise<number>((r) => setTimeout(() => r(-1), 60_000))]);
+  }
+  // Registration requests are not kept forever.
+  const purged = await admin.rpc("purge_registration_requests");
+  if (purged.error) console.error("[cron/daily] registrations:", purged.error.message);
 
   const ok = !sessions.error && !charges.error && !cleanup.error && !mailError;
   return NextResponse.json(
-    { ok, sessions: sessions.data ?? null, charges: charges.data ?? null, reminders, digests, training, orphans },
+    { ok, sessions: sessions.data ?? null, charges: charges.data ?? null, reminders, pushes, digests, training, orphans },
     { status: ok ? 200 : 500, headers: noStore },
   );
 }

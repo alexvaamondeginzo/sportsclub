@@ -29,6 +29,21 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
         }),
       }
     : null;
+  const items: HeaderMember["items"] = nav
+    // Groups live inside Entrenamientos; without that module they keep a place in the bar.
+    .filter((e) => e.place === "bar" || (e.place === "training" && !ctx.modules.has("training")))
+    .map((e) => ({
+      id: e.id,
+      // The sport's words: «Equipos»/«Grupos», «Partidos»/«Competiciones».
+      label: navLabel(e, ctx.terms),
+      href: `/club/${ctx.slug}${e.path}`,
+      icon: e.icon,
+      badge: e.id === "comms" ? (unread ?? 0) : undefined,
+    }));
+  // Families and players: their whole week in one place, right after Inicio.
+  if (ctx.roles.includes("guardian") || ctx.roles.includes("player")) {
+    items.splice(1, 0, { id: "week", label: "Mi semana", href: `/club/${ctx.slug}/mi-semana`, icon: "calendar" });
+  }
   return {
     volcano,
     userLabel: user?.fullName || user?.email || "",
@@ -36,16 +51,6 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
     multipleClubs: (myClubs?.length ?? 0) > 1,
     settingsHref: settings ? `/club/${ctx.slug}${settings.path}` : null,
     protectionHref: `/club/${ctx.slug}/proteccion`,
-    items: nav
-      // Groups live inside Entrenamientos; without that module they keep a place in the bar.
-      .filter((e) => e.place === "bar" || (e.place === "training" && !ctx.modules.has("training")))
-      .map((e) => ({
-        id: e.id,
-        // The sport's words: «Equipos»/«Grupos», «Partidos»/«Competiciones».
-        label: navLabel(e, ctx.terms),
-        href: `/club/${ctx.slug}${e.path}`,
-        icon: e.icon,
-        badge: e.id === "comms" ? (unread ?? 0) : undefined,
-      })),
+    items,
   };
 }

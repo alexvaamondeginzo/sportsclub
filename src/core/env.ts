@@ -19,6 +19,8 @@ export type PublicEnv = {
   NEXT_PUBLIC_SITE_URL: string;
   /** "on" once Google is set up in Supabase (Authentication → Providers): shows «Continuar con Google». */
   NEXT_PUBLIC_GOOGLE_SIGNIN: boolean;
+  /** Web Push public key (VAPID). Null: phones cannot turn on notifications yet. */
+  NEXT_PUBLIC_VAPID_PUBLIC_KEY: string | null;
 };
 
 function isHttpUrl(value: string | undefined): value is string {
@@ -45,6 +47,7 @@ export function parsePublicEnv(raw: Record<string, string | undefined>): PublicE
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: raw.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY as string,
     NEXT_PUBLIC_SITE_URL: site ?? "http://localhost:3000",
     NEXT_PUBLIC_GOOGLE_SIGNIN: raw.NEXT_PUBLIC_GOOGLE_SIGNIN === "on",
+    NEXT_PUBLIC_VAPID_PUBLIC_KEY: /^[A-Za-z0-9_-]{80,100}$/.test(raw.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "") ? (raw.NEXT_PUBLIC_VAPID_PUBLIC_KEY as string) : null,
   };
 }
 
@@ -56,6 +59,7 @@ export function publicEnv(): PublicEnv {
     NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_GOOGLE_SIGNIN: process.env.NEXT_PUBLIC_GOOGLE_SIGNIN,
+    NEXT_PUBLIC_VAPID_PUBLIC_KEY: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
   });
   return cached;
 }

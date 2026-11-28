@@ -1,7 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
+import { pushCallup } from "@/core/push/notify";
+import { allowAction } from "@/core/security/rate-limit";
 import { z } from "zod";
 import { createClient } from "@/core/db/server";
 import { friendlyDbError } from "@/core/errors/db";
@@ -97,6 +100,9 @@ export async function saveCallup(_prev: ActionResult | null, formData: FormData)
     if (error) return fail(friendlyDbError(error));
   }
   revalidatePath(base(ctx.slug), "layout");
+  if (added.length && (await allowAction("pushChange"))) {
+    after(() => pushCallup({ gameId, playerIds: added, slug: ctx.slug, clubName: ctx.branding.displayName, timezone: ctx.timezone }));
+  }
   return ok(called.size ? `Convocatoria guardada: ${called.size} ${called.size === 1 ? "jugador" : "jugadores"}, ${starters.size} titulares.` : "Convocatoria vacía.");
 }
 

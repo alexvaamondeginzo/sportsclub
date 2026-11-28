@@ -40,6 +40,11 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
    - En Supabase → **Authentication → Providers → Google**: actívalo y pega el *Client ID* y el *Client secret* (solo ahí; nunca en el chat ni en git).
    - En Vercel → Environment Variables: `NEXT_PUBLIC_GOOGLE_SIGNIN` = `on` y vuelve a desplegar. Aparece «Continuar con Google» en Entrar y Crear cuenta.
    - Quien ya tenía cuenta con ese correo entra en la misma cuenta. Las invitaciones siguen pidiendo que el correo de Google sea el invitado.
+8. **Avisos al móvil** (opcional, fase 3):
+   - En tu ordenador, una sola vez: `npx web-push generate-vapid-keys`. Salen dos claves (*Public Key* y *Private Key*).
+   - En Vercel → Environment Variables (*Production* y *Preview*): `NEXT_PUBLIC_VAPID_PUBLIC_KEY` = la pública y `VAPID_PRIVATE_KEY` = la privada (solo ahí; nunca en el chat ni en git). Vuelve a desplegar.
+   - Aparece «Activar avisos» en Mi semana. En iPhone solo funciona con la app añadida a la pantalla de inicio (iOS 16.4 o posterior).
+   - No cambies las claves después: los móviles ya suscritos dejarían de recibir avisos hasta volver a activarlos.
 8. **Database → Backups**: en Pro hay copias diarias con 7 días de retención. No hace falta PITR (cuesta aparte) para empezar.
 9. **Project Settings → API**: apunta la *Project URL*, la *Publishable key* y la *Secret key*. Las vas a pegar en Vercel.
 
