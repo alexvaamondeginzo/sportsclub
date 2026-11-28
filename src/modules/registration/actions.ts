@@ -113,8 +113,8 @@ export async function approveRegistration(
     url,
     self: res.role === "player",
   });
-  // Only the players list: this page keeps the link on screen.
-  revalidatePath(`/club/${ctx.slug}/gestion/jugadores`);
+  // No revalidation: refreshing would re-render this page and take the
+  // access link off the screen. The players list loads fresh when opened.
   return ok(
     mailed
       ? `Inscripción aprobada: ${req.first_name} ya está en el club y la familia ha recibido su acceso.`
