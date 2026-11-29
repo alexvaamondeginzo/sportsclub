@@ -27,8 +27,8 @@ test("library, injuries and the tactic board", async ({ page }) => {
   await expect(page.getByRole("listitem").filter({ hasText: "Tobillo derecho" })).toContainText("Mateo Rey");
 
   await page.goto(`${APP}/entrenamientos/pizarra/nueva`);
-  await page.getByRole("button", { name: "Flecha" }).click();
-  await expect(page.getByRole("button", { name: "Flecha" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Flecha", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Flecha", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("textbox", { name: "Nombre de la jugada" }).fill("Salida desde el fondo");
   await page.getByRole("button", { name: "Guardar jugada" }).click();
   await expect(page.getByText("Jugada guardada.")).toBeVisible();
@@ -62,8 +62,9 @@ test("a match followed live fills the result and the sheet", async ({ page }) =>
   await expect(page.getByRole("status").filter({ hasText: "Apuntado." })).toBeVisible();
   await expect(page.getByText("Gol · Mateo R.")).toBeVisible();
   await page.getByRole("button", { name: "Terminar partido" }).click();
+  await expect(page).toHaveURL(/\/partido\/[0-9a-f-]+\?terminado=1$/);
   await expect(page.getByRole("status").filter({ hasText: "Partido terminado" })).toBeVisible();
-  await expect(page.getByText("1–0")).toBeVisible();
+  await expect(page.getByText("1–0", { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("spinbutton", { name: "Goles de Mateo Rey" })).toHaveValue("1");
 
   await page.goto(`${APP}/gestion/ajustes`);
