@@ -158,6 +158,8 @@ async function Game({
         <SectionTitle id="t-result">Resultado y estadísticas</SectionTitle>
         {manage ? (
           <ResultForm
+            // A fresh form when the match changes elsewhere (live end): the router keeps client state between visits.
+            key={`${g.status}-${g.live_ended_at ?? ""}-${g.score_for ?? ""}-${g.score_against ?? ""}`}
             slug={ctx.slug}
             gameId={g.id}
             initial={{ status: g.status, scoreFor: g.score_for, scoreAgainst: g.score_against }}
