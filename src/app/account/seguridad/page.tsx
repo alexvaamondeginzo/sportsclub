@@ -55,6 +55,12 @@ async function Security({ searchParams }: { searchParams: PageProps<"/account/se
           </p>
         </header>
 
+        {sp.quitada === "1" && verified.length === 0 ? (
+          <p role="status" className="max-w-2xl px-4 py-3 text-sm shadow-[inset_2px_0_0_#fff]">
+            Verificación en dos pasos desactivada. Te hemos enviado un aviso por correo.
+          </p>
+        ) : null}
+
         {isPlatform && verified.length === 0 ? (
           <p role="alert" className="max-w-2xl px-4 py-3 text-sm shadow-[inset_2px_0_0_var(--destructive)]">
             Para entrar en la consola de la plataforma necesitas activarla. Solo tardas un minuto.
@@ -65,7 +71,7 @@ async function Security({ searchParams }: { searchParams: PageProps<"/account/se
           {verified.length > 0 ? (
             <>
               <p className="px-4 py-3 shadow-[inset_2px_0_0_#fff]" role="status">
-                Activada desde el {dateFmt.format(new Date(verified[0].created_at))}.
+                Verificación en dos pasos activada desde el {dateFmt.format(new Date(verified[0].created_at))}. Te pediremos el código cada vez que entres.
               </p>
               <RemoveFactor factorId={verified[0].id} locked={isPlatform} />
             </>

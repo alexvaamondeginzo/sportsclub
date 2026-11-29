@@ -69,8 +69,9 @@ export async function confirmEnrollment(_prev: ActionResult | null, formData: Fo
   const supabase = await createClient();
   const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: parsed.data.factorId, code: parsed.data.code });
   if (error) return fail(WRONG_CODE);
-  revalidatePath("/account/seguridad");
   if (parsed.data.next) redirect(safeNext(parsed.data.next));
+  // The page itself now shows it as active (since today).
+  revalidatePath("/account/seguridad");
   return ok("Verificación en dos pasos activada. A partir de ahora te pediremos el código al entrar.");
 }
 
@@ -92,6 +93,6 @@ export async function removeFactor(_prev: ActionResult | null, formData: FormDat
 
   const email = typeof claims.claims.email === "string" ? claims.claims.email : null;
   after(() => noteSecurityChange(email, "mfa_disabled"));
-  revalidatePath("/account/seguridad");
-  return ok("Verificación en dos pasos desactivada. Te hemos enviado un aviso por correo.");
+  // The page changes to «activate» at once, so the confirmation travels in the address.
+  redirect("/account/seguridad?quitada=1");
 }
