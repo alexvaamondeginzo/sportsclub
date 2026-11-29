@@ -62,3 +62,14 @@ Después, `supabase/demo/demo_sports.sql` (repetible, solo rellena lo que falta)
 - **Raqueta**: el ranking (Torneos → Ranking) sale solo de las ligas que ya había; no hay que cargar nada.
 
 En el Cabildo demo (`demo_cabildo.sql`, repetible), la lucha canaria tiene su «Terrero de lucha» en la Ciudad Deportiva (martes y jueves para el club) y una competición escolar alevín mixta con tres centros y el club, con las seis luchadas ya jugadas.
+
+## Entrenador (fase 5)
+
+`supabase/demo/demo_coach.sql` (después de `demo_clubs.sql`; repetible):
+
+- **Biblioteca**: dos ejercicios propios en cada club, además de la base de MAGMA.
+- **Plan de sesión** en las sesiones de la semana pasada, esta y la siguiente (calentamiento, dos ejercicios del deporte y estiramientos).
+- **Evaluaciones del 1.er trimestre** de todos los jugadores: más o menos la mitad publicadas (siempre las de Daniel y Marta, para verlas con la cuenta de jugador en «Seguimiento») y el resto en borrador.
+- **Lesiones**: una abierta (sale en pasar lista y al convocar) y otra ya curada en cada club.
+- **Directo**: el último partido jugado de fútbol y de fútbol sala tiene su minuto a minuto (goles y una amarilla), que cuadra con el resultado y las fichas.
+- **Pizarra**: la jugada «Salida de balón (demo)» en cada club de equipo.

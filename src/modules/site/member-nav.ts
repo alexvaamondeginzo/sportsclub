@@ -43,6 +43,9 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
   // Families and players: their whole week in one place, right after Inicio.
   if (ctx.roles.includes("guardian") || ctx.roles.includes("player")) {
     items.splice(1, 0, { id: "week", label: "Mi semana", href: `/club/${ctx.slug}/mi-semana`, icon: "calendar" });
+    if (ctx.modules.has("training")) {
+      items.splice(2, 0, { id: "followup", label: "Seguimiento", href: `/club/${ctx.slug}/seguimiento`, icon: "chart" });
+    }
   }
   return {
     volcano,

@@ -1362,6 +1362,98 @@ export type Database = {
           },
         ];
       };
+      exercise_templates: {
+        Row: {
+          category: string;
+          description: string;
+          key: string;
+          material: string | null;
+          minutes: number;
+          name: string;
+          phase: string;
+          sport: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          description: string;
+          key: string;
+          material?: string | null;
+          minutes: number;
+          name: string;
+          phase: string;
+          sport?: string | null;
+        };
+        Update: {
+          category?: string;
+          description?: string;
+          key?: string;
+          material?: string | null;
+          minutes?: number;
+          name?: string;
+          phase?: string;
+          sport?: string | null;
+        };
+        Relationships: [];
+      };
+      exercises: {
+        Row: {
+          category: string;
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          description: string;
+          id: string;
+          material: string | null;
+          minutes: number;
+          name: string;
+          phase: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          category: string;
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          description: string;
+          id?: string;
+          material?: string | null;
+          minutes: number;
+          name: string;
+          phase: string;
+          updated_at?: string;
+        };
+        Update: {
+          category?: string;
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string;
+          id?: string;
+          material?: string | null;
+          minutes?: number;
+          name?: string;
+          phase?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "exercises_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "exercises_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       expenses: {
         Row: {
           amount_cents: number;
@@ -1717,6 +1809,81 @@ export type Database = {
           },
         ];
       };
+      game_events: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          game_id: string;
+          id: string;
+          kind: string;
+          minute: number;
+          note: string | null;
+          player_id: string | null;
+          player_out_id: string | null;
+          points: number | null;
+          side: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          game_id: string;
+          id?: string;
+          kind: string;
+          minute: number;
+          note?: string | null;
+          player_id?: string | null;
+          player_out_id?: string | null;
+          points?: number | null;
+          side?: string | null;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          game_id?: string;
+          id?: string;
+          kind?: string;
+          minute?: number;
+          note?: string | null;
+          player_id?: string | null;
+          player_out_id?: string | null;
+          points?: number | null;
+          side?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "game_events_club_id_game_id_fkey";
+            columns: ["club_id", "game_id"];
+            isOneToOne: false;
+            referencedRelation: "games";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "game_events_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "game_events_club_id_player_out_id_fkey";
+            columns: ["club_id", "player_out_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "game_events_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       game_periods: {
         Row: {
           club_id: string;
@@ -1841,6 +2008,8 @@ export type Database = {
           group_id: string | null;
           id: string;
           is_home: boolean;
+          live_ended_at: string | null;
+          live_started_at: string | null;
           notes: string | null;
           opponent: string;
           place: string | null;
@@ -1859,6 +2028,8 @@ export type Database = {
           group_id?: string | null;
           id?: string;
           is_home?: boolean;
+          live_ended_at?: string | null;
+          live_started_at?: string | null;
           notes?: string | null;
           opponent: string;
           place?: string | null;
@@ -1876,6 +2047,8 @@ export type Database = {
           group_id?: string | null;
           id?: string;
           is_home?: boolean;
+          live_ended_at?: string | null;
+          live_started_at?: string | null;
           notes?: string | null;
           opponent?: string;
           place?: string | null;
@@ -2039,6 +2212,67 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "seasons";
             referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      injuries: {
+        Row: {
+          body_part: string;
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          expected_return_on: string | null;
+          happened_on: string;
+          id: string;
+          kind: string;
+          notes: string | null;
+          player_id: string;
+          returned_on: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body_part: string;
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          expected_return_on?: string | null;
+          happened_on: string;
+          id?: string;
+          kind: string;
+          notes?: string | null;
+          player_id: string;
+          returned_on?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          body_part?: string;
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          expected_return_on?: string | null;
+          happened_on?: string;
+          id?: string;
+          kind?: string;
+          notes?: string | null;
+          player_id?: string;
+          returned_on?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "injuries_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "injuries_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
           },
         ];
       };
@@ -2785,6 +3019,74 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "profiles";
             referencedColumns: ["id"];
+          },
+        ];
+      };
+      player_evaluations: {
+        Row: {
+          author_id: string | null;
+          club_id: string;
+          comment: string | null;
+          created_at: string;
+          id: string;
+          player_id: string;
+          published_at: string | null;
+          scores: NonNullable<Json>;
+          season_id: string;
+          status: string;
+          term: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string | null;
+          club_id: string;
+          comment?: string | null;
+          created_at?: string;
+          id?: string;
+          player_id: string;
+          published_at?: string | null;
+          scores: NonNullable<Json>;
+          season_id: string;
+          status?: string;
+          term: number;
+          updated_at?: string;
+        };
+        Update: {
+          author_id?: string | null;
+          club_id?: string;
+          comment?: string | null;
+          created_at?: string;
+          id?: string;
+          player_id?: string;
+          published_at?: string | null;
+          scores?: NonNullable<Json>;
+          season_id?: string;
+          status?: string;
+          term?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "player_evaluations_author_id_fkey";
+            columns: ["author_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "player_evaluations_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "player_evaluations_club_id_season_id_fkey";
+            columns: ["club_id", "season_id"];
+            isOneToOne: false;
+            referencedRelation: "seasons";
+            referencedColumns: ["club_id", "id"];
           },
         ];
       };
@@ -3841,6 +4143,68 @@ export type Database = {
           },
         ];
       };
+      session_plan_items: {
+        Row: {
+          club_id: string;
+          description: string | null;
+          exercise_id: string | null;
+          id: string;
+          minutes: number;
+          name: string;
+          phase: string;
+          position: number;
+          session_id: string;
+          template_key: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          description?: string | null;
+          exercise_id?: string | null;
+          id?: string;
+          minutes: number;
+          name: string;
+          phase: string;
+          position: number;
+          session_id: string;
+          template_key?: string | null;
+        };
+        Update: {
+          club_id?: string;
+          description?: string | null;
+          exercise_id?: string | null;
+          id?: string;
+          minutes?: number;
+          name?: string;
+          phase?: string;
+          position?: number;
+          session_id?: string;
+          template_key?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "session_plan_items_club_id_exercise_id_fkey";
+            columns: ["club_id", "exercise_id"];
+            isOneToOne: false;
+            referencedRelation: "exercises";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "session_plan_items_club_id_session_id_fkey";
+            columns: ["club_id", "session_id"];
+            isOneToOne: false;
+            referencedRelation: "training_sessions";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "session_plan_items_template_key_fkey";
+            columns: ["template_key"];
+            isOneToOne: false;
+            referencedRelation: "exercise_templates";
+            referencedColumns: ["key"];
+          },
+        ];
+      };
       session_rsvps: {
         Row: {
           club_id: string;
@@ -4201,6 +4565,52 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "players";
             referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
+      tactic_boards: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          data: NonNullable<Json>;
+          id: string;
+          name: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          data?: NonNullable<Json>;
+          id?: string;
+          name: string;
+          updated_at?: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          data?: NonNullable<Json>;
+          id?: string;
+          name?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "tactic_boards_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "tactic_boards_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
           },
         ];
       };
@@ -5336,6 +5746,20 @@ export type Database = {
           rank: number;
         }[];
       };
+      game_live: {
+        Args: { p_game: string };
+        Returns: {
+          created_at: string;
+          id: string;
+          kind: string;
+          minute: number;
+          note: string;
+          player: string;
+          player_out: string;
+          points: number;
+          side: string;
+        }[];
+      };
       generate_charges: {
         Args: { p_club: string; p_day?: string };
         Returns: number;
@@ -5807,6 +6231,13 @@ export type Database = {
           overdue_cents: number;
           overdue_players: number;
           payments: number;
+        }[];
+      };
+      unavailable_players: {
+        Args: { p_club: string };
+        Returns: {
+          player_id: string;
+          until: string;
         }[];
       };
       update_entry: {

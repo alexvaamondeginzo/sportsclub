@@ -19,6 +19,7 @@ import {
   Settings,
   ShieldCheck,
   Trophy,
+  ChartNoAxesColumn,
   UserCog,
   UserRound,
   Users,
@@ -52,6 +53,7 @@ const ICONS = {
   trophy: Trophy,
   gamepad: Gamepad2,
   sticker: GalleryVerticalEnd,
+  chart: ChartNoAxesColumn,
 } as const;
 
 export type MemberNavItem = {

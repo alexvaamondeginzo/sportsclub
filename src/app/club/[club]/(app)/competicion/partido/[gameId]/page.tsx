@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
@@ -64,6 +65,30 @@ async function Game({
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <BackLink href={`/club/${ctx.slug}/competicion`}>Partidos</BackLink>
+      {typeof sp.terminado === "string" ? (
+        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+          {sp.terminado === "1"
+            ? "Partido terminado: el resultado y las fichas se han rellenado con lo apuntado en directo."
+            : "Partido terminado. Alguna ficha no se ha podido rellenar: revisa las estadísticas de abajo."}
+        </p>
+      ) : null}
+      {g.live_started_at && !g.live_ended_at ? (
+        <Link
+          href={`/club/${ctx.slug}/competicion/partido/${g.id}/directo`}
+          className="flex w-fit items-center gap-3 rounded-full bg-destructive px-5 py-2 font-semibold text-white"
+        >
+          <span className="size-2.5 animate-pulse rounded-full bg-white motion-reduce:animate-none" aria-hidden />
+          En directo: seguir el partido
+        </Link>
+      ) : manage && g.status === "scheduled" ? (
+        <Button asChild variant="outline" className="w-fit">
+          <Link href={`/club/${ctx.slug}/competicion/partido/${g.id}/directo`}>Llevar el partido en directo</Link>
+        </Button>
+      ) : g.live_ended_at ? (
+        <Link href={`/club/${ctx.slug}/competicion/partido/${g.id}/directo`} className="w-fit text-sm underline underline-offset-4">
+          Ver lo que pasó minuto a minuto
+        </Link>
+      ) : null}
       <PageHeader
         title={
           <>
@@ -246,6 +271,12 @@ async function callupFlags(
         ? `Conmoción: puede volver el ${st.returnOn.split("-").reverse().join("/")}`
         : `Conmoción: falta ${st.missing.join(" y ")}`;
     }
+  }
+  // Injuries (any sport): a warning, the coach decides.
+  const { data: injured } = await supabase.rpc("unavailable_players", { p_club: clubId });
+  for (const r of injured ?? []) {
+    if (flags[r.player_id]) continue;
+    flags[r.player_id] = r.until ? `Lesionado: vuelta prevista el ${r.until.split("-").reverse().join("/")}` : "Lesionado";
   }
   return { flags, blocked };
 }

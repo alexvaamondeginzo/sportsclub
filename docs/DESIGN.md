@@ -122,6 +122,17 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - **Ranking de raqueta** (Torneos → Ranking): individual, dobles por jugador y parejas, con sistema Elo a partir de los partidos jugados en los torneos.
 - Todo el club ve el calendario y los resultados; convocatoria, estadísticas y marcas de cada jugador solo las ve quien puede ver a ese jugador (dirección, sus entrenadores y su familia). Escriben administración y entrenadores (`competitions.manage`).
 
+## Entrenador (fase 5)
+
+- En **Entrenamientos**, el cuerpo técnico tiene cuatro botones nuevos: Biblioteca, Evaluaciones, Lesiones y Pizarra.
+- **Plan de la sesión** (en cada sesión): ejercicios por partes (calentamiento, parte principal, vuelta a la calma) con sus minutos y el total frente a la duración de la sesión («se pasa de tiempo»). Se añaden de la biblioteca (los del club primero y luego los de MAGMA del deporte) o escritos a mano, se suben, bajan o quitan, y se puede copiar el plan de otra sesión del mismo grupo.
+- **Biblioteca**: la base de MAGMA para el deporte del club y los ejercicios propios («Del club»), por partes de la sesión.
+- **Evaluaciones**: por trimestre, la lista de jugadores de cada grupo con su estado (sin evaluar, borrador, publicada y la media). En cada jugador, cinco criterios del deporte con botones del 1 («A mejorar») al 5 («Excelente»), comentario para la familia, «Guardar borrador» o «Publicar para la familia», y la evolución trimestre a trimestre con flechas de subida o bajada.
+- **Lesiones**: lesionados ahora e historial; «Actualizar o dar el alta» con el día desde el que está recuperado. En pasar lista y en la convocatoria sale en rojo «Lesionado · vuelta prevista el …» (avisa, no bloquea).
+- **Pizarra**: campo, pista o red según el deporte; fichas propias (color del club) y rivales con número, balón, flechas continuas o discontinuas (pase), mover con el ratón, el dedo o las flechas del teclado, borrar y «Empezar de cero». Las jugadas se guardan con nombre.
+- **Directo** (en cada partido): «Llevar el partido en directo» → «Empezar el directo». Marcador grande, minuto que corre solo (se puede corregir), jugador, botones por deporte («Gol», «Canasta de 2», «Triple», «Ensayo»…, y lo mismo del rival), tarjetas, cambios y notas, minuto a minuto con opción de borrar una línea, y «Terminar partido», que rellena resultado y fichas. Todo el club lo sigue con el aviso rojo «En directo» en la ficha del partido; la página se actualiza sola cada 10 segundos.
+- **Seguimiento** (familias y jugadores, en la barra): evaluaciones publicadas con su evolución y el último comentario del entrenador, y las lesiones.
+
 ## Volcano, el asistente (R6)
 
 - Botón pequeño con el volcán y la palabra «Volcano» (en el móvil solo el icono) **arriba a la izquierda** de la barra de cada club, delante del escudo, y en la cabecera de la consola de la plataforma. Al tocarlo, el chat se abre desde la izquierda: panel de 28 rem en el ordenador, pantalla completa en el móvil.

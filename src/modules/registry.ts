@@ -13,7 +13,7 @@ export type NavEntry = {
   id: string;
   label: string;
   path: string; // relative to /club/[club]
-  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy" | "gamepad" | "sticker";
+  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy" | "gamepad" | "sticker" | "chart";
   module?: ModuleKey;
   anyPermission?: Permission[];
   built: boolean;

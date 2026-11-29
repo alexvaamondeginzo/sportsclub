@@ -241,6 +241,19 @@ Migración `20261129000100_sports.sql`:
 - **`racket_ranking_matches(club)`**: los partidos jugados de los torneos que el que pregunta puede ver, con los jugadores de cada lado; el ranking Elo se calcula en la app (`src/modules/tournaments/ranking.ts`).
 - `supabase/tests/035_sports.test.sql` (45 pruebas): lucha canaria, fichas y periodos (quién lee y escribe), ciclo de amarillas, conmociones (fechas, no convocar, quién ve), viento, D + E, relevos, mínimas y ranking.
 
+## Entrenador (fase 5)
+
+Migración `20261130000100_coach.sql`:
+
+- **`exercise_templates`**: biblioteca base de MAGMA (91 ejercicios: 7 generales y 7 por deporte). Tabla global de solo lectura (en la lista de excepciones del test 001).
+- **`exercises`**: los ejercicios propios de cada club. Los lee el cuerpo técnico; los añade quien gestiona entrenamientos; los cambia o borra su autor o la dirección.
+- **`session_plan_items`**: el plan de cada sesión (parte, minutos, nombre, descripción). Se guarda una copia del ejercicio, así el plan no cambia si luego se edita la biblioteca. Lo leen y escriben los entrenadores del grupo de la sesión (y lo leen quienes pasan lista en ella).
+- **`player_evaluations`**: una por jugador, temporada y trimestre; notas 1–5 por criterio en `scores` (`private.valid_scores`), comentario y estado `draft`/`published` (`published_at` lo pone un disparador). La escriben y leen los entrenadores del jugador (`private.coaches_player`) y la dirección; la familia solo la ve publicada.
+- **`injuries`**: tipo, zona, fechas y notas. Dato de salud: entrenadores del jugador, dirección y su familia. `unavailable_players(club)` dice al resto del cuerpo técnico quién está lesionado y hasta cuándo, sin más detalle (para convocatorias y pasar lista).
+- **`game_events`** y `games.live_started_at/live_ended_at`: el partido en directo. Escribe quien gestiona la competición; lo lee cualquier miembro del club, con nombres cortos («Lucía P.») a través de `game_live(game)`. Al terminar, la app rellena resultado y fichas con lo apuntado.
+- **`tactic_boards`**: jugadas de la pizarra (fichas y flechas en coordenadas 0–100, como mucho 60 KB). Solo el cuerpo técnico.
+- `supabase/tests/036_coach.test.sql` (41 pruebas).
+
 ## Clubes de demostración (solo desarrollo)
 
 `supabase/seed-demo.sql` crea tres clubes inventados con la web publicada: CD Atlántico (fútbol), Lucha Canaria Malpaís y Atletismo Jable (`/club/demo-…`). Grupos con plazas, horarios, un torneo para la cuenta atrás, noticias (una en borrador) y patrocinadores. Sin personas, jugadores ni dinero; correos `example.com`. Se niega a ejecutarse si no se pone antes `set sportsclub.allow_demo = 'yes'`, y no repite clubes que ya existen. Instrucciones y cómo borrarlos, en la cabecera del fichero.

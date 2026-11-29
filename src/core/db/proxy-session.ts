@@ -6,7 +6,7 @@ import type { Database } from "./database.types";
 /** Areas that need a session. Only a convenience redirect: every page and action re-checks on the server. */
 const PROTECTED_PREFIXES = ["/clubs", "/platform", "/account", "/reset-password", "/institucion", "/centro"];
 /** The members' area and «Gestión» inside each club's website; the public pages stay open. */
-const CLUB_PRIVATE = /^\/club\/[a-z0-9-]+\/(mi-zona|entrenamientos|avisos|reservas|torneos|pagos|gestion|proteccion|competicion|fantasy|escolares|documentos|mi-semana|carnet)(\/|$)/;
+const CLUB_PRIVATE = /^\/club\/[a-z0-9-]+\/(mi-zona|entrenamientos|avisos|reservas|torneos|pagos|gestion|proteccion|competicion|fantasy|escolares|documentos|mi-semana|carnet|seguimiento)(\/|$)/;
 
 function isProtected(pathname: string): boolean {
   return CLUB_PRIVATE.test(pathname) || PROTECTED_PREFIXES.some((p) => pathname === p.replace(/\/$/, "") || pathname.startsWith(p));

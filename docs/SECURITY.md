@@ -180,3 +180,10 @@ Usos actuales (revisados):
 - **Ranking de raqueta**: la función solo responde a miembros del club con el módulo de torneos y solo con partidos de torneos que esa persona ya puede ver; da nombre y apellidos de los jugadores, lo mismo que ya enseña la lista de inscritos.
 - **Fichas, periodos, relevos y mínimas**: las familias leen lo de sus hijos (las postas de otros deportistas no se ven) y solo quien gestiona la competición escribe. Las columnas que se pueden cambiar están limitadas una a una; ninguna fila se puede mover a otro club ni a otro jugador.
 - **Ciclo de amarillas**: lo cambia solo quien administra el club.
+
+## Entrenador (fase 5)
+
+- **Lesiones** (datos de salud): solo los entrenadores del jugador, la dirección y su familia ven el detalle. El resto del cuerpo técnico solo puede saber que alguien está «no disponible» y hasta cuándo, a través de una función que no da el tipo ni la zona.
+- **Evaluaciones**: las familias ven solo las publicadas y solo de sus hijos; los borradores no salen del cuerpo técnico. Solo evalúa quien entrena al jugador.
+- **Plan de sesión, biblioteca y pizarra**: solo el cuerpo técnico; las familias no ven nada de esto. Cada entrenador solo planifica las sesiones de sus grupos.
+- **Directo**: lo escribe quien gestiona la competición; todo el club lo sigue, con el nombre y la inicial del apellido de cada jugador. Otros clubes y visitantes sin sesión no lo ven.

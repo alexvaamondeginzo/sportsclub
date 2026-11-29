@@ -97,6 +97,18 @@ async function Training({
                 <Link href={`${base}/calendar`}>Días sin entrenamiento</Link>
               </Button>
             ) : null}
+            <Button asChild variant="outline">
+              <Link href={`${base}/biblioteca`}>Biblioteca</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href={`${base}/evaluaciones`}>Evaluaciones</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href={`${base}/lesiones`}>Lesiones</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href={`${base}/pizarra`}>Pizarra</Link>
+            </Button>
           </div>
         ) : null}
       </PageHeader>

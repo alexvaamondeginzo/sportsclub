@@ -31,7 +31,20 @@ const ON: Record<AttendanceStatus, string> = {
  * "all present" and one save. Players whose family said they would not
  * come start as "excused". Someone who comes to try is added from here.
  */
-export function AttendanceTaker({ slug, sessionId, roster, canAdd }: { slug: string; sessionId: string; roster: Row[]; canAdd: boolean }) {
+export function AttendanceTaker({
+  slug,
+  sessionId,
+  roster,
+  canAdd,
+  injured = {},
+}: {
+  slug: string;
+  sessionId: string;
+  roster: Row[];
+  canAdd: boolean;
+  /** Players injured right now: «Lesionado», with the expected return if known. */
+  injured?: Record<string, string>;
+}) {
   const initial = useMemo(
     () => Object.fromEntries(roster.map((r) => [r.player_id, r.attendance ?? (r.rsvp === "no" ? "excused" : "present")])) as Record<string, AttendanceStatus>,
     [roster],
@@ -87,6 +100,7 @@ export function AttendanceTaker({ slug, sessionId, roster, canAdd }: { slug: str
               </span>
               {r.trial ? <Badge variant="outline" className="mr-3">A prueba</Badge> : null}
               {r.rsvp === "no" ? <span className="text-sm text-muted-foreground">La familia avisó de que no venía</span> : null}
+              {injured[r.player_id] ? <span className="block text-sm text-destructive">{injured[r.player_id]}</span> : null}
             </p>
             <div role="group" aria-label={`Asistencia de ${r.first_name} ${r.last_name}`} className="grid grid-cols-4 gap-1 md:w-[30rem]">
               {ATTENDANCE_STATUSES.map((s) => {
