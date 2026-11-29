@@ -5,6 +5,11 @@ import type { TenantContext } from "@/core/tenant/context";
 import { formatDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { formatEuros, formatIban, isOpen } from "../money";
+import { createAdminClient } from "@/core/db/admin";
+import { onlinePaymentsConfigured } from "@/core/payments/stripe";
+import { payCharge } from "@/modules/payments/actions";
+import { canPayOnline } from "@/modules/payments/rules";
+import { PendingButton } from "@/components/forms/form-controls";
 
 /**
  * Families: what is pending for their players, how to pay it, and the
@@ -41,6 +46,7 @@ export async function FamilyPayments({
   const desc = new Map(mine.map((c) => [c.id, c]));
   const pending = open.reduce((n, c) => n + c.amount_cents - Number(c.paid_cents), 0);
   const several = new Set(mine.map((c) => c.player_id)).size > 1;
+  const online = open.length > 0 && (await onlineEnabled(ctx.clubId));
 
   return (
     <section aria-labelledby="t-pagos" className="grid gap-8">
@@ -62,7 +68,18 @@ export async function FamilyPayments({
                     {Number(c.paid_cents) > 0 ? ` · ya pagado ${formatEuros(c.paid_cents)}` : ""}
                   </span>
                 </span>
-                <span className="figure text-3xl">{formatEuros(c.amount_cents - Number(c.paid_cents))}</span>
+                <span className="grid justify-items-end gap-2">
+                  <span className="figure text-3xl">{formatEuros(c.amount_cents - Number(c.paid_cents))}</span>
+                  {canPayOnline({ status: c.status, amount_cents: c.amount_cents, paid_cents: Number(c.paid_cents) }, online) ? (
+                    <form action={payCharge}>
+                      <input type="hidden" name="slug" value={ctx.slug} />
+                      <input type="hidden" name="chargeId" value={c.id} />
+                      <PendingButton className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50">
+                        Pagar con tarjeta
+                      </PendingButton>
+                    </form>
+                  ) : null}
+                </span>
               </li>
             ))}
           </ul>
@@ -102,4 +119,15 @@ export async function FamilyPayments({
       ) : null}
     </section>
   );
+}
+
+/** «Pagar con tarjeta» shows only when MAGMA has Stripe set up and the club's account can take payments. */
+async function onlineEnabled(clubId: string): Promise<boolean> {
+  if (!onlinePaymentsConfigured()) return false;
+  const admin = createAdminClient();
+  const [{ data: club }, { data: account }] = await Promise.all([
+    admin.from("clubs").select("online_payments_enabled").eq("id", clubId).single(),
+    admin.from("club_payment_accounts").select("card_payments").eq("club_id", clubId).maybeSingle(),
+  ]);
+  return !!club?.online_payments_enabled && account?.card_payments === "active";
 }

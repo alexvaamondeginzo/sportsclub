@@ -779,6 +779,39 @@ export type Database = {
           },
         ];
       };
+      club_payment_accounts: {
+        Row: {
+          card_payments: string;
+          checked_at: string;
+          club_id: string;
+          created_at: string;
+          stripe_account_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          card_payments?: string;
+          checked_at?: string;
+          club_id: string;
+          created_at?: string;
+          stripe_account_id: string;
+        };
+        Update: {
+          card_payments?: string;
+          checked_at?: string;
+          club_id?: string;
+          created_at?: string;
+          stripe_account_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "club_payment_accounts_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: true;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       club_role_permissions: {
         Row: {
           club_id: string;
@@ -956,6 +989,7 @@ export type Database = {
           created_at: string;
           id: string;
           name: string;
+          online_payments_enabled: boolean;
           protection_delegate: string | null;
           protection_email: string | null;
           protection_phone: string | null;
@@ -977,6 +1011,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           name: string;
+          online_payments_enabled?: boolean;
           protection_delegate?: string | null;
           protection_email?: string | null;
           protection_phone?: string | null;
@@ -997,6 +1032,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           name?: string;
+          online_payments_enabled?: boolean;
           protection_delegate?: string | null;
           protection_email?: string | null;
           protection_phone?: string | null;
@@ -2776,6 +2812,64 @@ export type Database = {
           sort?: number;
         };
         Relationships: [];
+      };
+      online_payments: {
+        Row: {
+          amount_cents: number;
+          charge_id: string;
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          paid_at: string | null;
+          payment_intent: string | null;
+          status: string;
+          stripe_account_id: string;
+          stripe_session_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_cents: number;
+          charge_id: string;
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          paid_at?: string | null;
+          payment_intent?: string | null;
+          status?: string;
+          stripe_account_id: string;
+          stripe_session_id: string;
+        };
+        Update: {
+          amount_cents?: number;
+          charge_id?: string;
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          paid_at?: string | null;
+          payment_intent?: string | null;
+          status?: string;
+          stripe_account_id?: string;
+          stripe_session_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "online_payments_club_id_charge_id_fkey";
+            columns: ["club_id", "charge_id"];
+            isOneToOne: false;
+            referencedRelation: "charges";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "online_payments_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       payments: {
         Row: {
@@ -5999,6 +6093,15 @@ export type Database = {
       rate_limit: {
         Args: { p_action: string; p_max: number; p_window: number };
         Returns: boolean;
+      };
+      record_online_payment: {
+        Args: {
+          p_account: string;
+          p_amount: number;
+          p_payment_intent: string;
+          p_session: string;
+        };
+        Returns: string;
       };
       record_result: {
         Args: { p_match: string; p_sets: Json; p_walkover?: string };

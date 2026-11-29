@@ -187,3 +187,10 @@ Usos actuales (revisados):
 - **Evaluaciones**: las familias ven solo las publicadas y solo de sus hijos; los borradores no salen del cuerpo técnico. Solo evalúa quien entrena al jugador.
 - **Plan de sesión, biblioteca y pizarra**: solo el cuerpo técnico; las familias no ven nada de esto. Cada entrenador solo planifica las sesiones de sus grupos.
 - **Directo**: lo escribe quien gestiona la competición; todo el club lo sigue, con el nombre y la inicial del apellido de cada jugador. Otros clubes y visitantes sin sesión no lo ven.
+
+## Pago online (Stripe Connect)
+
+- MAGMA nunca ve los datos de la tarjeta: el pago se hace en la página de Stripe (Checkout) y el dinero va a la cuenta del club. MAGMA no puede mover ese dinero.
+- El recibo solo se marca como pagado cuando llega el aviso de Stripe con **firma verificada** y coinciden sesión, cuenta del club e importe. La página de «pago hecho» no apunta nada. Si Stripe repite el aviso, no se apunta dos veces.
+- Nadie puede crear ni confirmar pagos desde el navegador: lo hace solo el servidor, después de comprobar que quien paga es la familia del jugador (o la tesorería) y lo que falta por pagar.
+- Las claves de Stripe están solo en Vercel; se recomienda una clave restringida. Conectar la cuenta y activar el cobro lo hace solo quien administra el club.

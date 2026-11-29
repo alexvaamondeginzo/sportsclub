@@ -254,6 +254,16 @@ Migración `20261130000100_coach.sql`:
 - **`tactic_boards`**: jugadas de la pizarra (fichas y flechas en coordenadas 0–100, como mucho 60 KB). Solo el cuerpo técnico.
 - `supabase/tests/036_coach.test.sql` (41 pruebas).
 
+## Pago online (Stripe Connect)
+
+Migración `20261201000100_online_payments.sql`:
+
+- **`club_payment_accounts`**: la cuenta conectada de cada club (`acct_…`, cuentas v2 con panel completo de Stripe; el club paga las comisiones de Stripe y es el comercio) y el estado de su capacidad de cobro con tarjeta. Solo la escribe el servidor; la lee la tesorería del club.
+- **`clubs.online_payments_enabled`**: la directiva decide cuándo las familias ven «Pagar con tarjeta».
+- **`online_payments`**: cada sesión de Stripe Checkout (recibo, importe, cuenta, estado `open`/`paid`/`failed`/`expired`/`paid_on_closed`). La crea el servidor; la ven la tesorería y la familia del jugador.
+- **`record_online_payment()`** (solo el servidor, desde el webhook firmado): comprueba sesión, cuenta e importe y apunta el cobro en `payments` (método `online`, referencia = la sesión) una sola vez (índice único). Si el recibo se anuló mientras tanto, lo marca `paid_on_closed` para devolverlo desde Stripe.
+- `supabase/tests/037_online_payments.test.sql` (20 pruebas).
+
 ## Clubes de demostración (solo desarrollo)
 
 `supabase/seed-demo.sql` crea tres clubes inventados con la web publicada: CD Atlántico (fútbol), Lucha Canaria Malpaís y Atletismo Jable (`/club/demo-…`). Grupos con plazas, horarios, un torneo para la cuenta atrás, noticias (una en borrador) y patrocinadores. Sin personas, jugadores ni dinero; correos `example.com`. Se niega a ejecutarse si no se pone antes `set sportsclub.allow_demo = 'yes'`, y no repite clubes que ya existen. Instrucciones y cómo borrarlos, en la cabecera del fichero.

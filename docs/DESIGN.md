@@ -133,6 +133,11 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - **Directo** (en cada partido): «Llevar el partido en directo» → «Empezar el directo». Marcador grande, minuto que corre solo (se puede corregir), jugador, botones por deporte («Gol», «Canasta de 2», «Triple», «Ensayo»…, y lo mismo del rival), tarjetas, cambios y notas, minuto a minuto con opción de borrar una línea, y «Terminar partido», que rellena resultado y fichas. Todo el club lo sigue con el aviso rojo «En directo» en la ficha del partido; la página se actualiza sola cada 10 segundos.
 - **Seguimiento** (familias y jugadores, en la barra): evaluaciones publicadas con su evolución y el último comentario del entrenador, y las lesiones.
 
+## Pago online
+
+- **Pagos → Cobro online** (tesorería): mientras MAGMA no tenga Stripe configurado, avisa de que se está terminando de activar. Después: «Conectar con Stripe» (abre el alta de Stripe), «Seguir con el alta» si falta algo, y con la cuenta lista «Activar / Desactivar el pago online» y «Abrir el panel de Stripe». Debajo, los últimos pagos online y, en rojo, los pagados sobre un recibo anulado (para devolverlos).
+- **Familias** (Mis pagos): «Pagar con tarjeta» en cada recibo pendiente; paga lo que falta en la página de Stripe y vuelve con «Pago hecho»: el recibo pasa a pagado solo en unos segundos, con su justificante.
+
 ## Volcano, el asistente (R6)
 
 - Botón pequeño con el volcán y la palabra «Volcano» (en el móvil solo el icono) **arriba a la izquierda** de la barra de cada club, delante del escudo, y en la cabecera de la consola de la plataforma. Al tocarlo, el chat se abre desde la izquierda: panel de 28 rem en el ordenador, pantalla completa en el móvil.

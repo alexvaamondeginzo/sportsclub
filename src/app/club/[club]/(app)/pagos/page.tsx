@@ -16,6 +16,14 @@ import { localDate } from "@/modules/training/time";
 
 export const metadata: Metadata = { title: "Pagos" };
 
+// After coming back from Stripe (or not getting there).
+const PAY_MESSAGES: Record<string, string> = {
+  hecho: "Pago hecho. En unos segundos el recibo saldrá como pagado y tendrás aquí el justificante.",
+  cancelado: "No se ha cobrado nada. Puedes pagar cuando quieras.",
+  "no-disponible": "Ese recibo no se puede pagar online ahora mismo. Pregunta al club.",
+  error: "Stripe no ha respondido. No se ha cobrado nada; inténtalo de nuevo en unos minutos.",
+};
+
 export default function TreasuryPage(props: PageProps<"/club/[club]/pagos">) {
   return (
     <Suspense fallback={<div className="page"><Skeleton className="h-96 w-full" /></div>}>
@@ -41,6 +49,11 @@ async function Treasury({
     return (
       <div className="page grid gap-10">
         <PageHeader title="Mis pagos" description="Lo que tienes pendiente con el club, cómo pagarlo y los justificantes de lo pagado." />
+        {typeof sp.pago === "string" && PAY_MESSAGES[sp.pago] ? (
+          <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+            {PAY_MESSAGES[sp.pago]}
+          </p>
+        ) : null}
         <FamilyPayments ctx={ctx} title="Resumen" empty={<p className="panel p-8 text-lg text-muted-foreground">No tienes ningún pago con el club.</p>} />
       </div>
     );
@@ -92,6 +105,9 @@ async function Treasury({
               <Link href={`/club/${ctx.slug}/gestion/memoria`}>Memoria</Link>
             </Button>
           ) : null}
+          <Button asChild variant="outline">
+            <Link href={`${base}/online`}>Cobro online</Link>
+          </Button>
           {can(ctx, "club.manage") ? (
             <Button asChild variant="outline">
               <Link href={`${base}/settings`}>Ajustes</Link>

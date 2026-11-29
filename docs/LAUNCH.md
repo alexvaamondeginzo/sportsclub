@@ -99,6 +99,17 @@ Coste fijo aproximado: unos 45 $/mes (Supabase Pro 25 $ y Vercel Pro 20 $). Rese
 2. **API Keys → Create**: permiso *Sending access*, limitado a ese dominio. Va en `RESEND_API_KEY` (Vercel) y como contraseña SMTP (Supabase).
 3. Sin dominio, la app funciona igual: las invitaciones se copian a mano y los avisos solo se ven en la app.
 
+## 4 bis. Stripe: pago online de recibos
+
+MAGMA es la plataforma de Stripe Connect; cada club conecta su propia cuenta y el dinero le llega directo (MAGMA no cobra comisión ni toca el dinero).
+
+1. Crea la cuenta de Stripe de MAGMA (empresa en España) y activa **Connect** (*Connect → Get started*, modelo *plataforma*). Prueba antes todo en un **sandbox** (*Developers → Sandboxes*), no en producción.
+2. **Developers → API keys → Create restricted key**: permisos de escritura en *Connect* (cuentas v2 y Account Links) y *Checkout Sessions*. Cópiala en Vercel como `STRIPE_SECRET_KEY` (solo ahí; nunca en el chat ni en git).
+3. **Developers → Webhooks → Add endpoint**: URL `https://TU-DOMINIO/api/stripe/webhook`, en *Events on Connected accounts*, con `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` y `checkout.session.expired`. Copia el *Signing secret* (`whsec_…`) a Vercel como `STRIPE_WEBHOOK_SECRET`. Vuelve a desplegar.
+4. **Settings → Payment methods** de la plataforma: deja activos tarjeta, Apple Pay y Google Pay (la app no fuerza métodos; los elige Stripe).
+5. Cada club: **Pagos → Cobro online → Conectar con Stripe**, termina el alta y pulsa **Activar el pago online**. Las familias ven «Pagar con tarjeta» en sus recibos pendientes.
+6. Prueba de punta a punta en el sandbox con la tarjeta `4242 4242 4242 4242`: el recibo pasa a *Pagado* solo y aparece el justificante.
+
 ## 5. Sentry: errores
 
 1. Crea la organización en la **región UE** (`de.sentry.io`) y un proyecto *Next.js*. No hace falta instalar su asistente: la app envía los errores sola.
