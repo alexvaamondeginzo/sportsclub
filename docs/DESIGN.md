@@ -158,3 +158,10 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - En el móvil, quien visita la web sin sesión tiene siempre abajo el botón **«Prueba gratis»**; se aparta mientras el formulario de prueba está en pantalla.
 - El formulario de prueba pide primero solo lo necesario (deportista, correo y grupo). Año de nacimiento, teléfono, tutor y mensaje van en un bloque plegable «Añadir más datos (opcional)», que se abre solo si alguno tiene un error.
 - Las lecturas públicas cacheadas lanzan un error si la base de datos falla, en vez de devolver «nada»: un error nunca se guarda en la caché, así que un fallo momentáneo no puede mostrar «web no publicada» durante minutos.
+
+## Seguridad de la cuenta (diciembre de 2026)
+
+- **Código de verificación** (`/login/codigo`): pantalla de entrada con un solo campo «Código de 6 cifras» (teclado numérico, autocompletado `one-time-code`) y «¿No eres tú? Salir».
+- **Mi cuenta → Verificación en dos pasos** (`/account/seguridad`): un botón para activarla; después, tres pasos numerados, el QR y la clave para escribir a mano, y el campo del primer código. Activada, muestra desde cuándo y «Quitar» con confirmación (el equipo de la plataforma no puede quitarla y se le explica).
+- **Sesión cerrada por inactividad**: el login lo explica en una línea («hemos cerrado tu sesión para proteger tus datos»).
+- Los mensajes de bloqueo (demasiados intentos, posible robot) dicen qué hacer: esperar unos minutos o recargar.

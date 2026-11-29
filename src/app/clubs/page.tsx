@@ -7,7 +7,7 @@ import { CourtLines } from "@/components/brand/court-lines";
 import { AppHeader } from "@/components/layout/app-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS, isRole } from "@/core/auth/roles";
-import { isPlatformAdmin, requireUser } from "@/core/auth/session";
+import { platformStatus, requireUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { brandStyle } from "@/core/branding/theme";
 
@@ -24,7 +24,7 @@ export default function ClubsPage() {
 async function ClubPicker() {
   const user = await requireUser("/clubs");
   const supabase = await createClient();
-  const [{ data: clubs }, platform, { data: places }] = await Promise.all([supabase.rpc("my_clubs"), isPlatformAdmin(), supabase.rpc("my_institution_places")]);
+  const [{ data: clubs }, platform, { data: places }] = await Promise.all([supabase.rpc("my_clubs"), platformStatus().then((s) => s !== "none"), supabase.rpc("my_institution_places")]);
   const others = places ?? [];
   const list = clubs ?? [];
   const open = list.filter((c) => c.club_status !== "suspended");

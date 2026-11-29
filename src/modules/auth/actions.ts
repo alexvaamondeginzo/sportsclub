@@ -8,6 +8,9 @@ import { friendlyAuthError } from "@/core/errors/db";
 import { fail, ok, type ActionResult } from "@/core/errors/result";
 import { parseForm } from "@/lib/forms";
 import { forgotPasswordSchema, resetPasswordSchema, signInSchema, signUpSchema } from "./schemas";
+import { after } from "next/server";
+import { guardPublicForm, withinPublicLimit } from "@/core/security/anonymous";
+import { notePasswordChange, noteSignIn } from "@/core/security/devices";
 
 function confirmUrl(next: string): string {
   const url = new URL("/auth/confirm", publicEnv().NEXT_PUBLIC_SITE_URL);
@@ -19,11 +22,23 @@ export async function signIn(_prev: ActionResult | null, formData: FormData): Pr
   const parsed = parseForm(signInSchema, formData);
   if (parsed.error) return parsed.error;
   const { email, password, next } = parsed.data;
+  // Only wrong passwords count towards the limit (guessing), not people signing in.
+  const blocked = await guardPublicForm("login", false);
+  if (blocked) return fail(blocked);
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return fail(friendlyAuthError(error));
+  if (error) {
+    await withinPublicLimit("login");
+    return fail(friendlyAuthError(error));
+  }
 
+  // With a second step set up, the code comes before anything else.
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+    redirect(`/login/codigo?next=${encodeURIComponent(safeNext(next))}`);
+  }
+  await noteSignIn(email);
   redirect(safeNext(next));
 }
 
@@ -49,6 +64,8 @@ export async function signUp(_prev: ActionResult | null, formData: FormData): Pr
   if (parsed.error) return parsed.error;
   const { fullName, email, password, next } = parsed.data;
   const destination = safeNext(next);
+  const blocked = await guardPublicForm("signup");
+  if (blocked) return fail(blocked);
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
@@ -71,6 +88,8 @@ export async function signUp(_prev: ActionResult | null, formData: FormData): Pr
 export async function requestPasswordReset(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
   const parsed = parseForm(forgotPasswordSchema, formData);
   if (parsed.error) return parsed.error;
+  const blocked = await guardPublicForm("password_reset");
+  if (blocked) return fail(blocked);
 
   const supabase = await createClient();
   const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
@@ -91,6 +110,8 @@ export async function resetPassword(_prev: ActionResult | null, formData: FormDa
 
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return fail(friendlyAuthError(error));
+  const email = userData.user.email;
+  after(() => notePasswordChange(email));
 
   redirect("/clubs");
 }

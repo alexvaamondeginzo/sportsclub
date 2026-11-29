@@ -1,5 +1,6 @@
 "use server";
 
+import { fileIs } from "@/core/security/file-signature";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -34,6 +35,7 @@ export async function setPlayerPhoto(formData: FormData): Promise<ActionResult> 
   const file = formData.get("photo");
   if (!parsed.success || !(file instanceof File)) return fail("No se ha podido guardar la foto.");
   if (file.type !== "image/webp" || file.size > MAX_BYTES) return fail("La foto pesa demasiado. Prueba con otra.");
+  if (!(await fileIs(file, "image/webp"))) return fail("Ese archivo no es una foto válida. Prueba con otra.");
   const ctx = await authorizeClubAction(parsed.data.slug, { permission: "players.write" });
   if (!ctx) return fail("No tienes permiso para cambiar la ficha de este jugador.");
   const supabase = await createClient();

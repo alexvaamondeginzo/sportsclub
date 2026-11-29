@@ -1,5 +1,7 @@
 "use server";
 
+import { isBot, LOOKS_LIKE_A_BOT } from "@/core/security/anonymous";
+
 import { createHmac } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
@@ -37,6 +39,7 @@ export async function submitRegistration(_prev: ActionResult | null, formData: F
   if (raw.website) return ok(t.done(typeof raw.firstName === "string" ? raw.firstName : ""));
   if (!parsed.success) return fail(t.errors.generic, z.flattenError(parsed.error).fieldErrors as Record<string, string[]>);
   const d = parsed.data;
+  if (await isBot()) return fail(lang === "en" ? "We could not check that you are not a robot. Reload the page and try again." : LOOKS_LIKE_A_BOT);
 
   const admin = createAdminClient();
   const { data: id, error } = await admin.rpc("submit_registration", {

@@ -53,7 +53,7 @@ create or replace function tests.login_as(p_key text) returns void
 language plpgsql as $$
 begin
   perform set_config('request.jwt.claims',
-                     json_build_object('sub', tests.id(p_key), 'role', 'authenticated')::text, true);
+                     json_build_object('sub', tests.id(p_key), 'role', 'authenticated', 'aal', 'aal2', 'session_id', md5(p_key)::uuid)::text, true);
   execute 'set local role authenticated';
 end;
 $$;

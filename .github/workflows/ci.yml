@@ -42,6 +42,21 @@ jobs:
             exit 1
           fi
 
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the whole history: a key removed later is still leaked
+      - name: gitleaks (no key, token or password anywhere in the history)
+        env:
+          GITLEAKS_VERSION: 8.28.0
+        run: |
+          curl -sSfL -o /tmp/gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          /tmp/gitleaks git . --config .gitleaks.toml --redact --no-banner --exit-code 1
+
   database:
     name: Database tests (PostgreSQL ${{ matrix.pg }})
     runs-on: ubuntu-24.04

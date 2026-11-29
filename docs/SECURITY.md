@@ -31,6 +31,9 @@ Usos actuales (revisados):
 | Dónde | Para qué | Límite |
 | --- | --- | --- |
 | `src/modules/invitations/queries.ts` | Mostrar de qué club es una invitación antes de iniciar sesión | Lee una sola invitación por el hash del token; devuelve nombre del club, rol y correo (que la página enmascara) |
+| `src/core/security/anonymous.ts` | Límite de intentos en formularios sin cuenta (entrar, crear cuenta, recuperar contraseña) | Solo llama a `anon_rate_limit` con un hash con clave de la IP (nunca la IP); no lee datos de nadie |
+| `src/modules/stickers/actions.ts`, `setPlayerPhoto` | Subir la foto privada de un jugador | Tras `authorizeClubAction` con `players.write` y comprobar que el jugador es del club; solo WebP de verdad (primeros bytes) y ≤ 2 MB |
+| `src/app/api/stripe/webhook/route.ts` y `src/modules/payments/*` | Apuntar cobros online y leer si el club tiene el cobro activado | Solo tras verificar la firma de Stripe; `record_online_payment` vuelve a comprobar sesión, cuenta e importe |
 | `src/modules/training/rsvp-link.ts`, `answerByLink` (R3) | Responder «Va / No va» desde el correo sin iniciar sesión | Solo tras validar la firma del enlace; llama a `rsvp_link_info` / `rsvp_by_link`, que vuelven a comprobar que esa persona responde por ese jugador y que la convocatoria sigue abierta |
 
 ## Sesión y acceso (fase 4)
@@ -127,7 +130,7 @@ Usos actuales (revisados):
 
 ## Cabeceras
 
-`next.config.ts` envía la Content Security Policy, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` y HSTS.
+`next.config.ts` envía la Content Security Policy (los formularios solo pueden continuar hacia este sitio, nuestro Supabase, Google y las páginas de Stripe), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` y HSTS.
 
 ## Dependencias
 
@@ -194,3 +197,17 @@ Usos actuales (revisados):
 - El recibo solo se marca como pagado cuando llega el aviso de Stripe con **firma verificada** y coinciden sesión, cuenta del club e importe. La página de «pago hecho» no apunta nada. Si Stripe repite el aviso, no se apunta dos veces.
 - Nadie puede crear ni confirmar pagos desde el navegador: lo hace solo el servidor, después de comprobar que quien paga es la familia del jugador (o la tesorería) y lo que falta por pagar.
 - Las claves de Stripe están solo en Vercel; se recomienda una clave restringida. Conectar la cuenta y activar el cobro lo hace solo quien administra el club.
+
+## Seguridad de las cuentas (diciembre de 2026)
+
+Migración `20261202000100_security.sql`, decisiones de la dirección del proyecto:
+
+- **Verificación en dos pasos (TOTP, código de 6 cifras)**: obligatoria para la consola de la plataforma y opcional para cualquier otra cuenta (Mi cuenta → Verificación en dos pasos, `/account/seguridad`). La base de datos solo da poderes de plataforma a una sesión `aal2` (`private.is_platform_admin()` mira el claim `aal` del JWT), así que una contraseña robada no basta ni llamando a la API directamente. Quien la tiene activada pasa por `/login/codigo` antes de cualquier zona privada (lo hace cumplir el proxy). Quitarla exige una sesión `aal2` (lo exige Supabase), no se permite al equipo de la plataforma y avisa por correo.
+- **Sesiones por inactividad**: quien administra un club o una institución (o la plataforma) vuelve a entrar tras **12 horas** sin usar la app; el resto, tras **30 días**. El proxy llama a `touch_session()` como mucho cada 5 minutos por sesión (cookie `magma_touch` firmada con HMAC y atada a la sesión, para no escribir en cada petición). Al caducar cierra esa sesión en Supabase (`signOut` local, revoca su token de refresco) y lleva a `/login?motivo=inactividad`.
+- **Avisos por correo**: inicio de sesión desde un dispositivo nuevo (cookie `magma_device` httpOnly de 400 días; la base guarda solo un hash con clave, los 20 más recientes por persona, en `private.known_devices`), cambio de contraseña y desactivación del segundo paso. No bloquean nunca la acción. Hasta tener dominio de correo, Resend solo entrega al dueño de la cuenta de Resend.
+- **Bots**: Vercel BotID invisible (`src/instrumentation-client.ts` protege los POST de `/login`, `/signup`, `/forgot-password`, `/inscripcion/*` y `/`); `checkBotId()` solo se llama en Vercel (fuera falla), en entrar, crear cuenta, recuperar contraseña, inscripción y alta VIP.
+- **Límite de intentos sin cuenta** (`anon_rate_limit`, solo `service_role`): entrar 10 contraseñas **fallidas** cada 15 min por visitante (los aciertos no cuentan); crear cuenta 5/h; recuperar contraseña 5/h. Detrás está además el límite propio de Supabase Auth.
+- **Archivos subidos**: los buckets limitan tipo y tamaño; la foto de jugador, que pasa por el servidor, se comprueba además por sus primeros bytes (`src/core/security/file-signature.ts`).
+- **Guardia de funciones**: `001_schema_guards` falla si una función `security definer` de `public` ejecutable por `authenticated` no comprueba la identidad (`auth.uid()`, `auth.jwt()` o un ayudante `private.is_*`/`has_*`/`can_*`…).
+- **`/.well-known/security.txt`**: contacto para avisar de fallos de seguridad.
+- **CI**: CodeQL, `npm audit --omit=dev`, Dependabot y escaneo de secretos con gitleaks sobre todo el historial (`.gitleaks.toml`; solo se permiten los valores falsos de `tests/unit/`).

@@ -1,5 +1,7 @@
 "use server";
 
+import { isBot, LOOKS_LIKE_A_BOT } from "@/core/security/anonymous";
+
 import { createHmac } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
@@ -32,6 +34,7 @@ export async function submitVipLead(_prev: ActionResult | null, formData: FormDa
   const parsed = vipLeadSchema.safeParse(raw);
   if (!parsed.success) return fail("Revisa los campos marcados.", z.flattenError(parsed.error).fieldErrors as Record<string, string[]>);
   const d = parsed.data;
+  if (await isBot()) return fail(LOOKS_LIKE_A_BOT);
   const lead: VipLead = { clubName: d.clubName, sport: d.sport, city: d.city, contactName: d.contactName, email: d.email, phone: d.phone };
 
   const { error } = await createAdminClient().rpc("submit_vip_lead", {

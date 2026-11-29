@@ -62,6 +62,18 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
           <PasswordForm />
         </section>
 
+        <section aria-labelledby="mfa" className="grid max-w-2xl gap-6">
+          <h2 id="mfa" className="text-[clamp(2.25rem,5vw,3.75rem)]">
+            Verificación en dos pasos
+          </h2>
+          <p className="text-muted-foreground">Además de la contraseña, te pedimos un código de 6 cifras de una app del móvil. Así nadie entra solo con tu contraseña.</p>
+          <div>
+            <Button asChild variant="outline">
+              <Link href="/account/seguridad">Configurar</Link>
+            </Button>
+          </div>
+        </section>
+
         <section aria-labelledby="privacy" className="grid max-w-3xl gap-8">
           <h2 id="privacy" className="text-[clamp(2.25rem,5vw,3.75rem)]">
             Tus datos personales

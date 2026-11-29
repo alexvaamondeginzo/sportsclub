@@ -14,7 +14,8 @@ import type { NextConfig } from "next";
  *  - network calls only to this site and our Supabase project, so injected
  *    code could not send data anywhere else;
  *  - images only from this site and our Supabase Storage (club logos);
- *  - no plugins, no <base> rewriting, forms only post here, never framed.
+ *  - no plugins, no <base> rewriting, forms post here (and may continue to
+ *    Google sign-in or Stripe), never framed.
  */
 function contentSecurityPolicy(): string {
   const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL) : null;
@@ -33,7 +34,9 @@ function contentSecurityPolicy(): string {
     "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
-    "form-action 'self'",
+    // Forms post here; without JavaScript a server action may then redirect to
+    // sign-in with Google (via our Supabase) or to Stripe's payment/onboarding pages.
+    `form-action 'self' ${http} https://accounts.google.com https://checkout.stripe.com https://connect.stripe.com`.replace(/\s+/g, " "),
     "frame-ancestors 'none'",
     // Not against a local Supabase over plain HTTP (tests); production is HTTPS.
     ...(!dev && supabase?.protocol === "https:" ? ["upgrade-insecure-requests"] : []),

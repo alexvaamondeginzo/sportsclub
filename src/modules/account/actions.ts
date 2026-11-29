@@ -1,5 +1,8 @@
 "use server";
 
+import { after } from "next/server";
+import { notePasswordChange } from "@/core/security/devices";
+
 import { TOO_MANY, allowAction } from "@/core/security/rate-limit";
 
 import { revalidatePath } from "next/cache";
@@ -49,7 +52,8 @@ export async function changePassword(_prev: ActionResult | null, formData: FormD
 
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return fail(friendlyAuthError(error));
-  return ok("Contraseña cambiada.");
+  after(() => notePasswordChange(user.email));
+  return ok("Contraseña cambiada. Te enviaremos un aviso por correo.");
 }
 
 export async function leaveClub(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {

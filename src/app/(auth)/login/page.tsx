@@ -52,7 +52,9 @@ async function Form({ searchParams }: { searchParams: SP }) {
       ? "El enlace no es válido o ha caducado. Vuelve a intentarlo."
       : sp.error === "google"
         ? "No hemos podido abrir Google ahora mismo. Vuelve a intentarlo o entra con tu correo."
-        : sp.cuenta === "borrada"
+        : sp.motivo === "inactividad"
+          ? "Has estado un tiempo sin usar la app y hemos cerrado tu sesión para proteger tus datos. Vuelve a entrar."
+          : sp.cuenta === "borrada"
         ? "Tu cuenta se ha borrado. Gracias por haber usado la app."
         : undefined;
   return (

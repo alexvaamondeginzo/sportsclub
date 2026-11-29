@@ -1,0 +1,8 @@
+# Secret scan (CI job «Secret scan»). Real keys live only in the Supabase,
+# Vercel, GitHub, Resend, Sentry and Stripe panels; the repository must never hold one.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Obviously fake values used by unit tests"
+paths = ['''^tests/unit/''']

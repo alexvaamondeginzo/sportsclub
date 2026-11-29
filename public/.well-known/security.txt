@@ -1,0 +1,4 @@
+Contact: mailto:avlab.main@gmail.com
+Expires: 2027-11-30T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://sportsclub-swart.vercel.app/.well-known/security.txt

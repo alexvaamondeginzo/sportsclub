@@ -5497,6 +5497,15 @@ export type Database = {
           user_id: string;
         }[];
       };
+      anon_rate_limit: {
+        Args: {
+          p_bucket: string;
+          p_count?: boolean;
+          p_max: number;
+          p_window: number;
+        };
+        Returns: boolean;
+      };
       approve_registration: {
         Args: { p_group?: string; p_request: string };
         Returns: Json;
@@ -5985,6 +5994,10 @@ export type Database = {
           name: string;
         }[];
       };
+      platform_admin_status: {
+        Args: Record<PropertyKey, never>;
+        Returns: string;
+      };
       platform_clubs: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -6109,6 +6122,10 @@ export type Database = {
       };
       regenerate_invitation: {
         Args: { p_invitation: string };
+        Returns: string;
+      };
+      register_device: {
+        Args: { p_device_hash: string; p_label: string };
         Returns: string;
       };
       registration_form: { Args: { p_slug: string }; Returns: Json };
@@ -6301,6 +6318,7 @@ export type Database = {
         };
         Returns: string;
       };
+      touch_session: { Args: Record<PropertyKey, never>; Returns: string };
       tournament_entry_list: {
         Args: { p_tournament: string };
         Returns: {

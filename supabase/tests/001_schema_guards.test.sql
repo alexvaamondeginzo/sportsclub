@@ -3,7 +3,7 @@
 -- mandatory club_id, privileges left to anon, unsafe definer functions.
 begin;
 set search_path = public, tap;
-select plan(12);
+select plan(13);
 
 select is_empty(
   $$ select c.relname::text from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -103,6 +103,17 @@ select is_empty(
   'a signed-in user with no membership sees no clubs'
 );
 select tests.logout();
+
+-- Every SECURITY DEFINER function a signed-in user can call checks who is
+-- calling (auth.uid() or one of the private permission helpers). Server-only
+-- functions (cron, webhooks) are not executable by `authenticated`.
+select is_empty(
+  $$ select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public' and p.prosecdef
+        and has_function_privilege('authenticated', p.oid, 'execute')
+        and p.prosrc !~* '(auth\.uid\(\)|auth\.jwt\(\)|private\.(is_|has_|can_|coaches_|am_|institution_|school_|my_|handles_|require_)|am_platform_admin)' $$,
+  'every definer function callable by users checks who is calling'
+);
 
 select * from finish();
 rollback;

@@ -354,3 +354,32 @@ ${button(url, en ? "Open my access" : "Entrar en el club")}`,
   );
   return { subject, html, text };
 }
+
+/** Security alerts (new device, password changed): short, no links to click. */
+export function securityAlertEmail(input: { kind: "new_device" | "password_changed" | "mfa_disabled"; device: string; when: string }): Rendered {
+  const copy = {
+    new_device: {
+      subject: "Nuevo inicio de sesión en tu cuenta de MAGMA",
+      lead: `Alguien ha entrado en tu cuenta desde un dispositivo nuevo: ${input.device}, el ${input.when}.`,
+    },
+    password_changed: {
+      subject: "Tu contraseña de MAGMA ha cambiado",
+      lead: `La contraseña de tu cuenta se ha cambiado el ${input.when} (${input.device}).`,
+    },
+    mfa_disabled: {
+      subject: "Se ha quitado la verificación en dos pasos de tu cuenta de MAGMA",
+      lead: `La verificación en dos pasos de tu cuenta se ha desactivado el ${input.when} (${input.device}).`,
+    },
+  }[input.kind];
+  const { subject, lead } = copy;
+  const advice = "Si has sido tú, no tienes que hacer nada. Si no, cambia ya tu contraseña desde «He olvidado mi contraseña» en la pantalla de entrada y avisa al club.";
+  const text = [lead, "", advice].join("\n");
+  const html = layout(
+    "MAGMA",
+    `<h1 style="margin:0 0 12px;font-size:22px">${escapeHtml(subject)}</h1>
+<p style="margin:0 0 12px;font-size:16px;line-height:1.5">${escapeHtml(lead)}</p>
+<p style="margin:0;font-size:15px;line-height:1.5">${escapeHtml(advice)}</p>`,
+    "Este aviso se envía para proteger tu cuenta. No respondas a este correo.",
+  );
+  return { subject, html, text };
+}

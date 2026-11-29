@@ -264,6 +264,17 @@ Migración `20261201000100_online_payments.sql`:
 - **`record_online_payment()`** (solo el servidor, desde el webhook firmado): comprueba sesión, cuenta e importe y apunta el cobro en `payments` (método `online`, referencia = la sesión) una sola vez (índice único). Si el recibo se anuló mientras tanto, lo marca `paid_on_closed` para devolverlo desde Stripe.
 - `supabase/tests/037_online_payments.test.sql` (20 pruebas).
 
+## Seguridad de las cuentas
+
+Migración `20261202000100_security.sql`:
+
+- **`private.is_platform_admin()`** exige además una sesión con segundo paso (`aal2`); **`platform_admin_status()`** devuelve `none` / `needs_mfa` / `ok` para que la app sepa si pedir el código.
+- **`private.session_activity`** y **`touch_session()`**: última actividad de cada sesión (por `session_id` del JWT); devuelve `expired` tras 12 h sin uso para quien tiene permisos de dirección (`private.has_elevated_access`) o 30 días para el resto.
+- **`private.known_devices`** y **`register_device()`**: hash con clave de cada navegador en el que ha entrado una persona (`first` / `known` / `new`), los 20 más recientes.
+- **`private.anon_attempts`** y **`anon_rate_limit(bucket, max, window, count)`**: contador de intentos de visitantes sin cuenta (solo `service_role`); con `count = false` solo mira.
+- Políticas explícitas «sin acceso» en `private.charge_reminders` y `private.treasury_digests`.
+- `supabase/tests/038_security.test.sql` (18 pruebas) y una guardia nueva en `001_schema_guards`.
+
 ## Clubes de demostración (solo desarrollo)
 
 `supabase/seed-demo.sql` crea tres clubes inventados con la web publicada: CD Atlántico (fútbol), Lucha Canaria Malpaís y Atletismo Jable (`/club/demo-…`). Grupos con plazas, horarios, un torneo para la cuenta atrás, noticias (una en borrador) y patrocinadores. Sin personas, jugadores ni dinero; correos `example.com`. Se niega a ejecutarse si no se pone antes `set sportsclub.allow_demo = 'yes'`, y no repite clubes que ya existen. Instrucciones y cómo borrarlos, en la cabecera del fichero.

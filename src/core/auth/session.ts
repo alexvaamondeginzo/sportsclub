@@ -40,9 +40,30 @@ export const isPlatformAdmin = cache(async (): Promise<boolean> => {
   return !error && data === true;
 });
 
-/** Platform console guard. Answers 404 to everyone else (does not reveal the console exists). */
+export type PlatformStatus = "none" | "needs_mfa" | "ok";
+
+/**
+ * Is this person on the platform team, and has this session passed the
+ * second step? The database only grants platform powers to an aal2 session.
+ */
+export const platformStatus = cache(async (): Promise<PlatformStatus> => {
+  const user = await getSessionUser();
+  if (!user) return "none";
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("platform_admin_status");
+  if (error || (data !== "ok" && data !== "needs_mfa")) return "none";
+  return data;
+});
+
+/**
+ * Platform console guard. Answers 404 to everyone else (does not reveal the
+ * console exists); a platform admin without the second step is sent to set
+ * it up or to type the code.
+ */
 export async function requirePlatformAdmin(): Promise<SessionUser> {
   const user = await requireUser("/platform");
-  if (!(await isPlatformAdmin())) notFound();
+  const status = await platformStatus();
+  if (status === "none") notFound();
+  if (status === "needs_mfa") redirect("/account/seguridad?next=/platform");
   return user;
 }

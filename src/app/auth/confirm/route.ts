@@ -2,6 +2,7 @@ import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { safeNext } from "@/core/auth/redirect";
 import { createClient } from "@/core/db/server";
+import { noteSignIn } from "@/core/security/devices";
 
 const OTP_TYPES: EmailOtpType[] = ["signup", "invite", "magiclink", "recovery", "email_change", "email"];
 
@@ -31,6 +32,15 @@ export async function GET(request: NextRequest) {
 
   if (!ok) {
     return NextResponse.redirect(new URL("/login?error=link", origin));
+  }
+  // Google or an e-mailed link: a second step, if set up, comes first.
+  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+    return NextResponse.redirect(new URL(`/login/codigo?next=${encodeURIComponent(next)}`, origin));
+  }
+  if (code) {
+    const { data: u } = await supabase.auth.getUser();
+    await noteSignIn(u.user?.email);
   }
   return NextResponse.redirect(new URL(next, origin));
 }
