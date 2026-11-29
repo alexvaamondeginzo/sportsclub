@@ -12,7 +12,7 @@
 --         avlab.main+<deporte>jugador@gmail.com     → Jugador (y familiar
 --                                                     de su hermana pequeña)
 --     con <deporte> = futbol, futbolsala, baloncesto, voleibol, rugby,
---     badminton, padel, tenis, atletismo, gimnasia, natacion.
+--     badminton, padel, tenis, atletismo, gimnasia, natacion, luchacanaria.
 --     avlab.main@gmail.com entra también como administrador de todos.
 --     Si una cuenta aún no existe, se salta; al repetir el script se enlaza.
 --   * Todo lo inventado lleva «Demo» en el nombre del club.
@@ -74,7 +74,7 @@ begin
   end if;
   perform setseed(0.42);
 
-  v_family := case when p_sport in ('futbol','futbol_sala','baloncesto','voleibol','rugby') then 'team'
+  v_family := case when p_sport in ('futbol','futbol_sala','baloncesto','voleibol','rugby','lucha_canaria') then 'team'
                    when p_sport in ('badminton','padel','tenis') then 'racket' else 'individual' end;
 
   -- Club, as create_club leaves it (without the admin invitation).
@@ -95,11 +95,11 @@ begin
   select array_agg(id order by sort) into v_lvl from public.levels where club_id = v_club;
 
   -- Venue and its fields / courts / lanes.
-  select case p_sport when 'futbol' then 'Campo Municipal Demo' when 'rugby' then 'Campo de Rugby Demo'
+  select case p_sport when 'futbol' then 'Campo Municipal Demo' when 'rugby' then 'Campo de Rugby Demo' when 'lucha_canaria' then 'Terrero Demo'
                       when 'natacion' then 'Piscina Municipal Demo' when 'atletismo' then 'Pistas de Atletismo Demo'
                       when 'gimnasia' then 'Gimnasio Demo' else 'Pabellón Demo' end into v_place;
   insert into public.venues (club_id, name, address) values (v_club, v_place, 'Avenida del Deporte, 1') returning id into v_venue;
-  v_unit := case v_family when 'team' then (case when p_sport in ('futbol','rugby') then 'Campo' else 'Pista' end)
+  v_unit := case v_family when 'team' then (case when p_sport in ('futbol','rugby') then 'Campo' when 'lucha_canaria' = p_sport then 'Terrero' else 'Pista' end)
                           when 'racket' then 'Pista'
                           else (case p_sport when 'natacion' then 'Calle' when 'atletismo' then 'Pista' else 'Tapiz' end) end;
   for i in 1 .. (case v_family when 'racket' then 4 else 2 end) loop
@@ -251,20 +251,22 @@ begin
                 'Liga ' || (select name from public.categories where id = v_cat[k + g - 1]) || ' · Grupo 2',
                 (case when i <= 6 then 'played' else 'scheduled' end)::public.game_status,
                 case when i <= 6 then (case p_sport when 'baloncesto' then 50 + (random() * 30)::int when 'voleibol' then (array[3,3,2,1,3,0])[i]
+                                                    when 'lucha_canaria' then (array[9,9,7,9,6,9])[i]
                                                     when 'rugby' then 10 + (random() * 25)::int when 'futbol_sala' then (random() * 6)::int else (random() * 4)::int end) end,
                 case when i <= 6 then (case p_sport when 'baloncesto' then 45 + (random() * 30)::int when 'voleibol' then (array[0,1,3,3,2,3])[i]
+                                                    when 'lucha_canaria' then (array[6,8,9,5,9,7])[i]
                                                     when 'rugby' then 8 + (random() * 25)::int when 'futbol_sala' then (random() * 5)::int else (random() * 3)::int end) end,
                 case when i = 7 then 'Quedamos 45 minutos antes con la equipación azul.' end)
         returning id into v_game;
         -- Call-up: everyone in the group except one; 5–11 starters depending on the sport.
         insert into public.game_players (club_id, game_id, player_id, starter, minutes, goals, assists, yellow_cards, red_cards)
         select v_club, v_game, x.pid,
-               x.rn <= (case p_sport when 'futbol' then 7 when 'futbol_sala' then 5 when 'baloncesto' then 5 when 'voleibol' then 6 else 7 end),
+               x.rn <= (case p_sport when 'futbol' then 7 when 'futbol_sala' then 5 when 'baloncesto' then 5 when 'voleibol' then 6 when 'lucha_canaria' then 9 else 7 end),
                case when i <= 6 then (case when x.rn <= 5 then 40 + (random() * 20)::int else 10 + (random() * 25)::int end) end,
-               case when i <= 6 then (case p_sport when 'baloncesto' then (random() * 14)::int when 'voleibol' then (random() * 12)::int
+               case when i <= 6 then (case p_sport when 'lucha_canaria' then 0 when 'baloncesto' then (random() * 14)::int when 'voleibol' then (random() * 12)::int
                                                     when 'rugby' then (case when random() < 0.25 then 5 else 0 end) else (case when random() < 0.2 then 1 else 0 end) end) else 0 end,
                case when i <= 6 then (case when random() < 0.2 then 1 else 0 end) else 0 end,
-               case when i <= 6 and p_sport not in ('baloncesto','voleibol') and random() < 0.08 then 1 else 0 end,
+               case when i <= 6 and p_sport not in ('baloncesto','voleibol','lucha_canaria') and random() < 0.08 then 1 else 0 end,
                0
           from (select gp.player_id as pid, row_number() over (order by random()) rn
                   from public.group_players gp where gp.group_id = v_group[g]) x
@@ -496,16 +498,16 @@ select pg_temp.build_club(s.sport, s.key, s.name)
                ('rugby', 'rugby', 'CR Demo Rugby'), ('badminton', 'badminton', 'Club Demo Bádminton'),
                ('padel', 'padel', 'Club Demo Pádel'), ('tenis', 'tenis', 'Club Demo Tenis'),
                ('atletismo', 'atletismo', 'Club Demo Atletismo'), ('gimnasia', 'gimnasia', 'Club Demo Gimnasia'),
-               ('natacion', 'natacion', 'Club Demo Natación')) as s(sport, key, name);
+               ('natacion', 'natacion', 'Club Demo Natación'), ('lucha_canaria', 'luchacanaria', 'CL Demo Lucha Canaria')) as s(sport, key, name);
 
 select pg_temp.link_club(s.sport, s.key) as cuentas
   from (values ('futbol', 'futbol'), ('futbol_sala', 'futbolsala'), ('baloncesto', 'baloncesto'), ('voleibol', 'voleibol'),
                ('rugby', 'rugby'), ('badminton', 'badminton'), ('padel', 'padel'), ('tenis', 'tenis'),
-               ('atletismo', 'atletismo'), ('gimnasia', 'gimnasia'), ('natacion', 'natacion')) as s(sport, key);
+               ('atletismo', 'atletismo'), ('gimnasia', 'gimnasia'), ('natacion', 'natacion'), ('lucha_canaria', 'luchacanaria')) as s(sport, key);
 
 select pg_temp.enrich_club(s.sport, s.key)
   from (values ('futbol', 'futbol'), ('futbol_sala', 'futbolsala'), ('baloncesto', 'baloncesto'), ('voleibol', 'voleibol'),
                ('rugby', 'rugby'), ('badminton', 'badminton'), ('padel', 'padel'), ('tenis', 'tenis'),
-               ('atletismo', 'atletismo'), ('gimnasia', 'gimnasia'), ('natacion', 'natacion')) as s(sport, key);
+               ('atletismo', 'atletismo'), ('gimnasia', 'gimnasia'), ('natacion', 'natacion'), ('lucha_canaria', 'luchacanaria')) as s(sport, key);
 
 commit;

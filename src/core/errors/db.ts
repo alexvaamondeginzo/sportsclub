@@ -5,6 +5,7 @@
 type PgLikeError = { code?: string | null; message?: string | null } | null | undefined;
 
 const KNOWN_MESSAGES: Array<[RegExp, string]> = [
+  [/concussion_protocol/i, "Algún jugador sigue en el protocolo de conmoción y todavía no puede jugar. Míralo en «Conmociones»."],
   [/invalid or expired invitation/i, "Esta invitación no es válida, ya se ha usado o ha caducado."],
   [/different email/i, "Esta invitación es para otro correo electrónico."],
   [/confirm your email/i, "Confirma tu correo electrónico antes de aceptar la invitación."],

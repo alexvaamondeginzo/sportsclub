@@ -8,7 +8,10 @@ import { createClient } from "@/core/db/server";
 import { formatDateTime } from "@/lib/dates";
 import { deleteGame } from "@/modules/competitions/actions";
 import { requireCompetitions } from "@/modules/competitions/access";
-import { fullName, GAME_STATUS_LABELS, gameWords, zonedParts } from "@/modules/competitions/catalog";
+import { fullName, GAME_STATUS_LABELS, zonedParts } from "@/modules/competitions/catalog";
+import { concussionStatus } from "@/modules/competitions/concussion";
+import { BASKETBALL_FOUL_OUT, hasSuspensions, periodRule, SHEET_FIELDS, scoreWord, sheetKind } from "@/modules/competitions/sport-rules";
+import { cardSummary, suspendedFor } from "@/modules/competitions/suspensions";
 import { CallupForm, GameForm, ResultForm } from "@/modules/competitions/components/competition-forms";
 import { OUTCOME_LABELS, outcome } from "@/modules/competitions/stats";
 
@@ -37,18 +40,23 @@ async function Game({
   const { data: g } = await supabase.from("games").select("*").eq("id", gameId).eq("club_id", ctx.clubId).maybeSingle();
   if (!g) notFound();
 
-  const [{ data: lines }, { data: groups }, { data: players }, { data: roster }] = await Promise.all([
-    supabase.from("game_players").select("player_id, starter, minutes, goals, assists, yellow_cards, red_cards").eq("game_id", g.id),
+  const kind = sheetKind(ctx.sport);
+  const rule = periodRule(kind);
+  const fields = SHEET_FIELDS[kind];
+  const { day, time } = zonedParts(g.starts_at, ctx.timezone);
+  const [{ data: lines }, { data: groups }, { data: players }, { data: roster }, { data: periodRows }, flagsInfo] = await Promise.all([
+    supabase.from("game_players").select("*").eq("game_id", g.id),
     manage ? supabase.from("groups").select("id, name").eq("club_id", ctx.clubId).eq("active", true).order("name") : Promise.resolve({ data: [] }),
     supabase.from("players").select("id, first_name, last_name, status").eq("club_id", ctx.clubId).order("first_name"),
     g.group_id ? supabase.from("group_players").select("player_id").eq("group_id", g.group_id) : Promise.resolve({ data: [] }),
+    rule ? supabase.from("game_periods").select("period, score_for, score_against").eq("game_id", g.id).order("period") : Promise.resolve({ data: [] }),
+    manage && g.status === "scheduled" ? callupFlags(ctx.clubId, kind, { competition: g.competition, groupId: g.group_id, day }) : Promise.resolve({ flags: {}, blocked: [] }),
   ]);
-  const words = gameWords(ctx.sport);
+  const word = scoreWord(kind);
   const name = new Map((players ?? []).map((p) => [p.id, fullName(p)]));
   const inGroup = new Set((roster ?? []).map((r) => r.player_id));
   const called = (lines ?? []).sort((a, b) => Number(b.starter) - Number(a.starter) || (name.get(a.player_id) ?? "").localeCompare(name.get(b.player_id) ?? ""));
   const groupName = (groups ?? []).find((x) => x.id === g.group_id)?.name;
-  const { day, time } = zonedParts(g.starts_at, ctx.timezone);
   const res = g.status === "played" && g.score_for !== null && g.score_against !== null ? outcome({ score_for: g.score_for, score_against: g.score_against }) : null;
   const [home, away] = g.is_home ? [ctx.branding.displayName, g.opponent] : [g.opponent, ctx.branding.displayName];
   const [h, a] = g.is_home ? [g.score_for, g.score_against] : [g.score_against, g.score_for];
@@ -77,6 +85,11 @@ async function Game({
               {h}–{a}
             </span>
             <span className={res === "win" ? "display text-xl text-primary" : "display text-xl text-muted-foreground"}>{OUTCOME_LABELS[res]}</span>
+            {(periodRows ?? []).length > 0 ? (
+              <span className="text-sm text-muted-foreground tabular-nums" aria-label={rule?.label}>
+                {(periodRows ?? []).map((p) => (g.is_home ? `${p.score_for}-${p.score_against}` : `${p.score_against}-${p.score_for}`)).join(" · ")}
+              </span>
+            ) : null}
           </div>
         ) : (
           <span className="display text-2xl text-muted-foreground">{GAME_STATUS_LABELS[g.status]}</span>
@@ -98,6 +111,8 @@ async function Game({
               .sort((x, y) => Number(y.inGroup) - Number(x.inGroup) || x.name.localeCompare(y.name))}
             called={called.map((c) => c.player_id)}
             starters={called.filter((c) => c.starter).map((c) => c.player_id)}
+            flags={flagsInfo.flags}
+            blocked={flagsInfo.blocked}
           />
         ) : called.length === 0 ? (
           <p className="text-muted-foreground">Todavía no hay convocatoria{g.status === "scheduled" ? "." : " de los tuyos en este partido."}</p>
@@ -121,17 +136,29 @@ async function Game({
             slug={ctx.slug}
             gameId={g.id}
             initial={{ status: g.status, scoreFor: g.score_for, scoreAgainst: g.score_against }}
-            scoreWord={words.score}
-            cards={words.cards}
+            scoreWord={word}
+            fields={fields}
+            periodTitle={rule ? `Marcador por ${rule.label.toLowerCase()}` : undefined}
+            periods={
+              rule
+                ? Array.from({ length: kind === "basketball" ? 6 : rule.max }, (_, i) => i + 1).map((n) => {
+                    const p = (periodRows ?? []).find((x) => x.period === n);
+                    return { n, label: rule.name(n), scoreFor: p?.score_for ?? null, scoreAgainst: p?.score_against ?? null };
+                  })
+                : []
+            }
+            scoreFromPeriods={
+              kind === "volleyball"
+                ? "Si apuntas los sets, el resultado (3-1, 3-2…) se calcula solo."
+                : rule
+                  ? "Si apuntas el marcador por partes, el resultado final se suma solo."
+                  : null
+            }
             rows={called.map((c) => ({
               playerId: c.player_id,
               name: name.get(c.player_id) ?? "Jugador",
               starter: c.starter,
-              minutes: c.minutes,
-              goals: c.goals,
-              assists: c.assists,
-              yellow: c.yellow_cards,
-              red: c.red_cards,
+              stats: Object.fromEntries(fields.map((f) => [f.column, c[f.column]])),
             }))}
           />
         ) : g.status === "played" && called.length > 0 ? (
@@ -140,9 +167,12 @@ async function Game({
               <li key={c.player_id} className="flex flex-wrap items-center justify-between gap-4 border-b border-border py-3">
                 <span className="font-medium">{name.get(c.player_id) ?? "Jugador"}</span>
                 <span className="text-sm text-muted-foreground">
-                  {c.minutes !== null ? `${c.minutes} min · ` : ""}
-                  {c.goals} {words.score.toLowerCase()} · {c.assists} asist.
-                  {words.cards && (c.yellow_cards || c.red_cards) ? ` · ${c.yellow_cards} amarilla${c.yellow_cards === 1 ? "" : "s"}${c.red_cards ? " · roja" : ""}` : ""}
+                  {fields
+                    .filter((f) => f.column === "minutes" ? c.minutes !== null : (c[f.column] ?? 0) > 0)
+                    .map((f) => `${c[f.column]} ${f.short.toLowerCase()}`)
+                    .join(" · ") || "Sin datos"}
+                  {kind === "basketball" || kind === "rugby" ? ` · ${c.goals} puntos` : ""}
+                  {kind === "basketball" && c.fouls >= BASKETBALL_FOUL_OUT ? " · eliminado por faltas" : ""}
                 </span>
               </li>
             ))}
@@ -172,4 +202,50 @@ async function Game({
       ) : null}
     </div>
   );
+}
+
+/**
+ * Warnings for the call-up: players with a suspension to serve (football)
+ * and players still in the concussion protocol (rugby), who cannot be called.
+ */
+async function callupFlags(
+  clubId: string,
+  kind: ReturnType<typeof sheetKind>,
+  game: { competition: string | null; groupId: string | null; day: string },
+): Promise<{ flags: Record<string, string>; blocked: string[] }> {
+  const supabase = await createClient();
+  const flags: Record<string, string> = {};
+  const blocked: string[] = [];
+  if (hasSuspensions(kind)) {
+    const [{ data: games }, { data: cards }, { data: club }] = await Promise.all([
+      supabase.from("games").select("id, starts_at, competition, group_id, status").eq("club_id", clubId),
+      supabase.from("game_players").select("player_id, game_id, yellow_cards, red_cards").eq("club_id", clubId).or("yellow_cards.gt.0,red_cards.gt.0"),
+      supabase.from("clubs").select("yellow_card_cycle").eq("id", clubId).single(),
+    ]);
+    const summary = cardSummary(
+      (cards ?? []).map((c) => ({ playerId: c.player_id, gameId: c.game_id, yellow: c.yellow_cards, red: c.red_cards })),
+      (games ?? []).map((x) => ({ id: x.id, startsAt: x.starts_at, competition: x.competition, groupId: x.group_id, status: x.status })),
+      club?.yellow_card_cycle ?? 5,
+    );
+    for (const id of suspendedFor(summary, game.competition, game.groupId)) {
+      const n = summary.filter((s) => s.playerId === id && s.competition === game.competition).reduce((a, s) => a + s.pending, 0);
+      flags[id] = `Sancionado: ${n} ${n === 1 ? "partido" : "partidos"} por cumplir`;
+    }
+  }
+  if (kind === "rugby") {
+    const { data: rows } = await supabase
+      .from("concussions")
+      .select("player_id, happened_on, symptoms_cleared_on, medical_clearance_on, players!inner(birth_date)")
+      .eq("club_id", clubId)
+      .lte("happened_on", game.day);
+    for (const c of rows ?? []) {
+      const st = concussionStatus(c, c.players.birth_date, game.day);
+      if (st.canPlay) continue;
+      blocked.push(c.player_id);
+      flags[c.player_id] = st.returnOn
+        ? `Conmoción: puede volver el ${st.returnOn.split("-").reverse().join("/")}`
+        : `Conmoción: falta ${st.missing.join(" y ")}`;
+    }
+  }
+  return { flags, blocked };
 }

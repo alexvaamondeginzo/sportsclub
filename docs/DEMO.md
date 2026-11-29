@@ -9,7 +9,7 @@ Un club por deporte (`demo-futbol`, `demo-tenis`, `demo-natacion`…) con datos 
 - Cuotas: mensual, matrícula y licencia; septiembre y octubre pagados, noviembre a medias; descuento de hermanos en la cuota de Marta.
 - Avisos (uno fijado y uno para un solo grupo).
 - Fase 1 (Cabildo): sexo y municipio de cada jugador (Leo practica deporte adaptado), contacto de emergencia, consentimientos de datos, imagen y viajes (registrados en papel), alergia de Marta con su consentimiento de salud, el entrenador como delegado de protección y siete gastos de la temporada, tres imputados a «Cabildo · deporte base 2026/27». Los documentos (certificados, reconocimientos) no se cargan: hay que subirlos desde la app.
-- **Deportes de equipo** (fútbol, fútbol sala, baloncesto, voleibol, rugby): 16 partidos (12 jugados con convocatoria, titulares y estadísticas; uno próximo con convocatoria; otro sin ella). Sin torneos ni reservas.
+- **Deportes de equipo** (fútbol, fútbol sala, baloncesto, voleibol, rugby, lucha canaria): 16 partidos (12 jugados con convocatoria, titulares y estadísticas; uno próximo con convocatoria; otro sin ella). Sin torneos ni reservas.
 - **Raqueta** (bádminton, pádel, tenis): liga social terminada con todos sus resultados, torneo de Navidad con inscripción abierta, normas de reserva y pistas reservadas. Sin Competición.
 - **Marcas** (natación, atletismo, gimnasia): cuatro competiciones con marcas que mejoran (natación con piscina de 25 y 50 m; gimnasia con notas por aparato) y una próxima.
 
@@ -23,7 +23,7 @@ Se crean a mano en Supabase → Authentication → **Add user → Create new use
 | `avlab.main+<deporte>entrenador@gmail.com` | Entrenador de los dos grupos |
 | `avlab.main+<deporte>jugador@gmail.com` | Jugador (Daniel Ortega) y familiar de su hermana Marta |
 
-`<deporte>`: `futbol`, `futbolsala`, `baloncesto`, `voleibol`, `rugby`, `badminton`, `padel`, `tenis`, `atletismo`, `gimnasia`, `natacion`. Los correos con `+…` llegan al buzón de `avlab.main@gmail.com`, que además entra como administrador en todos los clubes demo.
+`<deporte>`: `futbol`, `futbolsala`, `baloncesto`, `voleibol`, `rugby`, `luchacanaria`, `badminton`, `padel`, `tenis`, `atletismo`, `gimnasia`, `natacion`. Los correos con `+…` llegan al buzón de `avlab.main@gmail.com`, que además entra como administrador en todos los clubes demo.
 
 ## Crear o repetir
 
@@ -45,3 +45,18 @@ Los certificados de los entrenadores no se cargan (son archivos): para que el pa
 `supabase/demo/demo_families.sql` (después de `demo_clubs.sql`, repetible) abre la inscripción online en los 11 clubes demo con una nota y deja dos solicitudes nuevas en cada uno (una en inglés). Para verlas: cuenta de directiva → Jugadores → «Inscripciones online». El formulario público está en `/inscripcion/demo-<deporte>` (y `?lang=en`).
 
 El carnet, el enlace de calendario y los avisos al móvil se crean desde cada cuenta (Mi semana): van firmados o ligados a un dispositivo, así que no se cargan por SQL. Los avisos necesitan las claves VAPID en Vercel (LAUNCH, paso 8).
+
+## Deportes (fase 4)
+
+La lucha canaria es un deporte más: al repetir `demo_clubs.sql` se crea «CL Demo Lucha Canaria» (`/club/demo-lucha-canaria`, cuentas `avlab.main+luchacanaria…`), con luchadas de 9 luchadores y resultados tipo 9-6.
+
+Después, `supabase/demo/demo_sports.sql` (repetible, solo rellena lo que falta) completa las fichas de cada deporte:
+
+- **Baloncesto**: marcador por cuartos y, por jugador, puntos de 1, 2 y 3 y faltas.
+- **Voleibol**: los sets de cada partido (el resultado 3-1, 3-2… cuadra con ellos).
+- **Rugby**: marcador por partes, ensayos y conversiones, y dos conmociones en «Conmociones»: una ya cerrada y otra abierta (ese jugador no se puede convocar hasta que tenga el alta).
+- **Fútbol y fútbol sala**: una roja directa; «Tarjetas y sanciones» calcula solo las amarillas acumuladas y quién está sancionado.
+- **Lucha canaria**: agarradas ganadas y luchadores tumbados de cada luchador.
+- **Atletismo**: viento en el salto de longitud (alguna marca con más de +2,0, «no homologable»), tres mínimas y un relevo 4 × 60 m.
+- **Natación**: dos mínimas y un relevo 4 × 50 libre. **Gimnasia**: notas D + E y dos mínimas.
+- **Raqueta**: el ranking (Torneos → Ranking) sale solo de las ligas que ya había; no hay que cargar nada.

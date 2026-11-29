@@ -57,11 +57,16 @@ async function Tournaments({ params }: { params: PageProps<"/club/[club]/torneos
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <PageHeader title="Torneos" description="Cuadros, ligas y americanos del club.">
-        {manage ? (
-          <Button asChild>
-            <Link href={`/club/${ctx.slug}/torneos/new`}>Nuevo torneo</Link>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="outline">
+            <Link href={`/club/${ctx.slug}/torneos/ranking`}>Ranking</Link>
           </Button>
-        ) : null}
+          {manage ? (
+            <Button asChild>
+              <Link href={`/club/${ctx.slug}/torneos/new`}>Nuevo torneo</Link>
+            </Button>
+          ) : null}
+        </div>
       </PageHeader>
       {active.length === 0 && past.length === 0 ? (
         <p className="panel p-8 text-lg text-muted-foreground">Todavía no hay torneos.</p>

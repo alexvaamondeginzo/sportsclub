@@ -12,6 +12,7 @@ import { requireCompetitions } from "@/modules/competitions/access";
 import { GAME_STATUS_LABELS } from "@/modules/competitions/catalog";
 import { FormChips } from "@/modules/competitions/components/charts";
 import { sportEvents } from "@/modules/competitions/events";
+import { hasSuspensions, scoreWord, sheetKind } from "@/modules/competitions/sport-rules";
 import { OUTCOME_LABELS, outcome, streakText, teamRecord } from "@/modules/competitions/stats";
 
 export const metadata: Metadata = { title: "Competición" };
@@ -45,6 +46,7 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
     supabase.from("groups").select("id, name").eq("club_id", ctx.clubId),
   ]);
   const groupName = new Map((groups ?? []).map((g) => [g.id, g.name]));
+  const kind = sheetKind(ctx.sport);
   const list = games ?? [];
   const now = new Date().toISOString();
   const upcoming = list.filter((g) => g.status === "scheduled" && g.starts_at >= now);
@@ -104,6 +106,16 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
           <Button asChild variant="outline">
             <Link href={`/club/${ctx.slug}/competicion/estadisticas`}>Estadísticas</Link>
           </Button>
+          {hasSuspensions(kind) ? (
+            <Button asChild variant="outline">
+              <Link href={`/club/${ctx.slug}/competicion/sanciones`}>Tarjetas y sanciones</Link>
+            </Button>
+          ) : null}
+          {kind === "rugby" ? (
+            <Button asChild variant="outline">
+              <Link href={`/club/${ctx.slug}/competicion/conmociones`}>Conmociones</Link>
+            </Button>
+          ) : null}
           {manage ? (
             <Button asChild>
               <Link href={`/club/${ctx.slug}/competicion/nuevo`}>Nuevo partido</Link>
@@ -115,7 +127,7 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
       {record.played > 0 ? (
         <section aria-label="Resumen de la temporada" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Stat label="Jugados" value={String(record.played)} sub={`${record.wins} V · ${record.draws} E · ${record.losses} D`} />
-          <Stat label="Goles" value={`${record.scored}–${record.conceded}`} sub="a favor y en contra" />
+          <Stat label={scoreWord(kind)} value={`${record.scored}–${record.conceded}`} sub="a favor y en contra" />
           <Stat label="Racha" value={record.current ? String(record.current.length) : "—"} sub={streakText(record.current)} />
           <div className="panel grid content-start gap-3 p-6">
             <span className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">Últimos</span>
@@ -186,9 +198,14 @@ async function Meets({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
       <PageHeader title="Competiciones" description="Pruebas, marcas y marcas personales de tus deportistas.">
         <div className="flex flex-wrap gap-3">
           {hasEvents ? (
-            <Button asChild variant="outline">
-              <Link href={`/club/${ctx.slug}/competicion/marcas`}>Marcas personales</Link>
-            </Button>
+            <>
+              <Button asChild variant="outline">
+                <Link href={`/club/${ctx.slug}/competicion/marcas`}>Marcas personales</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href={`/club/${ctx.slug}/competicion/minimas`}>Mínimas</Link>
+              </Button>
+            </>
           ) : null}
           {manage ? (
             <Button asChild>

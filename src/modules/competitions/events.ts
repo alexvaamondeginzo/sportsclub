@@ -91,6 +91,54 @@ const GYM: SportEvent[] = [
 
 const BY_SPORT: Partial<Record<Sport, SportEvent[]>> = { natacion: SWIM, atletismo: ATHLETICS, gimnasia: GYM };
 
+// Relevos: cuatro componentes, gana el menor tiempo.
+const RELAYS: Partial<Record<Sport, SportEvent[]>> = {
+  atletismo: [t("4x60m", "4 × 60 m"), t("4x80m", "4 × 80 m"), t("4x100m", "4 × 100 m"), t("4x400m", "4 × 400 m")],
+  natacion: [
+    t("4x50_libre", "4 × 50 libre"),
+    t("4x100_libre", "4 × 100 libre"),
+    t("4x200_libre", "4 × 200 libre"),
+    t("4x50_estilos", "4 × 50 estilos"),
+    t("4x100_estilos", "4 × 100 estilos"),
+  ],
+};
+
+/** The relay events of a sport (athletics and swimming). */
+export function relayEvents(sport: Sport | null): SportEvent[] {
+  return (sport && RELAYS[sport]) || [];
+}
+
+/**
+ * Pruebas en las que se mide el viento (velocidad al aire libre y saltos
+ * horizontales). Con más de +2,0 m/s la marca vale pero no es homologable.
+ */
+const WIND_EVENTS = new Set(["80m", "100m", "150m", "200m", "60m_vallas", "80m_vallas", "100m_vallas", "110m_vallas", "longitud", "triple"]);
+export const MAX_LEGAL_WIND = 2.0;
+export const usesWind = (event: string) => WIND_EVENTS.has(event);
+/** null when there is no reading. */
+export const windLegal = (wind: number | null): boolean | null => (wind === null ? null : wind <= MAX_LEGAL_WIND);
+
+/** «+1.8», «-0,4», «2» → m/s with one decimal. Null when it is not a reading. */
+export function parseWind(input: string): number | null {
+  const m = /^([+-]?)(\d{1,2})(?:[.,](\d))?$/.exec(input.trim().replace(/\s+/g, "").replace(/−/g, "-").replace(/m\/s$/i, ""));
+  if (!m) return null;
+  const v = (Number(m[2]) + Number(m[3] ?? "0") / 10) * (m[1] === "-" ? -1 : 1);
+  return Math.abs(v) <= 20 ? Math.round(v * 10) / 10 : null;
+}
+
+/** 1.8 → «+1,8 m/s». */
+export const formatWind = (w: number) => `${w > 0 ? "+" : w < 0 ? "−" : ""}${Math.abs(w).toFixed(1).replace(".", ",")} m/s`;
+
+/** Gimnasia artística: D + E − penalización (en milésimas). Null si no cuadra. */
+export function gymTotal(d: number, e: number, penalty: number): number | null {
+  const v = d + e - penalty;
+  return e <= 10_000 && v >= 1 && v <= 99_999 ? v : null;
+}
+
+/** Events whose score can be split into D and E (artistic gymnastics apparatus). */
+const DE_EVENTS = new Set(["suelo", "salto", "asimetricas", "barra_equilibrio", "caballo_arcos", "anillas", "paralelas", "barra_fija"]);
+export const usesDE = (event: string) => DE_EVENTS.has(event);
+
 /** The events of a sport (empty for team and racket sports). */
 export function sportEvents(sport: Sport | null): SportEvent[] {
   return (sport && BY_SPORT[sport]) || [];

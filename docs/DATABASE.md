@@ -227,6 +227,20 @@ Migración `20261122000100_vip_leads`. La mitad derecha de la página de inicio 
 
 - `supabase/tests/034_families.test.sql` (37 pruebas): dispositivos propios, destinatarios de avisos, calendario (hash, grupos propios, nombre de pila, enlace nuevo anula el viejo), inscripción (cerrada, menor que se inscribe solo, grupo de otro club, nadie salvo el servidor la envía, solo quien edita jugadores aprueba, aprobación completa y una sola vez) y carnet (familia, renovar anula el QR viejo, datos mínimos).
 
+## Deportes (fase 4)
+
+Migración `20261129000100_sports.sql`:
+
+- **Lucha canaria** como deporte (clubes, Juegos Escolares y sus seis categorías).
+- **Fichas por deporte** en `game_players`: baloncesto (`points_1/2/3`, `fouls`), rugby (`tries`, `conversions`, `penalty_goals`, `drop_goals`) y lucha canaria (`agarradas`, `eliminated`). En baloncesto y rugby la app guarda también los puntos del jugador en `goals`, para que las gráficas de la temporada sirvan igual.
+- **`game_periods`**: marcador por cuartos (y prórrogas), sets o partes. Si se apuntan, el resultado final se calcula con ellos (en voleibol, sets ganados).
+- **Sanciones por tarjetas**: `clubs.yellow_card_cycle` (2–10, por defecto 5). Las sanciones no se guardan: se calculan con las fichas (`src/modules/competitions/suspensions.ts`): ciclo de amarillas por competición, doble amarilla y roja directa, 1 partido cada una, cumplido en el siguiente partido jugado de esa competición y ese equipo.
+- **`concussions`**: dato de salud. Lo ven quien gestiona la competición y la familia del jugador (o él mismo); solo lo escribe quien gestiona la competición. `private.concussion_return_on` aplica la guía de World Rugby para el rugby no profesional (21 días con el golpe como día 0 y alta médica; menores de 19, además 14 días sin síntomas; sin fecha de nacimiento, como menor) y un disparador impide convocar a quien sigue en el protocolo. La misma regla, en `src/modules/competitions/concussion.ts`.
+- **Marcas**: `meet_results.wind_ms` (la app avisa con más de +2,0 m/s), `d_score_milli`, `e_score_milli` y `penalty_milli` (la nota tiene que ser D + E − penalización); relevos en `meet_relays` y `meet_relay_legs` (cuatro postas, nadie repite).
+- **`qualifying_standards`**: las mínimas que fija el club (prueba, marca, y opcionalmente sexo, categoría, piscina y fecha límite).
+- **`racket_ranking_matches(club)`**: los partidos jugados de los torneos que el que pregunta puede ver, con los jugadores de cada lado; el ranking Elo se calcula en la app (`src/modules/tournaments/ranking.ts`).
+- `supabase/tests/035_sports.test.sql` (45 pruebas): lucha canaria, fichas y periodos (quién lee y escribe), ciclo de amarillas, conmociones (fechas, no convocar, quién ve), viento, D + E, relevos, mínimas y ranking.
+
 ## Clubes de demostración (solo desarrollo)
 
 `supabase/seed-demo.sql` crea tres clubes inventados con la web publicada: CD Atlántico (fútbol), Lucha Canaria Malpaís y Atletismo Jable (`/club/demo-…`). Grupos con plazas, horarios, un torneo para la cuenta atrás, noticias (una en borrador) y patrocinadores. Sin personas, jugadores ni dinero; correos `example.com`. Se niega a ejecutarse si no se pone antes `set sportsclub.allow_demo = 'yes'`, y no repite clubes que ya existen. Instrucciones y cómo borrarlos, en la cabecera del fichero.
