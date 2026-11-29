@@ -29,7 +29,7 @@ test.describe("Seguridad de la cuenta", () => {
 
     await page.getByLabel("Código de 6 cifras").fill("000000" === totp(secret) ? "111111" : "000000");
     await page.getByRole("button", { name: "Entrar" }).click();
-    await expect(page.getByRole("alert")).toContainText("no es correcto");
+    await expect(page.getByRole("alert").filter({ hasText: "no es correcto" })).toBeVisible();
 
     // A code is only good once: if the window has not moved on yet, wait for the next one.
     await expect.poll(() => totp(secret), { timeout: 35_000, intervals: [1000] }).not.toBe(firstCode);
