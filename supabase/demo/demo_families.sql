@@ -2,7 +2,7 @@
 -- Demo de la fase 3 (familias). Se ejecuta a mano DESPUÉS de
 -- demo_clubs.sql y se puede repetir.
 --
---   * Abre la inscripción online en los 11 clubes demo, con una nota.
+--   * Abre la inscripción online en todos los clubes demo, con una nota.
 --   * Deja dos solicitudes nuevas en cada club (una en inglés), con
 --     nombres inventados, para ver la bandeja de la directiva.
 --   * Los carnets, el calendario y los avisos al móvil los crea cada

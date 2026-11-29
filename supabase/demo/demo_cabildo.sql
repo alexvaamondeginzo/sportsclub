@@ -4,7 +4,7 @@
 --   * No es una migración: se ejecuta a mano DESPUÉS de demo_clubs.sql y
 --     se puede repetir (lo que ya existe no se duplica).
 --   * avlab.main@gmail.com entra como administración de la institución.
---   * Vincula los 11 clubes demo (como si cada directiva lo hubiera
+--   * Vincula los 12 clubes demo (como si cada directiva lo hubiera
 --     autorizado), crea tres instalaciones con sus franjas semanales,
 --     seis centros educativos inventados y una edición de los Juegos
 --     Escolares con equipos, partidos jugados y por jugar.
@@ -202,6 +202,83 @@ begin
 end;
 $$;
 
+-- Fase 4: la lucha canaria (club demo, terrero y su competición escolar).
+-- Va aparte para poder añadirla a una demo del Cabildo ya cargada.
+create or replace function pg_temp.demo_cabildo_lucha()
+returns text
+language plpgsql as $$
+declare
+  v_inst    uuid := (select id from public.institutions where slug = 'cabildo-demo');
+  v_main    uuid := (select id from auth.users where lower(email) = 'avlab.main@gmail.com' limit 1);
+  v_club    uuid := (select id from public.clubs where slug = 'demo-lucha-canaria');
+  v_fac     uuid;
+  v_sp      uuid;
+  v_edition uuid;
+  v_comp    uuid;
+  v_teams   uuid[] := '{}';
+  v_t       uuid;
+  v_entrant text;
+  v_day     date;
+  i int; j int; k int := 0;
+begin
+  if v_inst is null or v_club is null then return 'lucha: falta el Cabildo o el club demo'; end if;
+
+  insert into public.club_institution_links (club_id, institution_id, linked_by) values (v_club, v_inst, v_main)
+  on conflict do nothing;
+
+  -- The terrero, inside the Ciudad Deportiva, with the club's two evenings.
+  select id into v_fac from public.facilities where institution_id = v_inst and name = 'Ciudad Deportiva Demo';
+  if v_fac is not null and not exists (select 1 from public.facility_spaces where facility_id = v_fac and name = 'Terrero de lucha') then
+    insert into public.facility_spaces (institution_id, facility_id, name, sort) values (v_inst, v_fac, 'Terrero de lucha', 4)
+    returning id into v_sp;
+    insert into public.facility_slots (institution_id, space_id, assigned_club, weekday, starts_at, ends_at, valid_from)
+    values (v_inst, v_sp, v_club, 2, '19:00', '21:00', date '2026-09-01'),
+           (v_inst, v_sp, v_club, 4, '19:00', '21:00', date '2026-09-01');
+  end if;
+  select sp.id into v_sp from public.facility_spaces sp where sp.facility_id = v_fac and sp.name = 'Terrero de lucha';
+
+  -- Alevín school competition: three schools and the club, everyone against everyone.
+  select id into v_edition from public.school_editions where institution_id = v_inst and name = 'Juegos Escolares 2026/27 (demo)';
+  if v_edition is not null and not exists (select 1 from public.school_competitions where edition_id = v_edition and sport = 'lucha_canaria') then
+    insert into public.school_competitions (institution_id, edition_id, sport, category, gender)
+    values (v_inst, v_edition, 'lucha_canaria', 'alevin', 'mixed') returning id into v_comp;
+    foreach v_entrant in array array['CEIP Demo Teguise', 'CEO Demo Haría', 'CEIP Demo Tías', 'club:demo-lucha-canaria'] loop
+      k := k + 1;
+      if v_entrant like 'club:%' then
+        insert into public.school_teams (institution_id, competition_id, entrant_club, name, female_count, male_count, status)
+        select v_inst, v_comp, c.id, coalesce(b.display_name, c.name), 3, 5, 'accepted'
+          from public.clubs c left join public.club_branding b on b.club_id = c.id where c.id = v_club
+        returning id into v_t;
+      else
+        insert into public.school_teams (institution_id, competition_id, school_id, name, female_count, male_count, status)
+        select v_inst, v_comp, s.id, s.name, 2 + k % 3, 6 - k % 3, 'accepted'
+          from public.schools s where s.institution_id = v_inst and s.name = v_entrant
+        returning id into v_t;
+      end if;
+      v_teams := v_teams || v_t;
+    end loop;
+    -- Teams of 8 luchadores: the winner leaves the other team with nobody standing (8-5, 8-7…).
+    k := 0;
+    for i in 1 .. array_length(v_teams, 1) - 1 loop
+      for j in i + 1 .. array_length(v_teams, 1) loop
+        k := k + 1;
+        v_day := date '2026-10-24' + 14 * ((k - 1) / 2);
+        insert into public.school_matches (institution_id, competition_id, round, starts_at, space_id, home_team, away_team,
+                                           home_score, away_score, status)
+        values (v_inst, v_comp, 1 + (k - 1) / 2,
+                (v_day + (case when k % 2 = 1 then time '10:00' else time '11:30' end)) at time zone 'Atlantic/Canary',
+                v_sp, v_teams[i], v_teams[j],
+                case when v_day < current_date then (array[8, 6, 8, 5, 8, 7])[k] end,
+                case when v_day < current_date then (array[5, 8, 7, 8, 4, 8])[k] end,
+                case when v_day < current_date then 'played' else 'scheduled' end);
+      end loop;
+    end loop;
+  end if;
+  return 'lucha canaria: club vinculado, terrero y competición escolar';
+end;
+$$;
+
 select pg_temp.demo_cabildo() as resultado;
+select pg_temp.demo_cabildo_lucha() as resultado;
 
 commit;

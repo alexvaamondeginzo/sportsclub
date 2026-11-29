@@ -60,3 +60,5 @@ Después, `supabase/demo/demo_sports.sql` (repetible, solo rellena lo que falta)
 - **Atletismo**: viento en el salto de longitud (alguna marca con más de +2,0, «no homologable»), tres mínimas y un relevo 4 × 60 m.
 - **Natación**: dos mínimas y un relevo 4 × 50 libre. **Gimnasia**: notas D + E y dos mínimas.
 - **Raqueta**: el ranking (Torneos → Ranking) sale solo de las ligas que ya había; no hay que cargar nada.
+
+En el Cabildo demo (`demo_cabildo.sql`, repetible), la lucha canaria tiene su «Terrero de lucha» en la Ciudad Deportiva (martes y jueves para el club) y una competición escolar alevín mixta con tres centros y el club, con las seis luchadas ya jugadas.
