@@ -140,7 +140,7 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 
 ## Volcano, el asistente (R6)
 
-- Botón pequeño con el volcán y la palabra «Volcano» (en el móvil solo el icono) **arriba a la izquierda** de la barra de cada club, delante del escudo, y en la cabecera de la consola de la plataforma. Al tocarlo, el chat se abre desde la izquierda: panel de 28 rem en el ordenador, pantalla completa en el móvil.
+- Botón pequeño con el logo de Volcano (un globo de conversación con el volcán naranja dentro, opción «Bocadillo» elegida en noviembre de 2026; el globo se dibuja y el volcán sube al abrir el chat) y la palabra «Volcano» (en el móvil solo el icono) **arriba a la izquierda** de la barra de cada club, delante del escudo, y en la cabecera de la consola de la plataforma. Al tocarlo, el chat se abre desde la izquierda: panel de 28 rem en el ordenador, pantalla completa en el móvil.
 - Saludo con el nombre, cuatro preguntas sugeridas según el perfil, el deporte y las secciones del club (`src/modules/volcano/suggestions.ts`), y el campo para escribir (Intro envía, Mayús+Intro salta de línea). Mientras consulta, dice qué está mirando («Consultando el calendario…», «Consultando el tiempo…»). Las respuestas llevan negritas, listas, enlaces «Cómo llegar» a Google Maps, enlaces a la pantalla de la app (cierran el panel) y las fuentes de internet como etiquetas.
 - «Conversaciones guardadas» (reloj) y «Nueva conversación» (+) en la cabecera del panel; cada conversación se puede borrar, o todas. Debajo del campo, siempre: usa solo lo que tú puedes ver y puede equivocarse.
 - El código del chat se descarga solo al abrir el panel (`next/dynamic`), así no pesa en el resto de páginas.

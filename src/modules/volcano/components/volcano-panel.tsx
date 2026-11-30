@@ -89,9 +89,7 @@ export function VolcanoPanel({ club, placeName, firstName, suggestions, onClose 
   return (
     <>
       <header className="flex items-center gap-3 border-b border-border px-4 py-3">
-        <span className="flex size-10 items-center justify-center rounded-full bg-[#ff6a1a]/15">
-          <VolcanoIcon size={24} />
-        </span>
+        <VolcanoIcon size={36} animate className="shrink-0 text-foreground" />
         <div className="min-w-0 flex-1">
           <SheetTitle className="display text-2xl leading-none text-foreground uppercase">Volcano</SheetTitle>
           <SheetDescription className="truncate text-sm text-muted-foreground">Tu asistente en {placeName}</SheetDescription>
@@ -398,9 +396,7 @@ function AssistantMessage({ message, streaming, onNavigate }: { message: UIMessa
   const active = streaming ? working.filter((w) => !w.done) : [];
   return (
     <div className="flex max-w-[92%] gap-2.5">
-      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#ff6a1a]/15">
-        <VolcanoIcon size={17} />
-      </span>
+      <VolcanoIcon size={26} className="mt-0.5 shrink-0 text-foreground" />
       <div className="grid min-w-0 gap-2">
         {active.length ? (
           <ul className="grid gap-1 text-sm text-muted-foreground">
