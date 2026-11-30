@@ -53,7 +53,8 @@ export async function connectStripe(_prev: ActionResult | null, formData: FormDa
         { idempotencyKey: `magma-account-${ctx.clubId}` },
       );
       accountId = account.id;
-    } catch {
+    } catch (err) {
+      logStripeError("accounts.create", err);
       return fail("Stripe no ha podido crear la cuenta. Inténtalo de nuevo en unos minutos.");
     }
     const { error } = await admin.from("club_payment_accounts").insert({ club_id: ctx.clubId, stripe_account_id: accountId });
@@ -74,7 +75,8 @@ export async function connectStripe(_prev: ActionResult | null, formData: FormDa
       },
     });
     url = link.url;
-  } catch {
+  } catch (err) {
+    logStripeError("accountLinks.create", err);
     return fail("Stripe no ha podido abrir el alta. Inténtalo de nuevo en unos minutos.");
   }
   redirect(url);
@@ -152,7 +154,8 @@ export async function payCharge(formData: FormData): Promise<void> {
       // Same charge, amount and minute → the same session (double clicks).
       { stripeAccount: account!.stripe_account_id, idempotencyKey: `magma-pay-${charge!.id}-${due}-${Math.floor(Date.now() / 60_000)}` },
     );
-  } catch {
+  } catch (err) {
+    logStripeError("checkout.sessions.create", err);
     back("error");
     return;
   }
@@ -169,4 +172,10 @@ export async function payCharge(formData: FormData): Promise<void> {
   );
   if (error || !session.url) back("error");
   redirect(session.url!);
+}
+
+/** What Stripe answered (type, code, message, request id): never keys or personal data. */
+function logStripeError(step: string, err: unknown) {
+  const e = err as { type?: string; code?: string; statusCode?: number; message?: string; requestId?: string };
+  console.error(`[stripe] ${step} failed`, { type: e?.type, code: e?.code, status: e?.statusCode, message: e?.message, requestId: e?.requestId });
 }
