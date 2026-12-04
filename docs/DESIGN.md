@@ -177,3 +177,8 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - **Nuevo aviso → Encuesta**: casilla «Añadir una encuesta al aviso»; al marcarla, pregunta, opciones (2–10, «Añadir opción» y «Quitar»), «Se pueden elegir varias», «Con nombres» y fecha de cierre opcional.
 - **En el aviso**: la pregunta, el estado («Abierta hasta el…», «Cerrada») y las opciones como botones grandes. Tras votar, barras con votos y porcentaje, marcando «(tu voto)»; se puede cambiar el voto mientras esté abierta. Quien la creó ve además «votos/destinatarios», los nombres si es con nombres y «Cerrar la encuesta».
 - **Lista de avisos**: «con encuesta» junto a la fecha.
+
+## Panel del club (diciembre de 2026)
+
+- **Inicio de la directiva**: casilla «Alertas» con el número de cosas por mirar (en rojo si hay alguna), que lleva al panel.
+- **Panel del club** (`/gestion/panel`, también en el menú de la cuenta): cuatro cifras (jugadores en activo con la diferencia desde el inicio de temporada, altas, bajas y deuda de más de 30 días), un aviso si hay inscripciones por revisar y tres listas: «Han dejado de venir» (con el último día que vino), «Recibos atrasados» (con lo que debe) y «Documentos que caducan». Cada nombre lleva a su ficha.

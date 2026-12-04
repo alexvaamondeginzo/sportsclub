@@ -37,7 +37,7 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
   const treasuryStaff = ctx.modules.has("treasury") && can(ctx, "treasury.read.all");
   const training = ctx.modules.has("training");
 
-  const [sessions, unread, summary, invitations, players, familyData] = await Promise.all([
+  const [sessions, unread, summary, invitations, players, familyData, alerts] = await Promise.all([
     training
       ? supabase
           .rpc("club_sessions", {
@@ -76,6 +76,7 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
           .then((r) => r.count ?? 0)
       : Promise.resolve(null),
     family ? familyFacts(ctx) : Promise.resolve(null),
+    can(ctx, "club.manage") ? supabase.rpc("club_alerts", { p_club: ctx.clubId }).then((r) => r.data ?? []) : Promise.resolve(null),
   ]);
 
   const todays = sessions.filter((s) => localDate(s.starts_at, ctx.timezone) === today && (s.can_record || s.can_manage));
@@ -165,6 +166,16 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
   // Staff (admins, coaches, treasurers…)
   // ------------------------------------------------------------------
   const tiles: Tile[] = [];
+  if (alerts !== null) {
+    const people = alerts.filter((a) => a.kind !== "registration").length + alerts.filter((a) => a.kind === "registration").reduce((n, a) => n + (a.amount ?? 0), 0);
+    tiles.push({
+      label: "Alertas",
+      value: String(people),
+      detail: people === 0 ? "Todo en orden" : "Ver el panel",
+      href: `${base}/gestion/panel`,
+      alert: people > 0,
+    });
+  }
   if (training && trainingStaff) {
     tiles.push({
       label: "Entrenamientos hoy",

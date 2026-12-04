@@ -5737,6 +5737,18 @@ export type Database = {
           table_name: string;
         }[];
       };
+      club_alerts: {
+        Args: { p_club: string };
+        Returns: {
+          amount: number;
+          detail: string;
+          happened_on: string;
+          kind: string;
+          member_id: string;
+          name: string;
+          player_id: string;
+        }[];
+      };
       club_charges: {
         Args: { p_club: string; p_from: string; p_to: string };
         Returns: {
@@ -5766,6 +5778,18 @@ export type Database = {
           pct: number;
           player_id: string;
           reason: string;
+        }[];
+      };
+      club_growth: {
+        Args: { p_club: string };
+        Returns: {
+          active_now: number;
+          active_season_start: number;
+          joined_month: number;
+          joined_season: number;
+          left_month: number;
+          left_season: number;
+          season_start: string;
         }[];
       };
       club_member_detail: {

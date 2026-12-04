@@ -7,7 +7,7 @@ const ids = (perms: Permission[], modules: ModuleKey[]) =>
 
 describe("club navigation", () => {
   it("shows admin screens only with their permission", () => {
-    expect(ids(["members.manage", "club.manage"], [])).toEqual(["home", "members", "settings"]);
+    expect(ids(["members.manage", "club.manage"], [])).toEqual(["home", "members", "panel", "settings"]);
     expect(ids(["players.read.assigned"], ["players"])).toEqual(["home", "players", "groups"]);
     expect(ids(["players.read.all"], [])).toEqual(["home"]); // module off: hidden
   });

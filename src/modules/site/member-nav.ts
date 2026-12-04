@@ -16,7 +16,7 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
     ctx.modules.has("comms") ? supabase.rpc("my_unread_announcements", { p_club: ctx.clubId }) : Promise.resolve({ data: 0 }),
   ]);
   const nav = visibleNav(ctx);
-  const settings = nav.find((e) => e.place === "account");
+  const settings = nav.find((e) => e.id === "settings");
   const volcano = ctx.modules.has("volcano")
     ? {
         firstName: user?.fullName ? user.fullName.split(" ")[0] : null,
@@ -53,6 +53,7 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
     roleLabel: ctx.roles.map((r) => ROLE_LABELS[r]).join(" · "),
     multipleClubs: (myClubs?.length ?? 0) > 1,
     settingsHref: settings ? `/club/${ctx.slug}${settings.path}` : null,
+    panelHref: nav.some((e) => e.id === "panel") ? `/club/${ctx.slug}/gestion/panel` : null,
     protectionHref: `/club/${ctx.slug}/proteccion`,
     items,
   };

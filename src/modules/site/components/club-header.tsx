@@ -17,6 +17,7 @@ import {
   MoreHorizontal,
   Repeat,
   Settings,
+  ChartColumn,
   ShieldCheck,
   Trophy,
   ChartNoAxesColumn,
@@ -70,6 +71,8 @@ export type HeaderMember = {
   multipleClubs: boolean;
   /** «Ajustes del club», in the account menu (admins only). */
   settingsHref: string | null;
+  /** «Panel del club»: alerts and growth (admins only). */
+  panelHref: string | null;
   /** «Protección y ayuda»: the club's child protection delegate and the help form (every member). */
   protectionHref: string;
   /** Every section this person can open, in the order of the bar. */
@@ -186,6 +189,13 @@ function AccountMenu({ member }: { member: HeaderMember }) {
             <UserRound aria-hidden /> Mi cuenta
           </Link>
         </DropdownMenuItem>
+        {member.panelHref ? (
+          <DropdownMenuItem asChild>
+            <Link href={member.panelHref}>
+              <ChartColumn aria-hidden /> Panel del club
+            </Link>
+          </DropdownMenuItem>
+        ) : null}
         {member.settingsHref ? (
           <DropdownMenuItem asChild>
             <Link href={member.settingsHref}>
@@ -256,6 +266,11 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
           <Link href="/account" onClick={close} className="text-lg font-semibold">
             Mi cuenta
           </Link>
+          {member.panelHref ? (
+            <Link href={member.panelHref} onClick={close} className="text-lg font-semibold">
+              Panel del club
+            </Link>
+          ) : null}
           {member.settingsHref ? (
             <Link href={member.settingsHref} onClick={close} className="text-lg font-semibold">
               Ajustes del club

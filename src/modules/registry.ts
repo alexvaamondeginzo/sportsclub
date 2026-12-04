@@ -85,6 +85,15 @@ export const NAV: NavEntry[] = [
     place: "bar",
   },
   {
+    id: "panel",
+    label: "Panel del club",
+    path: "/gestion/panel",
+    icon: "chart",
+    anyPermission: ["club.manage"],
+    built: true,
+    place: "account",
+  },
+  {
     id: "settings",
     label: "Ajustes del club",
     path: "/gestion/ajustes",

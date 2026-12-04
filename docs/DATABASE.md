@@ -264,6 +264,14 @@ Migración `20261201000100_online_payments.sql`:
 - **`record_online_payment()`** (solo el servidor, desde el webhook firmado): comprueba sesión, cuenta e importe y apunta el cobro en `payments` (método `online`, referencia = la sesión) una sola vez (índice único). Si el recibo se anuló mientras tanto, lo marca `paid_on_closed` para devolverlo desde Stripe.
 - `supabase/tests/037_online_payments.test.sql` (20 pruebas).
 
+## Panel de la directiva
+
+Migración `20261206000100_club_alerts.sql` (solo `club.manage`):
+
+- `club_alerts(club)`: `absence` (en activo, 3 o más entrenamientos con lista pasada en 28 días y asistencia por debajo de 1/3, con el último día que vino), `debt` (recibos vencidos hace más de 30 días, por jugador), `document` (licencia, reconocimiento, seguro, DNI y certificado negativo que caducan en 30 días o ya caducaron; el último de cada tipo) y `registration` (inscripciones online sin revisar).
+- `club_growth(club)`: jugadores en activo, al inicio de la temporada (mes de inicio de Pagos → Ajustes), altas y bajas de la temporada y del mes.
+- Pruebas: `supabase/tests/041_club_alerts.test.sql` (11).
+
 ## Encuestas
 
 Migración `20261205000100_polls.sql`. Una encuesta va siempre dentro de un aviso y hereda su público, su aviso al móvil y su correo.
