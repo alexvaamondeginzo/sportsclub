@@ -26,7 +26,7 @@ async function Fees({ params }: { params: PageProps<"/club/[club]/pagos/fees">["
   const supabase = await createClient();
   const today = localDate(new Date(), ctx.timezone);
   const [{ data: plans }, { data: assigned }] = await Promise.all([
-    supabase.from("fee_plans").select("id, name, kind, periodicity, amount_cents, active").eq("club_id", ctx.clubId).order("active", { ascending: false }).order("name"),
+    supabase.from("fee_plans").select("id, name, kind, periodicity, amount_cents, active, discounts_apply, installments").eq("club_id", ctx.clubId).order("active", { ascending: false }).order("name"),
     supabase.from("player_fee_plans").select("fee_plan_id, ends_on").eq("club_id", ctx.clubId),
   ]);
   const players = new Map<string, number>();
@@ -38,7 +38,7 @@ async function Fees({ params }: { params: PageProps<"/club/[club]/pagos/fees">["
         <BackLink href={`/club/${ctx.slug}/pagos`}>Pagos</BackLink>
         <PageHeader
           title="Tipos de cuota"
-          description="Lo que el club cobra de forma periódica. Se asignan a cada jugador desde su ficha económica, con un importe propio si tiene beca o descuento."
+          description="Lo que el club cobra de forma periódica. Se asignan a cada jugador desde su ficha económica. Los descuentos de hermanos y familia numerosa se aplican solos; pon un importe propio solo para becas u otros casos."
         />
       </div>
 
@@ -60,7 +60,9 @@ async function Fees({ params }: { params: PageProps<"/club/[club]/pagos/fees">["
                   </span>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  {PERIODICITY_LABELS[p.periodicity]} · {FEE_KIND_LABELS[p.kind]} · {players.get(p.id) ?? 0}{" "}
+                  {PERIODICITY_LABELS[p.periodicity]} · {FEE_KIND_LABELS[p.kind]}
+                  {p.installments > 1 ? ` · en ${p.installments} plazos` : ""}
+                  {p.discounts_apply ? "" : " · sin descuentos"} · {players.get(p.id) ?? 0}{" "}
                   {(players.get(p.id) ?? 0) === 1 ? "jugador" : "jugadores"}
                 </p>
                 {canWrite ? (

@@ -18,8 +18,10 @@ import {
   bulkChargeSchema,
   chargeRefSchema,
   endAssignmentSchema,
+  discountRulesSchema,
   feePlanActiveSchema,
   feePlanSchema,
+  largeFamilySchema,
   generateSchema,
   paymentRefSchema,
   paymentSchema,
@@ -40,7 +42,16 @@ export async function saveFeePlan(_prev: ActionResult | null, formData: FormData
   const ctx = await authorizeClubAction(d.slug, write);
   if (!ctx) return fail(NOT_ALLOWED);
   const supabase = await createClient();
-  const row = { name: d.name, kind: d.kind, periodicity: d.periodicity, amount_cents: d.amount };
+  // Instalments only make sense for fees charged once a season or once.
+  const splittable = d.periodicity === "yearly" || d.periodicity === "one_off";
+  const row = {
+    name: d.name,
+    kind: d.kind,
+    periodicity: d.periodicity,
+    amount_cents: d.amount,
+    discounts_apply: d.discountsApply,
+    installments: splittable ? d.installments : 1,
+  };
   const { error } = d.feePlanId
     ? await supabase.from("fee_plans").update(row).eq("id", d.feePlanId).eq("club_id", ctx.clubId)
     : await supabase.from("fee_plans").insert({ ...row, club_id: ctx.clubId });
@@ -74,6 +85,7 @@ export async function assignFee(_prev: ActionResult | null, formData: FormData):
     fee_plan_id: d.feePlanId,
     custom_amount_cents: d.customAmount,
     starts_on: d.startsOn,
+    installments: d.installments,
   });
   if (error) return fail(friendlyDbError(error));
   // Charge the current period straight away (idempotent), so the treasurer sees it.
@@ -228,6 +240,43 @@ export async function saveTreasurySettings(_prev: ActionResult | null, formData:
   if (error) return fail(friendlyDbError(error));
   refresh(ctx.slug);
   return ok("Ajustes guardados.");
+}
+
+// ------------------------------------------------------------------ discounts
+
+export async function saveDiscountRules(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(discountRulesSchema, formData);
+  if (parsed.error) return parsed.error;
+  const d = parsed.data;
+  const ctx = await authorizeClubAction(d.slug, { module: "treasury", permission: "club.manage" });
+  if (!ctx) return fail("Solo la administración del club cambia los descuentos.");
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("treasury_settings")
+    .update({ sibling_second_pct: d.siblingSecondPct, sibling_third_pct: d.siblingThirdPct, large_family_pct: d.largeFamilyPct })
+    .eq("club_id", ctx.clubId);
+  if (error) return fail(friendlyDbError(error));
+  refresh(ctx.slug);
+  return ok("Descuentos guardados. Se aplican a los próximos recibos; los ya creados no cambian.");
+}
+
+export async function setLargeFamily(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
+  const parsed = parseForm(largeFamilySchema, formData);
+  if (parsed.error) return parsed.error;
+  const d = parsed.data;
+  const ctx = await authorizeClubAction(d.slug, write);
+  if (!ctx) return fail(NOT_ALLOWED);
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("players")
+    .update({ large_family: d.largeFamily, large_family_until: d.largeFamily ? (d.until ?? null) : null })
+    .eq("id", d.playerId)
+    .eq("club_id", ctx.clubId)
+    .select("id");
+  if (error) return fail(friendlyDbError(error));
+  if (!data?.length) return fail("No tienes permiso para cambiar la ficha de este jugador.");
+  refresh(ctx.slug);
+  return ok(d.largeFamily ? "Marcado como familia numerosa." : "Ya no cuenta como familia numerosa.");
 }
 
 // ------------------------------------------------------------------ expenses

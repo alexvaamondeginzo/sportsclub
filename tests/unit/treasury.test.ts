@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { centsToInput, formatEuros, formatIban, isMonth, isValidIban, monthLabel, monthRange, parseEuros, shiftMonth } from "@/modules/treasury/money";
-import { settingsSchema } from "@/modules/treasury/schemas";
+import { assignFeeSchema, discountRulesSchema, feePlanSchema, settingsSchema } from "@/modules/treasury/schemas";
 
 const nb = (s: string) => s.replace(/ /g, " ");
 
@@ -56,5 +56,32 @@ describe("months", () => {
     expect(monthLabel("2026-11")).toBe("noviembre 2026");
     expect(isMonth("2026-13")).toBe(false);
     expect(isMonth("2026-09")).toBe(true);
+  });
+});
+
+describe("discounts and instalments", () => {
+  it("reads percentages, empty as no discount", () => {
+    const r = discountRulesSchema.safeParse({ slug: "c", siblingSecondPct: "10", siblingThirdPct: "", largeFamilyPct: "15 %" });
+    expect(r.success && r.data).toMatchObject({ siblingSecondPct: 10, siblingThirdPct: 0, largeFamilyPct: 15 });
+  });
+  it("rejects percentages out of range or with decimals", () => {
+    expect(discountRulesSchema.safeParse({ slug: "c", siblingSecondPct: "120" }).success).toBe(false);
+    expect(discountRulesSchema.safeParse({ slug: "c", siblingSecondPct: "7,5" }).success).toBe(false);
+    expect(discountRulesSchema.safeParse({ slug: "c", siblingSecondPct: "-5" }).success).toBe(false);
+  });
+  it("a fee plan admits discounts only when the box is ticked, and is paid at once by default", () => {
+    const base = { slug: "c", name: "Matrícula", kind: "one_off", periodicity: "one_off", amount: "90" };
+    const plain = feePlanSchema.safeParse(base);
+    expect(plain.success && plain.data).toMatchObject({ discountsApply: false, installments: 1 });
+    const split = feePlanSchema.safeParse({ ...base, discountsApply: "on", installments: "3" });
+    expect(split.success && split.data).toMatchObject({ discountsApply: true, installments: 3 });
+    expect(feePlanSchema.safeParse({ ...base, installments: "13" }).success).toBe(false);
+  });
+  it("a player's assignment keeps the plan's instalments unless one is chosen", () => {
+    const base = { slug: "c", playerId: "6f1c1c55-0000-4000-8000-000000000001", feePlanId: "6f1c1c55-0000-4000-8000-000000000002", startsOn: "2026-09-01" };
+    const keep = assignFeeSchema.safeParse({ ...base, installments: "" });
+    expect(keep.success && keep.data.installments).toBe(null);
+    const own = assignFeeSchema.safeParse({ ...base, installments: "10" });
+    expect(own.success && own.data.installments).toBe(10);
   });
 });

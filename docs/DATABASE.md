@@ -264,6 +264,20 @@ Migración `20261201000100_online_payments.sql`:
 - **`record_online_payment()`** (solo el servidor, desde el webhook firmado): comprueba sesión, cuenta e importe y apunta el cobro en `payments` (método `online`, referencia = la sesión) una sola vez (índice único). Si el recibo se anuló mientras tanto, lo marca `paid_on_closed` para devolverlo desde Stripe.
 - `supabase/tests/037_online_payments.test.sql` (20 pruebas).
 
+## Descuentos y plazos
+
+Migración `20261204000100_discounts.sql`:
+
+- **Reglas del club** en `treasury_settings`: `sibling_second_pct`, `sibling_third_pct` y `large_family_pct` (0–100). No se suman: se aplica el mayor.
+- **Hermanos** (`private.club_sibling_ranks`): jugadores en activo que comparten tutor (`player_guardians`) o el mismo correo de contacto, también a través de otro hermano. El mayor es el 1.º; después, por fecha de nacimiento.
+- **Familia numerosa**: `players.large_family` y `players.large_family_until` (caducidad opcional del título).
+- **Cuotas**: `fee_plans.discounts_apply` (si admite descuentos) e `installments` (1–12; solo anual y una vez). `player_fee_plans.installments` cambia los plazos de un jugador. Un `custom_amount_cents` manda sobre las reglas.
+- **Recibos**: `charges.discount_cents`, `discount_reason` («Descuento hermanos (−10 %)»), `installment` e `installments`. Cada plazo es un recibo con su propio mes (`period`); el primero lleva los céntimos que sobran.
+- `private.generate_charges_for` pasa a ejecutarse como propietario (lee tutores y ajustes para calcular descuentos); solo se llega a ella por `generate_charges` (comprueba `treasury.write`) y el trabajo diario.
+- `club_discount_preview(club)`: quién es hermano de quién y el descuento de hoy, para la pantalla Pagos → Descuentos (`treasury.read.all`).
+- `club_charges` devuelve además `discount_cents` y `discount_reason`.
+- Pruebas: `supabase/tests/039_discounts.test.sql` (24).
+
 ## Seguridad de las cuentas
 
 Migración `20261202000100_security.sql`:

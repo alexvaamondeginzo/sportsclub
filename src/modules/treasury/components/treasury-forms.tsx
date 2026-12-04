@@ -12,8 +12,10 @@ import {
   endAssignment,
   generateCharges,
   registerPayment,
+  saveDiscountRules,
   saveFeePlan,
   saveTreasurySettings,
+  setLargeFamily,
   voidCharge,
 } from "../actions";
 import {
@@ -34,28 +36,60 @@ const kindOptions = FEE_KINDS.map((k) => ({ value: k, label: FEE_KIND_LABELS[k] 
 
 // ------------------------------------------------------------------ fee plans
 
+const INSTALLMENT_OPTIONS = Array.from({ length: 12 }, (_, i) => ({
+  value: String(i + 1),
+  label: i === 0 ? "De una vez" : `En ${i + 1} plazos mensuales`,
+}));
+
 export function FeePlanForm({
   slug,
   plan,
 }: {
   slug: string;
-  plan?: { id: string; name: string; kind: FeeKind; periodicity: Periodicity; amount_cents: number };
+  plan?: { id: string; name: string; kind: FeeKind; periodicity: Periodicity; amount_cents: number; discounts_apply: boolean; installments: number };
 }) {
   const [state, action] = useActionState(saveFeePlan, null);
+  const [periodicity, setPeriodicity] = useState<Periodicity>(plan?.periodicity ?? "monthly");
+  const splittable = periodicity === "yearly" || periodicity === "one_off";
   return (
-    <form action={action} className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end" noValidate>
+    <form action={action} className="grid gap-6" noValidate>
       <input type="hidden" name="slug" value={slug} />
       {plan ? <input type="hidden" name="feePlanId" value={plan.id} /> : null}
-      <TextField name="name" label="Nombre" placeholder="Ej.: Cuota mensual escuela" defaultValue={plan?.name} required state={state} />
-      <SelectField name="periodicity" label="Se cobra" defaultValue={plan?.periodicity ?? "monthly"} options={PERIODICITIES.map((p) => ({ value: p, label: PERIODICITY_LABELS[p] }))} />
-      <SelectField name="kind" label="Tipo" defaultValue={plan?.kind ?? "membership_fee"} options={kindOptions} />
-      <TextField name="amount" label="Importe (€)" inputMode="decimal" placeholder="30" defaultValue={centsToInput(plan?.amount_cents)} required state={state} />
-      <SubmitButton variant={plan ? "outline" : "default"} pendingLabel="Guardando…">
-        {plan ? "Guardar" : "Crear tipo de cuota"}
-      </SubmitButton>
-      <div className="md:col-span-5">
-        <FormMessage state={state} />
+      <div className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] md:items-end">
+        <TextField name="name" label="Nombre" placeholder="Ej.: Cuota mensual escuela" defaultValue={plan?.name} required state={state} />
+        <SelectField
+          name="periodicity"
+          label="Se cobra"
+          defaultValue={periodicity}
+          onChange={(e) => setPeriodicity(e.target.value as Periodicity)}
+          options={PERIODICITIES.map((p) => ({ value: p, label: PERIODICITY_LABELS[p] }))}
+        />
+        <SelectField name="kind" label="Tipo" defaultValue={plan?.kind ?? "membership_fee"} options={kindOptions} />
+        <TextField name="amount" label="Importe (€)" inputMode="decimal" placeholder="30" defaultValue={centsToInput(plan?.amount_cents)} required state={state} />
       </div>
+      <div className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_auto] md:items-end">
+        <label className="flex items-start gap-3 md:self-center">
+          <input type="checkbox" name="discountsApply" defaultChecked={plan?.discounts_apply ?? true} className="mt-1 size-5 accent-foreground" />
+          <span>
+            <span className="block">Se le aplican los descuentos del club</span>
+            <span className="block text-sm text-muted-foreground">Hermanos y familia numerosa. Quítalo en la licencia o el seguro, por ejemplo.</span>
+          </span>
+        </label>
+        {splittable ? (
+          <SelectField
+            name="installments"
+            label="Cómo se paga"
+            defaultValue={String(plan?.installments ?? 1)}
+            options={INSTALLMENT_OPTIONS}
+          />
+        ) : (
+          <input type="hidden" name="installments" value="1" />
+        )}
+        <SubmitButton variant={plan ? "outline" : "default"} pendingLabel="Guardando…">
+          {plan ? "Guardar" : "Crear tipo de cuota"}
+        </SubmitButton>
+      </div>
+      <FormMessage state={state} />
     </form>
   );
 }
@@ -68,6 +102,65 @@ export function GenerateChargesForm({ slug, label, day }: { slug: string; label:
       {day ? <input type="hidden" name="day" value={day} /> : null}
       <SubmitButton variant="outline" pendingLabel="Generando…">
         {label}
+      </SubmitButton>
+      <FormMessage state={state} />
+    </form>
+  );
+}
+
+// ------------------------------------------------------------------ discounts
+
+export function DiscountRulesForm({
+  slug,
+  rules,
+}: {
+  slug: string;
+  rules: { sibling_second_pct: number; sibling_third_pct: number; large_family_pct: number };
+}) {
+  const [state, action] = useActionState(saveDiscountRules, null);
+  const pct = (n: number) => (n > 0 ? String(n) : "");
+  return (
+    <form action={action} className="grid max-w-4xl gap-6" noValidate>
+      <input type="hidden" name="slug" value={slug} />
+      <div className="grid gap-6 sm:grid-cols-3">
+        <TextField name="siblingSecondPct" label="2.º hermano (%)" inputMode="numeric" placeholder="0" defaultValue={pct(rules.sibling_second_pct)} state={state} />
+        <TextField name="siblingThirdPct" label="3.º hermano y siguientes (%)" inputMode="numeric" placeholder="0" defaultValue={pct(rules.sibling_third_pct)} state={state} />
+        <TextField name="largeFamilyPct" label="Familia numerosa (%)" inputMode="numeric" placeholder="0" defaultValue={pct(rules.large_family_pct)} state={state} />
+      </div>
+      <div className="flex flex-wrap items-center gap-4">
+        <SubmitButton pendingLabel="Guardando…">Guardar descuentos</SubmitButton>
+        <FormMessage state={state} />
+      </div>
+    </form>
+  );
+}
+
+export function LargeFamilyForm({
+  slug,
+  playerId,
+  largeFamily,
+  until,
+}: {
+  slug: string;
+  playerId: string;
+  largeFamily: boolean;
+  until: string | null;
+}) {
+  const [state, action] = useActionState(setLargeFamily, null);
+  const [checked, setChecked] = useState(largeFamily);
+  return (
+    <form action={action} className="flex flex-wrap items-end gap-x-6 gap-y-4" noValidate>
+      <input type="hidden" name="slug" value={slug} />
+      <input type="hidden" name="playerId" value={playerId} />
+      <label className="flex items-center gap-3 self-center">
+        <input type="checkbox" name="largeFamily" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="size-5 accent-foreground" />
+        <span>Familia numerosa</span>
+      </label>
+      {checked ? (
+        <TextField name="until" label="Título válido hasta" type="date" optional defaultValue={until ?? undefined} state={state} className="w-48" />
+      ) : null}
+      <SubmitButton variant="outline" size="sm" pendingLabel="Guardando…">
+        Guardar
       </SubmitButton>
       <FormMessage state={state} />
     </form>
@@ -94,9 +187,16 @@ export function AssignFeeForm({
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="playerId" value={playerId} />
       <SelectField name="feePlanId" label="Tipo de cuota" options={plans.map((p) => ({ value: p.id, label: p.label }))} state={state} />
-      <TextField name="customAmount" label="Importe propio (€)" inputMode="decimal" hint="Vacío = el de la cuota" state={state} />
+      <TextField name="customAmount" label="Importe propio (€)" inputMode="decimal" hint="Vacío = el de la cuota, con sus descuentos" state={state} />
       <TextField name="startsOn" label="Desde" type="date" defaultValue={today} required state={state} />
       <SubmitButton pendingLabel="Asignando…">Asignar</SubmitButton>
+      <SelectField
+        name="installments"
+        label="Pago a plazos"
+        defaultValue=""
+        options={[{ value: "", label: "Como diga la cuota" }, ...INSTALLMENT_OPTIONS]}
+        state={state}
+      />
       <div className="md:col-span-4">
         <FormMessage state={state} />
       </div>

@@ -98,6 +98,9 @@ async function Treasury({
             <Link href={`${base}/fees`}>Tipos de cuota</Link>
           </Button>
           <Button asChild variant="outline">
+            <Link href={`${base}/descuentos`}>Descuentos</Link>
+          </Button>
+          <Button asChild variant="outline">
             <Link href={`${base}/gastos`}>Gastos</Link>
           </Button>
           {can(ctx, "club.manage") ? (

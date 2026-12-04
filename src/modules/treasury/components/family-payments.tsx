@@ -66,6 +66,7 @@ export async function FamilyPayments({
                     {several ? `${c.player_name.split(", ").reverse().join(" ")} · ` : ""}
                     {c.due_on < today ? "venció" : "vence"} el {formatDate(`${c.due_on}T12:00:00Z`, ctx.timezone)}
                     {Number(c.paid_cents) > 0 ? ` · ya pagado ${formatEuros(c.paid_cents)}` : ""}
+                    {c.discount_reason ? ` · ${c.discount_reason}` : ""}
                   </span>
                 </span>
                 <span className="grid justify-items-end gap-2">

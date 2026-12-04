@@ -36,7 +36,7 @@ async function Receipt({ params }: { params: PageProps<"/club/[club]/pagos/recei
     .maybeSingle();
   if (!payment) notFound();
   const [{ data: charge }, { data: settings }, { data: siblings }] = await Promise.all([
-    supabase.from("charges").select("description, amount_cents, player_id").eq("id", payment.charge_id).maybeSingle(),
+    supabase.from("charges").select("description, amount_cents, player_id, discount_cents, discount_reason").eq("id", payment.charge_id).maybeSingle(),
     supabase.from("treasury_settings").select("legal_name, tax_id").eq("club_id", ctx.clubId).maybeSingle(),
     supabase.from("payments").select("amount_cents").eq("charge_id", payment.charge_id),
   ]);
@@ -83,6 +83,7 @@ async function Receipt({ params }: { params: PageProps<"/club/[club]/pagos/recei
           {row("Fecha de pago", formatDate(`${payment.paid_on}T12:00:00Z`, ctx.timezone))}
           {row("Jugador", player ? `${player.first_name} ${player.last_name}` : "—")}
           {row("Concepto", charge.description)}
+          {charge.discount_reason ? row("Descuento", `${charge.discount_reason}: ${formatEuros(charge.discount_cents)} menos`) : null}
           {row("Forma de pago", PAYMENT_METHOD_LABELS[payment.method as PaymentMethod])}
           {payment.reference ? row("Referencia", payment.reference) : null}
           {paidTotal < charge.amount_cents

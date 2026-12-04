@@ -11,7 +11,7 @@ import { formatDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { deletePayment, removeAssignment, reopenCharge } from "@/modules/treasury/actions";
 import { requireTreasury, statusTone } from "@/modules/treasury/access";
-import { AssignFeeForm, ChargeActions, EndAssignmentForm } from "@/modules/treasury/components/treasury-forms";
+import { AssignFeeForm, ChargeActions, EndAssignmentForm, LargeFamilyForm } from "@/modules/treasury/components/treasury-forms";
 import {
   CHARGE_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -38,16 +38,16 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
   if (!z.uuid().safeParse(playerId).success) notFound();
   const { ctx, canWrite } = await requireTreasury(club);
   const supabase = await createClient();
-  const { data: player } = await supabase.from("players").select("id, first_name, last_name, status").eq("id", playerId).eq("club_id", ctx.clubId).maybeSingle();
+  const { data: player } = await supabase.from("players").select("id, first_name, last_name, status, large_family, large_family_until").eq("id", playerId).eq("club_id", ctx.clubId).maybeSingle();
   if (!player) notFound();
 
   const today = localDate(new Date(), ctx.timezone);
   const [{ data: plans }, { data: assignments }, { data: charges }, { data: balance }] = await Promise.all([
     supabase.from("fee_plans").select("id, name, periodicity, amount_cents, active").eq("club_id", ctx.clubId).order("name"),
-    supabase.from("player_fee_plans").select("id, fee_plan_id, custom_amount_cents, starts_on, ends_on").eq("player_id", player.id).order("starts_on", { ascending: false }),
+    supabase.from("player_fee_plans").select("id, fee_plan_id, custom_amount_cents, starts_on, ends_on, installments").eq("player_id", player.id).order("starts_on", { ascending: false }),
     supabase
       .from("charges")
-      .select("id, fee_plan_id, description, amount_cents, due_on, status, voided_reason, notes")
+      .select("id, fee_plan_id, description, amount_cents, due_on, status, voided_reason, notes, discount_cents, discount_reason")
       .eq("player_id", player.id)
       .order("due_on", { ascending: false })
       .limit(120),
@@ -83,6 +83,7 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
                 {CHARGE_STATUS_LABELS[c.status as ChargeStatus]}
                 {overdue ? ", vencido" : ""}
               </span>
+              {c.discount_reason ? ` · ${c.discount_reason}, ${formatEuros(c.discount_cents)} menos` : ""}
               {c.voided_reason ? ` · ${c.voided_reason}` : ""}
               {c.notes ? ` · ${c.notes}` : ""}
             </p>
@@ -170,6 +171,11 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
 
       <section aria-labelledby="t-fees" className="grid gap-8">
         <SectionTitle id="t-fees">Cuotas</SectionTitle>
+        {canWrite ? (
+          <LargeFamilyForm slug={ctx.slug} playerId={player.id} largeFamily={player.large_family} until={player.large_family_until} />
+        ) : player.large_family ? (
+          <p className="text-muted-foreground">Familia numerosa{player.large_family_until ? ` (título válido hasta el ${formatDate(`${player.large_family_until}T12:00:00Z`, ctx.timezone)})` : ""}.</p>
+        ) : null}
         {(assignments ?? []).length === 0 ? (
           <p className="text-muted-foreground">No tiene ninguna cuota asignada.</p>
         ) : (
@@ -184,7 +190,8 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
                     <span className="text-sm text-muted-foreground">
                       desde el {formatDate(`${a.starts_on}T12:00:00Z`, ctx.timezone)}
                       {a.ends_on ? ` hasta el ${formatDate(`${a.ends_on}T12:00:00Z`, ctx.timezone)}` : ""}
-                      {a.custom_amount_cents !== null ? " · importe propio" : ""}
+                      {a.custom_amount_cents !== null ? " · importe propio (sin descuentos)" : ""}
+                      {a.installments ? ` · en ${a.installments} ${a.installments === 1 ? "pago" : "plazos"}` : ""}
                     </span>
                   </span>
                   <span className="figure text-2xl">

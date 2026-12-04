@@ -388,9 +388,13 @@ export type Database = {
           created_at: string;
           created_by: string | null;
           description: string;
+          discount_cents: number;
+          discount_reason: string | null;
           due_on: string;
           fee_plan_id: string | null;
           id: string;
+          installment: number | null;
+          installments: number | null;
           kind: Database["public"]["Enums"]["fee_kind"];
           notes: string | null;
           period: string | null;
@@ -406,9 +410,13 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           description: string;
+          discount_cents?: number;
+          discount_reason?: string | null;
           due_on: string;
           fee_plan_id?: string | null;
           id?: string;
+          installment?: number | null;
+          installments?: number | null;
           kind: Database["public"]["Enums"]["fee_kind"];
           notes?: string | null;
           period?: string | null;
@@ -423,9 +431,13 @@ export type Database = {
           created_at?: string;
           created_by?: string | null;
           description?: string;
+          discount_cents?: number;
+          discount_reason?: string | null;
           due_on?: string;
           fee_plan_id?: string | null;
           id?: string;
+          installment?: number | null;
+          installments?: number | null;
           kind?: Database["public"]["Enums"]["fee_kind"];
           notes?: string | null;
           period?: string | null;
@@ -1809,7 +1821,9 @@ export type Database = {
           amount_cents: number;
           club_id: string;
           created_at: string;
+          discounts_apply: boolean;
           id: string;
+          installments: number;
           kind: Database["public"]["Enums"]["fee_kind"];
           name: string;
           periodicity: Database["public"]["Enums"]["fee_periodicity"];
@@ -1820,7 +1834,9 @@ export type Database = {
           amount_cents: number;
           club_id: string;
           created_at?: string;
+          discounts_apply?: boolean;
           id?: string;
+          installments?: number;
           kind?: Database["public"]["Enums"]["fee_kind"];
           name: string;
           periodicity?: Database["public"]["Enums"]["fee_periodicity"];
@@ -1830,7 +1846,9 @@ export type Database = {
           amount_cents?: number;
           club_id?: string;
           created_at?: string;
+          discounts_apply?: boolean;
           id?: string;
+          installments?: number;
           kind?: Database["public"]["Enums"]["fee_kind"];
           name?: string;
           periodicity?: Database["public"]["Enums"]["fee_periodicity"];
@@ -3192,6 +3210,7 @@ export type Database = {
           ends_on: string | null;
           fee_plan_id: string;
           id: string;
+          installments: number | null;
           player_id: string;
           starts_on: string;
         };
@@ -3203,6 +3222,7 @@ export type Database = {
           ends_on?: string | null;
           fee_plan_id: string;
           id?: string;
+          installments?: number | null;
           player_id: string;
           starts_on?: string;
         };
@@ -3213,6 +3233,7 @@ export type Database = {
           ends_on?: string | null;
           fee_plan_id?: string;
           id?: string;
+          installments?: number | null;
           player_id?: string;
           starts_on?: string;
         };
@@ -3334,6 +3355,8 @@ export type Database = {
           first_name: string;
           id: string;
           joined_on: string;
+          large_family: boolean;
+          large_family_until: string | null;
           last_name: string;
           left_on: string | null;
           level_id: string | null;
@@ -3356,6 +3379,8 @@ export type Database = {
           first_name: string;
           id?: string;
           joined_on?: string;
+          large_family?: boolean;
+          large_family_until?: string | null;
           last_name: string;
           left_on?: string | null;
           level_id?: string | null;
@@ -3377,6 +3402,8 @@ export type Database = {
           first_name?: string;
           id?: string;
           joined_on?: string;
+          large_family?: boolean;
+          large_family_until?: string | null;
           last_name?: string;
           left_on?: string | null;
           level_id?: string | null;
@@ -5200,10 +5227,13 @@ export type Database = {
           club_id: string;
           due_day: number;
           iban: string | null;
+          large_family_pct: number;
           legal_name: string | null;
           payment_instructions: string | null;
           payment_reminders: boolean;
           season_start_month: number;
+          sibling_second_pct: number;
+          sibling_third_pct: number;
           tax_id: string | null;
           updated_at: string;
         };
@@ -5213,10 +5243,13 @@ export type Database = {
           club_id: string;
           due_day?: number;
           iban?: string | null;
+          large_family_pct?: number;
           legal_name?: string | null;
           payment_instructions?: string | null;
           payment_reminders?: boolean;
           season_start_month?: number;
+          sibling_second_pct?: number;
+          sibling_third_pct?: number;
           tax_id?: string | null;
           updated_at?: string;
         };
@@ -5225,10 +5258,13 @@ export type Database = {
           club_id?: string;
           due_day?: number;
           iban?: string | null;
+          large_family_pct?: number;
           legal_name?: string | null;
           payment_instructions?: string | null;
           payment_reminders?: boolean;
           season_start_month?: number;
+          sibling_second_pct?: number;
+          sibling_third_pct?: number;
           tax_id?: string | null;
           updated_at?: string;
         };
@@ -5568,6 +5604,8 @@ export type Database = {
         Returns: {
           amount_cents: number;
           description: string;
+          discount_cents: number;
+          discount_reason: string;
           due_on: string;
           fee_plan_id: string;
           id: string;
@@ -5579,6 +5617,17 @@ export type Database = {
           player_name: string;
           status: Database["public"]["Enums"]["charge_status"];
           voided_reason: string;
+        }[];
+      };
+      club_discount_preview: {
+        Args: { p_club: string };
+        Returns: {
+          family_id: string;
+          family_rank: number;
+          family_size: number;
+          pct: number;
+          player_id: string;
+          reason: string;
         }[];
       };
       club_member_detail: {

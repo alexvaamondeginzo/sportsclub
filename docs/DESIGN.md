@@ -165,3 +165,9 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - **Mi cuenta → Verificación en dos pasos** (`/account/seguridad`): un botón para activarla; después, tres pasos numerados, el QR y la clave para escribir a mano, y el campo del primer código. Activada, muestra desde cuándo y «Quitar» con confirmación (el equipo de la plataforma no puede quitarla y se le explica).
 - **Sesión cerrada por inactividad**: el login lo explica en una línea («hemos cerrado tu sesión para proteger tus datos»).
 - Los mensajes de bloqueo (demasiados intentos, posible robot) dicen qué hacer: esperar unos minutos o recargar.
+
+## Descuentos y plazos (diciembre de 2026)
+
+- **Pagos → Descuentos**: tres porcentajes (2.º hermano, 3.º y siguientes, familia numerosa) y debajo, para comprobarlo, las familias de hermanos que detecta la app (orden y descuento de cada uno) y quién está marcado como familia numerosa.
+- **Tipos de cuota**: casilla «Se le aplican los descuentos del club» y, en las cuotas anuales o de una vez, «Cómo se paga» (de una vez o en 2–12 plazos mensuales). La lista dice «en 3 plazos · sin descuentos» cuando aplica.
+- **Ficha económica**: casilla «Familia numerosa» con la fecha de caducidad del título, y «Pago a plazos» al asignar una cuota. Cada recibo con descuento lo dice, también a la familia y en el justificante.
