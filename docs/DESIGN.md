@@ -188,3 +188,10 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - **Tienda** en la barra (clubes con pagos): tarjetas de prendas con precio, tallas y «Pedir …», que abre talla, cantidad y «Nombre y dorsal» si se personaliza. Si la familia tiene varios hijos, elige para quién.
 - **Quien lleva los pagos**: «Nueva prenda», «Editar» y «Retirar de la venta» en cada tarjeta, la tabla «Para el proveedor» (con CSV) y los pedidos en curso con «Marcar: encargado al proveedor / entregado» y «Cancelar pedido».
 - **Familias**: «Tus pedidos» con su estado y el del recibo; pueden cancelar mientras no se haya encargado.
+
+## Domiciliación (diciembre de 2026)
+
+- **Pagos → Ajustes**: bloque «Domiciliación bancaria (SEPA)» con el identificador de acreedor y el BIC.
+- **Familias** (Mis pagos y la ficha del jugador): «Domiciliación bancaria», un renglón por hijo con «Domiciliar sus recibos» (titular, IBAN, texto legal del mandato y casilla de aceptación) o la cuenta enmascarada (`ES91 •••• 1332`) con «Quitar domiciliación».
+- **Ficha económica**: sección «Domiciliación» con el mandato en vigor y «Apuntar un mandato firmado en papel» / «Cambiar la cuenta».
+- **Pagos → Remesas**: preparar una remesa (fecha de cobro y recibos que vencen hasta) y la lista de remesas con estado y total. En cada remesa: «Descargar fichero SEPA», los pasos para subirlo al banco, «Marcar como cobrada», «Anular la remesa» y, ya cobrada, «Devuelto» en cada recibo.

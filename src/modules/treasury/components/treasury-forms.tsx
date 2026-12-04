@@ -447,6 +447,8 @@ export function TreasurySettingsForm({
     tax_id: string | null;
     iban: string | null;
     payment_instructions: string | null;
+    sepa_creditor_id: string | null;
+    sepa_bic: string | null;
   };
 }) {
   const [state, action] = useActionState(saveTreasurySettings, null);
@@ -496,6 +498,17 @@ export function TreasurySettingsForm({
         <div className="grid gap-1">
           <Label htmlFor="pi">Instrucciones para las familias (opcional)</Label>
           <Textarea id="pi" name="paymentInstructions" rows={3} maxLength={400} defaultValue={settings.payment_instructions ?? ""} placeholder="Indica en el concepto el nombre del jugador y el mes." />
+        </div>
+      </fieldset>
+      <fieldset className="grid gap-6">
+        <legend className="display mb-4 text-3xl">Domiciliación bancaria (SEPA)</legend>
+        <p className="max-w-3xl text-sm text-muted-foreground">
+          Para cobrar los recibos por domiciliación. El identificador de acreedor lo da el banco del club al contratar las remesas de adeudos (SEPA
+          Core). Con él, las familias pueden firmar el mandato en la app y el club genera el fichero de cada remesa en Pagos → Remesas.
+        </p>
+        <div className="grid gap-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <TextField name="sepaCreditorId" label="Identificador de acreedor SEPA" optional defaultValue={settings.sepa_creditor_id ?? ""} placeholder="ES12ZZZB12345678" state={state} />
+          <TextField name="sepaBic" label="BIC del banco del club" optional defaultValue={settings.sepa_bic ?? ""} placeholder="CAIXESBBXXX" state={state} />
         </div>
       </fieldset>
       <StickySubmit>

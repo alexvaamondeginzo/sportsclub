@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValidCreditorId } from "@/modules/sepa/xml";
 import { FEE_KINDS, PAYMENT_METHODS, PERIODICITIES, isValidIban, parseEuros } from "./money";
 
 const isoDay = z.string({ error: "Elige una fecha." }).regex(/^\d{4}-\d{2}-\d{2}$/, { error: "Elige una fecha." });
@@ -141,4 +142,14 @@ export const settingsSchema = z.object({
     .transform((v) => (v ? v.replace(/\s+/g, "").toUpperCase() : undefined))
     .refine((v) => v === undefined || isValidIban(v), { error: "Ese IBAN no es válido. Revísalo." }),
   paymentInstructions: z.string().max(400, { error: "Máximo 400 caracteres." }).optional(),
+  sepaCreditorId: z
+    .string()
+    .optional()
+    .transform((v) => (v ? v.replace(/\s+/g, "").toUpperCase() : undefined))
+    .refine((v) => v === undefined || isValidCreditorId(v), { error: "Ese identificador de acreedor no es válido. Cópialo tal cual te lo dio el banco." }),
+  sepaBic: z
+    .string()
+    .optional()
+    .transform((v) => (v ? v.replace(/\s+/g, "").toUpperCase() : undefined))
+    .refine((v) => v === undefined || /^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(v), { error: "El BIC tiene 8 u 11 letras y números." }),
 });

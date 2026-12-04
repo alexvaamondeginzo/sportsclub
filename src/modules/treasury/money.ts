@@ -71,12 +71,13 @@ export const PERIODICITY_LABELS: Record<Periodicity, string> = {
 export const PER_LABELS: Record<Periodicity, string> = { monthly: "/ mes", quarterly: "/ trimestre", yearly: "/ temporada", one_off: "" };
 
 export const PAYMENT_METHODS = ["cash", "bank_transfer", "card_external", "other"] as const;
-export type PaymentMethod = (typeof PAYMENT_METHODS)[number] | "online";
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number] | "online" | "direct_debit";
 export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   cash: "Efectivo",
   bank_transfer: "Transferencia",
   card_external: "Tarjeta (en el club)",
   online: "Online",
+  direct_debit: "Domiciliación",
   other: "Otro",
 };
 

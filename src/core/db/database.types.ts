@@ -4390,6 +4390,182 @@ export type Database = {
           },
         ];
       };
+      sepa_batch_items: {
+        Row: {
+          amount_cents: number;
+          batch_id: string;
+          charge_id: string;
+          club_id: string;
+          mandate_id: string;
+          payment_id: string | null;
+          sequence: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_cents: number;
+          batch_id: string;
+          charge_id: string;
+          club_id: string;
+          mandate_id: string;
+          payment_id?: string | null;
+          sequence: string;
+          status?: string;
+        };
+        Update: {
+          amount_cents?: number;
+          batch_id?: string;
+          charge_id?: string;
+          club_id?: string;
+          mandate_id?: string;
+          payment_id?: string | null;
+          sequence?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sepa_batch_items_club_id_batch_id_fkey";
+            columns: ["club_id", "batch_id"];
+            isOneToOne: false;
+            referencedRelation: "sepa_batches";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "sepa_batch_items_club_id_charge_id_fkey";
+            columns: ["club_id", "charge_id"];
+            isOneToOne: false;
+            referencedRelation: "charges";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "sepa_batch_items_club_id_mandate_id_fkey";
+            columns: ["club_id", "mandate_id"];
+            isOneToOne: false;
+            referencedRelation: "sepa_mandates";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "sepa_batch_items_payment_id_fkey";
+            columns: ["payment_id"];
+            isOneToOne: false;
+            referencedRelation: "payments";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sepa_batches: {
+        Row: {
+          club_id: string;
+          collected_on: string | null;
+          collection_date: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          message_id: string;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          collected_on?: string | null;
+          collection_date: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          message_id: string;
+          status?: string;
+        };
+        Update: {
+          club_id?: string;
+          collected_on?: string | null;
+          collection_date?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          message_id?: string;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sepa_batches_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "sepa_batches_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      sepa_mandates: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          debtor_name: string;
+          first_collected_on: string | null;
+          iban: string;
+          id: string;
+          player_id: string;
+          recorded_by: string | null;
+          reference: string;
+          revoked_at: string | null;
+          signed_on: string;
+          signed_online: boolean;
+          status: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          debtor_name: string;
+          first_collected_on?: string | null;
+          iban: string;
+          id?: string;
+          player_id: string;
+          recorded_by?: string | null;
+          reference: string;
+          revoked_at?: string | null;
+          signed_on: string;
+          signed_online?: boolean;
+          status?: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          debtor_name?: string;
+          first_collected_on?: string | null;
+          iban?: string;
+          id?: string;
+          player_id?: string;
+          recorded_by?: string | null;
+          reference?: string;
+          revoked_at?: string | null;
+          signed_on?: string;
+          signed_online?: boolean;
+          status?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "sepa_mandates_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "sepa_mandates_recorded_by_fkey";
+            columns: ["recorded_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       session_plan_items: {
         Row: {
           club_id: string;
@@ -5481,6 +5657,8 @@ export type Database = {
           payment_instructions: string | null;
           payment_reminders: boolean;
           season_start_month: number;
+          sepa_bic: string | null;
+          sepa_creditor_id: string | null;
           sibling_second_pct: number;
           sibling_third_pct: number;
           tax_id: string | null;
@@ -5497,6 +5675,8 @@ export type Database = {
           payment_instructions?: string | null;
           payment_reminders?: boolean;
           season_start_month?: number;
+          sepa_bic?: string | null;
+          sepa_creditor_id?: string | null;
           sibling_second_pct?: number;
           sibling_third_pct?: number;
           tax_id?: string | null;
@@ -5512,6 +5692,8 @@ export type Database = {
           payment_instructions?: string | null;
           payment_reminders?: boolean;
           season_start_month?: number;
+          sepa_bic?: string | null;
+          sepa_creditor_id?: string | null;
           sibling_second_pct?: number;
           sibling_third_pct?: number;
           tax_id?: string | null;
@@ -5840,6 +6022,7 @@ export type Database = {
         }[];
       };
       cancel_booking: { Args: { p_booking: string }; Returns: undefined };
+      cancel_sepa_batch: { Args: { p_batch: string }; Returns: undefined };
       clear_result: { Args: { p_match: string }; Returns: undefined };
       close_poll: { Args: { p_announcement: string }; Returns: undefined };
       club_activity: {
@@ -6020,6 +6203,10 @@ export type Database = {
           user_id: string;
         }[];
       };
+      collect_sepa_batch: {
+        Args: { p_batch: string; p_on: string };
+        Returns: number;
+      };
       court_day: {
         Args: { p_club: string; p_day: string };
         Returns: {
@@ -6075,6 +6262,14 @@ export type Database = {
           p_email: string;
           p_player_ids?: string[];
           p_role: string;
+        };
+        Returns: string;
+      };
+      create_sepa_batch: {
+        Args: {
+          p_club: string;
+          p_collection_date: string;
+          p_due_until: string;
         };
         Returns: string;
       };
@@ -6506,6 +6701,11 @@ export type Database = {
         Args: { p_club: string; p_role: string };
         Returns: undefined;
       };
+      return_sepa_item: {
+        Args: { p_batch: string; p_charge: string };
+        Returns: undefined;
+      };
+      revoke_sepa_mandate: { Args: { p_mandate: string }; Returns: undefined };
       rotate_calendar_feed: { Args: { p_club: string }; Returns: string };
       rsvp_by_link: {
         Args: {
@@ -6533,6 +6733,16 @@ export type Database = {
       save_draw: {
         Args: { p_groups?: Json; p_matches: Json; p_tournament: string };
         Returns: number;
+      };
+      save_sepa_mandate: {
+        Args: {
+          p_debtor_name: string;
+          p_iban: string;
+          p_player: string;
+          p_reference?: string;
+          p_signed_on?: string;
+        };
+        Returns: string;
       };
       save_session: {
         Args: {
@@ -6806,7 +7016,8 @@ export type Database = {
         | "bank_transfer"
         | "card_external"
         | "online"
-        | "other";
+        | "other"
+        | "direct_debit";
       player_status: "trial" | "active" | "inactive" | "left";
       rsvp_response: "yes" | "no";
       session_status: "scheduled" | "cancelled" | "completed";
@@ -7001,6 +7212,7 @@ export const Constants = {
         "card_external",
         "online",
         "other",
+        "direct_debit",
       ],
       player_status: ["trial", "active", "inactive", "left"],
       rsvp_response: ["yes", "no"],

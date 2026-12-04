@@ -9,6 +9,7 @@ import { createClient } from "@/core/db/server";
 import { can, requireTenant } from "@/core/tenant/context";
 import { formatDate } from "@/lib/dates";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
+import { FamilyDirectDebit } from "@/modules/sepa/components/direct-debit";
 import { notFound } from "next/navigation";
 import { GenerateChargesForm } from "@/modules/treasury/components/treasury-forms";
 import { PAYMENT_METHOD_LABELS, formatEuros, isMonth, monthLabel, monthRange, shiftMonth, type PaymentMethod } from "@/modules/treasury/money";
@@ -55,6 +56,9 @@ async function Treasury({
           </p>
         ) : null}
         <FamilyPayments ctx={ctx} title="Resumen" empty={<p className="panel p-8 text-lg text-muted-foreground">No tienes ningún pago con el club.</p>} />
+        <div className="mt-6">
+          <FamilyDirectDebit ctx={ctx} />
+        </div>
       </div>
     );
   }
@@ -102,6 +106,9 @@ async function Treasury({
           </Button>
           <Button asChild variant="outline">
             <Link href={`/club/${ctx.slug}/tienda`}>Tienda</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href={`${base}/remesas`}>Remesas</Link>
           </Button>
           <Button asChild variant="outline">
             <Link href={`${base}/gastos`}>Gastos</Link>

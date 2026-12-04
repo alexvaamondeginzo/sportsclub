@@ -235,6 +235,8 @@ export async function saveTreasurySettings(_prev: ActionResult | null, formData:
       tax_id: d.taxId ?? null,
       iban: d.iban ?? null,
       payment_instructions: d.paymentInstructions ?? null,
+      sepa_creditor_id: d.sepaCreditorId ?? null,
+      sepa_bic: d.sepaBic ?? null,
     })
     .eq("club_id", ctx.clubId);
   if (error) return fail(friendlyDbError(error));

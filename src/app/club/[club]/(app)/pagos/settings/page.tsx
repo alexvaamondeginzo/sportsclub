@@ -25,7 +25,7 @@ async function Settings({ params }: { params: PageProps<"/club/[club]/pagos/sett
   const supabase = await createClient();
   const { data } = await supabase
     .from("treasury_settings")
-    .select("auto_charges, payment_reminders, due_day, season_start_month, legal_name, tax_id, iban, payment_instructions")
+    .select("auto_charges, payment_reminders, due_day, season_start_month, legal_name, tax_id, iban, payment_instructions, sepa_creditor_id, sepa_bic")
     .eq("club_id", ctx.clubId)
     .maybeSingle();
 
@@ -37,7 +37,7 @@ async function Settings({ params }: { params: PageProps<"/club/[club]/pagos/sett
       </div>
       <TreasurySettingsForm
         slug={ctx.slug}
-        settings={data ?? { auto_charges: true, payment_reminders: true, due_day: 5, season_start_month: 9, legal_name: null, tax_id: null, iban: null, payment_instructions: null }}
+        settings={data ?? { auto_charges: true, payment_reminders: true, due_day: 5, season_start_month: 9, legal_name: null, tax_id: null, iban: null, payment_instructions: null, sepa_creditor_id: null, sepa_bic: null }}
       />
     </div>
   );

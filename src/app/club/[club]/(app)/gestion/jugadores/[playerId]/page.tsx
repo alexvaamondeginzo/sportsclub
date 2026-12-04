@@ -25,6 +25,7 @@ import { getCatalogs } from "@/modules/players/queries";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { PlayerAttendance } from "@/modules/training/components/player-attendance";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
+import { FamilyDirectDebit } from "@/modules/sepa/components/direct-debit";
 import { PlayerBalance } from "@/modules/treasury/components/player-balance";
 import { PlayerPhotoUploader } from "@/modules/stickers/components/photo-uploader";
 import { signPhotos } from "@/modules/stickers/photos";
@@ -370,7 +371,12 @@ async function Player({
       {ctx.modules.has("training") && !staffView && groups.length > 0 ? <FamilyUpcoming ctx={ctx} playerId={p.id} /> : null}
       {ctx.modules.has("training") ? <PlayerAttendance ctx={ctx} playerId={p.id} /> : null}
       {ctx.modules.has("treasury") ? (
-        can(ctx, "treasury.read.all") ? <PlayerBalance ctx={ctx} playerId={p.id} /> : <FamilyPayments ctx={ctx} playerId={p.id} />
+        can(ctx, "treasury.read.all") ? <PlayerBalance ctx={ctx} playerId={p.id} /> : (
+          <>
+            <FamilyPayments ctx={ctx} playerId={p.id} />
+            <FamilyDirectDebit ctx={ctx} playerId={p.id} />
+          </>
+        )
       ) : null}
 
       <section aria-labelledby="t-familia" className="grid gap-8">

@@ -11,6 +11,7 @@ import { formatDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { deletePayment, removeAssignment, reopenCharge } from "@/modules/treasury/actions";
 import { requireTreasury, statusTone } from "@/modules/treasury/access";
+import { PlayerDirectDebit } from "@/modules/sepa/components/direct-debit";
 import { AssignFeeForm, ChargeActions, EndAssignmentForm, LargeFamilyForm } from "@/modules/treasury/components/treasury-forms";
 import {
   CHARGE_STATUS_LABELS,
@@ -224,6 +225,8 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
           </div>
         ) : null}
       </section>
+
+      <PlayerDirectDebit ctx={ctx} playerId={player.id} playerName={name} canWrite={canWrite} />
 
       <section aria-labelledby="t-open" className="grid gap-6">
         <SectionTitle id="t-open">

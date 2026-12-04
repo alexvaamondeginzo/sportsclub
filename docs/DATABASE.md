@@ -264,6 +264,18 @@ Migración `20261201000100_online_payments.sql`:
 - **`record_online_payment()`** (solo el servidor, desde el webhook firmado): comprueba sesión, cuenta e importe y apunta el cobro en `payments` (método `online`, referencia = la sesión) una sola vez (índice único). Si el recibo se anuló mientras tanto, lo marca `paid_on_closed` para devolverlo desde Stripe.
 - `supabase/tests/037_online_payments.test.sql` (20 pruebas).
 
+## Domiciliación bancaria (SEPA)
+
+Migración `20261208000100_sepa.sql` (módulo de pagos). La app no habla con el banco: genera el fichero de la remesa (pain.008.001.02, SEPA Core) y el club lo sube a su banca online.
+
+- `treasury_settings.sepa_creditor_id` (identificador de acreedor, comprobado con mod-97 en la app) y `sepa_bic` (opcional; sin él el fichero lleva `NOTPROVIDED`). Hace falta también el IBAN del club.
+- `payment_method` gana el valor `direct_debit` («Domiciliación»).
+- `sepa_mandates`: jugador, titular, IBAN, referencia única por club, fecha de firma, si se firmó en la app, `active`/`revoked` y la fecha del primer cobro (decide FRST o RCUR). Un solo mandato en vigor por jugador. Con auditoría. Lo leen quien tiene `treasury.read.all` y la familia del jugador.
+- `sepa_batches` (`generated` → `collected`, o `cancelled`) y `sepa_batch_items` (recibo, mandato, importe, FRST/RCUR, `included`/`returned`/`skipped` y el pago que generó).
+- Funciones: `save_sepa_mandate` (club o familia que gestiona al jugador; sustituye el mandato en vigor; la familia recibe una referencia `MAGMA-AAMMDD-…`), `revoke_sepa_mandate`, `create_sepa_batch(club, cobro ≥ hoy+2, vencen hasta)` (recibos pendientes con mandato que no estén en otra remesa preparada), `cancel_sepa_batch`, `collect_sepa_batch` (un pago `direct_debit` por recibo, con su justificante; salta los que ya no están pendientes) y `return_sepa_item` (borra el pago y el recibo vuelve a pendiente).
+- El fichero se genera en `src/modules/sepa/xml.ts` (texto al juego de caracteres SEPA, importes con punto, agrupado por FRST/RCUR).
+- Pruebas: `supabase/tests/043_sepa.test.sql` (20) y `tests/unit/sepa.test.ts`.
+
 ## Tienda y equipaciones
 
 Migración `20261207000100_shop.sql` (módulo de pagos):
