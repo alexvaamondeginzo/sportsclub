@@ -264,6 +264,16 @@ Migración `20261201000100_online_payments.sql`:
 - **`record_online_payment()`** (solo el servidor, desde el webhook firmado): comprueba sesión, cuenta e importe y apunta el cobro en `payments` (método `online`, referencia = la sesión) una sola vez (índice único). Si el recibo se anuló mientras tanto, lo marca `paid_on_closed` para devolverlo desde Stripe.
 - `supabase/tests/037_online_payments.test.sql` (20 pruebas).
 
+## Tienda y equipaciones
+
+Migración `20261207000100_shop.sql` (módulo de pagos):
+
+- `shop_products`: prenda, precio, tallas (`text[]`, hasta 30), si se personaliza (nombre y dorsal) y si está a la venta. La escribe quien tiene `treasury.write`; la lee todo el club.
+- `shop_orders`: jugador, prenda, talla, cantidad (1–10), personalización, precio unitario del momento, estado (`ordered` → `with_supplier` → `delivered`, o `cancelled`) y el recibo (`charge_id`).
+- `place_order`: la familia que gestiona al jugador, el propio jugador o quien lleva los pagos; crea el recibo (`one_off`, vence en 7 días). `set_order_status`: el club mueve el estado; la familia solo cancela mientras está «pedido». Cancelar anula el recibo si no tiene pagos.
+- `shop_supplier_list`: pedidos nuevos agrupados por prenda, talla y personalización.
+- Pruebas: `supabase/tests/042_shop.test.sql` (18).
+
 ## Panel de la directiva
 
 Migración `20261206000100_club_alerts.sql` (solo `club.manage`):

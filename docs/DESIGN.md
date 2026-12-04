@@ -182,3 +182,9 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 
 - **Inicio de la directiva**: casilla «Alertas» con el número de cosas por mirar (en rojo si hay alguna), que lleva al panel.
 - **Panel del club** (`/gestion/panel`, también en el menú de la cuenta): cuatro cifras (jugadores en activo con la diferencia desde el inicio de temporada, altas, bajas y deuda de más de 30 días), un aviso si hay inscripciones por revisar y tres listas: «Han dejado de venir» (con el último día que vino), «Recibos atrasados» (con lo que debe) y «Documentos que caducan». Cada nombre lleva a su ficha.
+
+## Tienda (diciembre de 2026)
+
+- **Tienda** en la barra (clubes con pagos): tarjetas de prendas con precio, tallas y «Pedir …», que abre talla, cantidad y «Nombre y dorsal» si se personaliza. Si la familia tiene varios hijos, elige para quién.
+- **Quien lleva los pagos**: «Nueva prenda», «Editar» y «Retirar de la venta» en cada tarjeta, la tabla «Para el proveedor» (con CSV) y los pedidos en curso con «Marcar: encargado al proveedor / entregado» y «Cancelar pedido».
+- **Familias**: «Tus pedidos» con su estado y el del recibo; pueden cancelar mientras no se haya encargado.

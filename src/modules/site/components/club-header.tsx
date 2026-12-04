@@ -17,6 +17,8 @@ import {
   MoreHorizontal,
   Repeat,
   Settings,
+  Shirt,
+  Camera,
   ChartColumn,
   ShieldCheck,
   Trophy,
@@ -55,6 +57,8 @@ const ICONS = {
   gamepad: Gamepad2,
   sticker: GalleryVerticalEnd,
   chart: ChartNoAxesColumn,
+  shirt: Shirt,
+  camera: Camera,
 } as const;
 
 export type MemberNavItem = {

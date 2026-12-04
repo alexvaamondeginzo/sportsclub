@@ -13,7 +13,7 @@ export type NavEntry = {
   id: string;
   label: string;
   path: string; // relative to /club/[club]
-  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy" | "gamepad" | "sticker" | "chart";
+  icon: "home" | "users" | "layers" | "user-cog" | "calendar" | "wallet" | "megaphone" | "settings" | "court" | "trophy" | "gamepad" | "sticker" | "chart" | "shirt" | "camera";
   module?: ModuleKey;
   anyPermission?: Permission[];
   built: boolean;
@@ -65,6 +65,8 @@ export const NAV: NavEntry[] = [
     place: "bar",
   },
   { id: "comms", label: "Avisos", path: "/avisos", icon: "megaphone", module: "comms", built: true, place: "bar" },
+  // Equipaciones: las familias piden; quien lleva los pagos gestiona prendas y pedidos.
+  { id: "shop", label: "Tienda", path: "/tienda", icon: "shirt", module: "treasury", built: true, place: "bar" },
   {
     id: "groups",
     label: "Grupos",

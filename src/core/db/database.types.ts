@@ -4502,6 +4502,129 @@ export type Database = {
           },
         ];
       };
+      shop_orders: {
+        Row: {
+          charge_id: string | null;
+          club_id: string;
+          created_at: string;
+          id: string;
+          ordered_by: string | null;
+          personalization: string | null;
+          player_id: string;
+          product_id: string;
+          quantity: number;
+          size: string | null;
+          status: string;
+          unit_price_cents: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          charge_id?: string | null;
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          ordered_by?: string | null;
+          personalization?: string | null;
+          player_id: string;
+          product_id: string;
+          quantity?: number;
+          size?: string | null;
+          status?: string;
+          unit_price_cents: number;
+          updated_at?: string;
+        };
+        Update: {
+          charge_id?: string | null;
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          ordered_by?: string | null;
+          personalization?: string | null;
+          player_id?: string;
+          product_id?: string;
+          quantity?: number;
+          size?: string | null;
+          status?: string;
+          unit_price_cents?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "shop_orders_club_id_charge_id_fkey";
+            columns: ["club_id", "charge_id"];
+            isOneToOne: false;
+            referencedRelation: "charges";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "shop_orders_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "shop_orders_club_id_product_id_fkey";
+            columns: ["club_id", "product_id"];
+            isOneToOne: false;
+            referencedRelation: "shop_products";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "shop_orders_ordered_by_fkey";
+            columns: ["ordered_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      shop_products: {
+        Row: {
+          active: boolean;
+          club_id: string;
+          created_at: string;
+          description: string | null;
+          id: string;
+          name: string;
+          personalization: boolean;
+          price_cents: number;
+          sizes: string[];
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          club_id: string;
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          name: string;
+          personalization?: boolean;
+          price_cents: number;
+          sizes?: string[];
+        };
+        Update: {
+          active?: boolean;
+          club_id?: string;
+          created_at?: string;
+          description?: string | null;
+          id?: string;
+          name?: string;
+          personalization?: boolean;
+          price_cents?: number;
+          sizes?: string[];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "shop_products_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       site_posts: {
         Row: {
           author_id: string | null;
@@ -6205,6 +6328,16 @@ export type Database = {
           name: string;
         }[];
       };
+      place_order: {
+        Args: {
+          p_personalization?: string;
+          p_player: string;
+          p_product: string;
+          p_quantity?: number;
+          p_size?: string;
+        };
+        Returns: string;
+      };
       platform_admin_status: {
         Args: Record<PropertyKey, never>;
         Returns: string;
@@ -6465,6 +6598,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      set_order_status: {
+        Args: { p_order: string; p_status: string };
+        Returns: undefined;
+      };
       set_role_permission: {
         Args: {
           p_club: string;
@@ -6480,6 +6617,17 @@ export type Database = {
           p_tournament: string;
         };
         Returns: undefined;
+      };
+      shop_supplier_list: {
+        Args: { p_club: string };
+        Returns: {
+          orders: number;
+          personalization: string;
+          product_id: string;
+          product_name: string;
+          quantity: number;
+          size: string;
+        }[];
       };
       sticker_album: {
         Args: { p_player: string };
