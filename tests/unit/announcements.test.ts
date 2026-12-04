@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { whenLabel } from "@/modules/announcements/access";
-import { announcementSchema, toTargets } from "@/modules/announcements/schemas";
+import { announcementSchema, distinctOptions, pollSchema, toTargets } from "@/modules/announcements/schemas";
 
 const G = "6f1c2b3a-1234-4abc-9def-0123456789ab";
 const P = "00000000-0000-4000-8000-000000000001";
@@ -32,5 +32,21 @@ describe("dates of notices", () => {
     expect(whenLabel("2026-11-03T20:30:00Z", "Europe/Madrid", now)).toBe("Ayer, 21:30");
     expect(whenLabel("2026-10-12T10:00:00Z", "Europe/Madrid", now)).toMatch(/^12 oct\.?$/);
     expect(whenLabel("2025-10-12T10:00:00Z", "Europe/Madrid", now)).toMatch(/^12 oct\.? 2025$/);
+  });
+});
+
+describe("polls", () => {
+  it("keeps each option once, in order, ignoring blanks and case", () => {
+    expect(distinctOptions(["Viernes", " ", "sábado", "Sábado ", "viernes"])).toEqual(["Viernes", "sábado"]);
+  });
+  it("needs a question and two different options only when the poll is on", () => {
+    expect(pollSchema.safeParse({ pollOptions: [] }).success).toBe(true);
+    const missing = pollSchema.safeParse({ poll: "on", pollQuestion: "", pollOptions: ["Sí", "sí"] });
+    expect(missing.success).toBe(false);
+    const fine = pollSchema.safeParse({ poll: "on", pollQuestion: "¿Vais?", pollOptions: ["Sí", "No"], pollNamed: "on" });
+    expect(fine.success && fine.data).toMatchObject({ poll: true, pollNamed: true, pollMultiple: false });
+  });
+  it("only accepts a closing date as yyyy-mm-dd", () => {
+    expect(pollSchema.safeParse({ poll: "on", pollQuestion: "¿?", pollOptions: ["A", "B"], pollCloses: "31/12/2026" }).success).toBe(false);
   });
 });

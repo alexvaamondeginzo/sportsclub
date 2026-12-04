@@ -171,3 +171,9 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - **Pagos → Descuentos**: tres porcentajes (2.º hermano, 3.º y siguientes, familia numerosa) y debajo, para comprobarlo, las familias de hermanos que detecta la app (orden y descuento de cada uno) y quién está marcado como familia numerosa.
 - **Tipos de cuota**: casilla «Se le aplican los descuentos del club» y, en las cuotas anuales o de una vez, «Cómo se paga» (de una vez o en 2–12 plazos mensuales). La lista dice «en 3 plazos · sin descuentos» cuando aplica.
 - **Ficha económica**: casilla «Familia numerosa» con la fecha de caducidad del título, y «Pago a plazos» al asignar una cuota. Cada recibo con descuento lo dice, también a la familia y en el justificante.
+
+## Encuestas (diciembre de 2026)
+
+- **Nuevo aviso → Encuesta**: casilla «Añadir una encuesta al aviso»; al marcarla, pregunta, opciones (2–10, «Añadir opción» y «Quitar»), «Se pueden elegir varias», «Con nombres» y fecha de cierre opcional.
+- **En el aviso**: la pregunta, el estado («Abierta hasta el…», «Cerrada») y las opciones como botones grandes. Tras votar, barras con votos y porcentaje, marcando «(tu voto)»; se puede cambiar el voto mientras esté abierta. Quien la creó ve además «votos/destinatarios», los nombres si es con nombres y «Cerrar la encuesta».
+- **Lista de avisos**: «con encuesta» junto a la fecha.

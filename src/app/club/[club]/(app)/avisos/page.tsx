@@ -25,11 +25,15 @@ async function Announcements({ params }: { params: PageProps<"/club/[club]/aviso
   const supabase = await createClient();
   const { data } = await supabase.rpc("my_announcements", { p_club: ctx.clubId, p_limit: 100 });
   const list = data ?? [];
+  const { data: polls } = list.length
+    ? await supabase.from("announcement_polls").select("announcement_id").in("announcement_id", list.map((a) => a.id))
+    : { data: [] };
+  const withPoll = new Set((polls ?? []).map((p) => p.announcement_id));
   const base = `/club/${ctx.slug}/avisos`;
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
-      <PageHeader title="Avisos" description="Lo que el club y los entrenadores te cuentan.">
+      <PageHeader title="Avisos" description="Lo que el club y los entrenadores te cuentan, y sus encuestas.">
         {canSend ? (
           <Button asChild>
             <Link href={`${base}/new`}>Nuevo aviso</Link>
@@ -55,6 +59,7 @@ async function Announcements({ params }: { params: PageProps<"/club/[club]/aviso
                     <span className="mt-1 line-clamp-2 block max-w-3xl text-muted-foreground">{a.body}</span>
                     <span className="mt-2 block text-sm text-muted-foreground">
                       {a.mine ? "Tú" : a.author_name} · {whenLabel(a.published_at, ctx.timezone)}
+                      {withPoll.has(a.id) ? " · con encuesta" : ""}
                       {unread ? <span className="sr-only"> · sin leer</span> : null}
                     </span>
                   </span>

@@ -264,6 +264,14 @@ Migración `20261201000100_online_payments.sql`:
 - **`record_online_payment()`** (solo el servidor, desde el webhook firmado): comprueba sesión, cuenta e importe y apunta el cobro en `payments` (método `online`, referencia = la sesión) una sola vez (índice único). Si el recibo se anuló mientras tanto, lo marca `paid_on_closed` para devolverlo desde Stripe.
 - `supabase/tests/037_online_payments.test.sql` (20 pruebas).
 
+## Encuestas
+
+Migración `20261205000100_polls.sql`. Una encuesta va siempre dentro de un aviso y hereda su público, su aviso al móvil y su correo.
+
+- `announcement_polls` (pregunta, una o varias opciones, anónima o con nombres, `closes_at`), `poll_options` (2–10, sin repetir) y `poll_votes` (una fila por opción y cuenta).
+- Los votos no se escriben ni se leen directamente (solo cada uno los suyos): `add_poll` (solo el autor del aviso), `vote_poll` (quien puede leer el aviso; cambia el voto mientras siga abierta), `close_poll` (autor o directiva), `poll_results` (recuentos visibles tras votar, al cerrar o siempre para autor y directiva; a ellos también el tamaño del público) y `poll_voters` (nombres, solo en encuestas con nombres y solo para autor y directiva).
+- Pruebas: `supabase/tests/040_polls.test.sql` (22).
+
 ## Descuentos y plazos
 
 Migración `20261204000100_discounts.sql`:

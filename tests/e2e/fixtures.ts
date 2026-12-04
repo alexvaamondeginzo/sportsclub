@@ -26,7 +26,8 @@ export async function login(page: Page, email: string, next?: string) {
     await page.getByLabel("Código de 6 cifras").fill(totp(readTotpSecret()));
     await page.getByRole("button", { name: "Entrar" }).click();
   }
-  await expect(page).not.toHaveURL(/\/login/);
+  // A cold server can take a few seconds on the first sign-in.
+  await expect(page).not.toHaveURL(/\/login/, { timeout: 15_000 });
 }
 
 export async function logout(page: Page) {

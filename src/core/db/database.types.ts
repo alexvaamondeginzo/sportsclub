@@ -9,6 +9,45 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      announcement_polls: {
+        Row: {
+          announcement_id: string;
+          anonymous: boolean;
+          closes_at: string | null;
+          club_id: string;
+          created_at: string;
+          multiple: boolean;
+          question: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          announcement_id: string;
+          anonymous?: boolean;
+          closes_at?: string | null;
+          club_id: string;
+          created_at?: string;
+          multiple?: boolean;
+          question: string;
+        };
+        Update: {
+          announcement_id?: string;
+          anonymous?: boolean;
+          closes_at?: string | null;
+          club_id?: string;
+          created_at?: string;
+          multiple?: boolean;
+          question?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "announcement_polls_club_id_announcement_id_fkey";
+            columns: ["club_id", "announcement_id"];
+            isOneToOne: false;
+            referencedRelation: "announcements";
+            referencedColumns: ["club_id", "id"];
+          },
+        ];
+      };
       announcement_reads: {
         Row: {
           announcement_id: string;
@@ -3445,6 +3484,93 @@ export type Database = {
           },
         ];
       };
+      poll_options: {
+        Row: {
+          announcement_id: string;
+          club_id: string;
+          id: string;
+          label: string;
+          position: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          announcement_id: string;
+          club_id: string;
+          id?: string;
+          label: string;
+          position: number;
+        };
+        Update: {
+          announcement_id?: string;
+          club_id?: string;
+          id?: string;
+          label?: string;
+          position?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "poll_options_announcement_id_fkey";
+            columns: ["announcement_id"];
+            isOneToOne: false;
+            referencedRelation: "announcement_polls";
+            referencedColumns: ["announcement_id"];
+          },
+          {
+            foreignKeyName: "poll_options_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      poll_votes: {
+        Row: {
+          announcement_id: string;
+          club_id: string;
+          option_id: string;
+          user_id: string;
+          voted_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          announcement_id: string;
+          club_id: string;
+          option_id: string;
+          user_id: string;
+          voted_at?: string;
+        };
+        Update: {
+          announcement_id?: string;
+          club_id?: string;
+          option_id?: string;
+          user_id?: string;
+          voted_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "poll_votes_announcement_id_option_id_fkey";
+            columns: ["announcement_id", "option_id"];
+            isOneToOne: false;
+            referencedRelation: "poll_options";
+            referencedColumns: ["announcement_id", "id"];
+          },
+          {
+            foreignKeyName: "poll_votes_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "poll_votes_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           avatar_path: string | null;
@@ -5506,6 +5632,17 @@ export type Database = {
           kind: string;
         }[];
       };
+      add_poll: {
+        Args: {
+          p_announcement: string;
+          p_anonymous?: boolean;
+          p_closes_at?: string;
+          p_multiple?: boolean;
+          p_options: string[];
+          p_question: string;
+        };
+        Returns: undefined;
+      };
       add_trial_player: {
         Args: {
           p_first: string;
@@ -5581,6 +5718,7 @@ export type Database = {
       };
       cancel_booking: { Args: { p_booking: string }; Returns: undefined };
       clear_result: { Args: { p_match: string }; Returns: undefined };
+      close_poll: { Args: { p_announcement: string }; Returns: undefined };
       club_activity: {
         Args: { p_before?: number; p_club: string; p_limit?: number };
         Returns: {
@@ -6098,6 +6236,28 @@ export type Database = {
           user_id: string;
         }[];
       };
+      poll_results: {
+        Args: { p_announcement: string };
+        Returns: {
+          audience: number;
+          can_manage: boolean;
+          can_see: boolean;
+          closed: boolean;
+          label: string;
+          mine: boolean;
+          option_id: string;
+          position: number;
+          voters: number;
+          votes: number;
+        }[];
+      };
+      poll_voters: {
+        Args: { p_announcement: string };
+        Returns: {
+          full_name: string;
+          option_id: string;
+        }[];
+      };
       post_announcement: {
         Args: {
           p_body: string;
@@ -6429,6 +6589,10 @@ export type Database = {
           p_reason?: string;
           p_status: Database["public"]["Enums"]["charge_status"];
         };
+        Returns: undefined;
+      };
+      vote_poll: {
+        Args: { p_announcement: string; p_options: string[] };
         Returns: undefined;
       };
       withdraw_entry: { Args: { p_entry: string }; Returns: undefined };
