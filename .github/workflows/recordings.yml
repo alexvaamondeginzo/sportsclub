@@ -27,13 +27,15 @@ jobs:
         run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,supavisor,postgres-meta
       - name: Point the app at the local stack
         run: |
+          pw="Rec$(openssl rand -hex 12)Z9"
+          echo "::add-mask::$pw"
           supabase status -o json > /tmp/sb.json
           {
             echo "NEXT_PUBLIC_SUPABASE_URL=$(jq -r '.API_URL' /tmp/sb.json)"
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$(jq -r '.PUBLISHABLE_KEY // .ANON_KEY' /tmp/sb.json)"
             echo "SUPABASE_SECRET_KEY=$(jq -r '.SECRET_KEY // .SERVICE_ROLE_KEY' /tmp/sb.json)"
             echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
-            echo "REC_PASSWORD=$(openssl rand -hex 16)"
+            echo "REC_PASSWORD=$pw"
           } >> "$GITHUB_ENV"
       - run: npx playwright install --with-deps chromium
       - run: npm run build
