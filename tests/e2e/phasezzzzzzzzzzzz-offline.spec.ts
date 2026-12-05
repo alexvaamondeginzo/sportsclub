@@ -61,7 +61,7 @@ test("if someone else marked the player later, their mark stays and the coach is
   await other.close();
 
   await context.setOffline(false);
-  await expect(page.getByText(/Otra persona cambió después a Lucía Pérez: se queda su marca/)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText(/Otra persona cambió después a Lucía Pérez: se queda su marca\./)).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Entendido" }).click();
   await page.reload();
   await expect(page.getByRole("group", { name: "Asistencia de Lucía Pérez" }).getByRole("button", { name: "Presente" })).toHaveAttribute("aria-pressed", "true");

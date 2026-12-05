@@ -206,15 +206,19 @@ export async function saveAttendance(input: unknown): Promise<ActionResult<{ kep
     // The last change wins: whoever marked a player after this list was taken keeps their mark.
     const { data: existing } = await supabase
       .from("attendance")
-      .select("player_id, recorded_at, recorded_by")
+      .select("player_id, status, recorded_at, recorded_by")
       .eq("session_id", parsed.data.sessionId)
       .in("player_id", entries.map((e) => e.playerId));
-    const newer = new Set((existing ?? []).filter((r) => r.recorded_by !== user.id && Date.parse(r.recorded_at) > at).map((r) => r.player_id));
-    if (newer.size) {
-      const { data: people } = await supabase.from("players").select("first_name, last_name").in("id", [...newer]);
+    const newerRows = (existing ?? []).filter((r) => r.recorded_by !== user.id && Date.parse(r.recorded_at) > at);
+    const newer = new Set(newerRows.map((r) => r.player_id));
+    // Only worth telling when the marks differ (the same mark twice loses nothing).
+    const wanted = new Map(entries.map((e) => [e.playerId, e.status]));
+    const differ = newerRows.filter((r) => wanted.get(r.player_id) !== r.status).map((r) => r.player_id);
+    if (differ.length) {
+      const { data: people } = await supabase.from("players").select("first_name, last_name").in("id", differ).order("first_name");
       kept = (people ?? []).map((p) => `${p.first_name} ${p.last_name}`);
-      entries = entries.filter((e) => !newer.has(e.playerId));
     }
+    entries = entries.filter((e) => !newer.has(e.playerId));
   }
   if (entries.length) {
     const { error } = await supabase.from("attendance").upsert(
