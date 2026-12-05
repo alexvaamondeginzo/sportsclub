@@ -4,10 +4,11 @@ import { DEMO, OUT, PASSWORD, readIds } from "./demo";
 
 /**
  * Scenes for the social videos, recorded on a phone-sized screen at 3×.
- * Each scene writes <name>/NNNN.jpg (every frame the screen changed, at full
- * resolution, from Chrome's screencast), <name>/frames.json (when each frame
- * appeared), stills <name>-N.png and <name>.json with the moment of each step.
- * Playwright's own video records at the window's CSS size, too soft for 1080p.
+ * Each scene writes <name>/NNNN.jpg (back-to-back screenshots at full
+ * resolution, about 8 a second), <name>/frames.json (when each was taken),
+ * stills <name>-N.png and <name>.json with the moment of each step.
+ * Playwright's video and Chrome's screencast both record at the window's CSS
+ * size (390 px wide), too soft for a 1080p video.
  */
 // A phone-sized window (the app's mobile layout). Not Chromium's mobile emulation: with it,
 // taps land off target when the page zooms.
@@ -43,17 +44,19 @@ async function scene(browser: Browser, name: string, email: string, run: (page: 
   const page = await ctx.newPage();
   await page.addInitScript(TOUCHES);
   mkdirSync(`${OUT}/${name}`, { recursive: true });
-  const cdp = await ctx.newCDPSession(page);
   const frames: { file: string; t: number }[] = [];
-  const pending: Promise<unknown>[] = [];
   const t0 = Date.now();
-  cdp.on("Page.screencastFrame", (f) => {
-    const file = `${String(frames.length).padStart(4, "0")}.jpg`;
-    frames.push({ file, t: (Date.now() - t0) / 1000 });
-    writeFileSync(`${OUT}/${name}/${file}`, Buffer.from(f.data, "base64"));
-    pending.push(cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => undefined));
-  });
-  await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1170, maxHeight: 2532, everyNthFrame: 1 });
+  let filming = true;
+  const camera = (async () => {
+    while (filming) {
+      const t = (Date.now() - t0) / 1000;
+      const buf = await page.screenshot({ type: "jpeg", quality: 90 }).catch(() => null);
+      if (!buf) continue;
+      const file = `${String(frames.length).padStart(4, "0")}.jpg`;
+      frames.push({ file, t });
+      writeFileSync(`${OUT}/${name}/${file}`, buf);
+    }
+  })();
   const marks: { t: number; label: string }[] = [];
   let shot = 0;
   const mark = async (label: string) => {
@@ -62,8 +65,8 @@ async function scene(browser: Browser, name: string, email: string, run: (page: 
   };
   await run(page, mark);
   await page.waitForTimeout(800);
-  await cdp.send("Page.stopScreencast");
-  await Promise.all(pending);
+  filming = false;
+  await camera;
   frames.push({ file: "", t: (Date.now() - t0) / 1000 });
   await ctx.close();
   writeFileSync(`${OUT}/${name}/frames.json`, JSON.stringify(frames));
