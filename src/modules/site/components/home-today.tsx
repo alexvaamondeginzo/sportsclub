@@ -37,7 +37,7 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
   const treasuryStaff = ctx.modules.has("treasury") && can(ctx, "treasury.read.all");
   const training = ctx.modules.has("training");
 
-  const [sessions, unread, summary, invitations, players, familyData, alerts] = await Promise.all([
+  const [sessions, unread, summary, invitations, players, familyData, alerts, photoRequests] = await Promise.all([
     training
       ? supabase
           .rpc("club_sessions", {
@@ -77,6 +77,9 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
       : Promise.resolve(null),
     family ? familyFacts(ctx) : Promise.resolve(null),
     can(ctx, "club.manage") ? supabase.rpc("club_alerts", { p_club: ctx.clubId }).then((r) => r.data ?? []) : Promise.resolve(null),
+    ctx.modules.has("photos") && can(ctx, "photos.manage")
+      ? supabase.rpc("photo_removal_queue", { p_club: ctx.clubId }).then((r) => (r.data ?? []).length)
+      : Promise.resolve(0),
   ]);
 
   const todays = sessions.filter((s) => localDate(s.starts_at, ctx.timezone) === today && (s.can_record || s.can_manage));
@@ -202,6 +205,15 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
       value: String(unread),
       detail: unread > 0 ? "Para ti" : "Todo leído",
       href: `${base}/avisos`,
+    });
+  }
+  if (photoRequests > 0) {
+    tiles.push({
+      label: "Fotos por revisar",
+      value: String(photoRequests),
+      detail: photoRequests === 1 ? "Una familia pide retirar una foto" : "Familias piden retirar fotos",
+      href: `${base}/fotos`,
+      alert: true,
     });
   }
   if (invitations !== null && invitations > 0) {

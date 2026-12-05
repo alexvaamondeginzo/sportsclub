@@ -14,6 +14,8 @@ export const LIMITS = {
   passwordCheck: { max: 10, window: 900 },
   // Session changes and call-ups that notify phones (the change itself is never blocked).
   pushChange: { max: 20, window: 3600 },
+  // Photos for the team albums (one call per photo).
+  uploadPhoto: { max: 600, window: 3600 },
 } as const;
 
 export type LimitedAction = keyof typeof LIMITS;

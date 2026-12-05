@@ -66,6 +66,8 @@ export const NAV: NavEntry[] = [
   },
   { id: "comms", label: "Avisos", path: "/avisos", icon: "megaphone", module: "comms", built: true, place: "bar" },
   // Equipaciones: las familias piden; quien lleva los pagos gestiona prendas y pedidos.
+  // Álbumes de fotos y vídeos de cada equipo y del club.
+  { id: "photos", label: "Fotos", path: "/fotos", icon: "camera", module: "photos", built: true, place: "bar" },
   { id: "shop", label: "Tienda", path: "/tienda", icon: "shirt", module: "treasury", built: true, place: "bar" },
   {
     id: "groups",

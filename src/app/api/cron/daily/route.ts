@@ -7,6 +7,7 @@ import { pushPaymentReminders } from "@/core/push/notify";
 import { pushConfigured } from "@/core/push/send";
 import { serverEnv } from "@/core/env.server";
 import { DOCUMENTS_BUCKET } from "@/modules/documents/catalog";
+import { CLUB_PHOTOS_BUCKET } from "@/modules/photos/paths";
 
 function authorized(req: Request, secret: string | undefined): boolean {
   if (!secret) return false;
@@ -54,6 +55,13 @@ export async function GET(req: Request) {
     const { error } = await admin.storage.from(DOCUMENTS_BUCKET).remove(stray.map((f) => f.name));
     if (error) console.error("[cron/daily] orphan files remove:", error.message);
     else orphans = stray.length;
+  }
+  const { data: strayPhotos, error: photosError } = await admin.rpc("orphan_club_photos", { p_limit: 500 });
+  if (photosError) console.error("[cron/daily] orphan photos:", photosError.message);
+  else if (strayPhotos?.length) {
+    const { error } = await admin.storage.from(CLUB_PHOTOS_BUCKET).remove(strayPhotos.map((f) => f.name));
+    if (error) console.error("[cron/daily] orphan photos remove:", error.message);
+    else orphans += strayPhotos.length;
   }
 
   // After the charges of the period exist, so new ones are included.

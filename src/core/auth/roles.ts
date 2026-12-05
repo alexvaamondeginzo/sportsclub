@@ -37,9 +37,10 @@ export const PERMISSIONS = [
   "tournaments.manage",
   "tournaments.results",
   "competitions.manage",
+  "photos.manage",
   "site.manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
-export const MODULES = ["players", "coaches", "training", "treasury", "comms", "bookings", "tournaments", "competitions", "fantasy", "stickers", "volcano", "inventory", "medical"] as const;
+export const MODULES = ["players", "coaches", "training", "treasury", "comms", "bookings", "tournaments", "competitions", "fantasy", "stickers", "photos", "volcano", "inventory", "medical"] as const;
 export type ModuleKey = (typeof MODULES)[number];

@@ -264,6 +264,19 @@ Migración `20261201000100_online_payments.sql`:
 - **`record_online_payment()`** (solo el servidor, desde el webhook firmado): comprueba sesión, cuenta e importe y apunta el cobro en `payments` (método `online`, referencia = la sesión) una sola vez (índice único). Si el recibo se anuló mientras tanto, lo marca `paid_on_closed` para devolverlo desde Stripe.
 - `supabase/tests/037_online_payments.test.sql` (20 pruebas).
 
+## Fotos y vídeos del equipo
+
+Migración `20261209000100_photos.sql` (módulo `photos`, en el plan base; permiso `photos.manage`, de administración y entrenadores):
+
+- `photo_albums`: álbum de un grupo (`group_id`) o de todo el club (`group_id` null), con título, fecha y descripción.
+- `album_items`: fotos (`path` en el bucket privado `club-photos`, WebP; la miniatura está al lado con `-t.webp`) y vídeos como enlace `https` (`url`), nunca subidos. `hidden` + `hidden_reason` (`consent` o `request`). Máximo 500 por álbum.
+- `photo_tags`: jugadores que salen en una foto. Un trigger impide etiquetar a quien no tiene el consentimiento `image_rights` en vigor; retirarlo oculta las fotos donde sale (`hidden_reason = 'consent'`).
+- `photo_removal_requests`: la familia pide retirar una foto de su hijo; la foto se oculta en el momento. Con auditoría.
+- Quién ve: un álbum de grupo, quien ve el grupo (`can_see_group`: dirección, sus entrenadores y las familias de sus jugadores); uno del club, todos los miembros. Las fotos ocultas, solo quien gestiona el álbum (`private.can_manage_album`: `photos.manage` y, o bien `club.manage`, o bien entrenar ese grupo).
+- Funciones: `create_album`, `update_album`, `delete_album` (devuelve las rutas para borrar los ficheros), `add_album_photo` (devuelve la ruta donde subir; la app borra la fila si la subida falla), `add_album_video`, `delete_album_item`, `set_photo_tags`, `album_players` (quién se puede etiquetar y si tiene consentimiento), `request_photo_removal`, `restore_album_item` (vuelve a mostrarla sin las etiquetas de quien ya no tiene consentimiento), `club_albums` (con portada y recuentos) y `photo_removal_queue`.
+- `orphan_club_photos`: ficheros sin su fila, que el cron diario borra por la API de Storage.
+- Pruebas: `supabase/tests/044_photos.test.sql` (28).
+
 ## Domiciliación bancaria (SEPA)
 
 Migración `20261208000100_sepa.sql` (módulo de pagos). La app no habla con el banco: genera el fichero de la remesa (pain.008.001.02, SEPA Core) y el club lo sube a su banca online.

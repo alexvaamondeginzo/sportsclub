@@ -195,3 +195,11 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - **Familias** (Mis pagos y la ficha del jugador): «Domiciliación bancaria», un renglón por hijo con «Domiciliar sus recibos» (titular, IBAN, texto legal del mandato y casilla de aceptación) o la cuenta enmascarada (`ES91 •••• 1332`) con «Quitar domiciliación».
 - **Ficha económica**: sección «Domiciliación» con el mandato en vigor y «Apuntar un mandato firmado en papel» / «Cambiar la cuenta».
 - **Pagos → Remesas**: preparar una remesa (fecha de cobro y recibos que vencen hasta) y la lista de remesas con estado y total. En cada remesa: «Descargar fichero SEPA», los pasos para subirlo al banco, «Marcar como cobrada», «Anular la remesa» y, ya cobrada, «Devuelto» en cada recibo.
+
+## Fotos (diciembre de 2026)
+
+- **Fotos** en la barra: álbumes en tarjetas con portada, equipo (o «Todo el club»), fecha y recuentos. Quien gestiona: «Nuevo álbum» (título, fecha, equipo) y, si hay, «Peticiones de retirada» arriba.
+- **Álbum**: cuadrícula de miniaturas; al tocar una se abre el visor arriba (`?foto=…#visor`) con anterior/siguiente, «Descargar», quién sale y, para quien gestiona, «¿Quién sale?» (los jugadores sin consentimiento de imagen aparecen desactivados), «Volver a mostrarla» y «Borrar la foto». Las familias ven «¿Sale tu hijo o hija y prefieres que no?» → «Pedir que se retire».
+- **Subir**: «Subir fotos» abre la galería o la cámara del móvil, admite varias; el navegador las pasa a WebP (1600 px y miniatura de 480 px, sin la ubicación) y las sube una a una con «Subiendo 3 de 12…».
+- **Vídeos**: «Enlace del vídeo» (https) y título; se listan con el origen («En YouTube», «En Google Drive»…).
+- **Inicio** (quien gestiona fotos): tarjeta «Fotos por revisar» cuando una familia pide retirar una foto.

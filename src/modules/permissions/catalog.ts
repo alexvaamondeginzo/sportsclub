@@ -73,6 +73,11 @@ export const PERMISSION_GROUPS: ReadonlyArray<{
     items: [{ key: "competitions.manage", label: "Crear partidos y competiciones, convocar y apuntar resultados y marcas" }],
   },
   {
+    id: "photos",
+    label: "Fotos y vídeos",
+    items: [{ key: "photos.manage", label: "Crear álbumes, subir fotos y vídeos y etiquetar jugadores (los entrenadores, de sus grupos)" }],
+  },
+  {
     id: "admin",
     label: "Administración (solo administradores)",
     items: [

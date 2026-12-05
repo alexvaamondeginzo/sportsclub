@@ -9,6 +9,70 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      album_items: {
+        Row: {
+          album_id: string;
+          caption: string | null;
+          club_id: string;
+          created_at: string;
+          height: number | null;
+          hidden: boolean;
+          hidden_reason: string | null;
+          id: string;
+          kind: string;
+          path: string | null;
+          uploaded_by: string | null;
+          url: string | null;
+          width: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          album_id: string;
+          caption?: string | null;
+          club_id: string;
+          created_at?: string;
+          height?: number | null;
+          hidden?: boolean;
+          hidden_reason?: string | null;
+          id?: string;
+          kind: string;
+          path?: string | null;
+          uploaded_by?: string | null;
+          url?: string | null;
+          width?: number | null;
+        };
+        Update: {
+          album_id?: string;
+          caption?: string | null;
+          club_id?: string;
+          created_at?: string;
+          height?: number | null;
+          hidden?: boolean;
+          hidden_reason?: string | null;
+          id?: string;
+          kind?: string;
+          path?: string | null;
+          uploaded_by?: string | null;
+          url?: string | null;
+          width?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "album_items_club_id_album_id_fkey";
+            columns: ["club_id", "album_id"];
+            isOneToOne: false;
+            referencedRelation: "photo_albums";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "album_items_uploaded_by_fkey";
+            columns: ["uploaded_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       announcement_polls: {
         Row: {
           announcement_id: string;
@@ -3002,6 +3066,165 @@ export type Database = {
         };
         Relationships: [];
       };
+      photo_albums: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          created_by: string | null;
+          description: string | null;
+          group_id: string | null;
+          id: string;
+          taken_on: string;
+          title: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          group_id?: string | null;
+          id?: string;
+          taken_on?: string;
+          title: string;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          group_id?: string | null;
+          id?: string;
+          taken_on?: string;
+          title?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "photo_albums_club_id_fkey";
+            columns: ["club_id"];
+            isOneToOne: false;
+            referencedRelation: "clubs";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "photo_albums_club_id_group_id_fkey";
+            columns: ["club_id", "group_id"];
+            isOneToOne: false;
+            referencedRelation: "groups";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "photo_albums_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      photo_removal_requests: {
+        Row: {
+          club_id: string;
+          created_at: string;
+          id: string;
+          item_id: string;
+          player_id: string;
+          reason: string | null;
+          requested_by: string | null;
+          resolution: string | null;
+          resolved_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          created_at?: string;
+          id?: string;
+          item_id: string;
+          player_id: string;
+          reason?: string | null;
+          requested_by?: string | null;
+          resolution?: string | null;
+          resolved_at?: string | null;
+        };
+        Update: {
+          club_id?: string;
+          created_at?: string;
+          id?: string;
+          item_id?: string;
+          player_id?: string;
+          reason?: string | null;
+          requested_by?: string | null;
+          resolution?: string | null;
+          resolved_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "photo_removal_requests_club_id_item_id_fkey";
+            columns: ["club_id", "item_id"];
+            isOneToOne: false;
+            referencedRelation: "album_items";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "photo_removal_requests_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "photo_removal_requests_requested_by_fkey";
+            columns: ["requested_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      photo_tags: {
+        Row: {
+          club_id: string;
+          item_id: string;
+          player_id: string;
+          tagged_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          club_id: string;
+          item_id: string;
+          player_id: string;
+          tagged_by?: string | null;
+        };
+        Update: {
+          club_id?: string;
+          item_id?: string;
+          player_id?: string;
+          tagged_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "photo_tags_club_id_item_id_fkey";
+            columns: ["club_id", "item_id"];
+            isOneToOne: false;
+            referencedRelation: "album_items";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "photo_tags_club_id_player_id_fkey";
+            columns: ["club_id", "player_id"];
+            isOneToOne: false;
+            referencedRelation: "players";
+            referencedColumns: ["club_id", "id"];
+          },
+          {
+            foreignKeyName: "photo_tags_tagged_by_fkey";
+            columns: ["tagged_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       plan_modules: {
         Row: {
           module_key: string;
@@ -5937,6 +6160,19 @@ export type Database = {
           kind: string;
         }[];
       };
+      add_album_photo: {
+        Args: {
+          p_album: string;
+          p_caption?: string;
+          p_height: number;
+          p_width: number;
+        };
+        Returns: string;
+      };
+      add_album_video: {
+        Args: { p_album: string; p_caption?: string; p_url: string };
+        Returns: string;
+      };
       add_poll: {
         Args: {
           p_announcement: string;
@@ -5956,6 +6192,15 @@ export type Database = {
           p_session: string;
         };
         Returns: string;
+      };
+      album_players: {
+        Args: { p_album: string };
+        Returns: {
+          first_name: string;
+          has_consent: boolean;
+          last_name: string;
+          player_id: string;
+        }[];
       };
       am_platform_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       announcement_email_recipients: {
@@ -6041,6 +6286,21 @@ export type Database = {
           subject_email: string;
           subject_name: string;
           table_name: string;
+        }[];
+      };
+      club_albums: {
+        Args: { p_club: string };
+        Returns: {
+          can_manage: boolean;
+          cover_path: string;
+          group_id: string;
+          group_name: string;
+          hidden: number;
+          id: string;
+          photos: number;
+          taken_on: string;
+          title: string;
+          videos: number;
         }[];
       };
       club_alerts: {
@@ -6220,6 +6480,16 @@ export type Database = {
           starts_at: string;
         }[];
       };
+      create_album: {
+        Args: {
+          p_club: string;
+          p_description?: string;
+          p_group?: string;
+          p_taken_on?: string;
+          p_title: string;
+        };
+        Returns: string;
+      };
       create_charges: {
         Args: {
           p_amount: number;
@@ -6336,6 +6606,8 @@ export type Database = {
           week_count: number;
         }[];
       };
+      delete_album: { Args: { p_album: string }; Returns: string[] };
+      delete_album_item: { Args: { p_item: string }; Returns: string };
       enter_tournament: {
         Args: {
           p_note?: string;
@@ -6523,6 +6795,25 @@ export type Database = {
           name: string;
         }[];
       };
+      orphan_club_photos: {
+        Args: { p_limit?: number };
+        Returns: {
+          name: string;
+        }[];
+      };
+      photo_removal_queue: {
+        Args: { p_club: string };
+        Returns: {
+          album_id: string;
+          album_title: string;
+          created_at: string;
+          item_id: string;
+          player_id: string;
+          player_name: string;
+          reason: string;
+          request_id: string;
+        }[];
+      };
       place_order: {
         Args: {
           p_personalization?: string;
@@ -6697,10 +6988,15 @@ export type Database = {
       };
       renew_player_card: { Args: { p_player: string }; Returns: number };
       reopen_charge: { Args: { p_charge: string }; Returns: undefined };
+      request_photo_removal: {
+        Args: { p_item: string; p_player: string; p_reason?: string };
+        Returns: undefined;
+      };
       reset_role_permissions: {
         Args: { p_club: string; p_role: string };
         Returns: undefined;
       };
+      restore_album_item: { Args: { p_item: string }; Returns: undefined };
       return_sepa_item: {
         Args: { p_batch: string; p_charge: string };
         Returns: undefined;
@@ -6810,6 +7106,10 @@ export type Database = {
       };
       set_order_status: {
         Args: { p_order: string; p_status: string };
+        Returns: undefined;
+      };
+      set_photo_tags: {
+        Args: { p_item: string; p_players: string[] };
         Returns: undefined;
       };
       set_role_permission: {
@@ -6951,6 +7251,15 @@ export type Database = {
           player_id: string;
           until: string;
         }[];
+      };
+      update_album: {
+        Args: {
+          p_album: string;
+          p_description?: string;
+          p_taken_on: string;
+          p_title: string;
+        };
+        Returns: undefined;
       };
       update_entry: {
         Args: {
