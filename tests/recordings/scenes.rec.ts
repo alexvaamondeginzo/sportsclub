@@ -1,16 +1,17 @@
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { devices, expect, test, type Browser, type Page } from "@playwright/test";
 import { DEMO, OUT, PASSWORD, readIds } from "./demo";
 
 /**
- * Scenes for the social videos, recorded on a phone-sized screen at 2×.
- * Each scene writes <name>.webm, stills (<name>-N.png at 3×) and
- * <name>.json with the moment of each step, for the edit.
+ * Scenes for the social videos, recorded on a phone-sized screen at 3×.
+ * Each scene writes <name>/NNNN.jpg (every frame the screen changed, at full
+ * resolution, from Chrome's screencast), <name>/frames.json (when each frame
+ * appeared), stills <name>-N.png and <name>.json with the moment of each step.
+ * Playwright's own video records at the window's CSS size, too soft for 1080p.
  */
 // A phone-sized window (the app's mobile layout). Not Chromium's mobile emulation: with it,
 // taps land off target when the page zooms.
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, userAgent: devices["iPhone 13"].userAgent, locale: "es-ES", timezoneId: "Europe/Madrid" };
-const SIZE = { width: 780, height: 1688 };
 
 // A soft circle wherever the screen is touched, so the viewer sees the taps.
 const TOUCHES = `addEventListener('pointerdown', (e) => {
@@ -38,20 +39,34 @@ async function signedIn(browser: Browser, email: string) {
 
 async function scene(browser: Browser, name: string, email: string, run: (page: Page, mark: (label: string) => Promise<void>) => Promise<void>) {
   const storageState = await signedIn(browser, email);
-  const ctx = await browser.newContext({ ...PHONE, storageState, recordVideo: { dir: `${OUT}/tmp-${name}`, size: SIZE } });
-  const t0 = Date.now();
-  const marks: { t: number; label: string }[] = [];
-  let shot = 0;
+  const ctx = await browser.newContext({ ...PHONE, storageState });
   const page = await ctx.newPage();
   await page.addInitScript(TOUCHES);
+  mkdirSync(`${OUT}/${name}`, { recursive: true });
+  const cdp = await ctx.newCDPSession(page);
+  const frames: { file: string; t: number }[] = [];
+  const pending: Promise<unknown>[] = [];
+  const t0 = Date.now();
+  cdp.on("Page.screencastFrame", (f) => {
+    const file = `${String(frames.length).padStart(4, "0")}.jpg`;
+    frames.push({ file, t: (Date.now() - t0) / 1000 });
+    writeFileSync(`${OUT}/${name}/${file}`, Buffer.from(f.data, "base64"));
+    pending.push(cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => undefined));
+  });
+  await cdp.send("Page.startScreencast", { format: "jpeg", quality: 92, maxWidth: 1170, maxHeight: 2532, everyNthFrame: 1 });
+  const marks: { t: number; label: string }[] = [];
+  let shot = 0;
   const mark = async (label: string) => {
     marks.push({ t: (Date.now() - t0) / 1000, label });
     await page.screenshot({ path: `${OUT}/${name}-${++shot}.png` });
   };
   await run(page, mark);
   await page.waitForTimeout(800);
+  await cdp.send("Page.stopScreencast");
+  await Promise.all(pending);
+  frames.push({ file: "", t: (Date.now() - t0) / 1000 });
   await ctx.close();
-  await page.video()?.saveAs(`${OUT}/${name}.webm`);
+  writeFileSync(`${OUT}/${name}/frames.json`, JSON.stringify(frames));
   writeFileSync(`${OUT}/${name}.json`, JSON.stringify(marks, null, 2));
 }
 
