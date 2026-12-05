@@ -79,7 +79,8 @@ test("01 · sin cobertura en el pabellón", async ({ browser }) => {
     await page.waitForTimeout(1800);
     await mark("guardado-en-el-movil");
     await page.context().setOffline(false);
-    await expect(page.getByText(/cambio guardado en el móvil|pendiente de enviar/)).toHaveCount(0, { timeout: 30_000 });
+    await expect(page.getByText(/cambio guardado en el móvil|pendientes? de enviar|Enviando/)).toHaveCount(0, { timeout: 30_000 });
+    await page.waitForTimeout(600);
     await mark("enviada");
     await page.waitForTimeout(1500);
   });

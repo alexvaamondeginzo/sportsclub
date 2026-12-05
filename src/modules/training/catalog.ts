@@ -6,6 +6,13 @@ export const ATTENDANCE_LABELS: Record<AttendanceStatus, string> = {
   excused: "Justificado",
   absent: "Ausente",
 };
+/** For counts: «12 presentes · 2 tarde · 1 justificado». */
+export const ATTENDANCE_PLURALS: Record<AttendanceStatus, string> = {
+  present: "presentes",
+  late: "tarde",
+  excused: "justificados",
+  absent: "ausentes",
+};
 
 export const SESSION_STATUS_LABELS = { scheduled: "Programada", cancelled: "Cancelada", completed: "Hecha" } as const;
 

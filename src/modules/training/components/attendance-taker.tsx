@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import type { ActionResult } from "@/core/errors/result";
 import { cn } from "@/lib/utils";
 import { addTrialPlayer, saveAttendance } from "../actions";
-import { ATTENDANCE_LABELS, ATTENDANCE_STATUSES, type AttendanceStatus } from "../catalog";
+import { ATTENDANCE_LABELS, ATTENDANCE_PLURALS, ATTENDANCE_STATUSES, type AttendanceStatus } from "../catalog";
 
 type Row = {
   player_id: string;
@@ -100,7 +100,7 @@ export function AttendanceTaker({
         <p className="text-muted-foreground">
           {counts
             .filter(([, n]) => n > 0)
-            .map(([s, n]) => `${n} ${ATTENDANCE_LABELS[s].toLowerCase()}`)
+            .map(([s, n]) => `${n} ${n === 1 ? ATTENDANCE_LABELS[s].toLowerCase() : ATTENDANCE_PLURALS[s]}`)
             .join(" · ")}
         </p>
         <Button
@@ -170,10 +170,12 @@ function TrialForm({ slug, sessionId }: { slug: string; sessionId: string }) {
     return (
       <div className="grid gap-3">
         {state?.ok ? <FormMessage state={state} /> : null}
-        <div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Button type="button" variant="outline" onClick={() => setOpen(true)} disabled={!online}>
-            {online ? "Añadir jugador a prueba" : "Añadir jugador a prueba (necesita conexión)"}
+            Añadir jugador a prueba
           </Button>
+          {/* A separate line: a longer button label would push the page wider than a phone. */}
+          {!online ? <span className="text-sm text-muted-foreground">Necesita conexión</span> : null}
         </div>
       </div>
     );
