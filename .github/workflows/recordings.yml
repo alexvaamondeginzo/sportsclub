@@ -5,6 +5,11 @@ name: Grabar vídeos de la app
 # stills are pushed to the «recordings» branch (replaced each run).
 on:
   workflow_dispatch:
+    inputs:
+      spec:
+        description: "Qué grabar (explore o tour)"
+        required: true
+        default: tour
 
 permissions:
   contents: write
@@ -40,7 +45,21 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - name: Record the scenes
-        run: npx playwright test -c playwright.recordings.config.ts
+        env:
+          SPEC: ${{ inputs.spec }}
+        run: |
+          [[ "$SPEC" =~ ^[a-z]+$ ]] || { echo "Nombre no válido"; exit 1; }
+          npx playwright test -c playwright.recordings.config.ts "tests/recordings/$SPEC.rec.ts"
+      - name: Turn the frame folders into videos
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          cd recordings
+          for d in */; do
+            d=${d%/}
+            [ -f "$d/0000.jpg" ] || continue
+            ffmpeg -loglevel error -y -framerate 30 -i "$d/%04d.jpg" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p "$d.mp4"
+            rm -rf "$d"
+          done
       - name: Show what the page looked like when a scene failed
         if: failure()
         run: find test-results -name error-context.md -print -exec cat {} \; || true

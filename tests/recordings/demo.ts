@@ -2,27 +2,55 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 
 /**
- * The demo club the social-media videos are recorded in: «CD Ejemplo», a
- * football club with made-up people. Seeded only into the LOCAL stack that
- * the recordings workflow starts (never into a real project).
+ * The demo clubs the social-media videos are recorded in. All of them are
+ * made up (names, crests, people); the cover photos are generated images of
+ * empty sports grounds. Seeded only into the LOCAL stack that the recordings
+ * workflow starts (never into a real project).
+ *
+ *   · CD Arenales (football): the club the tour walks through, with an
+ *     admin, coaches, six teams, a player account and a live match.
+ *   · CB Marea (basketball), Club Pádel Brisa (padel), CN Corales
+ *     (swimming): only their home page, to show the sports.
  */
 export const OUT = "recordings";
 export const PASSWORD = process.env.REC_PASSWORD ?? "";
+const ASSETS = "tests/recordings/assets";
+
 export const DEMO = {
-  slug: "cd-ejemplo",
-  name: "CD Ejemplo",
-  coach: { email: "javier.entrenador@demo.magma.test", name: "Javier Martín" },
-  admin: { email: "marta.coordinadora@demo.magma.test", name: "Marta Ruiz" },
+  slug: "cd-arenales",
+  name: "CD Arenales",
+  admin: { email: "marta.ruiz@demo.magma.test", name: "Marta Ruiz" },
+  coach: { email: "javier.martin@demo.magma.test", name: "Javier Martín" },
+  player: { email: "adrian.torres@demo.magma.test", name: "Adrián Torres" },
 };
-const KIDS = [
-  ["Hugo", "García"], ["Lucía", "Martín"], ["Pablo", "Sánchez"], ["Martina", "López"], ["Álvaro", "Díaz"],
-  ["Sara", "Moreno"], ["Daniel", "Romero"], ["Paula", "Navarro"], ["Adrián", "Torres"], ["Carla", "Ruiz"],
-  ["Marcos", "Gil"], ["Elena", "Serrano"],
+
+export const OTHER_CLUBS = [
+  { slug: "cb-marea", name: "CB Marea", sport: "baloncesto", logo: "marea.png", cover: "baloncesto.webp", primary: "#6d28d9", secondary: "#1e1033", admin: { email: "laura.vidal@demo.magma.test", name: "Laura Vidal" }, groups: ["Junior masculino", "Cadete femenino", "Infantil mixto", "Minibasket"] },
+  { slug: "padel-brisa", name: "Club Pádel Brisa", sport: "padel", logo: "brisa.png", cover: "padel.webp", primary: "#059669", secondary: "#052e22", admin: { email: "sergio.leon@demo.magma.test", name: "Sergio León" }, groups: ["Escuela de adultos", "Competición", "Menores iniciación"] },
+  { slug: "cn-corales", name: "CN Corales", sport: "natacion", logo: "corales.png", cover: null, primary: "#0284c7", secondary: "#082f49", admin: { email: "elena.prieto@demo.magma.test", name: "Elena Prieto" }, groups: ["Máster", "Absoluto", "Infantil", "Alevín"] },
+] as const;
+
+const FIRST = ["Hugo", "Lucía", "Pablo", "Martina", "Álvaro", "Sara", "Daniel", "Paula", "Adrián", "Carla", "Marcos", "Elena", "Mario", "Noa", "Iker", "Vega", "Leo", "Alba", "Bruno", "Irene", "Diego", "Claudia", "Hugo", "Nerea", "Gonzalo", "Lola", "Rubén", "Aitana", "Óscar", "Julia", "Samuel", "Valeria", "Izan", "Carmen", "Raúl", "Ainhoa"];
+const LAST = ["García", "Martín", "Sánchez", "López", "Díaz", "Moreno", "Romero", "Navarro", "Torres", "Ruiz", "Gil", "Serrano", "Castro", "Ortega", "Rubio", "Molina", "Delgado", "Ramos", "Vega", "Prieto", "Iglesias", "Cabrera", "Medina", "Herrera"];
+
+// CD Arenales: team, category, birth year, lead coach (index into COACHES), size, fee.
+const TEAMS = [
+  { name: "Primer equipo", cat: "Sénior", year: 1998, coach: 0, size: 16, fee: 4000 },
+  { name: "Juvenil A", cat: "Juvenil", year: 2008, coach: 1, size: 14, fee: 3800 },
+  { name: "Cadete A", cat: "Cadete", year: 2011, coach: 2, size: 14, fee: 3500 },
+  { name: "Infantil A", cat: "Infantil", year: 2013, coach: 3, size: 12, fee: 3500 },
+  { name: "Alevín A", cat: "Alevín", year: 2015, coach: 0, size: 12, fee: 3000 },
+  { name: "Benjamín B", cat: "Benjamín", year: 2017, coach: 3, size: 10, fee: 3000 },
 ];
+const COACHES = [
+  { email: DEMO.coach.email, name: DEMO.coach.name },
+  { email: "nuria.campos@demo.magma.test", name: "Nuria Campos" },
+  { email: "raul.ibanez@demo.magma.test", name: "Raúl Ibáñez" },
+  { email: "silvia.mora@demo.magma.test", name: "Silvia Mora" },
+];
+const RIVALS = ["UD Costa Norte", "AD Vista Mar", "CF Las Palmeras", "CD Puerto Alto", "Atlético Faro", "UD San Roque"];
 
-const FAMILIES = ["Ana García", "Luis Martín", "Rosa Sánchez", "Pedro López", "Nuria Díaz", "Jorge Moreno", "Clara Romero", "Iván Navarro"];
-
-export type DemoIds = { clubId: string; sessionId: string; groupId: string; noticeId: string };
+export type DemoIds = { clubId: string; sessionId: string; groupId: string; liveGameId: string; playedGameId: string; playerId: string };
 export const readIds = (): DemoIds => JSON.parse(readFileSync(`${OUT}/demo.json`, "utf8"));
 
 export default async function seedDemo() {
@@ -35,75 +63,157 @@ export default async function seedDemo() {
     if (r.error || r.data == null) throw new Error(`recordings: ${what}: ${r.error?.message ?? "no data"}`);
     return r.data as NonNullable<T>;
   };
-
   const check = async (q: PromiseLike<{ error: { message: string } | null }>, what: string) => {
     const { error } = await q;
     if (error) throw new Error(`recordings: ${what}: ${error.message}`);
   };
-
-  const users: Record<string, string> = {};
-  for (const u of [DEMO.coach, DEMO.admin]) {
-    const { data, error } = await db.auth.admin.createUser({ email: u.email, password: PASSWORD, email_confirm: true, user_metadata: { full_name: u.name } });
+  const user = async (email: string, full_name: string) => {
+    const { data, error } = await db.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true, user_metadata: { full_name } });
     if (error) throw error;
-    users[u.email] = data.user.id;
+    return data.user.id;
+  };
+  const stamp = () => String(Date.now()).slice(0, 13);
+  const upload = async (clubId: string, kind: "logo" | "hero", file: string) => {
+    const ext = file.split(".").pop()!;
+    const path = `${clubId}/${kind}-${stamp()}.${ext === "webp" ? "webp" : "png"}`;
+    const { error } = await db.storage.from("club-assets").upload(path, readFileSync(`${ASSETS}/${file}`), { contentType: ext === "webp" ? "image/webp" : "image/png", upsert: true });
+    if (error) throw new Error(`recordings: upload ${file}: ${error.message}`);
+    await new Promise((r) => setTimeout(r, 5));
+    return path;
+  };
+  const makeClub = async (o: { slug: string; name: string; sport: string; logo: string; cover: string | null; primary: string; secondary: string }) => {
+    const club = must(await db.from("clubs").insert({ slug: o.slug, name: o.name, status: "active", sport: o.sport, timezone: "Europe/Madrid" }).select("id").single(), `club ${o.slug}`);
+    const logo = await upload(club.id, "logo", o.logo);
+    await check(db.from("club_branding").insert({ club_id: club.id, display_name: o.name, logo_path: logo, primary_color: o.primary, secondary_color: o.secondary }), "branding");
+    await check(db.from("club_subscriptions").insert({ club_id: club.id, plan_key: "base", status: "active" }), "subscription");
+    if (o.cover) await check(db.from("club_sites").insert({ club_id: club.id, hero_path: await upload(club.id, "hero", o.cover) }), "cover");
+    return club.id;
+  };
+  let n = 0;
+  const person = () => {
+    const first = FIRST[n % FIRST.length];
+    const last = `${LAST[(n * 7) % LAST.length]} ${LAST[(n * 11 + 3) % LAST.length]}`;
+    n++;
+    return { first_name: first, last_name: last };
+  };
+  const day = (offsetDays: number, hour: number, minute = 0) => {
+    const d = new Date();
+    d.setUTCDate(d.getUTCDate() + offsetDays);
+    d.setUTCHours(hour - 1, minute, 0, 0); // Madrid is UTC+1 in winter
+    return d;
+  };
+
+  // ---------------------------------------------------------------- CD Arenales
+  const clubId = await makeClub({ slug: DEMO.slug, name: DEMO.name, sport: "futbol", logo: "arenales.png", cover: "futbol.webp", primary: "#1d4ed8", secondary: "#0b1f4d" });
+  const adminId = await user(DEMO.admin.email, DEMO.admin.name);
+  await check(db.from("club_members").insert({ club_id: clubId, user_id: adminId, role: "admin" }), "admin");
+  const coachMembers: string[] = [];
+  for (const c of COACHES) {
+    const id = await user(c.email, c.name);
+    coachMembers.push(must(await db.from("club_members").insert({ club_id: clubId, user_id: id, role: "coach" }).select("id").single(), "coach").id);
+  }
+  const season = must(await db.from("seasons").insert({ club_id: clubId, name: "2026/27", starts_on: "2026-09-01", ends_on: "2027-06-30", is_current: true }).select("id").single(), "season");
+  const venue = must(await db.from("venues").insert({ club_id: clubId, name: "Campo Municipal Los Arenales", address: "Avenida del Mar, 12" }).select("id").single(), "venue");
+
+  const groups: { id: string; team: (typeof TEAMS)[number]; players: string[] }[] = [];
+  let playerAccountId = "";
+  for (const [ti, t] of TEAMS.entries()) {
+    const cat = must(await db.from("categories").insert({ club_id: clubId, name: t.cat, sort: ti + 1 }).select("id").single(), "category");
+    const g = must(await db.from("groups").insert({ club_id: clubId, name: t.name, category_id: cat.id, season_id: season.id }).select("id").single(), "group");
+    await check(db.from("group_coaches").insert({ club_id: clubId, group_id: g.id, member_id: coachMembers[t.coach], is_lead: true }), "group coach");
+    const rows = Array.from({ length: t.size }, (_, i) => ({
+      club_id: clubId,
+      ...(ti === 0 && i === 0 ? { first_name: "Adrián", last_name: "Torres Medina" } : person()),
+      birth_date: `${t.year + (i % 2)}-0${(i % 9) + 1}-1${i % 9}`,
+      category_id: cat.id,
+    }));
+    const ps = must(await db.from("players").insert(rows).select("id"), "players");
+    await check(db.from("group_players").insert(ps.map((p) => ({ club_id: clubId, group_id: g.id, player_id: p.id }))), "group players");
+    groups.push({ id: g.id, team: t, players: ps.map((p) => p.id) });
+    if (ti === 0) playerAccountId = ps[0].id;
   }
 
-  const club = must(await db.from("clubs").insert({ slug: DEMO.slug, name: DEMO.name, status: "active", sport: "futbol", timezone: "Europe/Madrid" }).select("id").single(), "club");
-  await check(db.from("club_branding").insert({ club_id: club.id, display_name: DEMO.name }), "branding");
-  await check(db.from("club_subscriptions").insert({ club_id: club.id, plan_key: "base", status: "active" }), "subscription");
-  await check(db.from("club_members").insert({ club_id: club.id, user_id: users[DEMO.admin.email], role: "admin" }), "admin");
-  const coach = must(await db.from("club_members").insert({ club_id: club.id, user_id: users[DEMO.coach.email], role: "coach" }).select("id").single(), "coach");
+  // The player who signs in: Adrián, of the first team, with his card.
+  const adrian = await user(DEMO.player.email, DEMO.player.name);
+  await check(db.from("players").update({ user_id: adrian }).eq("id", playerAccountId), "player account");
+  await check(db.from("club_members").insert({ club_id: clubId, user_id: adrian, role: "player" }), "player member");
+  await check(db.from("player_cards").insert({ club_id: clubId, player_id: playerAccountId }), "player card");
 
-  const group = must(await db.from("groups").insert({ club_id: club.id, name: "Alevín A" }).select("id").single(), "group");
-  await check(db.from("group_coaches").insert({ club_id: club.id, group_id: group.id, member_id: coach.id, is_lead: true }), "group coach");
-  const players = must(
-    await db.from("players").insert(KIDS.map(([first_name, last_name], i) => ({ club_id: club.id, first_name, last_name, birth_date: `2015-0${(i % 9) + 1}-1${i % 9}` }))).select("id"),
-    "players",
-  );
-  await check(db.from("group_players").insert(players.map((p) => ({ club_id: club.id, group_id: group.id, player_id: p.id }))), "group players");
-
-  // Families of the first eight players.
-  const familyIds: string[] = [];
-  for (const [i, full_name] of FAMILIES.entries()) {
-    const { data, error } = await db.auth.admin.createUser({ email: `familia${i + 1}@demo.magma.test`, password: PASSWORD, email_confirm: true, user_metadata: { full_name } });
-    if (error) throw error;
-    familyIds.push(data.user.id);
+  // Training: this week and last, Monday/Wednesday/Friday-ish per team; past ones with attendance.
+  const slots = [[17, 30], [18, 0], [18, 30], [19, 30], [20, 0], [20, 30]];
+  let todaySession = "";
+  const sessions: { club_id: string; group_id: string; starts_at: string; ends_at: string; venue_id: string; coach_member_id: string }[] = [];
+  for (const [gi, g] of groups.entries()) {
+    for (const off of [-9, -7, -5, -2, 0, 2, 4]) {
+      if ((off + gi) % 2 !== 0 && off !== 0) continue;
+      const [h, m] = slots[gi];
+      const s = day(off, h, m);
+      sessions.push({ club_id: clubId, group_id: g.id, starts_at: s.toISOString(), ends_at: new Date(s.getTime() + 90 * 60_000).toISOString(), venue_id: venue.id, coach_member_id: coachMembers[g.team.coach] });
+    }
   }
-  await check(db.from("club_members").insert(familyIds.map((user_id) => ({ club_id: club.id, user_id, role: "guardian" }))), "families");
-  await check(db.from("player_guardians").insert(familyIds.map((user_id, i) => ({ club_id: club.id, player_id: players[i].id, user_id, relationship: i % 2 ? "father" : "mother" }))), "guardians");
+  const created = must(await db.from("training_sessions").insert(sessions).select("id, group_id, starts_at"), "sessions");
+  const now = Date.now();
+  const attendance: { club_id: string; session_id: string; player_id: string; status: "present" | "absent" | "late" | "excused"; recorded_by: string }[] = [];
+  for (const s of created) {
+    const g = groups.find((x) => x.id === s.group_id)!;
+    const start = new Date(s.starts_at).getTime();
+    if (g.team.name === "Alevín A" && Math.abs(start - now) < 24 * 3600_000 && start > now - 3600_000) todaySession = s.id;
+    if (start > now - 2 * 3600_000) continue;
+    g.players.forEach((p, i) => attendance.push({ club_id: clubId, session_id: s.id, player_id: p, status: (i * 13 + start / 1e5) % 11 < 1 ? "absent" : (i * 7) % 13 === 0 ? "late" : "present", recorded_by: adminId }));
+  }
+  if (attendance.length) await check(db.from("attendance").insert(attendance), "attendance");
+  if (!todaySession) {
+    const alevin = groups.find((g) => g.team.name === "Alevín A")!;
+    const s = new Date(now + 60 * 60_000);
+    s.setUTCMinutes(0, 0, 0);
+    todaySession = must(await db.from("training_sessions").insert({ club_id: clubId, group_id: alevin.id, starts_at: s.toISOString(), ends_at: new Date(s.getTime() + 90 * 60_000).toISOString(), venue_id: venue.id, coach_member_id: coachMembers[0] }).select("id").single(), "today").id;
+  }
 
-  // This month's fees: most paid, a few still due.
-  const fee = must(await db.from("fee_plans").insert({ club_id: club.id, name: "Cuota mensual Alevín", amount_cents: 3500 }).select("id").single(), "fee plan");
-  const now = new Date();
-  const period = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}-01`;
-  const charges = must(
-    await db.from("charges").insert(players.map((p) => ({ club_id: club.id, player_id: p.id, fee_plan_id: fee.id, period, kind: "membership_fee", description: "Cuota de diciembre", amount_cents: 3500, due_on: period.replace(/01$/, "05") }))).select("id"),
-    "charges",
+  // Matches: last weekend's results, one live now and next weekend's fixtures.
+  const games = [];
+  for (const [gi, g] of groups.entries()) {
+    games.push({ club_id: clubId, group_id: g.id, opponent: RIVALS[gi], starts_at: day(-6 - (gi % 2), 10 + gi).toISOString(), is_home: gi % 2 === 0, place: gi % 2 === 0 ? "Campo Municipal Los Arenales" : null, competition: "Liga", status: "played" as const, score_for: [3, 2, 1, 4, 2, 5][gi], score_against: [1, 2, 0, 1, 3, 2][gi] });
+    games.push({ club_id: clubId, group_id: g.id, opponent: RIVALS[(gi + 3) % RIVALS.length], starts_at: day(1 + (gi % 2), 10 + gi).toISOString(), is_home: gi % 2 === 1, place: gi % 2 === 1 ? "Campo Municipal Los Arenales" : null, competition: "Liga", status: "scheduled" as const, score_for: null, score_against: null });
+  }
+  const gameRows = must(await db.from("games").insert(games).select("id, group_id, status"), "games");
+  const playedGameId = gameRows.find((r) => r.group_id === groups[0].id && r.status === "played")!.id;
+  const live = must(
+    await db.from("games").insert({ club_id: clubId, group_id: groups[0].id, opponent: "UD Costa Norte", starts_at: new Date(now - 38 * 60_000).toISOString(), is_home: true, place: "Campo Municipal Los Arenales", competition: "Liga", status: "scheduled", live_started_at: new Date(now - 38 * 60_000).toISOString(), score_for: 1, score_against: 0, created_by: adminId }).select("id").single(),
+    "live game",
   );
-  await check(db.from("payments").insert(charges.slice(0, 9).map((c, i) => ({ club_id: club.id, charge_id: c.id, amount_cents: 3500, method: i % 3 ? "bank_transfer" : "cash", recorded_by: users[DEMO.admin.email] }))), "payments");
+  await check(db.from("game_events").insert({ club_id: clubId, game_id: live.id, kind: "score", side: "for", minute: 21, player_id: groups[0].players[4], created_by: adminId }), "live goal");
 
-  // A notice with a poll the families have already answered.
-  const notice = must(await db.from("announcements").insert({ club_id: club.id, author_id: users[DEMO.admin.email], title: "Partido del sábado en Getafe", body: "Salimos a las 9:00 desde el campo. Necesitamos coches para ir todos juntos." }).select("id").single(), "notice");
-  await check(db.from("announcement_targets").insert({ club_id: club.id, announcement_id: notice.id, kind: "group", group_id: group.id }), "notice target");
-  await check(db.from("announcement_polls").insert({ announcement_id: notice.id, club_id: club.id, question: "¿Puedes llevar coche el sábado?", anonymous: false }), "poll");
-  const options = must(
-    await db.from("poll_options").insert(["Sí, con 3 plazas libres", "Sí, con 1 plaza", "No puedo"].map((label, i) => ({ club_id: club.id, announcement_id: notice.id, position: i + 1, label }))).select("id, position"),
-    "options",
-  );
-  const pick = [1, 1, 3, 2, 1, 3, 2, 1];
-  await check(
-    db.from("poll_votes").insert(familyIds.map((user_id, i) => ({ club_id: club.id, announcement_id: notice.id, option_id: options.find((o) => o.position === pick[i])!.id, user_id }))),
-    "votes",
-  );
+  // December fees: most paid.
+  const period = `${new Date().getUTCFullYear()}-${String(new Date().getUTCMonth() + 1).padStart(2, "0")}-01`;
+  for (const g of groups) {
+    const fee = must(await db.from("fee_plans").insert({ club_id: clubId, name: `Cuota mensual ${g.team.name}`, amount_cents: g.team.fee }).select("id").single(), "fee");
+    const charges = must(
+      await db.from("charges").insert(g.players.map((p) => ({ club_id: clubId, player_id: p, fee_plan_id: fee.id, period, kind: "membership_fee" as const, description: "Cuota de diciembre", amount_cents: g.team.fee, due_on: period.replace(/01$/, "05") }))).select("id"),
+      "charges",
+    );
+    const paid = charges.slice(0, Math.ceil(charges.length * 0.82));
+    await check(db.from("payments").insert(paid.map((c, i) => ({ club_id: clubId, charge_id: c.id, amount_cents: g.team.fee, method: i % 3 ? ("bank_transfer" as const) : ("cash" as const), recorded_by: adminId }))), "payments");
+  }
 
-  // Today's training, starting in an hour: the one the coach takes attendance of.
-  const start = new Date(Date.now() + 60 * 60_000);
-  start.setUTCMinutes(0, 0, 0);
-  const session = must(
-    await db.from("training_sessions").insert({ club_id: club.id, group_id: group.id, starts_at: start.toISOString(), ends_at: new Date(start.getTime() + 90 * 60_000).toISOString() }).select("id").single(),
-    "session",
-  );
+  // ---------------------------------------------------------------- the other sports
+  for (const o of OTHER_CLUBS) {
+    const id = await makeClub({ ...o, cover: o.cover });
+    const a = await user(o.admin.email, o.admin.name);
+    await check(db.from("club_members").insert({ club_id: id, user_id: a, role: "admin" }), `${o.slug} admin`);
+    const c = await user(`entrenador.${o.slug}@demo.magma.test`, "Equipo técnico");
+    await check(db.from("club_members").insert({ club_id: id, user_id: c, role: "coach" }), `${o.slug} coach`);
+    for (const name of o.groups) {
+      const g = must(await db.from("groups").insert({ club_id: id, name }).select("id").single(), "group");
+      const ps = must(await db.from("players").insert(Array.from({ length: 10 }, (_, i) => ({ club_id: id, ...person(), birth_date: `20${10 + (i % 6)}-03-1${i % 9}` }))).select("id"), "players");
+      await check(db.from("group_players").insert(ps.map((p) => ({ club_id: id, group_id: g.id, player_id: p.id }))), "group players");
+      const s = day(0, 19);
+      await check(db.from("training_sessions").insert({ club_id: id, group_id: g.id, starts_at: s.toISOString(), ends_at: new Date(s.getTime() + 60 * 60_000).toISOString() }), "session");
+    }
+  }
 
   mkdirSync(OUT, { recursive: true });
-  writeFileSync(`${OUT}/demo.json`, JSON.stringify({ clubId: club.id, sessionId: session.id, groupId: group.id, noticeId: notice.id } satisfies DemoIds, null, 2));
+  writeFileSync(
+    `${OUT}/demo.json`,
+    JSON.stringify({ clubId, sessionId: todaySession, groupId: groups[4].id, liveGameId: live.id, playedGameId, playerId: playerAccountId } satisfies DemoIds, null, 2),
+  );
 }
