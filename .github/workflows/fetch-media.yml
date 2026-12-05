@@ -1,0 +1,46 @@
+name: Traer audio o vídeo para redes
+
+# Downloads a generated asset (e.g. an ElevenLabs voice-over, from its signed
+# link) into the «media-in» branch, so the video edit can use it.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Enlace https del fichero"
+        required: true
+      name:
+        description: "Nombre con el que guardarlo (letras, números, guiones y extensión)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check the inputs
+        env:
+          URL: ${{ inputs.url }}
+          NAME: ${{ inputs.name }}
+        run: |
+          [[ "$URL" =~ ^https:// ]] || { echo "Solo enlaces https"; exit 1; }
+          [[ "$NAME" =~ ^[a-z0-9][a-z0-9-]{0,60}\.(mp3|wav|m4a|mp4|webm|png|jpg)$ ]] || { echo "Nombre no válido"; exit 1; }
+      - name: Download into the media-in branch
+        env:
+          URL: ${{ inputs.url }}
+          NAME: ${{ inputs.name }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          remote="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" media-in >/dev/null; then
+            git clone -q --depth 1 -b media-in "$remote" media
+          else
+            mkdir media && cd media && git init -q -b media-in && cd ..
+          fi
+          cd media
+          curl -fsSL --max-filesize 200000000 -o "$NAME" "$URL"
+          git add "$NAME"
+          git -c user.name="magma-bot" -c user.email="bot@users.noreply.github.com" commit -q -m "Añade $NAME"
+          git push -q "$remote" media-in
