@@ -86,7 +86,7 @@ export default async function seedDemo() {
     const logo = await upload(club.id, "logo", o.logo);
     await check(db.from("club_branding").insert({ club_id: club.id, display_name: o.name, logo_path: logo, primary_color: o.primary, secondary_color: o.secondary }), "branding");
     await check(db.from("club_subscriptions").insert({ club_id: club.id, plan_key: "base", status: "active" }), "subscription");
-    if (o.cover) await check(db.from("club_sites").insert({ club_id: club.id, hero_path: await upload(club.id, "hero", o.cover) }), "cover");
+    if (o.cover) await check(db.from("club_sites").upsert({ club_id: club.id, hero_path: await upload(club.id, "hero", o.cover) }, { onConflict: "club_id" }), "cover");
     return club.id;
   };
   let n = 0;
