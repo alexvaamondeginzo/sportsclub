@@ -183,7 +183,7 @@ export default async function seedDemo() {
     await db.from("games").insert({ club_id: clubId, group_id: groups[0].id, opponent: "UD Costa Norte", starts_at: new Date(now - 38 * 60_000).toISOString(), is_home: true, place: "Campo Municipal Los Arenales", competition: "Liga", status: "scheduled", live_started_at: new Date(now - 38 * 60_000).toISOString(), score_for: 1, score_against: 0, created_by: adminId }).select("id").single(),
     "live game",
   );
-  await check(db.from("game_events").insert({ club_id: clubId, game_id: live.id, kind: "score", side: "for", minute: 21, player_id: groups[0].players[4], created_by: adminId }), "live goal");
+  await check(db.from("game_events").insert({ club_id: clubId, game_id: live.id, kind: "score", side: "for", points: 1, minute: 21, player_id: groups[0].players[4], created_by: adminId }), "live goal");
 
   // December fees: most paid.
   const period = `${new Date().getUTCFullYear()}-${String(new Date().getUTCMonth() + 1).padStart(2, "0")}-01`;
