@@ -20,7 +20,9 @@ const KIDS = [
   ["Marcos", "Gil"], ["Elena", "Serrano"],
 ];
 
-export type DemoIds = { clubId: string; sessionId: string; groupId: string };
+const FAMILIES = ["Ana García", "Luis Martín", "Rosa Sánchez", "Pedro López", "Nuria Díaz", "Jorge Moreno", "Clara Romero", "Iván Navarro"];
+
+export type DemoIds = { clubId: string; sessionId: string; groupId: string; noticeId: string };
 export const readIds = (): DemoIds => JSON.parse(readFileSync(`${OUT}/demo.json`, "utf8"));
 
 export default async function seedDemo() {
@@ -60,6 +62,40 @@ export default async function seedDemo() {
   );
   await check(db.from("group_players").insert(players.map((p) => ({ club_id: club.id, group_id: group.id, player_id: p.id }))), "group players");
 
+  // Families of the first eight players.
+  const familyIds: string[] = [];
+  for (const [i, full_name] of FAMILIES.entries()) {
+    const { data, error } = await db.auth.admin.createUser({ email: `familia${i + 1}@demo.magma.test`, password: PASSWORD, email_confirm: true, user_metadata: { full_name } });
+    if (error) throw error;
+    familyIds.push(data.user.id);
+  }
+  await check(db.from("club_members").insert(familyIds.map((user_id) => ({ club_id: club.id, user_id, role: "guardian" }))), "families");
+  await check(db.from("player_guardians").insert(familyIds.map((user_id, i) => ({ club_id: club.id, player_id: players[i].id, user_id, relationship: i % 2 ? "father" : "mother" }))), "guardians");
+
+  // This month's fees: most paid, a few still due.
+  const fee = must(await db.from("fee_plans").insert({ club_id: club.id, name: "Cuota mensual Alevín", amount_cents: 3500 }).select("id").single(), "fee plan");
+  const now = new Date();
+  const period = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}-01`;
+  const charges = must(
+    await db.from("charges").insert(players.map((p) => ({ club_id: club.id, player_id: p.id, fee_plan_id: fee.id, period, kind: "membership_fee", description: "Cuota de diciembre", amount_cents: 3500, due_on: period.replace(/01$/, "05") }))).select("id"),
+    "charges",
+  );
+  await check(db.from("payments").insert(charges.slice(0, 9).map((c, i) => ({ club_id: club.id, charge_id: c.id, amount_cents: 3500, method: i % 3 ? "transfer" : "cash", recorded_by: users[DEMO.admin.email] }))), "payments");
+
+  // A notice with a poll the families have already answered.
+  const notice = must(await db.from("announcements").insert({ club_id: club.id, author_id: users[DEMO.admin.email], title: "Partido del sábado en Getafe", body: "Salimos a las 9:00 desde el campo. Necesitamos coches para ir todos juntos." }).select("id").single(), "notice");
+  await check(db.from("announcement_targets").insert({ club_id: club.id, announcement_id: notice.id, kind: "group", group_id: group.id }), "notice target");
+  await check(db.from("announcement_polls").insert({ announcement_id: notice.id, club_id: club.id, question: "¿Puedes llevar coche el sábado?", anonymous: false }), "poll");
+  const options = must(
+    await db.from("poll_options").insert(["Sí, con 3 plazas libres", "Sí, con 1 plaza", "No puedo"].map((label, i) => ({ club_id: club.id, announcement_id: notice.id, position: i + 1, label }))).select("id, position"),
+    "options",
+  );
+  const pick = [1, 1, 3, 2, 1, 3, 2, 1];
+  await check(
+    db.from("poll_votes").insert(familyIds.map((user_id, i) => ({ club_id: club.id, announcement_id: notice.id, option_id: options.find((o) => o.position === pick[i])!.id, user_id }))),
+    "votes",
+  );
+
   // Today's training, starting in an hour: the one the coach takes attendance of.
   const start = new Date(Date.now() + 60 * 60_000);
   start.setUTCMinutes(0, 0, 0);
@@ -69,5 +105,5 @@ export default async function seedDemo() {
   );
 
   mkdirSync(OUT, { recursive: true });
-  writeFileSync(`${OUT}/demo.json`, JSON.stringify({ clubId: club.id, sessionId: session.id, groupId: group.id } satisfies DemoIds, null, 2));
+  writeFileSync(`${OUT}/demo.json`, JSON.stringify({ clubId: club.id, sessionId: session.id, groupId: group.id, noticeId: notice.id } satisfies DemoIds, null, 2));
 }

@@ -103,3 +103,80 @@ test("01 · sin cobertura en el pabellón", async ({ browser }) => {
     await page.waitForTimeout(1500);
   });
 });
+
+/** Slow scroll, for the camera. */
+async function glide(page: Page, px: number, ms = 1600) {
+  const steps = Math.max(1, Math.round(ms / 50));
+  for (let i = 0; i < steps; i++) {
+    await page.mouse.wheel(0, px / steps);
+    await page.waitForTimeout(50);
+  }
+}
+
+test("02 · inicio del club", async ({ browser }) => {
+  await scene(browser, "02-inicio", DEMO.admin.email, async (page, mark) => {
+    await page.goto(`/club/${DEMO.slug}/mi-zona`);
+    await page.waitForTimeout(1500);
+    await mark("inicio");
+    await glide(page, 500);
+    await page.waitForTimeout(800);
+    await mark("hoy");
+  });
+});
+
+test("03 · cuotas", async ({ browser }) => {
+  await scene(browser, "03-cuotas", DEMO.admin.email, async (page, mark) => {
+    await page.goto(`/club/${DEMO.slug}/pagos`);
+    await page.waitForTimeout(1500);
+    await mark("pagos");
+    await glide(page, 600);
+    await page.waitForTimeout(800);
+    await mark("recibos");
+  });
+});
+
+test("04 · aviso con encuesta", async ({ browser }) => {
+  const { noticeId } = readIds();
+  await scene(browser, "04-aviso", DEMO.admin.email, async (page, mark) => {
+    await page.goto(`/club/${DEMO.slug}/avisos/${noticeId}`);
+    await page.waitForTimeout(1500);
+    await mark("aviso");
+    await page.getByRole("region", { name: /Encuesta/ }).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1200);
+    await mark("encuesta");
+  });
+});
+
+test("05 · partido en directo", async ({ browser }) => {
+  await scene(browser, "05-directo", DEMO.admin.email, async (page, mark) => {
+    await page.goto(`/club/${DEMO.slug}/competicion/nuevo`);
+    await page.getByRole("textbox", { name: "Rival" }).fill("CF Getafe Sur");
+    await page.getByLabel("Día").fill(new Date().toISOString().slice(0, 10));
+    await page.getByLabel("Hora").fill("10:00");
+    await page.getByRole("button", { name: "Crear partido" }).click();
+    await page.getByRole("link", { name: "Llevar el partido en directo" }).click();
+    await page.getByRole("button", { name: "Empezar el directo" }).click();
+    await expect(page.getByText(/En directo · minuto/)).toBeVisible();
+    await page.waitForTimeout(1200);
+    await mark("directo");
+    for (let i = 0; i < 2; i++) {
+      await page.getByRole("button", { name: "Gol", exact: true }).click();
+      await expect(page.getByRole("status").filter({ hasText: "Apuntado." })).toBeVisible();
+      await page.waitForTimeout(1000);
+    }
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+    await page.waitForTimeout(1400);
+    await mark("marcador");
+  });
+});
+
+test("06 · semana de entrenamientos", async ({ browser }) => {
+  await scene(browser, "06-semana", DEMO.coach.email, async (page, mark) => {
+    await page.goto(`/club/${DEMO.slug}/entrenamientos`);
+    await page.waitForTimeout(1500);
+    await mark("semana");
+    await glide(page, 400);
+    await page.waitForTimeout(700);
+    await mark("sesiones");
+  });
+});
