@@ -36,6 +36,16 @@ export type TenantContext = {
     /** Premium: hide "con MAGMA". Switched on by the platform only. */
     whiteLabel: boolean;
   };
+  /** Who pays and how the subscription stands (null before migration 20261210000100). */
+  billing: {
+    mode: "self" | "institution" | "invoice";
+    status: "trialing" | "active" | "past_due" | "canceled";
+    trialEndsAt: string | null;
+    periodEnd: string | null;
+    hasCard: boolean;
+    /** The trial (or the last paid month) ended over a week ago without payment: staff cannot change anything. */
+    readOnly: boolean;
+  } | null;
 };
 
 const contextSchema = z.object({
@@ -66,6 +76,18 @@ const contextSchema = z.object({
     // Older databases (before migration 1600) do not send it.
     white_label: z.boolean().optional().default(false),
   }),
+  billing: z
+    .object({
+      mode: z.enum(["self", "institution", "invoice"]),
+      status: z.enum(["trialing", "active", "past_due", "canceled"]),
+      trial_ends_at: z.string().nullable(),
+      period_end: z.string().nullable(),
+      has_card: z.boolean(),
+      read_only: z.boolean(),
+    })
+    .nullable()
+    .optional()
+    .catch(null),
 });
 
 export function parseTenantContext(raw: unknown): TenantContext | null {
@@ -94,6 +116,16 @@ export function parseTenantContext(raw: unknown): TenantContext | null {
       website: c.branding.website,
       whiteLabel: c.branding.white_label,
     },
+    billing: c.billing
+      ? {
+          mode: c.billing.mode,
+          status: c.billing.status,
+          trialEndsAt: c.billing.trial_ends_at,
+          periodEnd: c.billing.period_end,
+          hasCard: c.billing.has_card,
+          readOnly: c.billing.read_only,
+        }
+      : null,
   };
 }
 
@@ -131,7 +163,17 @@ export async function requireClubPermission(slug: string, permission: Permission
   return ctx;
 }
 
-type Requirement = { permission?: Permission; module?: ModuleKey };
+type Requirement = {
+  permission?: Permission;
+  module?: ModuleKey;
+  /** Allowed while the club is read-only for not paying (the subscription itself). */
+  whileUnpaid?: boolean;
+};
+
+/** Staff of a club that is read-only for not paying: they can look, not change. Families are not affected. */
+export function blockedForUnpaid(ctx: TenantContext): boolean {
+  return !!ctx.billing?.readOnly && ctx.roles.some((r) => r === "admin" || r === "coach");
+}
 
 /**
  * For Server Actions: re-checks session, membership, permission and
@@ -144,5 +186,6 @@ export async function authorizeClubAction(slug: unknown, req: Requirement = {}):
   if (!ctx) return null;
   if (req.permission && !can(ctx, req.permission)) return null;
   if (req.module && !hasModule(ctx, req.module)) return null;
+  if (!req.whileUnpaid && blockedForUnpaid(ctx)) return null;
   return ctx;
 }

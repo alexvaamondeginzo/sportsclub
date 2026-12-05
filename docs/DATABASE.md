@@ -264,6 +264,18 @@ Migración `20261201000100_online_payments.sql`:
 - **`record_online_payment()`** (solo el servidor, desde el webhook firmado): comprueba sesión, cuenta e importe y apunta el cobro en `payments` (método `online`, referencia = la sesión) una sola vez (índice único). Si el recibo se anuló mientras tanto, lo marca `paid_on_closed` para devolverlo desde Stripe.
 - `supabase/tests/037_online_payments.test.sql` (20 pruebas).
 
+## Alta directa y quién paga cada club
+
+Migración `20261210000100_self_signup.sql`:
+
+- `club_subscriptions.billing`: `self` (se dio de alta solo y paga con tarjeta), `institution` (lo paga una institución) o `invoice` (a medida, factura). También `signed_up_by` y `terms_accepted_at`. Los clubes ya vinculados a una institución pasan a `institution`; el resto, a `invoice`.
+- `plans.trial_days` (30): días de prueba del alta directa. El precio sigue en `plans.monthly_price_cents` y `plans.is_public` abre o cierra el alta directa.
+- `private.club_billing(club)`: modo, estado, fin de la prueba, si tiene tarjeta y `read_only` (solo clubes `self`: prueba o último mes pagado acabados hace más de 7 días sin pago). Va en `my_club_context` como `billing`; la app impide cambios al equipo del club en solo lectura (`authorizeClubAction`).
+- `signup_club(nombre, dirección, deporte, zona horaria)`: cualquier persona con correo confirmado; crea el club en prueba con ella de administradora. Máximo 3 por persona. `club_slug_available` comprueba la dirección.
+- `club_subscription(club)` (administradores), `platform_set_pricing`, `platform_set_billing` y `platform_billing` (plataforma).
+- Stripe copia el estado de cada suscripción con `/api/stripe/billing` (solo toca clubes `self`); pagar pasa el club de `trial` a `active`.
+- Pruebas: `supabase/tests/045_self_signup.test.sql` (20).
+
 ## Fotos y vídeos del equipo
 
 Migración `20261209000100_photos.sql` (módulo `photos`, en el plan base; permiso `photos.manage`, de administración y entrenadores):

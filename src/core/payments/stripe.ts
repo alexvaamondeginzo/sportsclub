@@ -13,3 +13,6 @@ export function stripeClient(): Stripe | null {
 }
 
 export const onlinePaymentsConfigured = () => Boolean(serverEnv().STRIPE_SECRET_KEY && serverEnv().STRIPE_WEBHOOK_SECRET);
+
+/** The clubs' own subscriptions to MAGMA (Stripe Billing on MAGMA's account): the key plus the second webhook. */
+export const billingConfigured = () => Boolean(serverEnv().STRIPE_SECRET_KEY && serverEnv().STRIPE_BILLING_WEBHOOK_SECRET);

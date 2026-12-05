@@ -1042,42 +1042,51 @@ export type Database = {
       };
       club_subscriptions: {
         Row: {
+          billing: string;
           cancel_at: string | null;
           canceled_at: string | null;
           club_id: string;
           current_period_end: string | null;
           current_period_start: string | null;
           plan_key: string;
+          signed_up_by: string | null;
           status: Database["public"]["Enums"]["subscription_status"];
           stripe_customer_id: string | null;
           stripe_subscription_id: string | null;
+          terms_accepted_at: string | null;
           trial_ends_at: string | null;
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
+          billing?: string;
           cancel_at?: string | null;
           canceled_at?: string | null;
           club_id: string;
           current_period_end?: string | null;
           current_period_start?: string | null;
           plan_key: string;
+          signed_up_by?: string | null;
           status?: Database["public"]["Enums"]["subscription_status"];
           stripe_customer_id?: string | null;
           stripe_subscription_id?: string | null;
+          terms_accepted_at?: string | null;
           trial_ends_at?: string | null;
           updated_at?: string;
         };
         Update: {
+          billing?: string;
           cancel_at?: string | null;
           canceled_at?: string | null;
           club_id?: string;
           current_period_end?: string | null;
           current_period_start?: string | null;
           plan_key?: string;
+          signed_up_by?: string | null;
           status?: Database["public"]["Enums"]["subscription_status"];
           stripe_customer_id?: string | null;
           stripe_subscription_id?: string | null;
+          terms_accepted_at?: string | null;
           trial_ends_at?: string | null;
           updated_at?: string;
         };
@@ -1095,6 +1104,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "plans";
             referencedColumns: ["key"];
+          },
+          {
+            foreignKeyName: "club_subscriptions_signed_up_by_fkey";
+            columns: ["signed_up_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
           },
         ];
       };
@@ -3265,6 +3281,7 @@ export type Database = {
           max_staff: number | null;
           monthly_price_cents: number | null;
           name: string;
+          trial_days: number;
         };
         ComputedFields: never;
         Insert: {
@@ -3275,6 +3292,7 @@ export type Database = {
           max_staff?: number | null;
           monthly_price_cents?: number | null;
           name: string;
+          trial_days?: number;
         };
         Update: {
           active?: boolean;
@@ -3284,6 +3302,7 @@ export type Database = {
           max_staff?: number | null;
           monthly_price_cents?: number | null;
           name?: string;
+          trial_days?: number;
         };
         Relationships: [];
       };
@@ -6444,6 +6463,7 @@ export type Database = {
           venue_name: string;
         }[];
       };
+      club_slug_available: { Args: { p_slug: string }; Returns: boolean };
       club_staff: {
         Args: { p_club: string };
         Returns: {
@@ -6461,6 +6481,21 @@ export type Database = {
           member_id: string;
           role: string;
           user_id: string;
+        }[];
+      };
+      club_subscription: {
+        Args: { p_club: string };
+        Returns: {
+          cancel_at: string;
+          has_card: boolean;
+          mode: string;
+          period_end: string;
+          plan_name: string;
+          price_cents: number;
+          read_only: boolean;
+          status: Database["public"]["Enums"]["subscription_status"];
+          stripe_customer_id: string;
+          trial_ends_at: string;
         }[];
       };
       collect_sepa_batch: {
@@ -6828,6 +6863,18 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: string;
       };
+      platform_billing: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          club_id: string;
+          has_card: boolean;
+          mode: string;
+          period_end: string;
+          read_only: boolean;
+          status: Database["public"]["Enums"]["subscription_status"];
+          trial_ends_at: string;
+        }[];
+      };
       platform_clubs: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -6862,6 +6909,18 @@ export type Database = {
       platform_invite_admin: {
         Args: { p_club: string; p_email: string };
         Returns: string;
+      };
+      platform_set_billing: {
+        Args: { p_club: string; p_mode: string; p_trial_ends_at?: string };
+        Returns: undefined;
+      };
+      platform_set_pricing: {
+        Args: {
+          p_price_cents: number;
+          p_signup_open: boolean;
+          p_trial_days: number;
+        };
+        Returns: undefined;
       };
       player_family: {
         Args: { p_club: string; p_player: string };
@@ -7138,6 +7197,15 @@ export type Database = {
           quantity: number;
           size: string;
         }[];
+      };
+      signup_club: {
+        Args: {
+          p_name: string;
+          p_slug: string;
+          p_sport: string;
+          p_timezone?: string;
+        };
+        Returns: string;
       };
       sticker_album: {
         Args: { p_player: string };

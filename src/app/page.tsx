@@ -29,6 +29,12 @@ export default function Home() {
               <Link href="/signup">Crear cuenta</Link>
             </Button>
           </div>
+          <p className="mt-6 text-lg">
+            ¿Llevas un club?{" "}
+            <Link href="/alta" className="underline underline-offset-4">
+              Dalo de alta y pruébalo gratis
+            </Link>
+          </p>
 
         </div>
         <footer className="flex gap-6 border-t border-border pt-5 text-sm text-muted-foreground">

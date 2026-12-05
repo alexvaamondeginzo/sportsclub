@@ -272,6 +272,7 @@ describe("volcano · tools per person", () => {
       permissions: new Set(permissions),
       modules: new Set(modules),
       branding: { displayName: "X", logoPath: null, primaryColor: "#000", secondaryColor: "#000", contactEmail: null, contactPhone: null, address: null, website: null, whiteLabel: false },
+      billing: null,
     }) as TenantContext;
   const scope = (c: TenantContext): VolcanoScope => ({ kind: "club", db: {} as Db, user: { id: "u", email: "e", fullName: "" }, ctx: c, now: new Date() });
   const all = ["players", "training", "treasury", "comms", "competitions", "bookings", "tournaments", "volcano"];

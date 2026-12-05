@@ -7,6 +7,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { createClient } from "@/core/db/server";
 import { CreateClubForm } from "@/modules/platform/components/create-club-form";
+import { PricingForm } from "@/modules/billing/components/platform-billing-forms";
+import { BILLING_MODE_LABELS } from "@/modules/billing/schemas";
 import { INSTITUTION_KIND_LABELS, type InstitutionKind } from "@/modules/institutions/catalog";
 import { CreateInstitutionForm } from "@/modules/institutions/components/forms";
 import { ClubStatusBadge } from "@/modules/platform/components/status";
@@ -31,6 +33,18 @@ export default function PlatformPage() {
         </h1>
         <Suspense fallback={<Skeleton className="mt-6 h-40 w-full" />}>
           <ClubTable />
+        </Suspense>
+      </section>
+      <section aria-labelledby="pricing" className="grid gap-6">
+        <h2 id="pricing" className="text-[clamp(2.25rem,5vw,3.75rem)]">
+          Precio y alta directa
+        </h2>
+        <p className="max-w-2xl text-lg text-muted-foreground">
+          Para los clubes que se dan de alta solos en /alta: prueba gratis y después suscripción mensual con tarjeta. Los de instituciones y los «a medida»
+          no pagan por aquí.
+        </p>
+        <Suspense fallback={<Skeleton className="h-40 w-full" />}>
+          <Pricing />
         </Suspense>
       </section>
       <section aria-labelledby="inst">
@@ -77,7 +91,8 @@ export default function PlatformPage() {
 
 async function ClubTable() {
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("platform_clubs");
+  const [{ data, error }, { data: billing }] = await Promise.all([supabase.rpc("platform_clubs"), supabase.rpc("platform_billing")]);
+  const bill = new Map((billing ?? []).map((b) => [b.club_id, b]));
   if (error) return <p className="mt-6 text-destructive">No se han podido cargar los clubes.</p>;
   if (!data?.length) return <p className="mt-6 text-muted-foreground">Todavía no hay ningún club.</p>;
   return (
@@ -87,6 +102,7 @@ async function ClubTable() {
           <TableRow>
             <TableHead>Club</TableHead>
             <TableHead>Estado</TableHead>
+            <TableHead>Pago</TableHead>
             <TableHead className="text-right">Miembros</TableHead>
             <TableHead className="text-right">Jugadores</TableHead>
             <TableHead>Administración</TableHead>
@@ -107,6 +123,10 @@ async function ClubTable() {
               <TableCell>
                 <ClubStatusBadge status={c.status} />
               </TableCell>
+              <TableCell className="text-sm text-muted-foreground">
+                {bill.get(c.club_id) ? BILLING_MODE_LABELS[bill.get(c.club_id)!.mode as keyof typeof BILLING_MODE_LABELS] : "—"}
+                {bill.get(c.club_id)?.read_only ? <Badge variant="destructive" className="ml-2">Impago</Badge> : null}
+              </TableCell>
               <TableCell className="figure text-right text-lg">{c.active_members}</TableCell>
               <TableCell className="figure text-right text-lg">{c.players}</TableCell>
               <TableCell>
@@ -124,6 +144,12 @@ async function ClubTable() {
       </Table>
     </div>
   );
+}
+
+async function Pricing() {
+  const supabase = await createClient();
+  const { data: plan } = await supabase.from("plans").select("monthly_price_cents, trial_days, is_public").eq("key", "base").maybeSingle();
+  return <PricingForm priceCents={plan?.monthly_price_cents ?? null} trialDays={plan?.trial_days ?? 30} open={plan?.is_public ?? false} />;
 }
 
 async function InstitutionTable() {

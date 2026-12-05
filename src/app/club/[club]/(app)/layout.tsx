@@ -11,6 +11,7 @@ import { getSessionUser } from "@/core/auth/session";
 import { getTenantContext, requireTenant } from "@/core/tenant/context";
 import { clubMetadata } from "@/modules/branding/metadata";
 import { OfflineProvider } from "@/modules/offline/components/offline-provider";
+import { BillingNotice } from "@/modules/billing/components/billing-notice";
 import { ClubHeader } from "@/modules/site/components/club-header";
 import { headerMember } from "@/modules/site/member-nav";
 
@@ -50,6 +51,7 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/club/[clu
       {!ctx.branding.whiteLabel ? <AppSplash /> : null}
       <div className="site min-h-dvh max-md:pb-16 print:pb-0" style={siteBrandVars({ primary: ctx.branding.primaryColor }) as CSSProperties}>
         <ClubHeader slug={ctx.slug} clubName={ctx.branding.displayName} logoUrl={clubAssetUrl(ctx.branding.logoPath)} member={member} />
+        <BillingNotice ctx={ctx} />
         <OfflineProvider userId={user?.id ?? null}>
           <main>{children}</main>
         </OfflineProvider>

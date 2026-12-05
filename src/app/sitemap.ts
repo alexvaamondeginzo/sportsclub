@@ -6,5 +6,5 @@ import { publicEnv } from "@/core/env";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const base = publicEnv().NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
-  return [{ url: base }, { url: `${base}/legal/privacidad` }, { url: `${base}/legal/terminos` }];
+  return [{ url: base }, { url: `${base}/alta` }, { url: `${base}/legal/privacidad` }, { url: `${base}/legal/terminos` }];
 }

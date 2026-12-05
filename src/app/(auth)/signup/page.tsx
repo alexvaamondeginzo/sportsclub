@@ -11,7 +11,7 @@ export default function SignUpPage(props: PageProps<"/signup">) {
   return (
     <AuthShell
       title="Crear cuenta"
-      description="Para unirte a un club necesitas la invitación que te envíe el club."
+      description={<Suspense fallback="Para unirte a un club necesitas la invitación que te envíe el club."><Intro searchParams={props.searchParams} /></Suspense>}
       footer={
         <Suspense>
           <LoginLink searchParams={props.searchParams} />
@@ -51,4 +51,11 @@ async function LoginLink({ searchParams }: { searchParams: PageProps<"/signup">[
       </Link>
     </p>
   );
+}
+
+async function Intro({ searchParams }: { searchParams: PageProps<"/signup">["searchParams"] }) {
+  const sp = await searchParams;
+  return sp.next === "/alta"
+    ? "Con esta cuenta administrarás tu club. Después de confirmar el correo, sigues con el alta."
+    : "Para unirte a un club necesitas la invitación que te envíe el club.";
 }

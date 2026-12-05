@@ -22,6 +22,8 @@ const serverSchema = z.object({
   STRIPE_SECRET_KEY: z.string().regex(/^(rk|sk)_(test|live)_[A-Za-z0-9]{10,}$/).optional(),
   // Signing secret of the webhook endpoint that listens to connected accounts (whsec_…).
   STRIPE_WEBHOOK_SECRET: z.string().regex(/^whsec_[A-Za-z0-9]{10,}$/).optional(),
+  // Signing secret of the second endpoint, for MAGMA's own account: the clubs' subscriptions (whsec_…).
+  STRIPE_BILLING_WEBHOOK_SECRET: z.string().regex(/^whsec_[A-Za-z0-9]{10,}$/).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;
@@ -48,6 +50,7 @@ export function serverEnv(): ServerEnv {
     VAPID_SUBJECT: process.env.VAPID_SUBJECT || undefined,
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY || undefined,
     STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET || undefined,
+    STRIPE_BILLING_WEBHOOK_SECRET: process.env.STRIPE_BILLING_WEBHOOK_SECRET || undefined,
   });
   return cached;
 }

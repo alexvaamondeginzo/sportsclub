@@ -1,3 +1,4 @@
+import { setupSteps } from "@/modules/billing/setup";
 import { KeepForOffline } from "@/modules/offline/components/keep-for-offline";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
@@ -38,7 +39,7 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
   const treasuryStaff = ctx.modules.has("treasury") && can(ctx, "treasury.read.all");
   const training = ctx.modules.has("training");
 
-  const [sessions, unread, summary, invitations, players, familyData, alerts, photoRequests] = await Promise.all([
+  const [sessions, unread, summary, invitations, players, familyData, alerts, photoRequests, setup] = await Promise.all([
     training
       ? supabase
           .rpc("club_sessions", {
@@ -81,6 +82,8 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
     ctx.modules.has("photos") && can(ctx, "photos.manage")
       ? supabase.rpc("photo_removal_queue", { p_club: ctx.clubId }).then((r) => (r.data ?? []).length)
       : Promise.resolve(0),
+    // A club that signed up by itself: its getting-started guide while on trial.
+    can(ctx, "club.manage") && ctx.billing?.mode === "self" && ctx.billing.status === "trialing" ? setupSteps(ctx) : Promise.resolve(null),
   ]);
 
   const todays = sessions.filter((s) => localDate(s.starts_at, ctx.timezone) === today && (s.can_record || s.can_manage));
@@ -170,6 +173,10 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
   // Staff (admins, coaches, treasurers…)
   // ------------------------------------------------------------------
   const tiles: Tile[] = [];
+  if (setup && setup.some((st) => !st.done)) {
+    const done = setup.filter((st) => st.done).length;
+    tiles.push({ label: "Primeros pasos", value: `${done}/${setup.length}`, detail: setup.find((st) => !st.done)?.title ?? "", href: `${base}/gestion/empezar` });
+  }
   if (alerts !== null) {
     const people = alerts.filter((a) => a.kind !== "registration").length + alerts.filter((a) => a.kind === "registration").reduce((n, a) => n + (a.amount ?? 0), 0);
     tiles.push({

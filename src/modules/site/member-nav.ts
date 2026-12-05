@@ -54,6 +54,7 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
     multipleClubs: (myClubs?.length ?? 0) > 1,
     settingsHref: settings ? `/club/${ctx.slug}${settings.path}` : null,
     panelHref: nav.some((e) => e.id === "panel") ? `/club/${ctx.slug}/gestion/panel` : null,
+    subscriptionHref: ctx.permissions.has("club.manage") ? `/club/${ctx.slug}/gestion/suscripcion` : null,
     protectionHref: `/club/${ctx.slug}/proteccion`,
     items,
   };

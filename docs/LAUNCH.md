@@ -110,6 +110,16 @@ MAGMA es la plataforma de Stripe Connect; cada club conecta su propia cuenta y e
 5. Cada club: **Pagos → Cobro online → Conectar con Stripe**, termina el alta y pulsa **Activar el pago online**. Las familias ven «Pagar con tarjeta» en sus recibos pendientes.
 6. Prueba de punta a punta en el sandbox con la tarjeta `4242 4242 4242 4242`: el recibo pasa a *Pagado* solo y aparece el justificante.
 
+## 4 ter. Stripe: suscripción de los clubes que se dan de alta solos
+
+Los clubes que entran por `/alta` pagan a MAGMA con tarjeta (Stripe Billing, en la cuenta de MAGMA, no en la de los clubes). Los de una institución o «a medida» no pasan por aquí.
+
+1. **Consola de la plataforma → Precio y alta directa**: precio al mes (IVA incluido), días de prueba y si el alta directa está abierta.
+2. **Developers → Webhooks → Add destination**: URL `https://TU-DOMINIO/api/stripe/billing`, eventos de **tu cuenta** (*Your account*, no *Connected accounts*): `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated` y `customer.subscription.deleted`. Copia su *Signing secret* a Vercel como `STRIPE_BILLING_WEBHOOK_SECRET` y vuelve a desplegar.
+3. **Settings → Billing → Customer portal**: pulsa *Save* una vez (activa el portal donde los clubes cambian la tarjeta, descargan facturas o cancelan).
+4. La clave `STRIPE_SECRET_KEY` es la misma del pago online. Si es restringida (`rk_`), necesita además escritura en *Checkout Sessions*, *Customers*, *Subscriptions* y *Customer portal*.
+5. Al acabar la prueba hay 7 días de gracia; luego, un club que no paga queda en solo lectura para su equipo hasta que añada la tarjeta.
+
 ## 5. Sentry: errores
 
 1. Crea la organización en la **región UE** (`de.sentry.io`) y un proyecto *Next.js*. No hace falta instalar su asistente: la app envía los errores sola.

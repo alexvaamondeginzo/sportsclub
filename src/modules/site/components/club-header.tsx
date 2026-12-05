@@ -19,6 +19,7 @@ import {
   Settings,
   Shirt,
   Camera,
+  CreditCard,
   ChartColumn,
   ShieldCheck,
   Trophy,
@@ -77,6 +78,8 @@ export type HeaderMember = {
   settingsHref: string | null;
   /** «Panel del club»: alerts and growth (admins only). */
   panelHref: string | null;
+  /** «Suscripción»: how the club pays MAGMA (admins only). */
+  subscriptionHref: string | null;
   /** «Protección y ayuda»: the club's child protection delegate and the help form (every member). */
   protectionHref: string;
   /** Every section this person can open, in the order of the bar. */
@@ -200,6 +203,13 @@ function AccountMenu({ member }: { member: HeaderMember }) {
             </Link>
           </DropdownMenuItem>
         ) : null}
+        {member.subscriptionHref ? (
+          <DropdownMenuItem asChild>
+            <Link href={member.subscriptionHref}>
+              <CreditCard aria-hidden /> Suscripción
+            </Link>
+          </DropdownMenuItem>
+        ) : null}
         {member.settingsHref ? (
           <DropdownMenuItem asChild>
             <Link href={member.settingsHref}>
@@ -273,6 +283,11 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
           {member.panelHref ? (
             <Link href={member.panelHref} onClick={close} className="text-lg font-semibold">
               Panel del club
+            </Link>
+          ) : null}
+          {member.subscriptionHref ? (
+            <Link href={member.subscriptionHref} onClick={close} className="text-lg font-semibold">
+              Suscripción
             </Link>
           ) : null}
           {member.settingsHref ? (

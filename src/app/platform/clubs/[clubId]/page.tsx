@@ -9,6 +9,8 @@ import { setClubModule, setClubStatus, setClubWhiteLabel } from "@/modules/platf
 import { BackToPlatform, InviteAdminForm } from "@/modules/platform/components/create-club-form";
 import { ClubStatusBadge } from "@/modules/platform/components/status";
 import { clubIdSchema } from "@/modules/platform/schemas";
+import { BillingModeForm } from "@/modules/billing/components/platform-billing-forms";
+import { BILLING_MODE_LABELS } from "@/modules/billing/schemas";
 
 export const metadata: Metadata = { title: "Club" };
 
@@ -28,10 +30,12 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
   if (!clubIdSchema.safeParse(clubId).success) notFound();
 
   const supabase = await createClient();
-  const [{ data: clubs }, { data: modules }] = await Promise.all([
+  const [{ data: clubs }, { data: modules }, { data: billing }] = await Promise.all([
     supabase.rpc("platform_clubs"),
     supabase.from("modules").select("key, name, description, is_available, sort").order("sort"),
+    supabase.rpc("platform_billing"),
   ]);
+  const bill = billing?.find((b) => b.club_id === clubId);
   const club = clubs?.find((c) => c.club_id === clubId);
   if (!club) notFound();
   const enabled = new Set(club.modules ?? []);
@@ -71,6 +75,20 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
           ))}
         </div>
       </section>
+
+      {bill ? (
+        <section aria-labelledby="billing" className="grid gap-4">
+          <h2 id="billing" className="text-[clamp(2rem,4vw,3rem)]">
+            Forma de pago
+          </h2>
+          <p className="max-w-2xl text-muted-foreground">
+            {BILLING_MODE_LABELS[bill.mode as keyof typeof BILLING_MODE_LABELS]} · {bill.status}
+            {bill.has_card ? " · con tarjeta" : ""}
+            {bill.read_only ? " · en solo lectura por impago" : ""}. Si pasa a una institución o a factura, Stripe deja de tocarlo (cancela su suscripción con tarjeta en Stripe si la tenía).
+          </p>
+          <BillingModeForm clubId={club.club_id} mode={bill.mode as "self" | "institution" | "invoice"} trialEndsOn={bill.trial_ends_at ? bill.trial_ends_at.slice(0, 10) : null} />
+        </section>
+      ) : null}
 
       <section aria-labelledby="white-label" className="grid gap-4">
         <h2 id="white-label" className="text-[clamp(2rem,4vw,3rem)]">
