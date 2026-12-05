@@ -191,6 +191,15 @@ export default async function seedDemo() {
   }
   const gameRows = must(await db.from("games").insert(games).select("id, group_id, status"), "games");
   const playedGameId = gameRows.find((r) => r.group_id === groups[0].id && r.status === "played")!.id;
+  // Who scored in last weekend's games, for the statistics.
+  const goals = [];
+  for (const r of gameRows.filter((x) => x.status === "played")) {
+    const gi = groups.findIndex((g) => g.id === r.group_id);
+    const g = groups[gi];
+    const n = [3, 2, 1, 4, 2, 5][gi];
+    for (let k = 0; k < n; k++) goals.push({ club_id: clubId, game_id: r.id, kind: "score" as const, side: "for" as const, points: 1, minute: 8 + k * 17, player_id: g.players[(k * 3 + 2) % g.players.length], created_by: adminId });
+  }
+  if (goals.length) await check(db.from("game_events").insert(goals), "goals");
   const live = must(
     await db.from("games").insert({ club_id: clubId, group_id: groups[0].id, opponent: "UD Costa Norte", starts_at: new Date(now - 38 * 60_000).toISOString(), is_home: true, place: "Campo Municipal Los Arenales", competition: "Liga", status: "scheduled", live_started_at: new Date(now - 38 * 60_000).toISOString(), score_for: 1, score_against: 0, created_by: adminId }).select("id").single(),
     "live game",
