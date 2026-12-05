@@ -7,7 +7,9 @@ import { DEMO, OUT, PASSWORD, readIds } from "./demo";
  * Each scene writes <name>.webm, stills (<name>-N.png at 3×) and
  * <name>.json with the moment of each step, for the edit.
  */
-const PHONE = { ...devices["iPhone 13"], locale: "es-ES", timezoneId: "Europe/Madrid" };
+// A phone-sized window (the app's mobile layout). Not Chromium's mobile emulation: with it,
+// taps land off target when the page zooms.
+const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, userAgent: devices["iPhone 13"].userAgent, locale: "es-ES", timezoneId: "Europe/Madrid" };
 const SIZE = { width: 780, height: 1688 };
 
 // A soft circle wherever the screen is touched, so the viewer sees the taps.
