@@ -80,7 +80,7 @@ export default async function seedDemo() {
     await db.from("charges").insert(players.map((p) => ({ club_id: club.id, player_id: p.id, fee_plan_id: fee.id, period, kind: "membership_fee", description: "Cuota de diciembre", amount_cents: 3500, due_on: period.replace(/01$/, "05") }))).select("id"),
     "charges",
   );
-  await check(db.from("payments").insert(charges.slice(0, 9).map((c, i) => ({ club_id: club.id, charge_id: c.id, amount_cents: 3500, method: i % 3 ? "transfer" : "cash", recorded_by: users[DEMO.admin.email] }))), "payments");
+  await check(db.from("payments").insert(charges.slice(0, 9).map((c, i) => ({ club_id: club.id, charge_id: c.id, amount_cents: 3500, method: i % 3 ? "bank_transfer" : "cash", recorded_by: users[DEMO.admin.email] }))), "payments");
 
   // A notice with a poll the families have already answered.
   const notice = must(await db.from("announcements").insert({ club_id: club.id, author_id: users[DEMO.admin.email], title: "Partido del sábado en Getafe", body: "Salimos a las 9:00 desde el campo. Necesitamos coches para ir todos juntos." }).select("id").single(), "notice");
