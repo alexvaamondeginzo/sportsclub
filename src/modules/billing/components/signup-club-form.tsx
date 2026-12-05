@@ -12,6 +12,10 @@ export function SignupClubForm() {
   const [state, action] = useActionState(signupClub, null);
   const [slug, setSlug] = useState("");
   const [edited, setEdited] = useState(false);
+  // Controlled: React clears uncontrolled fields after each attempt, and a refused one must keep them.
+  const [sport, setSport] = useState("");
+  const [timezone, setTimezone] = useState("Atlantic/Canary");
+  const [terms, setTerms] = useState(false);
   return (
     <form action={action} className="grid gap-6" noValidate>
       <TextField
@@ -42,12 +46,21 @@ export function SignupClubForm() {
           name="sport"
           label="Deporte"
           options={[{ value: "", label: "Elige uno" }, ...SPORTS.map((s) => ({ value: s, label: SPORT_TERMS[s].label }))]}
+          value={sport}
+          onChange={(e) => setSport(e.target.value)}
           state={state}
         />
-        <SelectField name="timezone" label="Dónde está" options={SIGNUP_TIMEZONES.map((t) => ({ value: t.value, label: t.label }))} state={state} />
+        <SelectField
+          name="timezone"
+          label="Dónde está"
+          options={SIGNUP_TIMEZONES.map((t) => ({ value: t.value, label: t.label }))}
+          value={timezone}
+          onChange={(e) => setTimezone(e.target.value)}
+          state={state}
+        />
       </div>
       <label className="flex items-start gap-3">
-        <input type="checkbox" name="terms" className="mt-1 size-5 accent-foreground" />
+        <input type="checkbox" name="terms" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-1 size-5 accent-foreground" />
         <span>
           Acepto las{" "}
           <Link href="/legal/terminos" target="_blank" className="underline underline-offset-4">
