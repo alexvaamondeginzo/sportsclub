@@ -41,6 +41,9 @@ jobs:
       - run: npm run build
       - name: Record the scenes
         run: npx playwright test -c playwright.recordings.config.ts
+      - name: Show what the page looked like when a scene failed
+        if: failure()
+        run: find test-results -name error-context.md -print -exec cat {} \; || true
       - name: Publish to the recordings branch
         run: |
           cd recordings

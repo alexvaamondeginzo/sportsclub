@@ -13,6 +13,6 @@ export default defineConfig({
   timeout: 120_000,
   reporter: "list",
   globalSetup: "./tests/recordings/demo.ts",
-  use: { baseURL: "http://localhost:3000", locale: "es-ES" },
+  use: { baseURL: "http://localhost:3000", locale: "es-ES", actionTimeout: 15_000 },
   webServer: { command: "npm run start", url: "http://localhost:3000/api/health", reuseExistingServer: false, timeout: 60_000 },
 });
