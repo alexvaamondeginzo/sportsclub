@@ -137,8 +137,8 @@ export default async function seedDemo() {
 
   // The player who signs in: Adrián, of the first team, with his card.
   const adrian = await user(DEMO.player.email, DEMO.player.name);
-  await check(db.from("players").update({ user_id: adrian }).eq("id", playerAccountId), "player account");
   await check(db.from("club_members").insert({ club_id: clubId, user_id: adrian, role: "player" }), "player member");
+  await check(db.from("players").update({ user_id: adrian }).eq("id", playerAccountId), "player account");
   await check(db.from("player_cards").insert({ club_id: clubId, player_id: playerAccountId }), "player card");
 
   // Training: this week and last, Monday/Wednesday/Friday-ish per team; past ones with attendance.
