@@ -33,6 +33,8 @@ const ON: Record<AttendanceStatus, string> = {
  * "all present" and one save. Players whose family said they would not
  * come start as "excused". Someone who comes to try is added from here.
  */
+const OFFLINE_SAVED = "Sin conexión: la lista queda guardada en el móvil y se enviará sola cuando vuelva la cobertura.";
+
 export function AttendanceTaker({
   slug,
   sessionId,
@@ -65,6 +67,8 @@ export function AttendanceTaker({
   const [result, setResult] = useState<ActionResult<unknown> | null>(null);
   const [pending, start] = useTransition();
   const recorded = roster.some((r) => r.attendance);
+  // Once the list kept on the phone has gone out, say so instead of the offline note.
+  const shown: ActionResult<unknown> | null = result?.ok && result.message === OFFLINE_SAVED && !queued ? { ok: true, message: "Lista enviada al volver la conexión." } : result;
   const counts = ATTENDANCE_STATUSES.map((s) => [s, Object.values(marks).filter((m) => m === s).length] as const);
 
   if (roster.length === 0)
@@ -81,7 +85,7 @@ export function AttendanceTaker({
     const keep = () => {
       if (!userId) return setResult({ ok: false, error: "Sin conexión. Vuelve a intentarlo cuando tengas cobertura." });
       addJob({ kind: "attendance", userId, label: "Lista del entrenamiento", payload: { slug, sessionId, entries, markedAt } });
-      setResult({ ok: true, message: "Sin conexión: la lista queda guardada en el móvil y se enviará sola cuando vuelva la cobertura." });
+      setResult({ ok: true, message: OFFLINE_SAVED });
     };
     if (!navigator.onLine) return keep();
     start(async () => {
@@ -149,8 +153,8 @@ export function AttendanceTaker({
         <Button type="button" size="lg" onClick={save} disabled={pending}>
           {pending ? "Guardando…" : recorded || queued ? "Guardar cambios" : "Guardar lista"}
         </Button>
-        {queued && !result ? <p className="text-sm text-muted-foreground">Guardada en el móvil, pendiente de enviar.</p> : null}
-        <FormMessage state={result} />
+        {queued && !shown ? <p className="text-sm text-muted-foreground">Guardada en el móvil, pendiente de enviar.</p> : null}
+        <FormMessage state={shown} />
       </div>
       {canAdd ? <TrialForm slug={slug} sessionId={sessionId} /> : null}
     </div>
