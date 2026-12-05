@@ -1,4 +1,5 @@
 import { setupSteps } from "@/modules/billing/setup";
+import { placeWithArticle } from "@/core/sports";
 import { KeepForOffline } from "@/modules/offline/components/keep-for-offline";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
@@ -259,7 +260,7 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
       ) : null}
       {todays.length > 0 ? (
         <div className="grid gap-3">
-          <h3 className="display text-2xl text-muted-foreground">En {ctx.terms.place === "pista" ? "la pista" : `el ${ctx.terms.place}`} hoy</h3>
+          <h3 className="display text-2xl text-muted-foreground">En {placeWithArticle(ctx.terms.place)} hoy</h3>
           <ul className="border-t border-border">
             {todays.map((s) => {
               const done = s.recorded > 0;

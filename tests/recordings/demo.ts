@@ -30,7 +30,7 @@ export const OTHER_CLUBS = [
   { slug: "cn-corales", name: "CN Corales", sport: "natacion", logo: "corales.png", cover: null, primary: "#0284c7", secondary: "#082f49", admin: { email: "elena.prieto@demo.magma.test", name: "Elena Prieto" }, groups: ["Máster", "Absoluto", "Infantil", "Alevín"] },
 ] as const;
 
-const FIRST = ["Hugo", "Lucía", "Pablo", "Martina", "Álvaro", "Sara", "Daniel", "Paula", "Adrián", "Carla", "Marcos", "Elena", "Mario", "Noa", "Iker", "Vega", "Leo", "Alba", "Bruno", "Irene", "Diego", "Claudia", "Hugo", "Nerea", "Gonzalo", "Lola", "Rubén", "Aitana", "Óscar", "Julia", "Samuel", "Valeria", "Izan", "Carmen", "Raúl", "Ainhoa"];
+const FIRST = ["Hugo", "Lucía", "Pablo", "Martina", "Álvaro", "Sara", "Daniel", "Paula", "Adrián", "Carla", "Marcos", "Elena", "Mario", "Noa", "Iker", "Vega", "Leo", "Alba", "Bruno", "Irene", "Diego", "Claudia", "Pedro", "Nerea", "Gonzalo", "Lola", "Rubén", "Aitana", "Óscar", "Julia", "Samuel", "Valeria", "Izan", "Carmen", "Raúl", "Ainhoa"];
 const LAST = ["García", "Martín", "Sánchez", "López", "Díaz", "Moreno", "Romero", "Navarro", "Torres", "Ruiz", "Gil", "Serrano", "Castro", "Ortega", "Rubio", "Molina", "Delgado", "Ramos", "Vega", "Prieto", "Iglesias", "Cabrera", "Medina", "Herrera"];
 
 // CD Arenales: team, category, birth year, lead coach (index into COACHES), size, fee.
@@ -89,12 +89,20 @@ export default async function seedDemo() {
     if (o.cover) await check(db.from("club_sites").upsert({ club_id: club.id, hero_path: await upload(club.id, "hero", o.cover) }, { onConflict: "club_id" }), "cover");
     return club.id;
   };
+  // Made-up names, none repeated.
   let n = 0;
+  const used = new Set<string>();
   const person = () => {
-    const first = FIRST[n % FIRST.length];
-    const last = `${LAST[(n * 7) % LAST.length]} ${LAST[(n * 11 + 3) % LAST.length]}`;
-    n++;
-    return { first_name: first, last_name: last };
+    for (;;) {
+      const first = FIRST[n % FIRST.length];
+      const a = LAST[(n * 5 + Math.floor(n / FIRST.length)) % LAST.length];
+      const b = LAST[(n * 7 + 3 + 2 * Math.floor(n / FIRST.length)) % LAST.length];
+      n++;
+      const key = `${first} ${a} ${b}`;
+      if (a === b || used.has(key)) continue;
+      used.add(key);
+      return { first_name: first, last_name: `${a} ${b}` };
+    }
   };
   const day = (offsetDays: number, hour: number, minute = 0) => {
     const d = new Date();
@@ -140,6 +148,10 @@ export default async function seedDemo() {
   await check(db.from("club_members").insert({ club_id: clubId, user_id: adrian, role: "player" }), "player member");
   await check(db.from("players").update({ user_id: adrian }).eq("id", playerAccountId), "player account");
   await check(db.from("player_cards").insert({ club_id: clubId, player_id: playerAccountId }), "player card");
+  await check(
+    db.from("consents").insert(["data_processing", "image_rights", "communications", "travel", "health", "stickers"].map((kind) => ({ club_id: clubId, player_id: playerAccountId, kind: kind as "data_processing", method: "app" as const, document_version: "2026-11-v1", granted_by: adrian }))),
+    "consents",
+  );
 
   // Training: this week and last, Monday/Wednesday/Friday-ish per team; past ones with attendance.
   const slots = [[17, 30], [18, 0], [18, 30], [19, 30], [20, 0], [20, 30]];

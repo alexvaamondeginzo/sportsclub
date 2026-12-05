@@ -51,6 +51,7 @@ jobs:
           [[ "$SPEC" =~ ^[a-z]+$ ]] || { echo "Nombre no válido"; exit 1; }
           npx playwright test -c playwright.recordings.config.ts "tests/recordings/$SPEC.rec.ts"
       - name: Turn the frame folders into videos
+        if: always()
         run: |
           sudo apt-get install -y -qq ffmpeg > /dev/null
           cd recordings
@@ -64,8 +65,9 @@ jobs:
         if: failure()
         run: find test-results -name error-context.md -print -exec cat {} \; || true
       - name: Publish to the recordings branch
+        if: always()
         run: |
-          cd recordings
+          cd recordings || exit 0
           rm -rf tmp-* demo.json
           git init -q -b recordings
           git add .

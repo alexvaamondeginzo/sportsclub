@@ -51,5 +51,8 @@ export function sportTerms(sport: string | null | undefined): SportTerms {
   return isSport(sport) ? SPORT_TERMS[sport] : DEFAULT_TERMS;
 }
 
+/** The place with its article: «el campo», «la pista», «la piscina». */
+export const placeWithArticle = (place: string) => `${["pista", "piscina"].includes(place) ? "la" : "el"} ${place}`;
+
 /** «pista» → «Pista». */
 export const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
