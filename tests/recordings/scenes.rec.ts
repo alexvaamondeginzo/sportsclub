@@ -1,0 +1,84 @@
+import { writeFileSync } from "node:fs";
+import { devices, expect, test, type Browser, type Page } from "@playwright/test";
+import { DEMO, OUT, PASSWORD, readIds } from "./demo";
+
+/**
+ * Scenes for the social videos, recorded on a phone-sized screen at 2×.
+ * Each scene writes <name>.webm, stills (<name>-N.png at 3×) and
+ * <name>.json with the moment of each step, for the edit.
+ */
+const PHONE = { ...devices["iPhone 13"], locale: "es-ES", timezoneId: "Europe/Madrid" };
+const SIZE = { width: 780, height: 1688 };
+
+// A soft circle wherever the screen is touched, so the viewer sees the taps.
+const TOUCHES = `addEventListener('pointerdown', (e) => {
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;z-index:2147483647;pointer-events:none;width:46px;height:46px;border-radius:50%;' +
+    'left:' + (e.clientX - 23) + 'px;top:' + (e.clientY - 23) + 'px;background:rgba(255,255,255,.35);border:3px solid #fff;' +
+    'box-shadow:0 0 0 2px rgba(0,0,0,.25);transition:transform .45s ease-out,opacity .45s ease-out;transform:scale(.6)';
+  document.documentElement.appendChild(d);
+  requestAnimationFrame(() => { d.style.transform = 'scale(1.25)'; d.style.opacity = '0'; });
+  setTimeout(() => d.remove(), 600);
+}, true);`;
+
+async function signedIn(browser: Browser, email: string) {
+  const ctx = await browser.newContext(PHONE);
+  const page = await ctx.newPage();
+  await page.goto("/login");
+  await page.getByRole("textbox", { name: "Correo electrónico" }).fill(email);
+  await page.getByLabel("Contraseña").fill(PASSWORD);
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await expect(page).not.toHaveURL(/\/login/, { timeout: 20_000 });
+  const state = await ctx.storageState();
+  await ctx.close();
+  return state;
+}
+
+async function scene(browser: Browser, name: string, email: string, run: (page: Page, mark: (label: string) => Promise<void>) => Promise<void>) {
+  const storageState = await signedIn(browser, email);
+  const ctx = await browser.newContext({ ...PHONE, storageState, recordVideo: { dir: `${OUT}/tmp-${name}`, size: SIZE } });
+  const t0 = Date.now();
+  const marks: { t: number; label: string }[] = [];
+  let shot = 0;
+  const page = await ctx.newPage();
+  await page.addInitScript(TOUCHES);
+  const mark = async (label: string) => {
+    marks.push({ t: (Date.now() - t0) / 1000, label });
+    await page.screenshot({ path: `${OUT}/${name}-${++shot}.png` });
+  };
+  await run(page, mark);
+  await page.waitForTimeout(800);
+  await ctx.close();
+  await page.video()?.saveAs(`${OUT}/${name}.webm`);
+  writeFileSync(`${OUT}/${name}.json`, JSON.stringify(marks, null, 2));
+}
+
+test("01 · sin cobertura en el pabellón", async ({ browser }) => {
+  const { sessionId } = readIds();
+  await scene(browser, "01-sin-cobertura", DEMO.coach.email, async (page, mark) => {
+    await page.goto(`/club/${DEMO.slug}/entrenamientos/${sessionId}`);
+    const hugo = page.getByRole("group", { name: "Asistencia de Hugo García" });
+    await hugo.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, -140));
+    await page.waitForTimeout(1200);
+    await mark("lista");
+    await page.context().setOffline(true);
+    await page.waitForTimeout(1500);
+    await mark("sin-conexion");
+    for (const [who, status] of [["Lucía Martín", "Tarde"], ["Pablo Sánchez", "Ausente"], ["Sara Moreno", "Tarde"], ["Daniel Romero", "Ausente"]] as const) {
+      await page.getByRole("group", { name: `Asistencia de ${who}` }).getByRole("button", { name: status }).click();
+      await page.waitForTimeout(700);
+    }
+    await mark("marcados");
+    await page.getByRole("button", { name: /Guardar (lista|cambios)/ }).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    await page.getByRole("button", { name: /Guardar (lista|cambios)/ }).click();
+    await expect(page.getByText(/Sin conexión · 1 cambio guardado en el móvil/)).toBeVisible();
+    await page.waitForTimeout(1800);
+    await mark("guardado-en-el-movil");
+    await page.context().setOffline(false);
+    await expect(page.getByText(/cambio guardado en el móvil|pendiente de enviar/)).toHaveCount(0, { timeout: 30_000 });
+    await mark("enviada");
+    await page.waitForTimeout(1500);
+  });
+});

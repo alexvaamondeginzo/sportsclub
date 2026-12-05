@@ -1,0 +1,49 @@
+name: Grabar vídeos de la app
+
+# Records the scenes of the social-media videos in the real app, in a demo
+# club with made-up people, on a throwaway local stack. The videos and
+# stills are pushed to the «recordings» branch (replaced each run).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: supabase/setup-cli@v1.7.3
+        with:
+          version: 2.121.0
+      - name: Start local Supabase
+        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,supavisor,postgres-meta
+      - name: Point the app at the local stack
+        run: |
+          supabase status -o json > /tmp/sb.json
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$(jq -r '.API_URL' /tmp/sb.json)"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$(jq -r '.PUBLISHABLE_KEY // .ANON_KEY' /tmp/sb.json)"
+            echo "SUPABASE_SECRET_KEY=$(jq -r '.SECRET_KEY // .SERVICE_ROLE_KEY' /tmp/sb.json)"
+            echo "NEXT_PUBLIC_SITE_URL=http://localhost:3000"
+            echo "REC_PASSWORD=$(openssl rand -hex 16)"
+          } >> "$GITHUB_ENV"
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Record the scenes
+        run: npx playwright test -c playwright.recordings.config.ts
+      - name: Publish to the recordings branch
+        run: |
+          cd recordings
+          rm -rf tmp-* demo.json
+          git init -q -b recordings
+          git add .
+          git -c user.name="magma-bot" -c user.email="bot@users.noreply.github.com" commit -q -m "Grabaciones ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" recordings
