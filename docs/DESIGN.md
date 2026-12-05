@@ -203,3 +203,11 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - **Subir**: «Subir fotos» abre la galería o la cámara del móvil, admite varias; el navegador las pasa a WebP (1600 px y miniatura de 480 px, sin la ubicación) y las sube una a una con «Subiendo 3 de 12…».
 - **Vídeos**: «Enlace del vídeo» (https) y título; se listan con el origen («En YouTube», «En Google Drive»…).
 - **Inicio** (quien gestiona fotos): tarjeta «Fotos por revisar» cuando una familia pide retirar una foto.
+
+## Sin cobertura (diciembre de 2026)
+
+- **Qué funciona sin señal**: pasar lista y apuntar el directo de un partido. Lo apuntado queda en el móvil (`localStorage`, cola `magma-offline-queue-v1`, `src/core/offline/queue.ts`) y se envía solo al volver la conexión (cada 20 s mientras quede algo, y al recuperar la red).
+- **Aviso** (abajo, en todas las páginas del club): «Sin conexión · 2 cambios guardados en el móvil. Se enviarán solos.», «Enviando…», «Enviar ahora» y, si algo no entra, el motivo con «Entendido».
+- **Lista**: «Sin conexión: la lista queda guardada en el móvil…». La última versión de cada lista sustituye a la anterior. Al enviarla lleva la hora en que se pasó: si otra persona marcó a un jugador después, gana esa marca y el entrenador lo ve («Otra persona cambió después a Lucía Pérez: se queda su marca.»). «Añadir jugador a prueba» necesita conexión.
+- **Directo**: cada botón funciona sin señal; el marcador grande ya cuenta lo pendiente y debajo sale «En el móvil, pendiente de enviar» con cada línea (se puede quitar). Cada evento lleva un id creado en el móvil: enviarlo dos veces lo guarda una vez. Borrar una línea sin señal queda en «Se borrará al volver la conexión». «Terminar partido» espera a que no quede nada pendiente y a tener conexión.
+- **Abrir páginas sin señal** (`public/sw.js`): el service worker guarda la última versión de las páginas de entrenamientos, de cada sesión y del directo, con sus scripts y estilos. El inicio prepara sola las sesiones de hoy de quien pasa lista y la lista de partidos, los directos de las próximas 24 h. Otra página sin conexión muestra `public/offline.html`. Al ir a `/login` (cerrar sesión) se borran las páginas guardadas; los cambios pendientes solo se envían con la sesión de quien los hizo.

@@ -236,9 +236,17 @@ export async function startLive(formData: FormData): Promise<void> {
   revalidatePath(live$(ctx.slug, v.gameId!), "layout");
 }
 
-export async function addLiveEvent(_prev: ActionResult | null, formData: FormData): Promise<ActionResult> {
-  const parsed = parseForm(liveEventSchema, formData);
-  if (parsed.error) return parsed.error;
+/**
+ * One thing that happened in the match. Called from the live console, at
+ * once or later from the phone's queue when there was no signal: the event
+ * id comes from the phone, so sending it twice records it once.
+ */
+export async function saveLiveEvent(input: unknown): Promise<ActionResult> {
+  const parsed = liveEventSchema.extend({ eventId: uuid }).safeParse(input);
+  if (!parsed.success) {
+    const fields = z.flattenError(parsed.error).fieldErrors as Record<string, string[]>;
+    return fail(fields.minute?.[0] ? `Minuto: ${fields.minute[0]}` : "Revisa lo que has apuntado.", fields);
+  }
   const d = { ...parsed.data, ...parsed.data.evt };
   const ctx = await authorizeClubAction(d.slug, competitions);
   if (!ctx) return fail(NOT_ALLOWED);
@@ -249,6 +257,7 @@ export async function addLiveEvent(_prev: ActionResult | null, formData: FormDat
   if (d.kind === "note" && !d.note) return fail("Escribe la nota.", { note: ["Escribe la nota."] });
   const supabase = await createClient();
   const { error } = await supabase.from("game_events").insert({
+    id: d.eventId,
     club_id: ctx.clubId,
     game_id: d.gameId,
     minute: d.minute,
@@ -259,19 +268,23 @@ export async function addLiveEvent(_prev: ActionResult | null, formData: FormDat
     player_out_id: d.kind === "sub" ? d.playerOutId : null,
     note: d.note,
   });
-  if (error) return fail(friendlyDbError(error));
+  // 23505: it was already recorded (the first attempt got through but its answer did not).
+  if (error && error.code !== "23505") return fail(friendlyDbError(error));
   revalidatePath(`${live$(ctx.slug, d.gameId)}/directo`);
   return ok("Apuntado.");
 }
 
-export async function deleteLiveEvent(formData: FormData): Promise<void> {
-  const v = formToObject(formData);
-  if (!uuid.safeParse(v.eventId).success || !uuid.safeParse(v.gameId).success) return;
-  const ctx = await authorizeClubAction(v.slug, competitions);
-  if (!ctx) return;
+/** Deletes a line of the live feed (also from the phone's queue: deleting it twice is harmless). */
+export async function removeLiveEvent(input: unknown): Promise<ActionResult> {
+  const parsed = z.object({ slug: z.string(), gameId: uuid, eventId: uuid }).safeParse(input);
+  if (!parsed.success) return fail("No se ha podido borrar.");
+  const ctx = await authorizeClubAction(parsed.data.slug, competitions);
+  if (!ctx) return fail(NOT_ALLOWED);
   const supabase = await createClient();
-  await supabase.from("game_events").delete().eq("id", v.eventId!).eq("club_id", ctx.clubId);
-  revalidatePath(`${live$(ctx.slug, v.gameId!)}/directo`);
+  const { error } = await supabase.from("game_events").delete().eq("id", parsed.data.eventId).eq("club_id", ctx.clubId);
+  if (error) return fail(friendlyDbError(error));
+  revalidatePath(`${live$(ctx.slug, parsed.data.gameId)}/directo`);
+  return ok("Borrado.");
 }
 
 /** Ends the match: score and each player's sheet from the live events. */

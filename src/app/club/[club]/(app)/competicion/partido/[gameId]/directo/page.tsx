@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { X } from "lucide-react";
 import { BackLink, SectionTitle } from "@/components/layout/page-header";
-import { PendingButton } from "@/components/forms/form-controls";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { formatDateTime } from "@/lib/dates";
-import { deleteLiveEvent, startLive } from "@/modules/coach/actions";
+import { startLive } from "@/modules/coach/actions";
 import { AutoRefresh } from "@/modules/coach/components/auto-refresh";
-import { FinishLiveForm, LiveConsole } from "@/modules/coach/components/live-console";
+import { DeleteLiveEventButton, FinishLiveForm, LiveConsole, LiveScoreNumber } from "@/modules/coach/components/live-console";
 import { hasLiveCards, liveMinute, liveScore, scoreButtons } from "@/modules/coach/live";
 import { requireCompetitions } from "@/modules/competitions/access";
 import { fullName } from "@/modules/competitions/catalog";
@@ -46,7 +44,7 @@ async function Live({ params }: { params: PageProps<"/club/[club]/competicion/pa
   const live = !!g.live_started_at && !g.live_ended_at;
   const score = liveScore(feed);
   const us = ctx.branding.displayName;
-  const [home, away, h, a] = g.is_home ? [us, g.opponent, score.for, score.against] : [g.opponent, us, score.against, score.for];
+  const [home, away] = g.is_home ? [us, g.opponent] : [g.opponent, us];
   const now = new Date().getTime();
 
   return (
@@ -70,9 +68,7 @@ async function Live({ params }: { params: PageProps<"/club/[club]/competicion/pa
         )}
         <div className="grid w-full max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-4">
           <span className="display text-right text-2xl sm:text-3xl">{home}</span>
-          <span className="figure text-7xl tabular-nums sm:text-8xl" aria-live="polite">
-            {h}–{a}
-          </span>
+          <LiveScoreNumber gameId={g.id} serverFor={score.for} serverAgainst={score.against} isHome={g.is_home} />
           <span className="display text-left text-2xl sm:text-3xl">{away}</span>
         </div>
         {kind === "volleyball" ? <p className="text-sm text-muted-foreground">Puntos apuntados en directo; el resultado por sets va en la ficha.</p> : null}
@@ -131,14 +127,14 @@ async function Live({ params }: { params: PageProps<"/club/[club]/competicion/pa
                 {e.note ? <span className="block text-sm text-muted-foreground">{e.note}</span> : null}
               </span>
               {manage && live ? (
-                <form action={deleteLiveEvent}>
-                  <input type="hidden" name="slug" value={ctx.slug} />
-                  <input type="hidden" name="gameId" value={g.id} />
-                  <input type="hidden" name="eventId" value={e.id} />
-                  <PendingButton aria-label="Borrar esta línea" className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
-                    <X className="size-4" aria-hidden />
-                  </PendingButton>
-                </form>
+                <DeleteLiveEventButton
+                  slug={ctx.slug}
+                  gameId={g.id}
+                  eventId={e.id}
+                  side={e.kind === "score" ? (e.side as "for" | "against") : null}
+                  points={e.kind === "score" ? (e.points ?? 1) : null}
+                  label={`${e.kind === "score" ? label(e.points ?? 1) : (KIND_TEXT[e.kind] ?? "Nota")} · min ${e.minute}`}
+                />
               ) : (
                 <span />
               )}

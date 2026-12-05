@@ -1,3 +1,4 @@
+import { KeepForOffline } from "@/modules/offline/components/keep-for-offline";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { SectionTitle } from "@/components/layout/page-header";
@@ -238,6 +239,8 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
   return (
     <section id="hoy" aria-labelledby="t-hoy" className="grid scroll-mt-28 gap-6">
       <SectionTitle id="t-hoy">Hoy</SectionTitle>
+      {/* Today's sessions open without signal too (the phone keeps them). */}
+      <KeepForOffline urls={todays.filter((s) => s.status !== "cancelled" && s.can_record).map((s) => `${base}/entrenamientos/${s.id}`)} />
       {tiles.length > 0 ? (
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {tiles.slice(0, 8).map((t) => (

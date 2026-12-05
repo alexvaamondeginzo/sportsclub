@@ -1,6 +1,8 @@
 "use client";
 
 import { useActionState, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useOfflineJobs, useOfflineUser, useOnline } from "@/core/offline/hooks";
+import { addJob, isNetworkFailure, type AttendanceJob } from "@/core/offline/queue";
 import { FormMessage, SubmitButton, TextField } from "@/components/forms/form-controls";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -49,10 +51,18 @@ export function AttendanceTaker({
     () => Object.fromEntries(roster.map((r) => [r.player_id, r.attendance ?? (r.rsvp === "no" ? "excused" : "present")])) as Record<string, AttendanceStatus>,
     [roster],
   );
+  const userId = useOfflineUser();
+  const jobs = useOfflineJobs();
+  // A list taken without signal and not sent yet: it is what the coach last saw, so it shows again.
+  const queued = jobs.find((j): j is AttendanceJob & (typeof jobs)[number] => j.kind === "attendance" && j.userId === userId && j.payload.sessionId === sessionId);
+  const queuedMarks = useMemo(
+    () => (queued ? (Object.fromEntries(queued.payload.entries.map((e) => [e.playerId, e.status])) as Record<string, AttendanceStatus>) : {}),
+    [queued],
+  );
   const [chosen, setMarks] = useState<Record<string, AttendanceStatus>>({});
   // Rows added later (a player on trial) take their saved mark until touched.
-  const marks = useMemo(() => ({ ...initial, ...chosen }), [initial, chosen]);
-  const [result, setResult] = useState<ActionResult | null>(null);
+  const marks = useMemo(() => ({ ...initial, ...queuedMarks, ...chosen }), [initial, queuedMarks, chosen]);
+  const [result, setResult] = useState<ActionResult<unknown> | null>(null);
   const [pending, start] = useTransition();
   const recorded = roster.some((r) => r.attendance);
   const counts = ATTENDANCE_STATUSES.map((s) => [s, Object.values(marks).filter((m) => m === s).length] as const);
@@ -66,10 +76,21 @@ export function AttendanceTaker({
     );
 
   function save() {
+    const entries = Object.entries(marks).map(([playerId, status]) => ({ playerId, status }));
+    const markedAt = new Date().toISOString();
+    const keep = () => {
+      if (!userId) return setResult({ ok: false, error: "Sin conexión. Vuelve a intentarlo cuando tengas cobertura." });
+      addJob({ kind: "attendance", userId, label: "Lista del entrenamiento", payload: { slug, sessionId, entries, markedAt } });
+      setResult({ ok: true, message: "Sin conexión: la lista queda guardada en el móvil y se enviará sola cuando vuelva la cobertura." });
+    };
+    if (!navigator.onLine) return keep();
     start(async () => {
-      setResult(
-        await saveAttendance({ slug, sessionId, entries: Object.entries(marks).map(([playerId, status]) => ({ playerId, status })) }),
-      );
+      try {
+        setResult(await saveAttendance({ slug, sessionId, entries }));
+      } catch (e) {
+        if (isNetworkFailure(e)) keep();
+        else setResult({ ok: false, error: "No se ha podido guardar la lista. Vuelve a intentarlo." });
+      }
     });
   }
 
@@ -126,8 +147,9 @@ export function AttendanceTaker({
       </ul>
       <div className="flex flex-wrap items-center gap-4">
         <Button type="button" size="lg" onClick={save} disabled={pending}>
-          {pending ? "Guardando…" : recorded ? "Guardar cambios" : "Guardar lista"}
+          {pending ? "Guardando…" : recorded || queued ? "Guardar cambios" : "Guardar lista"}
         </Button>
+        {queued && !result ? <p className="text-sm text-muted-foreground">Guardada en el móvil, pendiente de enviar.</p> : null}
         <FormMessage state={result} />
       </div>
       {canAdd ? <TrialForm slug={slug} sessionId={sessionId} /> : null}
@@ -138,6 +160,7 @@ export function AttendanceTaker({
 /** «Añadir jugador a prueba»: name, surname and an optional phone. */
 function TrialForm({ slug, sessionId }: { slug: string; sessionId: string }) {
   const [open, setOpen] = useState(false);
+  const online = useOnline();
   const [state, action] = useActionState(addTrialPlayer, null);
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -148,8 +171,8 @@ function TrialForm({ slug, sessionId }: { slug: string; sessionId: string }) {
       <div className="grid gap-3">
         {state?.ok ? <FormMessage state={state} /> : null}
         <div>
-          <Button type="button" variant="outline" onClick={() => setOpen(true)}>
-            Añadir jugador a prueba
+          <Button type="button" variant="outline" onClick={() => setOpen(true)} disabled={!online}>
+            {online ? "Añadir jugador a prueba" : "Añadir jugador a prueba (necesita conexión)"}
           </Button>
         </div>
       </div>
@@ -165,7 +188,9 @@ function TrialForm({ slug, sessionId }: { slug: string; sessionId: string }) {
       <TextField name="lastName" label="Apellidos" required autoComplete="off" state={state} />
       <TextField name="phone" label="Teléfono de contacto" type="tel" autoComplete="off" state={state} />
       <div className="flex gap-2">
-        <SubmitButton pendingLabel="Añadiendo…">Añadir</SubmitButton>
+        <SubmitButton pendingLabel="Añadiendo…" disabled={!online}>
+          Añadir
+        </SubmitButton>
         <Button type="button" variant="ghost" onClick={() => setOpen(false)}>
           Cerrar
         </Button>

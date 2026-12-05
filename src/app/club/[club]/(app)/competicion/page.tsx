@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { formatDate, formatDateTime } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import { KeepForOffline } from "@/modules/offline/components/keep-for-offline";
 import { requireCompetitions } from "@/modules/competitions/access";
 import { GAME_STATUS_LABELS } from "@/modules/competitions/catalog";
 import { FormChips } from "@/modules/competitions/components/charts";
@@ -99,8 +100,15 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
     );
   };
 
+  // Matches of the next 24 hours: their live page opens without signal too.
+  const soon = new Date(Date.parse(now) + 86_400_000).toISOString();
+  const keep = manage
+    ? list.filter((g) => g.status === "scheduled" && g.starts_at <= soon && g.starts_at >= new Date(Date.parse(now) - 4 * 3_600_000).toISOString())
+    : [];
+
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
+      <KeepForOffline urls={keep.map((g) => `/club/${ctx.slug}/competicion/partido/${g.id}/directo`)} />
       <PageHeader title="Partidos" description="Convocatorias, resultados y estadísticas de la temporada.">
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="outline">

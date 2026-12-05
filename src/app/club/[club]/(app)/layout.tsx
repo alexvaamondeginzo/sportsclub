@@ -7,8 +7,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { clubAssetUrl } from "@/core/branding/assets";
 import { BrandStyleTag } from "@/core/branding/brand-style-tag";
 import { siteBrandVars } from "@/core/branding/theme";
+import { getSessionUser } from "@/core/auth/session";
 import { getTenantContext, requireTenant } from "@/core/tenant/context";
 import { clubMetadata } from "@/modules/branding/metadata";
+import { OfflineProvider } from "@/modules/offline/components/offline-provider";
 import { ClubHeader } from "@/modules/site/components/club-header";
 import { headerMember } from "@/modules/site/member-nav";
 
@@ -40,7 +42,7 @@ export default function ClubLayout({ children, params }: LayoutProps<"/club/[clu
 async function ClubShell({ params, children }: { params: LayoutProps<"/club/[club]">["params"]; children: React.ReactNode }) {
   const { club } = await params;
   const ctx = await requireTenant(club);
-  const member = await headerMember(ctx);
+  const [member, user] = await Promise.all([headerMember(ctx), getSessionUser()]);
 
   return (
     <>
@@ -48,7 +50,9 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/club/[clu
       {!ctx.branding.whiteLabel ? <AppSplash /> : null}
       <div className="site min-h-dvh max-md:pb-16 print:pb-0" style={siteBrandVars({ primary: ctx.branding.primaryColor }) as CSSProperties}>
         <ClubHeader slug={ctx.slug} clubName={ctx.branding.displayName} logoUrl={clubAssetUrl(ctx.branding.logoPath)} member={member} />
-        <main>{children}</main>
+        <OfflineProvider userId={user?.id ?? null}>
+          <main>{children}</main>
+        </OfflineProvider>
         {!ctx.branding.whiteLabel ? <ClubCredit /> : null}
       </div>
     </>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sin conexión · MAGMA</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #0b0b0c; color: #f4f4f5; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 32rem; padding: 2rem; }
+  h1 { font-size: 2rem; line-height: 1.1; margin: 0 0 1rem; }
+  p { color: #a1a1aa; margin: 0 0 1rem; }
+  button { margin-top: .5rem; font: inherit; padding: .75rem 1.25rem; border: 0; border-radius: 999px; background: #f4f4f5; color: #0b0b0c; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sin conexión</h1>
+  <p>Esta página no está guardada en el móvil. Sin cobertura se pueden abrir los entrenamientos y los directos que ya hayas visto antes con conexión (y los de hoy, que la app guarda sola al abrir el inicio).</p>
+  <p>Lo que apuntes sin conexión se guarda en el móvil y se envía solo en cuanto vuelva la señal.</p>
+  <button type="button" onclick="history.length > 1 ? history.back() : location.reload()">Volver</button>
+</main>
+</body>
+</html>

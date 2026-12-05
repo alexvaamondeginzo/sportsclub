@@ -211,3 +211,9 @@ Migración `20261202000100_security.sql`, decisiones de la dirección del proyec
 - **Guardia de funciones**: `001_schema_guards` falla si una función `security definer` de `public` ejecutable por `authenticated` no comprueba la identidad (`auth.uid()`, `auth.jwt()` o un ayudante `private.is_*`/`has_*`/`can_*`…).
 - **`/.well-known/security.txt`**: contacto para avisar de fallos de seguridad.
 - **CI**: CodeQL, `npm audit --omit=dev`, Dependabot y escaneo de secretos con gitleaks sobre todo el historial (`.gitleaks.toml`; solo se permiten los valores falsos de `tests/unit/`).
+
+## Fotos y uso sin cobertura (diciembre de 2026)
+
+- Las fotos de los álbumes están en un bucket privado (`club-photos`); el servidor firma enlaces de 1 h solo para las filas que RLS deja ver. El navegador las convierte a WebP (sin EXIF ni ubicación) y el servidor comprueba la firma real del fichero. Los ficheros huérfanos se borran en el cron diario.
+- El service worker solo guarda páginas de entrenamientos y del directo (respuestas 200 HTML propias, nunca redirecciones ni errores) y los ficheros estáticos con hash. Las borra al pasar por `/login`. Las cabeceras `Set-Cookie` no se guardan (el navegador no las expone en la caché).
+- La cola sin conexión guarda en `localStorage` lo mismo que se habría enviado (marcas de asistencia, eventos del directo); cada cambio lleva el usuario que lo hizo y solo se envía con su sesión. El servidor vuelve a comprobar permisos al recibirlos, como siempre.

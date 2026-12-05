@@ -189,28 +189,50 @@ export async function deleteSession(_prev: ActionResult | null, formData: FormDa
 // ------------------------------------------------------------------ attendance
 
 /** Saves the whole list at once; RLS checks the caller may record in this session. */
-export async function saveAttendance(input: unknown): Promise<ActionResult> {
+export async function saveAttendance(input: unknown): Promise<ActionResult<{ kept: string[] }>> {
   const parsed = attendanceSchema.safeParse(input);
   if (!parsed.success) return fail("Revisa la lista.");
   const ctx = await authorizeClubAction(parsed.data.slug, training);
   const user = await getSessionUser();
   if (!ctx || !user) return fail(NOT_ALLOWED);
   const supabase = await createClient();
-  const { error } = await supabase.from("attendance").upsert(
-    parsed.data.entries.map((e) => ({
-      club_id: ctx.clubId,
-      session_id: parsed.data.sessionId,
-      player_id: e.playerId,
-      status: e.status,
-      recorded_by: user.id,
-      recorded_at: new Date().toISOString(),
-    })),
-    { onConflict: "session_id,player_id" },
-  );
-  if (error) return fail(error.code === "42501" ? "No puedes pasar lista en esta sesión." : friendlyDbError(error));
+  // A list taken without signal keeps the time it was taken (never in the future, at most a week ago).
+  const now = Date.now();
+  const at = parsed.data.markedAt ? Math.min(now, Math.max(now - 7 * 86_400_000, Date.parse(parsed.data.markedAt))) : now;
+  const recordedAt = new Date(at).toISOString();
+  let entries = parsed.data.entries;
+  let kept: string[] = [];
+  if (parsed.data.markedAt) {
+    // The last change wins: whoever marked a player after this list was taken keeps their mark.
+    const { data: existing } = await supabase
+      .from("attendance")
+      .select("player_id, recorded_at, recorded_by")
+      .eq("session_id", parsed.data.sessionId)
+      .in("player_id", entries.map((e) => e.playerId));
+    const newer = new Set((existing ?? []).filter((r) => r.recorded_by !== user.id && Date.parse(r.recorded_at) > at).map((r) => r.player_id));
+    if (newer.size) {
+      const { data: people } = await supabase.from("players").select("first_name, last_name").in("id", [...newer]);
+      kept = (people ?? []).map((p) => `${p.first_name} ${p.last_name}`);
+      entries = entries.filter((e) => !newer.has(e.playerId));
+    }
+  }
+  if (entries.length) {
+    const { error } = await supabase.from("attendance").upsert(
+      entries.map((e) => ({
+        club_id: ctx.clubId,
+        session_id: parsed.data.sessionId,
+        player_id: e.playerId,
+        status: e.status,
+        recorded_by: user.id,
+        recorded_at: recordedAt,
+      })),
+      { onConflict: "session_id,player_id" },
+    );
+    if (error) return fail(error.code === "42501" ? "No puedes pasar lista en esta sesión." : friendlyDbError(error));
+  }
   revalidatePath(`/club/${ctx.slug}`, "layout");
   updateTag(clubTag(ctx.clubId));
-  return ok("Lista guardada.");
+  return ok(kept.length ? `Lista guardada. Otra persona cambió después a ${kept.join(", ")}: se queda su marca.` : "Lista guardada.", { kept });
 }
 
 /**

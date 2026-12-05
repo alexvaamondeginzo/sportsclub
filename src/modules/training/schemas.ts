@@ -50,6 +50,8 @@ export const attendanceSchema = z.object({
     .array(z.object({ playerId: z.uuid(), status: z.enum(ATTENDANCE_STATUSES) }))
     .min(1)
     .max(200),
+  /** When the list was taken on the phone (sent later if there was no signal). */
+  markedAt: z.iso.datetime({ offset: true }).optional(),
 });
 
 export const rsvpSchema = z.object({
