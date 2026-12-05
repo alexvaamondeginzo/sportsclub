@@ -118,7 +118,9 @@ export default async function seedDemo() {
   const groups: { id: string; team: (typeof TEAMS)[number]; players: string[] }[] = [];
   let playerAccountId = "";
   for (const [ti, t] of TEAMS.entries()) {
-    const cat = must(await db.from("categories").insert({ club_id: clubId, name: t.cat, sort: ti + 1 }).select("id").single(), "category");
+    // The club's sport already brings its categories; add only a missing one.
+    const found = await db.from("categories").select("id").eq("club_id", clubId).ilike("name", t.cat).maybeSingle();
+    const cat = found.data ?? must(await db.from("categories").insert({ club_id: clubId, name: t.cat, sort: 50 + ti }).select("id").single(), "category");
     const g = must(await db.from("groups").insert({ club_id: clubId, name: t.name, category_id: cat.id, season_id: season.id }).select("id").single(), "group");
     await check(db.from("group_coaches").insert({ club_id: clubId, group_id: g.id, member_id: coachMembers[t.coach], is_lead: true }), "group coach");
     const rows = Array.from({ length: t.size }, (_, i) => ({
