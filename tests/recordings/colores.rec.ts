@@ -32,7 +32,7 @@ test("ajustes", async ({ browser }) => {
   const cam = new Camera(page, "ajustes");
   await cam.go(`/club/${corales.slug}/gestion/ajustes`);
   await cam.hold(0.8);
-  const color = page.getByRole("textbox", { name: "Color principal" });
+  const color = page.getByRole("textbox", { name: "Color principal", exact: true });
   await cam.scroll(color, 1.6, 300);
   cam.mark("color");
   await cam.hold(0.5);
