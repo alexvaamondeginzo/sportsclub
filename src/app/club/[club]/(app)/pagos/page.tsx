@@ -102,9 +102,6 @@ async function Treasury({
             <Link href={`${base}/fees`}>Tipos de cuota</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href={`${base}/descuentos`}>Descuentos</Link>
-          </Button>
-          <Button asChild variant="outline">
             <Link href={`/club/${ctx.slug}/tienda`}>Tienda</Link>
           </Button>
           <Button asChild variant="outline">

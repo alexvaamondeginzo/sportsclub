@@ -12,10 +12,8 @@ import {
   endAssignment,
   generateCharges,
   registerPayment,
-  saveDiscountRules,
   saveFeePlan,
   saveTreasurySettings,
-  setLargeFamily,
   voidCharge,
 } from "../actions";
 import {
@@ -46,7 +44,7 @@ export function FeePlanForm({
   plan,
 }: {
   slug: string;
-  plan?: { id: string; name: string; kind: FeeKind; periodicity: Periodicity; amount_cents: number; discounts_apply: boolean; installments: number };
+  plan?: { id: string; name: string; kind: FeeKind; periodicity: Periodicity; amount_cents: number; installments: number };
 }) {
   const [state, action] = useActionState(saveFeePlan, null);
   const [periodicity, setPeriodicity] = useState<Periodicity>(plan?.periodicity ?? "monthly");
@@ -67,14 +65,7 @@ export function FeePlanForm({
         <SelectField name="kind" label="Tipo" defaultValue={plan?.kind ?? "membership_fee"} options={kindOptions} />
         <TextField name="amount" label="Importe (€)" inputMode="decimal" placeholder="30" defaultValue={centsToInput(plan?.amount_cents)} required state={state} />
       </div>
-      <div className="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_auto] md:items-end">
-        <label className="flex items-start gap-3 md:self-center">
-          <input type="checkbox" name="discountsApply" defaultChecked={plan?.discounts_apply ?? true} className="mt-1 size-5 accent-foreground" />
-          <span>
-            <span className="block">Se le aplican los descuentos del club</span>
-            <span className="block text-sm text-muted-foreground">Hermanos y familia numerosa. Quítalo en la licencia o el seguro, por ejemplo.</span>
-          </span>
-        </label>
+      <div className="grid gap-6 md:grid-cols-[minmax(0,2fr)_auto] md:items-end">
         {splittable ? (
           <SelectField
             name="installments"
@@ -108,65 +99,6 @@ export function GenerateChargesForm({ slug, label, day }: { slug: string; label:
   );
 }
 
-// ------------------------------------------------------------------ discounts
-
-export function DiscountRulesForm({
-  slug,
-  rules,
-}: {
-  slug: string;
-  rules: { sibling_second_pct: number; sibling_third_pct: number; large_family_pct: number };
-}) {
-  const [state, action] = useActionState(saveDiscountRules, null);
-  const pct = (n: number) => (n > 0 ? String(n) : "");
-  return (
-    <form action={action} className="grid max-w-4xl gap-6" noValidate>
-      <input type="hidden" name="slug" value={slug} />
-      <div className="grid gap-6 sm:grid-cols-3">
-        <TextField name="siblingSecondPct" label="2.º hermano (%)" inputMode="numeric" placeholder="0" defaultValue={pct(rules.sibling_second_pct)} state={state} />
-        <TextField name="siblingThirdPct" label="3.º hermano y siguientes (%)" inputMode="numeric" placeholder="0" defaultValue={pct(rules.sibling_third_pct)} state={state} />
-        <TextField name="largeFamilyPct" label="Familia numerosa (%)" inputMode="numeric" placeholder="0" defaultValue={pct(rules.large_family_pct)} state={state} />
-      </div>
-      <div className="flex flex-wrap items-center gap-4">
-        <SubmitButton pendingLabel="Guardando…">Guardar descuentos</SubmitButton>
-        <FormMessage state={state} />
-      </div>
-    </form>
-  );
-}
-
-export function LargeFamilyForm({
-  slug,
-  playerId,
-  largeFamily,
-  until,
-}: {
-  slug: string;
-  playerId: string;
-  largeFamily: boolean;
-  until: string | null;
-}) {
-  const [state, action] = useActionState(setLargeFamily, null);
-  const [checked, setChecked] = useState(largeFamily);
-  return (
-    <form action={action} className="flex flex-wrap items-end gap-x-6 gap-y-4" noValidate>
-      <input type="hidden" name="slug" value={slug} />
-      <input type="hidden" name="playerId" value={playerId} />
-      <label className="flex items-center gap-3 self-center">
-        <input type="checkbox" name="largeFamily" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="size-5 accent-foreground" />
-        <span>Familia numerosa</span>
-      </label>
-      {checked ? (
-        <TextField name="until" label="Título válido hasta" type="date" optional defaultValue={until ?? undefined} state={state} className="w-48" />
-      ) : null}
-      <SubmitButton variant="outline" size="sm" pendingLabel="Guardando…">
-        Guardar
-      </SubmitButton>
-      <FormMessage state={state} />
-    </form>
-  );
-}
-
 // ------------------------------------------------------------------ fees of a player
 
 export function AssignFeeForm({
@@ -187,7 +119,7 @@ export function AssignFeeForm({
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="playerId" value={playerId} />
       <SelectField name="feePlanId" label="Tipo de cuota" options={plans.map((p) => ({ value: p.id, label: p.label }))} state={state} />
-      <TextField name="customAmount" label="Importe propio (€)" inputMode="decimal" hint="Vacío = el de la cuota, con sus descuentos" state={state} />
+      <TextField name="customAmount" label="Importe propio (€)" inputMode="decimal" hint="Vacío = el de la cuota" state={state} />
       <TextField name="startsOn" label="Desde" type="date" defaultValue={today} required state={state} />
       <SubmitButton pendingLabel="Asignando…">Asignar</SubmitButton>
       <SelectField

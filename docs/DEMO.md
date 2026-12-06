@@ -6,7 +6,7 @@ Un club por deporte (`demo-futbol`, `demo-tenis`, `demo-natacion`…) con datos 
 
 - Temporada 2026/27, sus categorías, niveles, sede y campos/pistas/calles.
 - Dos grupos con horario (dos días por semana), 19 jugadores (uno «a prueba»), sesiones de las últimas cinco semanas con asistencia y de las dos próximas con respuestas, un día cerrado (Navidad) y una sesión suspendida.
-- Cuotas: mensual, matrícula y licencia; septiembre y octubre pagados, noviembre a medias; descuento de hermanos en la cuota de Marta.
+- Cuotas: mensual, matrícula y licencia; septiembre y octubre pagados, noviembre a medias.
 - Avisos (uno fijado y uno para un solo grupo).
 - Fase 1 (Cabildo): sexo y municipio de cada jugador (Leo practica deporte adaptado), contacto de emergencia, consentimientos de datos, imagen y viajes (registrados en papel), alergia de Marta con su consentimiento de salud, el entrenador como delegado de protección y siete gastos de la temporada, tres imputados a «Cabildo · deporte base 2026/27». Los documentos (certificados, reconocimientos) no se cargan: hay que subirlos desde la app.
 - **Deportes de equipo** (fútbol, fútbol sala, baloncesto, voleibol, rugby, lucha canaria): 16 partidos (12 jugados con convocatoria, titulares y estadísticas; uno próximo con convocatoria; otro sin ella). Sin torneos ni reservas.

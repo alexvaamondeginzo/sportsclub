@@ -162,11 +162,13 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 ## Seguridad de la cuenta (diciembre de 2026)
 
 - **Código de verificación** (`/login/codigo`): pantalla de entrada con un solo campo «Código de 6 cifras» (teclado numérico, autocompletado `one-time-code`) y «¿No eres tú? Salir».
-- **Mi cuenta → Verificación en dos pasos** (`/account/seguridad`): un botón para activarla; después, tres pasos numerados, el QR y la clave para escribir a mano, y el campo del primer código. Activada, muestra desde cuándo y «Quitar» con confirmación (el equipo de la plataforma no puede quitarla y se le explica).
+- **Mi cuenta → Verificación en dos pasos** (`/account/seguridad`): un botón para activarla; después, tres pasos numerados, el QR y la clave para escribir a mano, y el campo del primer código. Activada, muestra desde cuándo y «Quitar» con confirmación (el equipo de la plataforma no puede quitarla y se le explica). Desde el 6 de diciembre de 2026 solo la ven la cuenta de la plataforma y quien ya la tenía activada (para poder quitarla); las cuentas de los clubes no la ven.
 - **Sesión cerrada por inactividad**: el login lo explica en una línea («hemos cerrado tu sesión para proteger tus datos»).
 - Los mensajes de bloqueo (demasiados intentos, posible robot) dicen qué hacer: esperar unos minutos o recargar.
 
 ## Descuentos y plazos (diciembre de 2026)
+
+> Los descuentos automáticos se quitaron el 6 de diciembre de 2026: ya no hay pantalla de Descuentos, ni casilla de familia numerosa, ni «Se le aplican los descuentos del club». Quedan los plazos y el importe propio por jugador.
 
 - **Pagos → Descuentos**: tres porcentajes (2.º hermano, 3.º y siguientes, familia numerosa) y debajo, para comprobarlo, las familias de hermanos que detecta la app (orden y descuento de cada uno) y quién está marcado como familia numerosa.
 - **Tipos de cuota**: casilla «Se le aplican los descuentos del club» y, en las cuotas anuales o de una vez, «Cómo se paga» (de una vez o en 2–12 plazos mensuales). La lista dice «en 3 plazos · sin descuentos» cuando aplica.

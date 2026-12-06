@@ -42,37 +42,7 @@ export const feePlanSchema = z.object({
   kind: z.enum(FEE_KINDS, { error: "Elige el tipo." }),
   periodicity: z.enum(PERIODICITIES, { error: "Elige cada cuánto se cobra." }),
   amount,
-  discountsApply: z.enum(["on"]).optional().transform((v) => v === "on"),
   installments: installments.optional().default(1),
-});
-
-/** A whole percentage 0–100; empty means 0 (no discount). */
-const percent = z
-  .string()
-  .optional()
-  .transform((v, ctx) => {
-    const t = (v ?? "").replace("%", "").trim();
-    if (t === "") return 0;
-    const n = Number(t.replace(",", "."));
-    if (!Number.isInteger(n) || n < 0 || n > 100) {
-      ctx.addIssue({ code: "custom", message: "Escribe un porcentaje entero entre 0 y 100." });
-      return z.NEVER;
-    }
-    return n;
-  });
-
-export const discountRulesSchema = z.object({
-  slug,
-  siblingSecondPct: percent,
-  siblingThirdPct: percent,
-  largeFamilyPct: percent,
-});
-
-export const largeFamilySchema = z.object({
-  slug,
-  playerId: z.uuid(),
-  largeFamily: z.enum(["on"]).optional().transform((v) => v === "on"),
-  until: isoDay.optional(),
 });
 
 export const feePlanActiveSchema = z.object({ slug, feePlanId: z.uuid(), active: z.enum(["true", "false"]).transform((v) => v === "true") });

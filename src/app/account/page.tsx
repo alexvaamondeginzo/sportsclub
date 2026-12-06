@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { AppHeader } from "@/components/layout/app-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS, isRole } from "@/core/auth/roles";
-import { requireUser } from "@/core/auth/session";
+import { platformStatus, requireUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { brandStyle } from "@/core/branding/theme";
 import { initials } from "@/lib/text";
@@ -25,7 +25,15 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
   const user = await requireUser("/account");
   const { left } = await searchParams;
   const supabase = await createClient();
-  const [{ data: clubs }, { data: blockers }] = await Promise.all([supabase.rpc("my_clubs"), supabase.rpc("account_deletion_blockers")]);
+  const [{ data: clubs }, { data: blockers }, { data: factors }, platform] = await Promise.all([
+    supabase.rpc("my_clubs"),
+    supabase.rpc("account_deletion_blockers"),
+    supabase.auth.mfa.listFactors(),
+    platformStatus(),
+  ]);
+  // The second step is only for the platform console (and for whoever
+  // already turned it on, so they can turn it off): clubs do not use it.
+  const showMfa = platform !== "none" || (factors?.totp ?? []).some((f) => f.status === "verified");
   const soleAdminOf = (blockers ?? []).filter((b) => b.kind === "sole_admin").map((b) => b.club_name);
   const blockedMessage = soleAdminOf.length
     ? `Eres la única persona que administra ${soleAdminOf.join(", ")}. Antes de borrar tu cuenta, nombra a otra persona administradora desde Miembros.`
@@ -62,17 +70,19 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
           <PasswordForm />
         </section>
 
-        <section aria-labelledby="mfa" className="grid max-w-2xl gap-6">
-          <h2 id="mfa" className="text-[clamp(2.25rem,5vw,3.75rem)]">
-            Verificación en dos pasos
-          </h2>
-          <p className="text-muted-foreground">Además de la contraseña, te pedimos un código de 6 cifras de una app del móvil. Así nadie entra solo con tu contraseña.</p>
-          <div>
-            <Button asChild variant="outline">
-              <Link href="/account/seguridad">Configurar</Link>
-            </Button>
-          </div>
-        </section>
+        {showMfa ? (
+          <section aria-labelledby="mfa" className="grid max-w-2xl gap-6">
+            <h2 id="mfa" className="text-[clamp(2.25rem,5vw,3.75rem)]">
+              Verificación en dos pasos
+            </h2>
+            <p className="text-muted-foreground">Además de la contraseña, te pedimos un código de 6 cifras de una app del móvil. Así nadie entra solo con tu contraseña.</p>
+            <div>
+              <Button asChild variant="outline">
+                <Link href="/account/seguridad">Configurar</Link>
+              </Button>
+            </div>
+          </section>
+        ) : null}
 
         <section aria-labelledby="privacy" className="grid max-w-3xl gap-8">
           <h2 id="privacy" className="text-[clamp(2.25rem,5vw,3.75rem)]">

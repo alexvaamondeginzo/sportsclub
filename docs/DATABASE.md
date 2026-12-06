@@ -329,6 +329,8 @@ Migración `20261205000100_polls.sql`. Una encuesta va siempre dentro de un avis
 
 ## Descuentos y plazos
 
+> **Diciembre de 2026: los descuentos automáticos salen de la app** (`20261211000100_no_auto_discounts`). Cada club decide cómo cobra a cada familia con el importe propio de la ficha económica; las reglas se ponen a cero y la pantalla Pagos → Descuentos desaparece. Lo de abajo sigue en la base de datos, sin uso, y el pago a plazos funciona igual.
+
 Migración `20261204000100_discounts.sql`:
 
 - **Reglas del club** en `treasury_settings`: `sibling_second_pct`, `sibling_third_pct` y `large_family_pct` (0–100). No se suman: se aplica el mayor.

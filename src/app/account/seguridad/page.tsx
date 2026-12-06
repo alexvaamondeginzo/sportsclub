@@ -31,6 +31,11 @@ async function Security({ searchParams }: { searchParams: PageProps<"/account/se
   ]);
   const verified = (factors?.totp ?? []).filter((f) => f.status === "verified");
 
+  // Only the platform console asks for the second step; club accounts do
+  // not see it, unless they turned it on before and come to turn it off.
+  const isPlatform = platform !== "none";
+  if (!isPlatform && verified.length === 0) redirect("/account");
+
   // Set up but not typed in this session: the code comes first.
   if (verified.length > 0 && aal?.currentLevel !== "aal2") {
     redirect(`/login/codigo?next=${encodeURIComponent(next ?? "/account/seguridad")}`);
@@ -38,7 +43,7 @@ async function Security({ searchParams }: { searchParams: PageProps<"/account/se
   // Already done and came here on the way to somewhere else.
   if (verified.length > 0 && next) redirect(next);
 
-  const isPlatform = platform !== "none";
+
   const dateFmt = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "Europe/Madrid" });
 
   return (

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { centsToInput, formatEuros, formatIban, isMonth, isValidIban, monthLabel, monthRange, parseEuros, shiftMonth } from "@/modules/treasury/money";
-import { assignFeeSchema, discountRulesSchema, feePlanSchema, settingsSchema } from "@/modules/treasury/schemas";
+import { assignFeeSchema, feePlanSchema, settingsSchema } from "@/modules/treasury/schemas";
 
 const nb = (s: string) => s.replace(/ /g, " ");
 
@@ -59,22 +59,13 @@ describe("months", () => {
   });
 });
 
-describe("discounts and instalments", () => {
-  it("reads percentages, empty as no discount", () => {
-    const r = discountRulesSchema.safeParse({ slug: "c", siblingSecondPct: "10", siblingThirdPct: "", largeFamilyPct: "15 %" });
-    expect(r.success && r.data).toMatchObject({ siblingSecondPct: 10, siblingThirdPct: 0, largeFamilyPct: 15 });
-  });
-  it("rejects percentages out of range or with decimals", () => {
-    expect(discountRulesSchema.safeParse({ slug: "c", siblingSecondPct: "120" }).success).toBe(false);
-    expect(discountRulesSchema.safeParse({ slug: "c", siblingSecondPct: "7,5" }).success).toBe(false);
-    expect(discountRulesSchema.safeParse({ slug: "c", siblingSecondPct: "-5" }).success).toBe(false);
-  });
-  it("a fee plan admits discounts only when the box is ticked, and is paid at once by default", () => {
+describe("instalments", () => {
+  it("a fee plan is paid at once by default, or in up to 12 instalments", () => {
     const base = { slug: "c", name: "Matrícula", kind: "one_off", periodicity: "one_off", amount: "90" };
     const plain = feePlanSchema.safeParse(base);
-    expect(plain.success && plain.data).toMatchObject({ discountsApply: false, installments: 1 });
-    const split = feePlanSchema.safeParse({ ...base, discountsApply: "on", installments: "3" });
-    expect(split.success && split.data).toMatchObject({ discountsApply: true, installments: 3 });
+    expect(plain.success && plain.data).toMatchObject({ installments: 1 });
+    const split = feePlanSchema.safeParse({ ...base, installments: "3" });
+    expect(split.success && split.data).toMatchObject({ installments: 3 });
     expect(feePlanSchema.safeParse({ ...base, installments: "13" }).success).toBe(false);
   });
   it("a player's assignment keeps the plan's instalments unless one is chosen", () => {
