@@ -129,6 +129,18 @@ export class Camera {
     await this.settle(opts.wait ?? 700);
   }
 
+  /** Typing, one character per few frames, so the field fills in on screen. */
+  async type(target: Locator, text: string, perChar = 0.12) {
+    await target.click();
+    await target.press("ControlOrMeta+a");
+    await target.press("Backspace");
+    await this.hold(0.15);
+    for (const ch of text) {
+      await target.pressSequentially(ch);
+      await this.hold(perChar);
+    }
+  }
+
   async go(path: string) {
     await this.page.goto(path);
     await this.settle(900);
