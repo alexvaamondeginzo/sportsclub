@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Lock } from "lucide-react";
 import { SectionTitle } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS } from "@/core/auth/roles";
-import { getSessionUser } from "@/core/auth/session";
+import { getSessionUser, isPlatformAdmin } from "@/core/auth/session";
 import { DEFAULT_BRAND } from "@/core/branding/theme";
 import { createClient } from "@/core/db/server";
 import { can, getTenantContext, requireTenant, type TenantContext } from "@/core/tenant/context";
@@ -15,7 +15,7 @@ import { expiryOf } from "@/modules/documents/catalog";
 import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 import { UnreadAnnouncements } from "@/modules/announcements/components/unread-announcements";
-import { navLabel, visibleNav } from "@/modules/registry";
+import { PREVIEW_SECTIONS, navLabel, visibleNav } from "@/modules/registry";
 import { BrandArt } from "@/modules/site/components/brand-art";
 import { HomeToday } from "@/modules/site/components/home-today";
 import { getCoverPhoto } from "@/modules/site/public";
@@ -56,7 +56,7 @@ export default function ClubHome(props: PageProps<"/club/[club]/mi-zona">) {
 async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["params"] }) {
   const { club } = await params;
   const ctx = await requireTenant(club);
-  const [user, cover] = await Promise.all([getSessionUser(), getCoverPhoto(ctx.clubId)]);
+  const [user, cover, platformAdmin] = await Promise.all([getSessionUser(), getCoverPhoto(ctx.clubId), isPlatformAdmin()]);
   const firstName = user?.fullName.split(" ")[0];
   const admin = can(ctx, "members.manage");
   const nav = visibleNav(ctx);
@@ -107,6 +107,8 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
                 .map((entry, i) => {
                   // The first card in the club's colour, the rest as white cards.
                   const lead = i === 0;
+                  // Sections in progress: a lock and «Próximamente» for everyone but the platform admins.
+                  const locked = !platformAdmin && PREVIEW_SECTIONS.has(entry.id);
                   return (
                     <li key={entry.id}>
                       <Link
@@ -122,9 +124,10 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
                       >
                         <span className={`display min-w-0 text-[clamp(1.6rem,3vw,2.2rem)] break-words ${lead ? "text-white" : ""}`}>
                           {navLabel(entry, ctx.terms)}
+                          {locked ? <Lock aria-hidden className="ml-2 inline size-[0.7em] align-baseline text-muted-foreground" strokeWidth={1.75} /> : null}
                         </span>
                         <span className={`mt-1 flex items-end justify-between gap-2 text-sm ${lead ? "text-white/85" : "text-muted-foreground"}`}>
-                          {DESCRIPTIONS[entry.id] ?? ""}
+                          {locked ? "Próximamente" : (DESCRIPTIONS[entry.id] ?? "")}
                           <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
                         </span>
                       </Link>

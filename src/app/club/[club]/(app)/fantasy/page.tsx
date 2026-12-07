@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { AutoFilterForm } from "@/components/forms/auto-filter-form";
+import { ComingSoon } from "@/components/layout/coming-soon";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
-import { requireUser } from "@/core/auth/session";
+import { isPlatformAdmin, requireUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { requireTenant } from "@/core/tenant/context";
 import { formatDate } from "@/lib/dates";
@@ -36,6 +37,8 @@ async function Fantasy({
   const ctx = await requireTenant(club);
   if (!ctx.modules.has("fantasy") || !fantasySport(ctx.sport)) notFound();
   const user = await requireUser();
+  // Still in progress: only the platform admins get in.
+  if (!(await isPlatformAdmin())) return <ComingSoon title="Fantasy" />;
   const supabase = await createClient();
 
   // My players: myself as a player, or the children I look after.

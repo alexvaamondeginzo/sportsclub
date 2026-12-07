@@ -4,6 +4,7 @@ import { fileIs } from "@/core/security/file-signature";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { isPlatformAdmin } from "@/core/auth/session";
 import { createAdminClient } from "@/core/db/admin";
 import { createClient } from "@/core/db/server";
 import { fail, ok, type ActionResult } from "@/core/errors/result";
@@ -18,7 +19,7 @@ export async function openPack(formData: FormData): Promise<void> {
   const parsed = ref.safeParse(formToObject(formData));
   if (!parsed.success) return;
   const ctx = await authorizeClubAction(parsed.data.slug, { module: "stickers" });
-  if (!ctx) return;
+  if (!ctx || !(await isPlatformAdmin())) return;
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("sticker_open_pack", { p_player: parsed.data.playerId });
   const base = `/club/${ctx.slug}/cromos?jugador=${parsed.data.playerId}`;
@@ -38,6 +39,7 @@ export async function setPlayerPhoto(formData: FormData): Promise<ActionResult> 
   if (!(await fileIs(file, "image/webp"))) return fail("Ese archivo no es una foto válida. Prueba con otra.");
   const ctx = await authorizeClubAction(parsed.data.slug, { permission: "players.write" });
   if (!ctx) return fail("No tienes permiso para cambiar la ficha de este jugador.");
+  if (!(await isPlatformAdmin())) return fail("Los cromos estarán disponibles próximamente.");
   const supabase = await createClient();
   const { data: player } = await supabase.from("players").select("id").eq("id", parsed.data.playerId).eq("club_id", ctx.clubId).maybeSingle();
   if (!player) return fail("No se ha encontrado al jugador.");

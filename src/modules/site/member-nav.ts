@@ -1,19 +1,20 @@
 import "server-only";
 import { ROLE_LABELS } from "@/core/auth/roles";
-import { getSessionUser } from "@/core/auth/session";
+import { getSessionUser, isPlatformAdmin } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import type { TenantContext } from "@/core/tenant/context";
-import { navLabel, visibleNav } from "@/modules/registry";
+import { PREVIEW_SECTIONS, navLabel, visibleNav } from "@/modules/registry";
 import { volcanoSuggestions } from "@/modules/volcano/suggestions";
 import type { HeaderMember } from "./components/club-header";
 
 /** The one top bar of a club for this person: only the sections they can open, plus club settings in the account menu. */
 export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
   const supabase = await createClient();
-  const [user, { data: myClubs }, { data: unread }] = await Promise.all([
+  const [user, { data: myClubs }, { data: unread }, platformAdmin] = await Promise.all([
     getSessionUser(),
     supabase.rpc("my_clubs"),
     ctx.modules.has("comms") ? supabase.rpc("my_unread_announcements", { p_club: ctx.clubId }) : Promise.resolve({ data: 0 }),
+    isPlatformAdmin(),
   ]);
   const nav = visibleNav(ctx);
   const settings = nav.find((e) => e.id === "settings");
@@ -39,6 +40,8 @@ export async function headerMember(ctx: TenantContext): Promise<HeaderMember> {
       href: `/club/${ctx.slug}${e.path}`,
       icon: e.icon,
       badge: e.id === "comms" ? (unread ?? 0) : undefined,
+      // Sections in progress: a lock for everyone but the platform admins.
+      locked: !platformAdmin && PREVIEW_SECTIONS.has(e.id),
     }));
   // Families and players: their whole week in one place, right after Inicio.
   if (ctx.roles.includes("guardian") || ctx.roles.includes("player")) {

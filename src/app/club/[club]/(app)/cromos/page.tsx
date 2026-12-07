@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ComingSoon } from "@/components/layout/coming-soon";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { requireUser } from "@/core/auth/session";
+import { isPlatformAdmin, requireUser } from "@/core/auth/session";
 import { clubAssetUrl } from "@/core/branding/assets";
 import { createClient } from "@/core/db/server";
 import { requireTenant } from "@/core/tenant/context";
@@ -38,6 +39,8 @@ async function Stickers({
   const ctx = await requireTenant(club);
   if (!ctx.modules.has("stickers") || !ctx.modules.has("fantasy") || !fantasySport(ctx.sport)) notFound();
   const user = await requireUser();
+  // Still in progress: only the platform admins get in.
+  if (!(await isPlatformAdmin())) return <ComingSoon title="Cromos" />;
   const supabase = await createClient();
 
   // My players in the Fantasy (myself, or the children I look after).

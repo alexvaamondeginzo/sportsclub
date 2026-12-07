@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { isPlatformAdmin } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { friendlyDbError } from "@/core/errors/db";
 import { fail, ok, type ActionResult } from "@/core/errors/result";
@@ -38,6 +39,7 @@ export async function saveFantasyProfile(_prev: ActionResult | null, formData: F
   const d = parsed.data;
   const ctx = await authorizeClubAction(d.slug, { module: "fantasy" });
   if (!ctx) return fail("El fantasy no está activo en este club.");
+  if (!(await isPlatformAdmin())) return fail("El fantasy estará disponible próximamente.");
   const supabase = await createClient();
 
   const { data: existing } = await supabase.from("fantasy_profiles").select("player_id").eq("player_id", d.playerId).maybeSingle();

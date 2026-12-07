@@ -108,6 +108,13 @@ export const NAV: NavEntry[] = [
   },
 ];
 
+/**
+ * Sections still in progress (they need photos and data we do not have yet).
+ * Only platform admins can open them; everyone else sees them with a lock
+ * and «Próximamente». Remove an id from here to open it to everybody.
+ */
+export const PREVIEW_SECTIONS: ReadonlySet<string> = new Set(["fantasy", "stickers"]);
+
 export function visibleNav(ctx: {
   permissions: ReadonlySet<Permission>;
   modules: ReadonlySet<ModuleKey>;

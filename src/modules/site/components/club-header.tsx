@@ -29,6 +29,7 @@ import {
   Users,
   Wallet,
   X,
+  Lock,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -68,6 +69,8 @@ export type MemberNavItem = {
   href: string;
   icon: keyof typeof ICONS;
   badge?: number;
+  /** Still in progress («Próximamente»): shown with a closed lock. */
+  locked?: boolean;
 };
 
 export type HeaderMember = {
@@ -94,6 +97,16 @@ type Props = {
   logoUrl: string | null;
   member: HeaderMember;
 };
+
+/** The closed lock beside a section that is still in progress. */
+function LockMark({ className }: { className?: string }) {
+  return (
+    <>
+      <Lock aria-hidden className={cn("shrink-0 text-muted-foreground", className)} strokeWidth={1.75} />
+      <span className="sr-only"> (próximamente)</span>
+    </>
+  );
+}
 
 const badgeLabel = (n: number) => (n > 99 ? "99+" : String(n));
 const isActive = (pathname: string, href: string, home: string) => (href === home ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
@@ -152,6 +165,7 @@ export function ClubHeader({ slug, clubName, logoUrl, member }: Props) {
                   )}
                 >
                   {i.label}
+                  {i.locked ? <LockMark className="size-3.5" /> : null}
                   {i.badge ? (
                     <span className="rounded-full bg-[var(--site-brand,#111)] px-1.5 font-sans text-[0.7rem] leading-4 tracking-normal text-white">
                       {badgeLabel(i.badge)}
@@ -272,6 +286,7 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
               className="display flex items-center gap-3 py-1 text-[1.9rem] leading-tight uppercase aria-[current=page]:text-[var(--site-brand-light,#ff6a1a)]"
             >
               {i.label}
+              {i.locked ? <LockMark className="size-5" /> : null}
               {i.badge ? <span className="rounded-full bg-[var(--site-brand,#111)] px-2 font-sans text-xs leading-5 text-white">{badgeLabel(i.badge)}</span> : null}
             </Link>
           ))}
@@ -326,7 +341,7 @@ function BottomBar({ items, home, pathname }: { items: MemberNavItem[]; home: st
     >
       <ul className="grid" style={{ gridTemplateColumns: `repeat(${main.length + (more ? 1 : 0)}, minmax(0, 1fr))` }}>
         {main.map((i) => {
-          const Icon = ICONS[i.icon];
+          const Icon = i.locked ? Lock : ICONS[i.icon];
           const active = isActive(pathname, i.href, home);
           return (
             <li key={i.id}>
@@ -337,6 +352,7 @@ function BottomBar({ items, home, pathname }: { items: MemberNavItem[]; home: st
               >
                 <Icon aria-hidden className="size-6" strokeWidth={1.5} />
                 <span className="max-w-full truncate px-1">{i.label}</span>
+                {i.locked ? <span className="sr-only"> (próximamente)</span> : null}
                 {i.badge ? (
                   <span className="absolute top-2 left-1/2 ml-2 rounded-full bg-[var(--site-brand,#111)] px-1.5 text-[0.65rem] leading-4 text-white">
                     {badgeLabel(i.badge)}
@@ -379,6 +395,7 @@ function MoreLink({ items, pathname, home }: { items: MemberNavItem[]; pathname:
                 <Link href={i.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center gap-4 text-lg font-semibold">
                   <Icon aria-hidden className="size-6" strokeWidth={1.5} />
                   {i.label}
+                  {i.locked ? <LockMark className="size-4" /> : null}
                 </Link>
               </li>
             );

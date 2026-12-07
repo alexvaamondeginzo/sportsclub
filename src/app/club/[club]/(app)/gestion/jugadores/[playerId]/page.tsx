@@ -6,7 +6,7 @@ import { z } from "zod";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getSessionUser } from "@/core/auth/session";
+import { getSessionUser, isPlatformAdmin } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
 import { can, requireTenant } from "@/core/tenant/context";
 import { formatDate } from "@/lib/dates";
@@ -148,6 +148,8 @@ async function Player({
   }));
   const photoUrl = writer && p.photo_path ? ((await signPhotos([p.photo_path])).get(p.photo_path) ?? null) : null;
   const stickersConsent = (consents ?? []).some((c) => c.kind === "stickers" && !c.revoked_at);
+  // The sticker photo belongs to Cromos, still in progress: only the platform admins see it.
+  const showStickerPhoto = writer && ctx.modules.has("stickers") && (await isPlatformAdmin());
   const back = staffView ? `/club/${ctx.slug}/gestion/jugadores` : `/club/${ctx.slug}/mi-zona`;
 
   return (
@@ -437,7 +439,7 @@ async function Player({
         ) : null}
       </section>
 
-      {writer && ctx.modules.has("stickers") ? (
+      {showStickerPhoto ? (
         <section aria-labelledby="t-foto" className="grid gap-6">
           <SectionTitle id="t-foto">Foto</SectionTitle>
           <PlayerPhotoUploader slug={ctx.slug} playerId={p.id} photoUrl={photoUrl} consented={stickersConsent} />
