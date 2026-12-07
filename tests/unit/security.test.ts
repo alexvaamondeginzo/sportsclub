@@ -1,7 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { deviceLabel } from "@/core/security/device-label";
 import { sniffFileType } from "@/core/security/file-signature";
-import { totp } from "../e2e/totp";
 
 describe("deviceLabel", () => {
   it("names browser and system in plain words", () => {
@@ -26,16 +25,6 @@ describe("sniffFileType", () => {
     expect(sniffFileType(bytes("<html><script>"))).toBeNull();
     expect(sniffFileType(bytes("MZ", [0x90, 0]))).toBeNull();
     expect(sniffFileType(new Uint8Array())).toBeNull();
-  });
-});
-
-describe("totp (test helper for the second step)", () => {
-  it("matches the RFC 6238 reference values", () => {
-    // Secret "12345678901234567890" in base32.
-    const secret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
-    expect(totp(secret, 59_000)).toBe("287082");
-    expect(totp(secret, 1_111_111_109_000)).toBe("081804");
-    expect(totp(secret, 1_234_567_890_000)).toBe("005924");
   });
 });
 

@@ -161,8 +161,8 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 
 ## Seguridad de la cuenta (diciembre de 2026)
 
-- **Código de verificación** (`/login/codigo`): pantalla de entrada con un solo campo «Código de 6 cifras» (teclado numérico, autocompletado `one-time-code`) y «¿No eres tú? Salir».
-- **Mi cuenta → Verificación en dos pasos** (`/account/seguridad`): un botón para activarla; después, tres pasos numerados, el QR y la clave para escribir a mano, y el campo del primer código. Activada, muestra desde cuándo y «Quitar» con confirmación (el equipo de la plataforma no puede quitarla y se le explica). Desde el 6 de diciembre de 2026 solo la ven la cuenta de la plataforma y quien ya la tenía activada (para poder quitarla); las cuentas de los clubes no la ven.
+- **Código de verificación** (`/login/codigo`): ya no se muestra (sin verificación en dos pasos desde el 7 de diciembre de 2026); queda solo mientras la base de datos no tenga la migración `20261212000100`.
+- **Mi cuenta → Verificación en dos pasos**: quitada el 7 de diciembre de 2026; `/account/seguridad` lleva a Mi cuenta.
 - **Sesión cerrada por inactividad**: el login lo explica en una línea («hemos cerrado tu sesión para proteger tus datos»).
 - Los mensajes de bloqueo (demasiados intentos, posible robot) dicen qué hacer: esperar unos minutos o recargar.
 

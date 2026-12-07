@@ -6,14 +6,14 @@ select tests.seed();
 
 insert into public.platform_admins (user_id) values (tests.id('admin_b')) on conflict do nothing;
 
--- ---------------------------------------------------------------- dos pasos en la plataforma
+-- ---------------------------------------------------------------- plataforma sin código de 6 cifras (20261212000100)
 select tests.login_as('admin_b');
-select is(public.platform_admin_status(), 'ok', 'with the second step done, the console opens');
+select is(public.platform_admin_status(), 'ok', 'a platform admin opens the console');
 select ok(public.am_platform_admin(), 'and platform permissions apply');
--- The same person with only a password (aal1).
+-- The same person with only a password (aal1): no second step any more.
 select set_config('request.jwt.claims', json_build_object('sub', tests.id('admin_b'), 'role', 'authenticated', 'aal', 'aal1')::text, true);
-select is(public.platform_admin_status(), 'needs_mfa', 'with only the password, the app asks for the code');
-select ok(not public.am_platform_admin(), 'and the database treats them as a normal user');
+select is(public.platform_admin_status(), 'ok', 'with only the password, nobody asks for a code');
+select ok(public.am_platform_admin(), 'and the database still gives platform permissions');
 select tests.logout();
 select tests.login_as('admin_a');
 select is(public.platform_admin_status(), 'none', 'everyone else is not a platform admin');

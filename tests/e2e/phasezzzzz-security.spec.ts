@@ -1,10 +1,15 @@
 import { expect, test } from "@playwright/test";
-import { USERS, login } from "./fixtures";
+import { USERS, login, logout } from "./fixtures";
 
 test.describe("Seguridad de la cuenta", () => {
-  test("las cuentas de los clubes no ven la verificación en dos pasos", async ({ page }) => {
-    // Only the platform console asks for the second step (the platform
-    // account signs in with its code in every other spec).
+  test("nadie ve la verificación en dos pasos", async ({ page }) => {
+    // Gone for everyone since 7 December 2026, the platform team included.
+    await login(page, USERS.platform.email, "/platform");
+    await expect(page).toHaveURL(/\/platform/);
+    await page.goto("/account");
+    await expect(page.getByRole("heading", { level: 1, name: "Mi cuenta" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Verificación en dos pasos" })).toHaveCount(0);
+    await logout(page);
     await login(page, USERS.secure.email);
     await page.goto("/account");
     await expect(page.getByRole("heading", { level: 1, name: "Mi cuenta" })).toBeVisible();

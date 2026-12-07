@@ -43,8 +43,9 @@ export const isPlatformAdmin = cache(async (): Promise<boolean> => {
 export type PlatformStatus = "none" | "needs_mfa" | "ok";
 
 /**
- * Is this person on the platform team, and has this session passed the
- * second step? The database only grants platform powers to an aal2 session.
+ * Is this person on the platform team? 'needs_mfa' only comes from a database
+ * without migration 20261212000100 (it still asked platform admins for the
+ * 6-digit code); once applied the answer is 'none' or 'ok'.
  */
 export const platformStatus = cache(async (): Promise<PlatformStatus> => {
   const user = await getSessionUser();
@@ -57,13 +58,13 @@ export const platformStatus = cache(async (): Promise<PlatformStatus> => {
 
 /**
  * Platform console guard. Answers 404 to everyone else (does not reveal the
- * console exists); a platform admin without the second step is sent to set
- * it up or to type the code.
+ * console exists).
  */
 export async function requirePlatformAdmin(): Promise<SessionUser> {
   const user = await requireUser("/platform");
   const status = await platformStatus();
   if (status === "none") notFound();
-  if (status === "needs_mfa") redirect("/account/seguridad?next=/platform");
+  // Until migration 20261212000100 is applied the database still wants the code.
+  if (status === "needs_mfa") redirect("/login/codigo?next=/platform");
   return user;
 }

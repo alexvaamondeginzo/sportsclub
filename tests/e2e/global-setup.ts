@@ -1,6 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
 import { PASSWORD, USERS } from "./fixtures";
-import { saveTotpSecret, totp } from "./totp";
 
 /**
  * Creates the e2e accounts (already confirmed, as an admin would from
@@ -35,18 +34,7 @@ export default async function globalSetup() {
   const { error } = await admin.from("platform_admins").upsert({ user_id: platform.id });
   if (error) throw error;
 
-  // The platform console requires the second step: give the account a fresh
-  // authenticator secret, saved for the login helper to compute codes.
+  // No second step any more: clear any authenticator left by older runs.
   const { data: old } = await admin.auth.admin.mfa.listFactors({ userId: platform.id });
   for (const f of old?.factors ?? []) await admin.auth.admin.mfa.deleteFactor({ userId: platform.id, id: f.id });
-  const publishable = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!publishable) throw new Error("e2e: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY is required");
-  const user = createClient(url, publishable, { auth: { autoRefreshToken: false, persistSession: false } });
-  const { error: signInError } = await user.auth.signInWithPassword({ email: USERS.platform.email, password: PASSWORD });
-  if (signInError) throw signInError;
-  const { data: enrolled, error: enrollError } = await user.auth.mfa.enroll({ factorType: "totp", friendlyName: "e2e" });
-  if (enrollError) throw enrollError;
-  const { error: verifyError } = await user.auth.mfa.challengeAndVerify({ factorId: enrolled.id, code: totp(enrolled.totp.secret) });
-  if (verifyError) throw verifyError;
-  saveTotpSecret(enrolled.totp.secret);
 }

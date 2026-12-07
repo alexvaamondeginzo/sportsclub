@@ -1,5 +1,4 @@
 import { expect, type Page } from "@playwright/test";
-import { readTotpSecret, totp } from "./totp";
 
 /** Test accounts, created already confirmed by global-setup. Fictitious data only. */
 export const PASSWORD = "Prueba-e2e-2026";
@@ -20,12 +19,6 @@ export async function login(page: Page, email: string, next?: string) {
   await page.getByRole("textbox", { name: "Correo electrónico" }).fill(email);
   await page.getByLabel("Contraseña").fill(PASSWORD);
   await page.getByRole("button", { name: "Entrar" }).click();
-  if (email === USERS.platform.email) {
-    // Second step: the code from the authenticator app.
-    await expect(page).toHaveURL(/\/login\/codigo/);
-    await page.getByLabel("Código de 6 cifras").fill(totp(readTotpSecret()));
-    await page.getByRole("button", { name: "Entrar" }).click();
-  }
   // A cold server can take a few seconds on the first sign-in.
   await expect(page).not.toHaveURL(/\/login/, { timeout: 15_000 });
 }

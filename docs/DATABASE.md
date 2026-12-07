@@ -347,7 +347,7 @@ Migración `20261204000100_discounts.sql`:
 
 Migración `20261202000100_security.sql`:
 
-- **`private.is_platform_admin()`** exige además una sesión con segundo paso (`aal2`); **`platform_admin_status()`** devuelve `none` / `needs_mfa` / `ok` para que la app sepa si pedir el código.
+- **`private.is_platform_admin()`**: está en `platform_admins`. Desde `20261212000100_no_mfa` ya no exige una sesión con segundo paso (`aal2`); **`platform_admin_status()`** devuelve `none` / `ok`.
 - **`private.session_activity`** y **`touch_session()`**: última actividad de cada sesión (por `session_id` del JWT); devuelve `expired` tras 12 h sin uso para quien tiene permisos de dirección (`private.has_elevated_access`) o 30 días para el resto.
 - **`private.known_devices`** y **`register_device()`**: hash con clave de cada navegador en el que ha entrado una persona (`first` / `known` / `new`), los 20 más recientes.
 - **`private.anon_attempts`** y **`anon_rate_limit(bucket, max, window, count)`**: contador de intentos de visitantes sin cuenta (solo `service_role`); con `count = false` solo mira.

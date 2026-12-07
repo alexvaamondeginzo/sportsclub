@@ -8,9 +8,6 @@ const PROTECTED_PREFIXES = ["/clubs", "/platform", "/account", "/reset-password"
 /** The members' area and «Gestión» inside each club's website; the public pages stay open. */
 const CLUB_PRIVATE = /^\/club\/[a-z0-9-]+\/(mi-zona|entrenamientos|avisos|reservas|torneos|pagos|gestion|proteccion|competicion|fantasy|escolares|documentos|mi-semana|carnet|seguimiento|cromos|tienda|fotos)(\/|$)/;
 
-/** Screens a half-signed-in person (password typed, code not yet) still needs. */
-const MFA_EXEMPT = ["/login/codigo"];
-
 /** How often the proxy reports activity to the database (it is a write). */
 const TOUCH_EVERY_MS = 5 * 60 * 1000;
 const TOUCH_COOKIE = "magma_touch";
@@ -53,7 +50,7 @@ export async function refreshSession(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   if (signedIn && data?.claims) {
-    const claims = data.claims as { session_id?: unknown; aal?: unknown };
+    const claims = data.claims as { session_id?: unknown };
     const sessionId = typeof claims.session_id === "string" ? claims.session_id : "";
 
     // Inactivity: management sessions end after 12 h unused, the rest after 30 days.
@@ -69,14 +66,6 @@ export async function refreshSession(request: NextRequest) {
       if (verdict === "ok") {
         const value = await touchValue(sessionId);
         if (value) response.cookies.set(TOUCH_COOKIE, value, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 });
-      }
-    }
-
-    // Second step set up but not typed yet: only the code screen is open.
-    if (claims.aal === "aal1" && isProtected(pathname) && !MFA_EXEMPT.includes(pathname)) {
-      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
-        return redirectKeepingCookies(request, response, "/login/codigo", `?next=${encodeURIComponent(pathname + search)}`);
       }
     }
   }

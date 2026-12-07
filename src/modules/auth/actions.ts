@@ -33,11 +33,6 @@ export async function signIn(_prev: ActionResult | null, formData: FormData): Pr
     return fail(friendlyAuthError(error));
   }
 
-  // With a second step set up, the code comes before anything else.
-  const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
-    redirect(`/login/codigo?next=${encodeURIComponent(safeNext(next))}`);
-  }
   await noteSignIn(email);
   redirect(safeNext(next));
 }
