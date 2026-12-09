@@ -48,3 +48,5 @@ docs/             DATABASE, SECURITY, SETUP, DESIGN
 - [Sistema de diseño](docs/DESIGN.md)
 
 Proyecto independiente: no comparte código en ejecución, base de datos ni usuarios con ninguna otra aplicación.
+
+
