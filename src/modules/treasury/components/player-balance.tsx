@@ -25,7 +25,7 @@ export async function PlayerBalance({ ctx, playerId }: { ctx: TenantContext; pla
       <p className="text-lg">
         <span className={cn("figure text-4xl", balance > 0 && "text-destructive")}>{formatEuros(balance)}</span>{" "}
         <span className="text-muted-foreground">
-          pendiente{Number(data?.overdue_charges ?? 0) > 0 ? ` · ${data?.overdue_charges} ${Number(data?.overdue_charges) === 1 ? "recibo vencido" : "recibos vencidos"}` : ""}
+          pendiente{Number(data?.overdue_charges ?? 0) > 0 ? `, ${data?.overdue_charges} ${Number(data?.overdue_charges) === 1 ? "recibo vencido" : "recibos vencidos"}` : ""}
         </span>
       </p>
     </section>

@@ -93,10 +93,10 @@ async function Bests({
             return (
               <li key={b.id} className="grid gap-x-6 gap-y-2 border-b border-border py-5 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,20rem)] md:items-center">
                 <span className="min-w-0">
-                  <span className="display block text-2xl">{event?.label ?? b.event}{pool && b.pool_length ? <span className="text-muted-foreground"> · {b.pool_length} m</span> : null}</span>
+                  <span className="display block text-2xl">{event?.label ?? b.event}{pool && b.pool_length ? <span className="text-muted-foreground">, {b.pool_length} m</span> : null}</span>
                   <span className="mt-1 block text-sm text-muted-foreground">
-                    {chosen ? "" : `${name.get(b.player_id) ?? "Deportista"} · `}
-                    {b.meetName} · {d(b.held_on)} · {history.length} {history.length === 1 ? "marca" : "marcas"}
+                    {chosen ? "" : `${name.get(b.player_id) ?? "Deportista"}, `}
+                    {b.meetName}, {d(b.held_on)}, {history.length} {history.length === 1 ? "marca" : "marcas"}
                   </span>
                 </span>
                 <span className="figure text-4xl text-primary">{formatMark(b)}</span>

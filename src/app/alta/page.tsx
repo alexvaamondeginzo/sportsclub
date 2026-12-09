@@ -41,7 +41,7 @@ async function SignupClub() {
       footer={
         <p>
           ¿Prefieres que te lo montemos nosotros?{" "}
-          <Link href="/#vip" className="font-medium text-foreground underline-offset-4 hover:underline">
+          <Link href="/web-a-medida" className="font-medium text-foreground underline-offset-4 hover:underline">
             Cuéntanos tu club
           </Link>
         </p>
@@ -50,8 +50,8 @@ async function SignupClub() {
       {!open ? (
         <p className="text-lg">
           Ahora mismo el alta directa está cerrada. Déjanos tus datos en la{" "}
-          <Link href="/#vip" className="underline underline-offset-4">
-            página de inicio
+          <Link href="/web-a-medida" className="underline underline-offset-4">
+            página de web a medida
           </Link>{" "}
           y te escribimos.
         </p>
@@ -63,14 +63,12 @@ async function SignupClub() {
       ) : (
         <div className="grid gap-4">
           <p>Primero, tu cuenta: con ella entrarás como administrador del club.</p>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link href={`/signup?next=${encodeURIComponent("/alta")}`}>Crear cuenta</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href={`/login?next=${encodeURIComponent("/alta")}`}>Ya tengo cuenta</Link>
-            </Button>
-          </div>
+          <Button asChild size="lg" className="w-full">
+            <Link href={`/signup?next=${encodeURIComponent("/alta")}`}>Crear cuenta</Link>
+          </Button>
+          <Link href={`/login?next=${encodeURIComponent("/alta")}`} className="text-center text-muted-foreground underline underline-offset-4 hover:text-foreground">
+            Ya tengo cuenta
+          </Link>
         </div>
       )}
     </AuthShell>

@@ -224,7 +224,7 @@ export function TagsForm({
               <input type="checkbox" name="players" value={p.id} defaultChecked={p.tagged} disabled={!p.consent} className="size-5 accent-foreground" />
               <span className={p.consent ? "" : "text-muted-foreground"}>
                 {p.name}
-                {p.consent ? "" : " · sin consentimiento de imagen"}
+                {p.consent ? "" : ", sin consentimiento de imagen"}
               </span>
             </label>
           ))}

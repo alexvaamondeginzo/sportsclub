@@ -28,7 +28,7 @@ export async function UnreadAnnouncements({ ctx }: { ctx: TenantContext }) {
           <li key={a.id}>
             <Link href={`${base}/${a.id}`} className="panel grid h-full content-start gap-3 p-6 hover:bg-muted/60">
               <span className="text-sm text-muted-foreground">
-                {a.author_name} · {whenLabel(a.published_at, ctx.timezone)}
+                {a.author_name}, {whenLabel(a.published_at, ctx.timezone)}
               </span>
               <span className="display text-3xl">{a.title}</span>
               <span className="line-clamp-3 text-muted-foreground">{a.body}</span>

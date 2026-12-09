@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ChevronRight, Pin } from "lucide-react";
+import { Pin } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -58,12 +58,11 @@ async function Announcements({ params }: { params: PageProps<"/club/[club]/aviso
                     </span>
                     <span className="mt-1 line-clamp-2 block max-w-3xl text-muted-foreground">{a.body}</span>
                     <span className="mt-2 block text-sm text-muted-foreground">
-                      {a.mine ? "Tú" : a.author_name} · {whenLabel(a.published_at, ctx.timezone)}
-                      {withPoll.has(a.id) ? " · con encuesta" : ""}
-                      {unread ? <span className="sr-only"> · sin leer</span> : null}
+                      {a.mine ? "Tú" : a.author_name}, {whenLabel(a.published_at, ctx.timezone)}
+                      {withPoll.has(a.id) ? ", con encuesta" : ""}
+                      {unread ? <span className="sr-only">, sin leer</span> : null}
                     </span>
                   </span>
-                  <ChevronRight className="mt-2 size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </Link>
               </li>
             );

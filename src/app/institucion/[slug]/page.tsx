@@ -60,7 +60,7 @@ async function Panel({
     <>
       <PageHeader
         title="Panel"
-        description={`${ctx.name} · ${period.label}, del ${day(r.from)} al ${day(r.to)}. Cifras de los clubes que han autorizado compartirlas, por meses completos. Nunca hay nombres: las cifras de 1 o 2 personas se muestran como «<3».`}
+        description={`${ctx.name}, ${period.label}, del ${day(r.from)} al ${day(r.to)}. Cifras de los clubes que han autorizado compartirlas, por meses completos. Nunca hay nombres: las cifras de 1 o 2 personas se muestran como «<3».`}
       >
         <div className="flex flex-wrap gap-3 print:hidden">
           <PrintButton />
@@ -117,9 +117,9 @@ async function Panel({
         />
         <p className="text-sm text-muted-foreground">
           {shown(p.joined)} altas y {shown(p.left)} bajas en el periodo
-          {p.other_or_unknown !== 0 ? ` · ${shown(p.other_or_unknown)} con sexo «otro» o sin indicar` : ""}. {r.competition.games} partidos, {r.competition.meets} competiciones de deporte
+          {p.other_or_unknown !== 0 ? `, ${shown(p.other_or_unknown)} con sexo «otro» o sin indicar` : ""}. {r.competition.games} partidos, {r.competition.meets} competiciones de deporte
           individual y {r.competition.tournaments} torneos. {facilities.count ?? 0} instalaciones gestionadas
-          {editions.data?.[0] ? ` · ${editions.data[0].name}` : ""}.
+          {editions.data?.[0] ? `, ${editions.data[0].name}` : ""}.
         </p>
       </section>
 

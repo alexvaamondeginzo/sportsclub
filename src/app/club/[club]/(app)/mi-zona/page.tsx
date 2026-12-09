@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, Check, Lock } from "lucide-react";
+import { Check, Lock } from "lucide-react";
 import { SectionTitle } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser, isPlatformAdmin } from "@/core/auth/session";
+import { clubAssetUrl } from "@/core/branding/assets";
 import { DEFAULT_BRAND } from "@/core/branding/theme";
 import { createClient } from "@/core/db/server";
 import { can, getTenantContext, requireTenant, type TenantContext } from "@/core/tenant/context";
@@ -16,7 +17,7 @@ import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 import { UnreadAnnouncements } from "@/modules/announcements/components/unread-announcements";
 import { PREVIEW_SECTIONS, navLabel, visibleNav } from "@/modules/registry";
-import { BrandArt } from "@/modules/site/components/brand-art";
+import { HeaderCrest } from "@/modules/site/components/club-header";
 import { HomeToday } from "@/modules/site/components/home-today";
 import { getCoverPhoto } from "@/modules/site/public";
 
@@ -25,7 +26,7 @@ export async function generateMetadata(props: PageProps<"/club/[club]/mi-zona">)
   const { club } = await props.params;
   const ctx = await getTenantContext(club);
   return {
-    title: ctx ? { absolute: `Inicio · ${ctx.branding.displayName}` } : "Inicio",
+    title: ctx ? { absolute: `Inicio, ${ctx.branding.displayName}` } : "Inicio",
   };
 }
 
@@ -64,30 +65,30 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
 
   return (
     <>
-      {/* The club's cover photo, or the brand colour. */}
-      <section className="site-stage relative isolate overflow-hidden">
-        {cover.url ? (
-          <Image src={cover.url} alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
-        ) : (
-          <BrandArt className="-z-20" />
-        )}
-        <div aria-hidden className="site-shade absolute inset-0 -z-10" />
-        <div className="mx-auto max-w-[1240px] px-5 pt-10 pb-9 md:px-8 md:pt-20 md:pb-16">
-          <p className="flex items-center gap-3 text-[0.82rem] font-semibold tracking-[0.22em] text-white/90 uppercase">
-            <span aria-hidden className="h-[3px] w-10 rounded-full bg-[var(--site-brand-light)]" />
-            {firstName ? `Hola, ${firstName}` : "Hola"}
-          </p>
-          <h1 className="mt-4 max-w-5xl text-[clamp(2.6rem,7vw,6rem)] leading-[0.86] break-words text-white">{ctx.branding.displayName}</h1>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+      {/* The club's crest under one soft light, its name almost edge to edge, who you are in the corner. */}
+      <section className="studio-light relative isolate">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center px-5 pt-10 pb-10 md:px-8 md:pt-16 md:pb-14">
+          {cover.url ? (
+            <span className="site-rise relative block size-28 overflow-hidden rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_30px_40px_-24px_#000] md:size-36">
+              <Image src={cover.url} alt="" fill preload sizes="144px" className="object-cover" />
+            </span>
+          ) : (
+            <span className="site-rise block shadow-[0_30px_40px_-24px_#000] [&>*]:rounded-full">
+              <HeaderCrest clubName={ctx.branding.displayName} logoUrl={clubAssetUrl(ctx.branding.logoPath)} size={128} round />
+            </span>
+          )}
+          <h1 className="mt-8 w-full text-center text-[clamp(2.6rem,10vw,11rem)] leading-[0.86] break-words">{ctx.branding.displayName}</h1>
+          <div className="mt-8 flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <p className="text-muted-foreground">
+              <span className="text-foreground">{firstName ? `Hola, ${firstName}` : "Hola"}</span>
+              <br />
+              <span className="first-letter:uppercase">{ctx.roles.map((r) => ROLE_LABELS[r].toLowerCase()).join(" y ")}</span>
+            </p>
             {admin ? (
-              <Link
-                href={`/club/${ctx.slug}/gestion/miembros`}
-                className="inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground transition hover:bg-primary/85"
-              >
+              <Link href={`/club/${ctx.slug}/gestion/miembros`} className="text-muted-foreground underline underline-offset-4 hover:text-foreground">
                 Invitar al equipo
               </Link>
             ) : null}
-            <p className="text-lg text-white/85">{ctx.roles.map((r) => ROLE_LABELS[r]).join(" · ")}</p>
           </div>
         </div>
       </section>
@@ -101,34 +102,24 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
         {staff ? (
           <section id="modulos" aria-labelledby="t-modulos" className="scroll-mt-28">
             <SectionTitle id="t-modulos">Tu club</SectionTitle>
-            <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <ul className="mt-8 grid grid-cols-2 gap-x-8 lg:grid-cols-4">
               {nav
                 .filter((n) => n.id !== "home")
-                .map((entry, i) => {
-                  // The first card in the club's colour, the rest as white cards.
-                  const lead = i === 0;
+                .map((entry) => {
                   // Sections in progress: a lock and «Próximamente» for everyone but the platform admins.
                   const locked = !platformAdmin && PREVIEW_SECTIONS.has(entry.id);
                   return (
                     <li key={entry.id}>
                       <Link
                         href={`/club/${ctx.slug}${entry.path}`}
-                        className={`group site-lift relative isolate flex h-full min-h-32 max-w-full flex-col justify-end overflow-hidden rounded-[1.1rem] p-5 ${lead ? "" : "site-card"}`}
-                        style={
-                          lead
-                            ? {
-                                background: "linear-gradient(150deg, var(--site-brand), var(--site-brand-deep))",
-                              }
-                            : undefined
-                        }
+                        className="site-lift flex h-full max-w-full flex-col border-t border-border pt-4 pb-8"
                       >
-                        <span className={`display min-w-0 text-[clamp(1.6rem,3vw,2.2rem)] break-words ${lead ? "text-white" : ""}`}>
+                        <span className="display min-w-0 text-[clamp(1.6rem,3vw,2.2rem)] break-words">
                           {navLabel(entry, ctx.terms)}
                           {locked ? <Lock aria-hidden className="ml-2 inline size-[0.7em] align-baseline text-muted-foreground" strokeWidth={1.75} /> : null}
                         </span>
-                        <span className={`mt-1 flex items-end justify-between gap-2 text-sm ${lead ? "text-white/85" : "text-muted-foreground"}`}>
+                        <span className="mt-1 text-sm text-muted-foreground">
                           {locked ? "Próximamente" : (DESCRIPTIONS[entry.id] ?? "")}
-                          <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
                         </span>
                       </Link>
                     </li>
@@ -198,19 +189,18 @@ async function SetupSteps({ ctx }: { ctx: TenantContext }) {
       <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
         <div className="h-full rounded-full bg-foreground" style={{ width: `${(done / steps.length) * 100}%` }} />
       </div>
-      <ol className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+      <ol className="mt-6 grid gap-x-8 md:grid-cols-2 xl:grid-cols-4">
         {steps.map((s, i) => (
           <li key={s.label}>
             <Link
               href={`/club/${ctx.slug}${s.href}`}
-              className={`group site-card site-lift flex h-full items-center gap-4 rounded-[1.1rem] p-5`}
+              className="site-lift flex h-full items-center gap-4 border-t border-border py-4"
             >
               <span className="figure flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-xl" aria-hidden>
                 {s.done ? <Check className="size-5" strokeWidth={2} /> : i + 1}
               </span>
               <span className={s.done ? "flex-1 text-muted-foreground line-through" : "flex-1 font-medium"}>{s.label}</span>
               <span className="sr-only">{s.done ? "(hecho)" : "(pendiente)"}</span>
-              <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
             </Link>
           </li>
         ))}
@@ -256,14 +246,14 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
       {mine.length === 0 ? (
         <p className="mt-8 text-lg text-muted-foreground">Todavía no tienes ningún jugador vinculado. Pide al club que te invite desde su ficha.</p>
       ) : (
-        <ul className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {mine.map((p) => {
             const pending = CONSENT_KINDS.filter((k) => !given.get(p.id)?.has(k)).length;
             return (
               <li key={p.id}>
                 <Link
                   href={`/club/${ctx.slug}/gestion/jugadores/${p.id}`}
-                  className="group site-card site-lift flex min-h-36 flex-col justify-between rounded-[1.1rem] p-5"
+                  className="site-lift flex min-h-36 flex-col justify-between border-t border-border py-5"
                 >
                   <span className="text-muted-foreground">{p.birth_date ? `${ageOn(p.birth_date)} años` : ""}</span>
                   <span>
@@ -276,7 +266,6 @@ async function MemberOverview({ ctx }: { ctx: TenantContext }) {
                         : pending > 0
                           ? `${pending === 1 ? "1 consentimiento pendiente" : `${pending} consentimientos pendientes`}`
                           : "Consentimientos al día"}
-                      <ArrowRight className="size-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
                     </span>
                   </span>
                 </Link>

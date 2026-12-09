@@ -170,7 +170,7 @@ async function Expenses({
                     <td className="py-4 pr-4 whitespace-nowrap">{formatDate(`${e.spent_on}T12:00:00Z`, ctx.timezone)}</td>
                     <td className="py-4 pr-4">
                       {e.concept}
-                      <span className="block text-sm text-muted-foreground">{[e.supplier, e.subsidy_line].filter(Boolean).join(" · ")}</span>
+                      <span className="block text-sm text-muted-foreground">{[e.supplier, e.subsidy_line].filter(Boolean).join(", ")}</span>
                     </td>
                     <td className="py-4 pr-4">{EXPENSE_CATEGORY_LABELS[e.category as ExpenseCategory]}</td>
                     <td className="py-4 pr-4 text-right tabular-nums">{formatEuros(e.amount_cents)}</td>

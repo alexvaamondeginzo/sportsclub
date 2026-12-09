@@ -44,7 +44,7 @@ async function Concussions({ params }: { params: PageProps<"/club/[club]/competi
   const list = (rows ?? []).map((c) => ({ ...c, status: concussionStatus(c, c.players.birth_date, today) }));
   const open = list.filter((c) => !c.status.canPlay);
   const closed = list.filter((c) => c.status.canPlay);
-  const gameOptions = (games ?? []).map((g) => ({ value: g.id, label: `${g.opponent} · ${formatDate(g.starts_at, ctx.timezone)}` }));
+  const gameOptions = (games ?? []).map((g) => ({ value: g.id, label: `${g.opponent}, ${formatDate(g.starts_at, ctx.timezone)}` }));
 
   const item = (c: (typeof list)[number]) => (
     <li key={c.id} className="grid gap-3 border-b border-border py-5">
@@ -53,8 +53,8 @@ async function Concussions({ params }: { params: PageProps<"/club/[club]/competi
           <span className="display block text-2xl">{fullName(c.players)}</span>
           <span className="block text-sm text-muted-foreground">
             Golpe el {d(c.happened_on)}
-            {c.symptoms_cleared_on ? ` · sin síntomas desde el ${d(c.symptoms_cleared_on)}` : ""}
-            {c.medical_clearance_on ? ` · alta médica el ${d(c.medical_clearance_on)}` : ""}
+            {c.symptoms_cleared_on ? `, sin síntomas desde el ${d(c.symptoms_cleared_on)}` : ""}
+            {c.medical_clearance_on ? `, alta médica el ${d(c.medical_clearance_on)}` : ""}
           </span>
         </span>
         <span className="text-right">

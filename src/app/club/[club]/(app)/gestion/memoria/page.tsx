@@ -58,7 +58,7 @@ async function Report({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16 print:gap-10">
       <PageHeader
         title="Memoria de temporada"
-        description={`${ctx.branding.displayName}${ctx.sport ? ` · ${ctx.terms.label}` : ""} · ${period.label}, del ${day(r.from)} al ${day(r.to)}. Cifras sacadas de los datos del club, listas para la memoria de actividad y la justificación de subvenciones.`}
+        description={`${ctx.branding.displayName}${ctx.sport ? `, ${ctx.terms.label}` : ""}, ${period.label}, del ${day(r.from)} al ${day(r.to)}. Cifras sacadas de los datos del club, listas para la memoria de actividad y la justificación de subvenciones.`}
       >
         <div className="flex flex-wrap gap-3 print:hidden">
           <PrintButton />
@@ -117,7 +117,7 @@ async function Report({
           head={["Concepto", "Cantidad"]}
           numeric={[1]}
           rows={[
-            ...(c.games > 0 ? [["Partidos jugados", c.games], ["Ganados · empatados · perdidos", `${c.won} · ${c.drawn} · ${c.lost}`]] : []),
+            ...(c.games > 0 ? [["Partidos jugados", c.games], ["Ganados, empatados, perdidos", `${c.won}, ${c.drawn}, ${c.lost}`]] : []),
             ...(c.meets > 0 ? [["Competiciones", c.meets], ["Deportistas que han competido", c.meet_athletes], ["Podios (1.º a 3.º)", c.podiums]] : []),
             ...(c.tournaments > 0 ? [["Torneos del club", c.tournaments], ["Partidos de torneo jugados", c.matches]] : []),
             ...(c.games + c.meets + c.tournaments === 0 ? [["Sin competiciones registradas en el periodo", "—"]] : []),

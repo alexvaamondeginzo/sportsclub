@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { createClient } from "@/core/db/server";
 import { formatDate } from "@/lib/dates";
@@ -70,7 +69,6 @@ export async function ParticipantGames({
                       <h3 className="display text-3xl">{competitionName(c)}</h3>
                       <Link href={detailHref(c.id)} className="display inline-flex items-center gap-2 text-lg hover:underline">
                         Calendario y clasificación
-                        <ArrowRight className="size-4" aria-hidden strokeWidth={1.5} />
                       </Link>
                     </div>
                     {teams.length > 0 ? (
@@ -80,7 +78,7 @@ export async function ParticipantGames({
                             <span>
                               <span className="display text-xl">{t.name}</span>{" "}
                               <span className="text-sm text-muted-foreground">
-                                · {t.female_count} chicas y {t.male_count} chicos
+                               , {t.female_count} chicas y {t.male_count} chicos
                               </span>
                             </span>
                             <span className="flex flex-wrap items-center gap-3">

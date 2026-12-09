@@ -223,7 +223,7 @@ async function VipLeads() {
               <TableCell>
                 <span className="block font-medium">{l.club_name}</span>
                 <span className="text-sm text-muted-foreground">
-                  {l.sport} · {l.city}
+                  {l.sport}, {l.city}
                 </span>
               </TableCell>
               <TableCell>
@@ -239,7 +239,7 @@ async function VipLeads() {
                 >
                   WhatsApp
                 </a>
-                {" · "}
+                {", "}
                 <a href={`mailto:${l.email}`} className="underline underline-offset-4">
                   Correo
                 </a>

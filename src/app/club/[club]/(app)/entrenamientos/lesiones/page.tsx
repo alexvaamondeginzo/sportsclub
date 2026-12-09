@@ -46,7 +46,7 @@ async function Injuries({ params }: { params: PageProps<"/club/[club]/entrenamie
         <span>
           <span className="display block text-2xl">{name(r.players)}</span>
           <span className="block text-sm text-muted-foreground">
-            {INJURY_LABELS[r.kind as InjuryKind]} · {r.body_part} · desde el {d(r.happened_on)}
+            {INJURY_LABELS[r.kind as InjuryKind]}, {r.body_part}, desde el {d(r.happened_on)}
           </span>
         </span>
         <span className="text-right">

@@ -257,7 +257,7 @@ async function Compliance({
                   <tr key={r.memberId} className="border-b border-border">
                     <td className="py-4 pr-4">
                       <span className="block">{r.name}</span>
-                      <span className="text-sm text-muted-foreground">{r.roles.join(" · ")}</span>
+                      <span className="text-sm text-muted-foreground">{r.roles.join(", ")}</span>
                     </td>
                     <td className="py-4 pr-4">
                       {r.state === "missing" ? (

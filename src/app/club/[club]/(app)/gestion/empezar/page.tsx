@@ -68,7 +68,7 @@ async function Start({ params, searchParams }: PageProps<"/club/[club]/gestion/e
       </ol>
       <p className="max-w-3xl text-muted-foreground">
         ¿Prefieres que te lo montemos nosotros? Importamos tus jugadores, preparamos grupos, horarios y cuotas y te enseñamos a usarlo.{" "}
-        <Link href="/#vip" className="text-foreground underline underline-offset-4">
+        <Link href="/web-a-medida" className="text-foreground underline underline-offset-4">
           Cuéntanos tu club
         </Link>
         .

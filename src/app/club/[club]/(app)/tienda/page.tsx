@@ -79,13 +79,13 @@ async function Shop({ params }: { params: PageProps<"/club/[club]/tienda">["para
           <div className="min-w-0">
             <p className={cn("display text-2xl", status === "cancelled" && "text-muted-foreground line-through")}>
               {productName.get(o.product_id) ?? "Prenda"}
-              {o.size ? ` · talla ${o.size}` : ""}
-              {o.quantity > 1 ? ` · ${o.quantity} uds.` : ""}
+              {o.size ? `, talla ${o.size}` : ""}
+              {o.quantity > 1 ? `, ${o.quantity} uds.` : ""}
             </p>
             <p className="text-sm text-muted-foreground">
-              {playerName.get(o.player_id) ?? ""} · {formatDate(o.created_at, ctx.timezone)} · {ORDER_STATUS_LABELS[status]}
-              {o.personalization ? ` · «${o.personalization}»` : ""}
-              {cs && status !== "cancelled" ? ` · recibo ${CHARGE_STATUS_LABELS[cs].toLowerCase()}` : ""}
+              {playerName.get(o.player_id) ?? ""}, {formatDate(o.created_at, ctx.timezone)}, {ORDER_STATUS_LABELS[status]}
+              {o.personalization ? `, «${o.personalization}»` : ""}
+              {cs && status !== "cancelled" ? `, recibo ${CHARGE_STATUS_LABELS[cs].toLowerCase()}` : ""}
             </p>
           </div>
           <span className="figure text-2xl">{formatEuros(o.unit_price_cents * o.quantity)}</span>
@@ -122,8 +122,8 @@ async function Shop({ params }: { params: PageProps<"/club/[club]/tienda">["para
                   {p.description ? <p className="text-muted-foreground">{p.description}</p> : null}
                   <p className="text-sm text-muted-foreground">
                     {p.sizes.length > 0 ? `Tallas: ${p.sizes.join(", ")}` : "Talla única"}
-                    {p.personalization ? " · se puede personalizar" : ""}
-                    {!p.active ? " · retirada" : ""}
+                    {p.personalization ? ", se puede personalizar" : ""}
+                    {!p.active ? ", retirada" : ""}
                   </p>
                 </div>
                 {p.active && orderFor.length > 0 ? <OrderForm slug={ctx.slug} product={p} players={orderFor} /> : null}

@@ -92,13 +92,13 @@ async function Stats({
       ) : (
         <>
           <section aria-label="Resumen" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Tile label="Balance" value={`${record.wins}-${record.draws}-${record.losses}`} sub={`${record.played} jugados · V-E-D`} />
+            <Tile label="Balance" value={`${record.wins}-${record.draws}-${record.losses}`} sub={`${record.played} jugados, V-E-D`} />
             <Tile label={words.score} value={`${record.scored}–${record.conceded}`} sub={`${(record.scored / record.played).toFixed(1).replace(".", ",")} por partido`} />
-            <Tile label="Racha actual" value={record.current ? String(record.current.length) : "—"} sub={`${streakText(record.current)} · ${record.unbeaten} sin perder`} />
+            <Tile label="Racha actual" value={record.current ? String(record.current.length) : "—"} sub={`${streakText(record.current)}, ${record.unbeaten} sin perder`} />
             <Tile label="Mejor racha" value={String(record.bestWinStreak)} sub={record.bestWinStreak === 1 ? "victoria" : "victorias seguidas"} />
           </section>
           <div className="flex flex-wrap items-center gap-4">
-            <span className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">Últimos 5</span>
+            <span className="text-sm text-muted-foreground">Últimos 5</span>
             <FormChips form={record.form} />
           </div>
 
@@ -162,7 +162,7 @@ async function Stats({
 function Tile({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div className="panel grid content-start gap-2 p-6">
-      <span className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">{label}</span>
+      <span className="text-sm text-muted-foreground">{label}</span>
       <span className="figure text-5xl">{value}</span>
       <span className="text-sm text-muted-foreground">{sub}</span>
     </div>

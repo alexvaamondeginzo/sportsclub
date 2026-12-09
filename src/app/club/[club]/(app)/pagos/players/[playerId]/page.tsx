@@ -79,14 +79,14 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
             <p className={cn("display text-2xl", !isOpen(c.status) && c.status !== "paid" && "text-muted-foreground line-through")}>{c.description}</p>
             <p className="text-sm text-muted-foreground">
               Vence el {formatDate(`${c.due_on}T12:00:00Z`, ctx.timezone)}
-              {" · "}
+              {", "}
               <span className={cn(overdue ? "text-destructive" : statusTone(c.status))}>
                 {CHARGE_STATUS_LABELS[c.status as ChargeStatus]}
                 {overdue ? ", vencido" : ""}
               </span>
-              {c.discount_reason ? ` · ${c.discount_reason}, ${formatEuros(c.discount_cents)} menos` : ""}
-              {c.voided_reason ? ` · ${c.voided_reason}` : ""}
-              {c.notes ? ` · ${c.notes}` : ""}
+              {c.discount_reason ? `, ${c.discount_reason}, ${formatEuros(c.discount_cents)} menos` : ""}
+              {c.voided_reason ? `, ${c.voided_reason}` : ""}
+              {c.notes ? `, ${c.notes}` : ""}
             </p>
           </div>
           <p className="text-right">
@@ -99,8 +99,8 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
             {(byCharge.get(c.id) ?? []).map((p) => (
               <li key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground">
                 <span>
-                  Pagado {formatEuros(p.amount_cents)} el {formatDate(`${p.paid_on}T12:00:00Z`, ctx.timezone)} · {PAYMENT_METHOD_LABELS[p.method as PaymentMethod]}
-                  {p.reference ? ` · ${p.reference}` : ""}
+                  Pagado {formatEuros(p.amount_cents)} el {formatDate(`${p.paid_on}T12:00:00Z`, ctx.timezone)}, {PAYMENT_METHOD_LABELS[p.method as PaymentMethod]}
+                  {p.reference ? `, ${p.reference}` : ""}
                 </span>
                 <Link href={`${base}/receipts/${p.id}`} className="text-foreground underline-offset-4 hover:underline">
                   Justificante nº {p.receipt_number}
@@ -186,8 +186,8 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
                     <span className="text-sm text-muted-foreground">
                       desde el {formatDate(`${a.starts_on}T12:00:00Z`, ctx.timezone)}
                       {a.ends_on ? ` hasta el ${formatDate(`${a.ends_on}T12:00:00Z`, ctx.timezone)}` : ""}
-                      {a.custom_amount_cents !== null ? " · importe propio" : ""}
-                      {a.installments ? ` · en ${a.installments} ${a.installments === 1 ? "pago" : "plazos"}` : ""}
+                      {a.custom_amount_cents !== null ? ", importe propio" : ""}
+                      {a.installments ? `, en ${a.installments} ${a.installments === 1 ? "pago" : "plazos"}` : ""}
                     </span>
                   </span>
                   <span className="figure text-2xl">
@@ -215,7 +215,7 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
               slug={ctx.slug}
               playerId={player.id}
               today={today}
-              plans={(plans ?? []).filter((p) => p.active).map((p) => ({ id: p.id, label: `${p.name} · ${formatEuros(p.amount_cents)} ${PER_LABELS[p.periodicity]}` }))}
+              plans={(plans ?? []).filter((p) => p.active).map((p) => ({ id: p.id, label: `${p.name}, ${formatEuros(p.amount_cents)} ${PER_LABELS[p.periodicity]}` }))}
             />
           </div>
         ) : null}

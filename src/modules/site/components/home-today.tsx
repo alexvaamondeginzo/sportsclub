@@ -2,7 +2,7 @@ import { setupSteps } from "@/modules/billing/setup";
 import { placeWithArticle } from "@/core/sports";
 import { KeepForOffline } from "@/modules/offline/components/keep-for-offline";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { SectionTitle } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/core/db/server";
@@ -99,18 +99,18 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
         <SectionTitle id="t-hoy">Hoy</SectionTitle>
         <div className="grid gap-4 md:grid-cols-3">
           {training ? (
-            <div className="site-card grid content-between gap-5 rounded-[1.25rem] p-6 md:col-span-2">
+            <div className="grid content-between gap-5 border-t border-border pt-6 md:col-span-2">
               <div>
-                <p className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">Próximo entrenamiento</p>
+                <p className="text-sm text-muted-foreground">Próximo entrenamiento</p>
                 {next ? (
                   <>
                     <p className="display mt-2 text-4xl capitalize">
-                      {dayLabel(localDate(next.s.starts_at, ctx.timezone))} <span className="whitespace-nowrap">· {localTime(next.s.starts_at, ctx.timezone)}</span>
+                      {dayLabel(localDate(next.s.starts_at, ctx.timezone))} <span className="whitespace-nowrap"> {localTime(next.s.starts_at, ctx.timezone)}</span>
                     </p>
                     <p className="mt-1 text-muted-foreground">
-                      {familyData.players.length > 1 ? `${next.p.first_name} · ` : ""}
+                      {familyData.players.length > 1 ? `${next.p.first_name}, ` : ""}
                       {next.s.group_name}
-                      {next.s.court_name ? ` · ${next.s.venue_name ?? ""} ${next.s.court_name}` : ""}
+                      {next.s.court_name ? `, ${next.s.venue_name ?? ""} ${next.s.court_name}` : ""}
                     </p>
                   </>
                 ) : (
@@ -250,9 +250,12 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
       {/* Today's sessions open without signal too (the phone keeps them). */}
       <KeepForOffline urls={todays.filter((s) => s.status !== "cancelled" && s.can_record).map((s) => `${base}/entrenamientos/${s.id}`)} />
       {tiles.length > 0 ? (
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-y-10 border-t border-border pt-6 lg:grid-cols-4">
           {tiles.slice(0, 8).map((t) => (
-            <li key={t.label} className="min-w-0">
+            <li
+              key={t.label}
+              className="min-w-0 border-l border-border pl-5 odd:border-l-0 odd:pl-0 lg:odd:border-l lg:odd:pl-5 lg:[&:nth-child(4n+1)]:border-l-0 lg:[&:nth-child(4n+1)]:pl-0"
+            >
               <TileLink tile={t} />
             </li>
           ))}
@@ -269,12 +272,12 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
                 <li key={s.id} className="grid gap-3 border-b border-border py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                   <div className="min-w-0">
                     <p className={cn("display text-2xl", cancelled && "text-muted-foreground line-through")}>
-                      {localTime(s.starts_at, ctx.timezone)} · {s.group_name}
+                      {localTime(s.starts_at, ctx.timezone)}, {s.group_name}
                     </p>
                     <p className="text-muted-foreground">
                       {cancelled
                         ? `Cancelado${s.cancelled_reason ? `: ${s.cancelled_reason}` : ""}`
-                        : `${s.roster} ${s.roster === 1 ? "jugador" : "jugadores"}${s.not_coming > 0 ? ` · ${s.not_coming} no ${s.not_coming === 1 ? "viene" : "vienen"}` : ""}${s.court_name ? ` · ${s.venue_name ?? ""} ${s.court_name}` : ""}`}
+                        : `${s.roster} ${s.roster === 1 ? "jugador" : "jugadores"}${s.not_coming > 0 ? `, ${s.not_coming} no ${s.not_coming === 1 ? "viene" : "vienen"}` : ""}${s.court_name ? `, ${s.venue_name ?? ""} ${s.court_name}` : ""}`}
                     </p>
                   </div>
                   {cancelled ? null : (
@@ -302,13 +305,12 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
 
 function TileLink({ tile }: { tile: Tile }) {
   return (
-    <Link href={tile.href} className="group site-card site-lift grid h-full min-h-32 content-between gap-3 rounded-[1.1rem] p-5">
-      <span className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">{tile.label}</span>
+    <Link href={tile.href} className="site-lift grid h-full content-start gap-2 pr-3">
+      <span className="text-muted-foreground">{tile.label}</span>
       <span>
-        <span className={cn("figure block text-[clamp(2rem,4vw,2.75rem)] leading-none", tile.alert && "text-destructive")}>{tile.value}</span>
+        <span className={cn("figure block text-[clamp(3rem,7vw,5.25rem)] leading-none", tile.alert && "text-destructive")}>{tile.value}</span>
         <span className="mt-2 flex items-center justify-between gap-2 text-sm text-muted-foreground">
           {tile.detail}
-          <ArrowRight aria-hidden className="size-4 shrink-0 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
         </span>
       </span>
     </Link>

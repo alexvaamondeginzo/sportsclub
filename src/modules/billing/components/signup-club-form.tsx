@@ -32,7 +32,7 @@ export function SignupClubForm() {
       <TextField
         name="slug"
         label="Dirección del club en MAGMA"
-        hint={`magma…/club/${slug || "tu-club"} · solo minúsculas, números y guiones`}
+        hint={`magma…/club/${slug || "tu-club"}, solo minúsculas, números y guiones`}
         value={slug}
         onChange={(e) => {
           setEdited(true);

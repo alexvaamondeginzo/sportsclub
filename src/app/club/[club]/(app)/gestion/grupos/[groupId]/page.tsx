@@ -83,7 +83,7 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
   const coachIds = new Set((coaches ?? []).map((c) => c.member_id));
   const staffOptions = (staff.data ?? [])
     .filter((s) => !coachIds.has(s.member_id))
-    .map((s) => ({ memberId: s.member_id, label: `${s.full_name || s.email} · ${isRole(s.role) ? ROLE_LABELS[s.role] : s.role}` }));
+    .map((s) => ({ memberId: s.member_id, label: `${s.full_name || s.email}, ${isRole(s.role) ? ROLE_LABELS[s.role] : s.role}` }));
   const hidden = { slug: ctx.slug, groupId: group.id };
 
   return (
@@ -142,7 +142,7 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
             <ul className="border-t border-border">
               {(schedules ?? []).map((sc) => (
                 <li key={sc.id} className="display border-b border-border py-4 text-2xl">
-                  {WEEKDAYS[sc.weekday - 1]} · {sc.start_time.slice(0, 5)}–{sc.end_time.slice(0, 5)}
+                  {WEEKDAYS[sc.weekday - 1]}, {sc.start_time.slice(0, 5)}–{sc.end_time.slice(0, 5)}
                 </li>
               ))}
             </ul>
@@ -196,7 +196,7 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
                 </Link>
                 <span className="text-muted-foreground">
                   {p.birth_date ? `${ageOn(p.birth_date)} años` : ""}
-                  {p.category_id ? ` · ${cat.get(p.category_id)}` : ""}
+                  {p.category_id ? `, ${cat.get(p.category_id)}` : ""}
                 </span>
                 {canRoster ? (
                   <form action={removeFromRoster}>

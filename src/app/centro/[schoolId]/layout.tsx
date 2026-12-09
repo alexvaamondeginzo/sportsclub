@@ -17,7 +17,7 @@ async function Shell({ children, params }: { children: React.ReactNode; params: 
   return (
     <>
       <AppHeader email={ctx.email}>
-        <span className="display hidden rounded-md bg-primary px-2.5 py-1.5 text-base leading-none text-primary-foreground sm:inline">Centro</span>
+        <span className="hidden whitespace-nowrap text-white sm:inline">Centro</span>
       </AppHeader>
       <main className="mx-auto grid max-w-[1400px] gap-16 px-5 pt-14 pb-24 md:px-12">{children}</main>
     </>

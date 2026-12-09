@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -95,7 +94,7 @@ async function Members({
                 slug={ctx.slug}
                 invitationId={inv.id}
                 email={inv.email}
-                detail={`${isRole(inv.role) ? ROLE_LABELS[inv.role] : inv.role} · caduca el ${formatDate(inv.expires_at, ctx.timezone)}`}
+                detail={`${isRole(inv.role) ? ROLE_LABELS[inv.role] : inv.role}, caduca el ${formatDate(inv.expires_at, ctx.timezone)}`}
               />
             ))}
           </ul>
@@ -145,7 +144,6 @@ async function Members({
                 </TableCell>
                 <TableCell className="text-muted-foreground tabular-nums">{formatDate(p.joinedAt, ctx.timezone)}</TableCell>
                 <TableCell className="w-8 text-right">
-                  <ChevronRight className="ml-auto size-4 text-muted-foreground" aria-hidden />
                 </TableCell>
               </TableRow>
             ))}

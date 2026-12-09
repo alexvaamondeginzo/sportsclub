@@ -59,11 +59,11 @@ async function Photos({ params }: { params: PageProps<"/club/[club]/fotos">["par
               <li key={r.request_id}>
                 <Link href={`${base}/${r.album_id}?foto=${r.item_id}#visor`} className="grid gap-1 border-b border-border py-4 hover:bg-muted/60">
                   <span className="text-lg">
-                    {r.player_name} · {r.album_title}
+                    {r.player_name}, {r.album_title}
                   </span>
                   <span className="text-sm text-muted-foreground">
                     Pedido el {formatDate(r.created_at, ctx.timezone)}
-                    {r.reason ? ` · «${r.reason}»` : ""}
+                    {r.reason ? `, «${r.reason}»` : ""}
                   </span>
                 </Link>
               </li>
@@ -105,9 +105,9 @@ async function Photos({ params }: { params: PageProps<"/club/[club]/fotos">["par
                     <span className="grid gap-1">
                       <span className="display text-2xl group-hover:underline">{a.title}</span>
                       <span className="text-sm text-muted-foreground">
-                        {a.group_name ?? "Todo el club"} · {formatDate(`${a.taken_on}T12:00:00Z`, ctx.timezone)} · {count(Number(a.photos), "foto", "fotos")}
-                        {Number(a.videos) > 0 ? ` · ${count(Number(a.videos), "vídeo", "vídeos")}` : ""}
-                        {Number(a.hidden) > 0 ? ` · ${count(Number(a.hidden), "oculta", "ocultas")}` : ""}
+                        {a.group_name ?? "Todo el club"}, {formatDate(`${a.taken_on}T12:00:00Z`, ctx.timezone)}, {count(Number(a.photos), "foto", "fotos")}
+                        {Number(a.videos) > 0 ? `, ${count(Number(a.videos), "vídeo", "vídeos")}` : ""}
+                        {Number(a.hidden) > 0 ? `, ${count(Number(a.hidden), "oculta", "ocultas")}` : ""}
                       </span>
                     </span>
                   </Link>

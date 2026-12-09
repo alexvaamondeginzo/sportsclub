@@ -45,7 +45,7 @@ async function Sanctions({ params }: { params: PageProps<"/club/[club]/competici
   const game = new Map((games ?? []).map((g) => [g.id, g]));
   const pending = summary.filter((s) => s.pending > 0);
   const d = (iso: string) => formatDate(iso, ctx.timezone);
-  const where = (s: (typeof summary)[number]) => [s.competition ?? "Sin competición", s.groupId ? groupName.get(s.groupId) : null].filter(Boolean).join(" · ");
+  const where = (s: (typeof summary)[number]) => [s.competition ?? "Sin competición", s.groupId ? groupName.get(s.groupId) : null].filter(Boolean).join(", ");
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
@@ -82,7 +82,7 @@ async function Sanctions({ params }: { params: PageProps<"/club/[club]/competici
                     {s.sanctions
                       .filter((x) => !x.servedIn)
                       .map((x) => `${SANCTION_LABELS[x.reason]} (${d(x.startsAt)})`)
-                      .join(" · ")}
+                      .join(", ")}
                   </span>
                 </span>
               </li>
@@ -122,7 +122,7 @@ async function Sanctions({ params }: { params: PageProps<"/club/[club]/competici
                       {s.sanctions
                         .filter((x) => x.servedIn)
                         .map((x) => `${SANCTION_LABELS[x.reason]} → ante ${game.get(x.servedIn!)?.opponent ?? "rival"}`)
-                        .join(" · ") || "—"}
+                        .join(", ") || "—"}
                     </td>
                   </tr>
                 ))}

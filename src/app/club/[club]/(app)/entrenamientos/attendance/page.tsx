@@ -90,7 +90,7 @@ async function Attendance({
                     {g.name}
                   </Link>
                   <span className="text-sm text-muted-foreground">
-                    {g.sessions} {g.sessions === 1 ? "sesión" : "sesiones"} · lista pasada en {g.recorded}
+                    {g.sessions} {g.sessions === 1 ? "sesión" : "sesiones"}, lista pasada en {g.recorded}
                   </span>
                 </span>
                 <span className="figure text-4xl">{pct(g.rate)}</span>
@@ -125,7 +125,7 @@ async function Attendance({
                       <Link href={`/club/${ctx.slug}/gestion/jugadores/${p.id}`} className="hover:underline">
                         {p.name}
                       </Link>
-                      <span className="block text-xs text-muted-foreground">{p.groups.join(" · ")}</span>
+                      <span className="block text-xs text-muted-foreground">{p.groups.join(", ")}</span>
                     </TableCell>
                     {ATTENDANCE_STATUSES.map((s) => (
                       <TableCell key={s} className="text-right tabular-nums">

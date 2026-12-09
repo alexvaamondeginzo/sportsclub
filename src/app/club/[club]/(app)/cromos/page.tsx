@@ -122,7 +122,7 @@ async function Stickers({
               aria-current={p.id === chosen.id ? "page" : undefined}
               className={cn("rounded-full border px-4 py-2 text-sm", p.id === chosen.id ? "border-primary text-primary" : "border-border text-muted-foreground")}
             >
-              {alias.get(p.id)} · {p.first_name}
+              {alias.get(p.id)}, {p.first_name}
             </Link>
           ))}
         </nav>
@@ -144,7 +144,7 @@ async function Stickers({
                   {packTier.name}
                 </span>{" "}
                 <span className="text-muted-foreground">
-                  · {thisWeek!.points} puntos, puesto {thisWeek!.rank} de {thisWeek!.of_players} en la jornada
+                 , {thisWeek!.points} puntos, puesto {thisWeek!.rank} de {thisWeek!.of_players} en la jornada
                 </span>
               </p>
             ) : null}
@@ -185,7 +185,7 @@ async function Stickers({
           <SectionTitle id="t-album">Mi colección</SectionTitle>
           <p className="text-muted-foreground">
             <span className="figure text-3xl text-foreground">{owned}</span> de {views.length} cromos
-            {repeated ? ` · ${repeated} repetidos` : ""}
+            {repeated ? `, ${repeated} repetidos` : ""}
           </p>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden>
@@ -197,7 +197,7 @@ async function Stickers({
           return (
             <div key={kind} className="grid gap-4">
               <h3 className="display text-2xl">
-                {KIND_LABELS[kind]} <span className="text-muted-foreground">· {list.filter((v) => v.copies > 0).length}/{list.length}</span>
+                {KIND_LABELS[kind]} <span className="text-muted-foreground"> {list.filter((v) => v.copies > 0).length}/{list.length}</span>
               </h3>
               <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
                 {list.map((v) => (

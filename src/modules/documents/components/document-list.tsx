@@ -42,8 +42,8 @@ function DocumentItem({ slug, d }: { slug: string; d: DocumentRow }) {
           </a>
           <p className="mt-1 text-sm text-muted-foreground">
             {DOCUMENT_KIND_LABELS[d.kind]}
-            {d.issued ? ` · del ${d.issued}` : ""}
-            {d.expires ? ` · caduca el ${d.expires}` : ""}
+            {d.issued ? `, del ${d.issued}` : ""}
+            {d.expires ? `, caduca el ${d.expires}` : ""}
           </p>
         </div>
         <div className="flex items-center gap-3">

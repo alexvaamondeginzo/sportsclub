@@ -115,10 +115,10 @@ async function Online({ params }: { params: PageProps<"/club/[club]/pagos/online
               <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border py-3">
                 <span className="min-w-0">
                   <span className="block truncate font-medium">
-                    {p.charges.description} · {`${p.charges.players.first_name} ${p.charges.players.last_name ?? ""}`.trim()}
+                    {p.charges.description}, {`${p.charges.players.first_name} ${p.charges.players.last_name ?? ""}`.trim()}
                   </span>
                   <span className={p.status === "paid" ? "text-sm text-muted-foreground" : "text-sm text-destructive"}>
-                    {STATUS_LABELS[p.status] ?? p.status} · {formatDateTime(p.paid_at ?? p.created_at, ctx.timezone)}
+                    {STATUS_LABELS[p.status] ?? p.status}, {formatDateTime(p.paid_at ?? p.created_at, ctx.timezone)}
                   </span>
                 </span>
                 <span className="figure text-2xl">{formatEuros(p.amount_cents)}</span>

@@ -53,7 +53,7 @@ async function Evaluation({
       <BackLink href={`/club/${ctx.slug}/entrenamientos/evaluaciones?trimestre=${term}`}>Evaluaciones</BackLink>
       <PageHeader
         title={name}
-        description={`${TERM_LABELS[term]} · temporada ${season.name}${current ? (current.status === "published" ? " · publicada" : " · borrador") : ""}`}
+        description={`${TERM_LABELS[term]}, temporada ${season.name}${current ? (current.status === "published" ? ", publicada" : ", borrador") : ""}`}
       />
       {manage ? (
         <section aria-labelledby="t-form" className="grid gap-6">
@@ -75,7 +75,7 @@ async function Evaluation({
           criteria={criteria}
           rows={(history ?? [])
             .sort((a, b) => a.seasons.starts_on.localeCompare(b.seasons.starts_on) || a.term - b.term)
-            .map((h) => ({ label: `${h.seasons.name} · T${h.term}`, scores: h.scores as Record<string, number>, status: h.status }))}
+            .map((h) => ({ label: `${h.seasons.name}, T${h.term}`, scores: h.scores as Record<string, number>, status: h.status }))}
         />
       </section>
     </div>

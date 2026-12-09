@@ -74,7 +74,7 @@ export function MatchList({ data, extra }: { data: CompetitionData; extra?: (mat
                     {m.status === "cancelled" ? <Badge variant="outline">Suspendido</Badge> : null}
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    {[m.starts_at ? formatDateTime(m.starts_at, CANARY_TZ) : "Fecha por confirmar", m.placeLabel].filter(Boolean).join(" · ")}
+                    {[m.starts_at ? formatDateTime(m.starts_at, CANARY_TZ) : "Fecha por confirmar", m.placeLabel].filter(Boolean).join(", ")}
                   </p>
                   {extra?.(m.id)}
                 </li>
@@ -97,7 +97,7 @@ export function TeamList({ data, extra }: { data: CompetitionData; extra?: (team
             <div className="min-w-0">
               <p className="display text-2xl">{t.name}</p>
               <p className="text-sm text-muted-foreground">
-                {t.schoolName ?? "Club"} · {t.female_count} chicas y {t.male_count} chicos
+                {t.schoolName ?? "Club"}, {t.female_count} chicas y {t.male_count} chicos
               </p>
             </div>
             <Badge variant={t.status === "accepted" ? "default" : "outline"}>{TEAM_STATUS_LABELS[t.status]}</Badge>

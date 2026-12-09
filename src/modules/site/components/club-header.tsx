@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   CalendarDays,
-  ChevronDown,
   Gamepad2,
   GalleryVerticalEnd,
   Home,
@@ -112,7 +111,7 @@ const badgeLabel = (n: number) => (n > 99 ? "99+" : String(n));
 const isActive = (pathname: string, href: string, home: string) => (href === home ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
 
 /** The club's crest, or its initials on the brand colour. */
-export function HeaderCrest({ clubName, logoUrl, size = 44 }: { clubName: string; logoUrl: string | null; size?: number }) {
+export function HeaderCrest({ clubName, logoUrl, size = 44, round = false }: { clubName: string; logoUrl: string | null; size?: number; round?: boolean }) {
   if (logoUrl) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={logoUrl} alt="" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size }} />;
@@ -120,7 +119,7 @@ export function HeaderCrest({ clubName, logoUrl, size = 44 }: { clubName: string
   return (
     <span
       aria-hidden
-      className="display flex shrink-0 items-center justify-center rounded-xl text-white"
+      className={cn("display flex shrink-0 items-center justify-center text-white", round ? "rounded-full" : "rounded-xl")}
       style={{ width: size, height: size, fontSize: size * 0.42, background: "var(--site-brand, var(--brand-fill, #111))" }}
     >
       {initials(clubName)}
@@ -129,10 +128,10 @@ export function HeaderCrest({ clubName, logoUrl, size = 44 }: { clubName: string
 }
 
 /**
- * The one bar of a club: crest and name, every section this person can
- * open, and the account menu. Nothing else (no second row, no search).
- * On smaller screens the sections open from the side, and phones also
- * get a bottom bar with the first ones.
+ * The one bar of a club, a floating pane of glass: crest, every section
+ * this person can open, and the account menu. Nothing else. On smaller
+ * screens the sections open from the side, and phones also get a
+ * floating bar at the bottom with the first ones.
  */
 export function ClubHeader({ slug, clubName, logoUrl, member }: Props) {
   const pathname = usePathname();
@@ -141,17 +140,17 @@ export function ClubHeader({ slug, clubName, logoUrl, member }: Props) {
 
   return (
     <>
-      <header className="border-b border-border bg-[#0b0b0c] text-foreground print:hidden">
-        <div className="mx-auto flex min-h-20 max-w-[1440px] items-center gap-x-3 px-5 py-3 sm:gap-x-6 md:px-8">
+      <header className="sticky top-0 z-40 flex justify-center px-3 pt-3 text-foreground sm:pt-5 print:hidden">
+        <div className="glass-bar flex h-14 max-w-full min-w-0 items-center gap-x-3 rounded-full py-2 pr-2 pl-2 sm:gap-x-5">
           {member.volcano ? (
             <Volcano club={slug} placeName={clubName} firstName={member.volcano.firstName} suggestions={member.volcano.suggestions} />
           ) : null}
-          <Link href={home} className="flex min-w-0 items-center gap-3">
-            <HeaderCrest clubName={clubName} logoUrl={logoUrl} />
-            <span className="display truncate text-[1.6rem] leading-none uppercase xl:max-w-[15rem]">{clubName}</span>
+          <Link href={home} className="flex min-w-0 items-center gap-3" aria-label={`${clubName}: inicio`}>
+            <HeaderCrest clubName={clubName} logoUrl={logoUrl} size={40} round />
+            <span className="truncate pr-1 text-[0.95rem] font-medium xl:hidden">{clubName}</span>
           </Link>
 
-          <nav aria-label="Secciones del club" className="display hidden flex-1 items-center justify-center gap-x-5 text-[1rem] tracking-[0.06em] uppercase xl:flex">
+          <nav aria-label="Secciones del club" className="hidden items-center gap-x-5 text-[0.95rem] font-medium xl:flex">
             {items.map((i) => {
               const active = isActive(pathname, i.href, home);
               return (
@@ -159,15 +158,12 @@ export function ClubHeader({ slug, clubName, logoUrl, member }: Props) {
                   key={i.id}
                   href={i.href}
                   aria-current={active ? "page" : undefined}
-                  className={cn(
-                    "relative flex items-center gap-1.5 border-b-2 py-1 whitespace-nowrap",
-                    active ? "border-[var(--site-brand-light,#ff6a1a)]" : "border-transparent text-muted-foreground hover:text-foreground",
-                  )}
+                  className={cn("relative flex items-center gap-1.5 py-1 whitespace-nowrap", active ? "text-white" : "text-[#c7c7cc] hover:text-white")}
                 >
                   {i.label}
                   {i.locked ? <LockMark className="size-3.5" /> : null}
                   {i.badge ? (
-                    <span className="rounded-full bg-[var(--site-brand,#111)] px-1.5 font-sans text-[0.7rem] leading-4 tracking-normal text-white">
+                    <span className="rounded-full bg-[var(--site-brand,#111)] px-1.5 text-[0.7rem] leading-4 text-white">
                       {badgeLabel(i.badge)}
                       <span className="sr-only"> sin leer</span>
                     </span>
@@ -176,9 +172,8 @@ export function ClubHeader({ slug, clubName, logoUrl, member }: Props) {
               );
             })}
           </nav>
-          <span className="flex-1 xl:hidden" />
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <AccountMenu member={member} />
             <MobileMenu clubName={clubName} member={member} pathname={pathname} home={home} />
           </div>
@@ -192,12 +187,9 @@ export function ClubHeader({ slug, clubName, logoUrl, member }: Props) {
 function AccountMenu({ member }: { member: HeaderMember }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex min-h-11 items-center gap-2 rounded-full border border-input px-2 pr-3 text-[0.95rem] font-semibold hover:bg-muted max-xl:hidden">
-        <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">
-          {initials(member.userLabel || "?")}
-        </span>
+      <DropdownMenuTrigger className="flex size-10 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background hover:opacity-90 max-xl:hidden">
+        <span aria-hidden>{initials(member.userLabel || "?")}</span>
         <span className="sr-only">Mi cuenta ({member.userLabel})</span>
-        <ChevronDown aria-hidden className="size-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel className="grid gap-0.5">
@@ -261,7 +253,7 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
   const close = () => setOpen(false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger className="flex size-11 items-center justify-center rounded-full border border-input xl:hidden" aria-label="Menú">
+      <SheetTrigger className="flex size-10 items-center justify-center rounded-full bg-foreground text-background xl:hidden" aria-label="Menú">
         <Menu aria-hidden className="size-5" />
       </SheetTrigger>
       <SheetContent side="right" showCloseButton={false} className="site w-full max-w-sm overflow-y-auto border-0 bg-[#0b0b0c] p-6 text-foreground">
@@ -269,7 +261,7 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
           <div className="min-w-0">
             <SheetTitle className="display truncate text-3xl text-foreground uppercase">{clubName}</SheetTitle>
             <SheetDescription className="mt-1 truncate text-muted-foreground">
-              {member.userLabel} · {member.roleLabel}
+              {member.userLabel}, {member.roleLabel.toLowerCase()}
             </SheetDescription>
           </div>
           <SheetClose className="flex size-11 shrink-0 items-center justify-center rounded-full border border-input" aria-label="Cerrar menú">
@@ -283,7 +275,7 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
               href={i.href}
               onClick={close}
               aria-current={isActive(pathname, i.href, home) ? "page" : undefined}
-              className="display flex items-center gap-3 py-1 text-[1.9rem] leading-tight uppercase aria-[current=page]:text-[var(--site-brand-light,#ff6a1a)]"
+              className="display flex items-center gap-3 py-1 text-[1.9rem] leading-tight uppercase aria-[current=page]:text-white not-aria-[current=page]:text-[#c7c7cc]"
             >
               {i.label}
               {i.locked ? <LockMark className="size-5" /> : null}
@@ -337,9 +329,9 @@ function BottomBar({ items, home, pathname }: { items: MemberNavItem[]; home: st
   return (
     <nav
       aria-label="Accesos rápidos"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-[#0b0b0c]/95 pb-[env(safe-area-inset-bottom)] text-foreground backdrop-blur md:hidden print:hidden"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 text-foreground md:hidden print:hidden"
     >
-      <ul className="grid" style={{ gridTemplateColumns: `repeat(${main.length + (more ? 1 : 0)}, minmax(0, 1fr))` }}>
+      <ul className="glass-bar grid rounded-full" style={{ gridTemplateColumns: `repeat(${main.length + (more ? 1 : 0)}, minmax(0, 1fr))` }}>
         {main.map((i) => {
           const Icon = i.locked ? Lock : ICONS[i.icon];
           const active = isActive(pathname, i.href, home);
@@ -348,9 +340,9 @@ function BottomBar({ items, home, pathname }: { items: MemberNavItem[]; home: st
               <Link
                 href={i.href}
                 aria-current={active ? "page" : undefined}
-                className={cn("relative flex min-h-16 flex-col items-center justify-center gap-1 text-[0.72rem] font-semibold", active ? "text-[var(--site-brand-light,#ff6a1a)]" : "text-muted-foreground")}
+                className={cn("relative flex min-h-[3.75rem] flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold", active ? "text-white" : "text-[#c7c7cc]")}
               >
-                <Icon aria-hidden className="size-6" strokeWidth={1.5} />
+                <Icon aria-hidden className="size-5" strokeWidth={1.5} />
                 <span className="max-w-full truncate px-1">{i.label}</span>
                 {i.locked ? <span className="sr-only"> (próximamente)</span> : null}
                 {i.badge ? (
@@ -379,9 +371,9 @@ function MoreLink({ items, pathname, home }: { items: MemberNavItem[]; pathname:
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className={cn("flex min-h-16 w-full flex-col items-center justify-center gap-1 text-[0.72rem] font-semibold", active ? "text-[var(--site-brand-light,#ff6a1a)]" : "text-muted-foreground")}
+        className={cn("flex min-h-[3.75rem] w-full flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold", active ? "text-white" : "text-[#c7c7cc]")}
       >
-        <MoreHorizontal aria-hidden className="size-6" strokeWidth={1.5} />
+        <MoreHorizontal aria-hidden className="size-5" strokeWidth={1.5} />
         Más
       </SheetTrigger>
       <SheetContent side="bottom" className="site rounded-t-3xl border-0 bg-[#0b0b0c] p-6 text-foreground">

@@ -42,7 +42,7 @@ async function Boards({ params }: { params: PageProps<"/club/[club]/entrenamient
                 <Link href={`/club/${ctx.slug}/entrenamientos/pizarra/${b.id}`} className="flex items-center justify-between gap-4 py-4 hover:bg-muted/50">
                   <span className="font-medium">{b.name}</span>
                   <span className="text-sm text-muted-foreground">
-                    {data.pieces?.length ?? 0} fichas · {data.arrows?.length ?? 0} flechas · {formatDate(b.updated_at, ctx.timezone)}
+                    {data.pieces?.length ?? 0} fichas, {data.arrows?.length ?? 0} flechas, {formatDate(b.updated_at, ctx.timezone)}
                   </span>
                 </Link>
               </li>

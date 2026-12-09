@@ -56,8 +56,8 @@ async function Team({ params }: { params: PageProps<"/institucion/[slug]/equipo"
               <div className="min-w-0">
                 <p className="display text-2xl">{m.full_name || m.email}</p>
                 <p className="text-sm text-muted-foreground">
-                  {m.email} · {ROLE[m.role] ?? m.role}
-                  {m.user_id === ctx.userId ? " · tú" : ""}
+                  {m.email}, {ROLE[m.role] ?? m.role}
+                  {m.user_id === ctx.userId ? ", tú" : ""}
                 </p>
               </div>
               {admin && m.user_id !== ctx.userId ? (
@@ -87,7 +87,7 @@ async function Team({ params }: { params: PageProps<"/institucion/[slug]/equipo"
                     <div>
                       <p>{i.email}</p>
                       <p className="text-sm text-muted-foreground">
-                        {ROLE[i.role]} · caduca el {formatDate(i.expires_at, CANARY_TZ)}
+                        {ROLE[i.role]}, caduca el {formatDate(i.expires_at, CANARY_TZ)}
                       </p>
                     </div>
                     <ActionButton action={revokeInstitutionInvitation} fields={{ slug: ctx.slug, invitationId: i.id }} label="Anular" />

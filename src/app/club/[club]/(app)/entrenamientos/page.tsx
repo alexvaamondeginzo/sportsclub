@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -118,15 +117,11 @@ async function Training({
       <section aria-labelledby="t-week" className="grid gap-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex items-center gap-2">
-            <Link href={q(addDays(monday, -7))} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Semana anterior">
-              <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
-            </Link>
+            <Link href={q(addDays(monday, -7))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Semana anterior">Anterior</Link>
             <h2 id="t-week" className="px-3 text-[clamp(2rem,4vw,3rem)]">
               {weekLabel(monday)}
             </h2>
-            <Link href={q(addDays(monday, 7))} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Semana siguiente">
-              <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
-            </Link>
+            <Link href={q(addDays(monday, 7))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Semana siguiente">Siguiente</Link>
             {monday !== mondayOf(today) ? (
               <Link href={q(mondayOf(today))} className="display ml-2 text-lg text-muted-foreground hover:text-foreground">
                 Hoy
@@ -165,7 +160,7 @@ async function Training({
               return (
                 <li key={d} className="grid gap-2 border-b border-border py-6 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
                   <p className={cn("display text-2xl capitalize", d === today ? "text-foreground" : "text-muted-foreground")}>
-                    {d === today ? "Hoy · " : ""}
+                    {d === today ? "Hoy, " : ""}
                     {dayLabel(d)}
                   </p>
                   <ul className="grid gap-1">
@@ -186,11 +181,11 @@ async function Training({
                                   ? `Cancelada${s.cancelled_reason ? `: ${s.cancelled_reason}` : ""}`
                                   : [
                                       `hasta las ${localTime(s.ends_at, ctx.timezone)}`,
-                                      s.court_name ? `${s.venue_name ?? ""} · ${s.court_name}` : s.venue_name,
+                                      s.court_name ? `${s.venue_name ?? ""}, ${s.court_name}` : s.venue_name,
                                       s.coach_name,
                                     ]
                                       .filter(Boolean)
-                                      .join(" · ")}
+                                      .join(", ")}
                               </span>
                             </span>
                             <span className="flex items-center gap-4 text-right">
@@ -205,11 +200,10 @@ async function Training({
                                   <span>
                                     <span className="figure text-3xl">{coming}</span>
                                     <span className="text-muted-foreground">/{s.roster}</span>
-                                    <span className="block text-xs text-muted-foreground">{s.can_record ? "van · pasar lista" : "van"}</span>
+                                    <span className="block text-xs text-muted-foreground">{s.can_record ? "van, pasar lista" : "van"}</span>
                                   </span>
                                 )
                               ) : null}
-                              <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
                             </span>
                           </Link>
                         </li>

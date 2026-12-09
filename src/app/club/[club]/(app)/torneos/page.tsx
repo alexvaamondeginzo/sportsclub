@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -41,14 +40,13 @@ async function Tournaments({ params }: { params: PageProps<"/club/[club]/torneos
         <span className="min-w-0">
           <span className="display block truncate text-3xl">{t.name}</span>
           <span className="mt-1 block text-sm text-muted-foreground">
-            {FORMAT_LABELS[t.format as Format]} · {PLAY_LABELS[t.play]}
-            {t.starts_on ? ` · ${d(t.starts_on)}${t.ends_on && t.ends_on !== t.starts_on ? ` – ${d(t.ends_on)}` : ""}` : ""} · {count.get(t.id) ?? 0}{" "}
+            {FORMAT_LABELS[t.format as Format]}, {PLAY_LABELS[t.play]}
+            {t.starts_on ? `, ${d(t.starts_on)}${t.ends_on && t.ends_on !== t.starts_on ? ` – ${d(t.ends_on)}` : ""}` : ""}, {count.get(t.id) ?? 0}{" "}
             {t.play === "doubles" ? "parejas" : "inscritos"}
           </span>
         </span>
         <span className="flex items-center gap-4">
           <span className={cn("display text-lg", t.status === "registration" ? "text-foreground" : "text-muted-foreground")}>{STATUS_LABELS[t.status as TournamentStatus]}</span>
-          <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
         </span>
       </Link>
     </li>

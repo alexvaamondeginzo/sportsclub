@@ -87,12 +87,12 @@ async function Announcement({
 
       <article className="grid max-w-3xl gap-6">
         <p className="text-sm text-muted-foreground">
-          {a.mine ? "Tú" : a.author_name} · {whenLabel(a.published_at, ctx.timezone)}
-          {a.pinned ? " · fijado" : ""}
+          {a.mine ? "Tú" : a.author_name}, {whenLabel(a.published_at, ctx.timezone)}
+          {a.pinned ? ", fijado" : ""}
         </p>
         <h1 className="text-[clamp(2.75rem,6vw,5rem)] leading-[0.95] break-words">{a.title}</h1>
         <div className="text-lg leading-relaxed whitespace-pre-line text-foreground/85">{a.body}</div>
-        {manage && audience.length > 0 ? <p className="text-sm text-muted-foreground">Para: {audience.join(" · ")}</p> : null}
+        {manage && audience.length > 0 ? <p className="text-sm text-muted-foreground">Para: {audience.join(", ")}</p> : null}
       </article>
 
       {poll && results && results.length > 0 ? (
@@ -119,7 +119,7 @@ async function Announcement({
                 <li key={r.user_id} className="flex items-center justify-between gap-4 border-b border-border py-3">
                   <span className="min-w-0 truncate">{r.full_name || r.email}</span>
                   <span className={cn("shrink-0 text-sm", r.read_at ? "text-foreground" : "text-muted-foreground")}>
-                    {r.read_at ? `Leído · ${whenLabel(r.read_at, ctx.timezone)}` : "Sin leer"}
+                    {r.read_at ? `Leído, ${whenLabel(r.read_at, ctx.timezone)}` : "Sin leer"}
                   </span>
                 </li>
               ))}
@@ -199,8 +199,8 @@ function PollSection({
       <div className="grid gap-2">
         <p className="display text-3xl">{poll.question}</p>
         <p className="text-sm text-muted-foreground">
-          {status} · {poll.multiple ? "puedes elegir varias" : "elige una"} · {poll.anonymous ? "anónima" : "con nombres"}
-          {head.can_see ? ` · ${total} ${total === 1 ? "persona ha votado" : "personas han votado"}` : ""}
+          {status}, {poll.multiple ? "puedes elegir varias" : "elige una"}, {poll.anonymous ? "anónima" : "con nombres"}
+          {head.can_see ? `, ${total} ${total === 1 ? "persona ha votado" : "personas han votado"}` : ""}
         </p>
       </div>
 
@@ -221,7 +221,7 @@ function PollSection({
                     {r.mine ? <span className="ml-2 text-sm text-muted-foreground">(tu voto)</span> : null}
                   </span>
                   <span className="figure text-xl">
-                    {votes} <span className="text-sm text-muted-foreground">· {pct} %</span>
+                    {votes} <span className="text-sm text-muted-foreground"> {pct} %</span>
                   </span>
                 </div>
                 <div className="h-2 bg-muted" aria-hidden>

@@ -65,12 +65,12 @@ async function FollowUp({ params }: { params: PageProps<"/club/[club]/seguimient
               <EvaluationHistory
                 criteria={criteria}
                 showStatus={false}
-                rows={list.map((e) => ({ label: `${e.seasons.name} · T${e.term}`, scores: e.scores as Record<string, number> }))}
+                rows={list.map((e) => ({ label: `${e.seasons.name}, T${e.term}`, scores: e.scores as Record<string, number> }))}
               />
               {last?.comment ? (
                 <blockquote className="max-w-3xl border-l-2 border-primary pl-4 text-lg">
                   {last.comment}
-                  <footer className="mt-1 text-sm text-muted-foreground">Comentario del entrenador · {last.seasons.name}, trimestre {last.term}</footer>
+                  <footer className="mt-1 text-sm text-muted-foreground">Comentario del entrenador, {last.seasons.name}, trimestre {last.term}</footer>
                 </blockquote>
               ) : null}
             </div>
@@ -83,7 +83,7 @@ async function FollowUp({ params }: { params: PageProps<"/club/[club]/seguimient
                   {hurt.map((i) => (
                     <li key={i.id} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border py-3">
                       <span>
-                        {INJURY_LABELS[i.kind as InjuryKind]} · {i.body_part}
+                        {INJURY_LABELS[i.kind as InjuryKind]}, {i.body_part}
                         <span className="block text-sm text-muted-foreground">Desde el {d(i.happened_on)}</span>
                       </span>
                       <span className={i.returned_on && i.returned_on <= today ? "text-primary" : "text-destructive"}>

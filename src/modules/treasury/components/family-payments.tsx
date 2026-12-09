@@ -63,10 +63,10 @@ export async function FamilyPayments({
                 <span className="min-w-0">
                   <span className="display block truncate text-2xl">{c.description}</span>
                   <span className={cn("text-sm", c.due_on < today ? "text-destructive" : "text-muted-foreground")}>
-                    {several ? `${c.player_name.split(", ").reverse().join(" ")} · ` : ""}
+                    {several ? `${c.player_name.split(", ").reverse().join(" ")}, ` : ""}
                     {c.due_on < today ? "venció" : "vence"} el {formatDate(`${c.due_on}T12:00:00Z`, ctx.timezone)}
-                    {Number(c.paid_cents) > 0 ? ` · ya pagado ${formatEuros(c.paid_cents)}` : ""}
-                    {c.discount_reason ? ` · ${c.discount_reason}` : ""}
+                    {Number(c.paid_cents) > 0 ? `, ya pagado ${formatEuros(c.paid_cents)}` : ""}
+                    {c.discount_reason ? `, ${c.discount_reason}` : ""}
                   </span>
                 </span>
                 <span className="grid justify-items-end gap-2">

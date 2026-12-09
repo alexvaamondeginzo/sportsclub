@@ -20,7 +20,7 @@ async function Shell({ children, params }: { children: React.ReactNode; params: 
   return (
     <>
       <AppHeader email={ctx.email}>
-        <span className="display hidden rounded-md bg-primary px-2.5 py-1.5 text-base leading-none text-primary-foreground sm:inline">
+        <span className="hidden whitespace-nowrap text-white sm:inline">
           {INSTITUTION_KIND_LABELS[ctx.kind]}
         </span>
       </AppHeader>

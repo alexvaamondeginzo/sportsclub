@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -89,10 +88,10 @@ async function Week({
           <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
             <div className="min-w-0">
               <p className="text-lg">
-                <span className="tabular-nums">{localTime(s.starts_at, tz)}</span> · Entrenamiento{several ? ` de ${name.get(pid)}` : ""}
+                <span className="tabular-nums">{localTime(s.starts_at, tz)}</span>, Entrenamiento{several ? ` de ${name.get(pid)}` : ""}
               </p>
               <p className="text-sm text-muted-foreground">
-                {[s.group_name, s.venue_name, s.court_name].filter(Boolean).join(" · ")}
+                {[s.group_name, s.venue_name, s.court_name].filter(Boolean).join(", ")}
               </p>
             </div>
             {cancelled ? (
@@ -125,8 +124,8 @@ async function Week({
       node: (
         <div className="grid gap-1">
           <p className="text-lg">
-            <span className="tabular-nums">{localTime(g.starts_at, tz)}</span> · Partido {g.is_home ? "en casa" : "fuera"} contra {g.opponent}
-            {g.status === "played" ? ` · ${g.score_for}–${g.score_against}` : ""}
+            <span className="tabular-nums">{localTime(g.starts_at, tz)}</span>, Partido {g.is_home ? "en casa" : "fuera"} contra {g.opponent}
+            {g.status === "played" ? `, ${g.score_for}–${g.score_against}` : ""}
           </p>
           <p className="text-sm text-muted-foreground">
             {[
@@ -138,7 +137,7 @@ async function Week({
                   : "Convocatoria todavía sin publicar",
             ]
               .filter(Boolean)
-              .join(" · ")}
+              .join(", ")}
           </p>
         </div>
       ),
@@ -153,7 +152,7 @@ async function Week({
       node: (
         <p className="text-lg">
           Vence: {c.description}
-          {several ? ` (${name.get(c.player_id)})` : ""} · <span className="tabular-nums">{formatEuros(c.amount_cents)}</span>
+          {several ? ` (${name.get(c.player_id)})` : ""}, <span className="tabular-nums">{formatEuros(c.amount_cents)}</span>
         </p>
       ),
     });
@@ -188,16 +187,14 @@ async function Week({
           {overdue.length ? (
             <Link href={`/club/${ctx.slug}/pagos`} className="panel flex flex-wrap items-center justify-between gap-3 p-5 hover:ring-1 hover:ring-foreground">
               <span className="text-lg">
-                {overdue.length === 1 ? "Tienes 1 pago vencido" : `Tienes ${overdue.length} pagos vencidos`} ·{" "}
+                {overdue.length === 1 ? "Tienes 1 pago vencido" : `Tienes ${overdue.length} pagos vencidos`},{" "}
                 <span className="tabular-nums">{formatEuros(overdue.reduce((a, c) => a + c.amount_cents, 0))}</span>
               </span>
-              <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
             </Link>
           ) : null}
           {missingRequired.map((p) => (
             <Link key={p.id} href={`/club/${ctx.slug}/gestion/jugadores/${p.id}`} className="panel flex flex-wrap items-center justify-between gap-3 p-5 hover:ring-1 hover:ring-foreground">
               <span className="text-lg">Falta una autorización obligatoria de {p.first_name}</span>
-              <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
             </Link>
           ))}
         </section>
@@ -206,15 +203,11 @@ async function Week({
       {mine.length ? (
         <section aria-labelledby="t-week" className="grid gap-8">
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={q(addDays(monday, -7))} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Semana anterior">
-              <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
-            </Link>
+            <Link href={q(addDays(monday, -7))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Semana anterior">Anterior</Link>
             <h2 id="t-week" className="px-3 text-[clamp(2rem,4vw,3rem)]">
               {weekLabel(monday)}
             </h2>
-            <Link href={q(addDays(monday, 7))} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Semana siguiente">
-              <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
-            </Link>
+            <Link href={q(addDays(monday, 7))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Semana siguiente">Siguiente</Link>
             {monday !== mondayOf(today) ? (
               <Link href={q(mondayOf(today))} className="display ml-2 text-lg text-muted-foreground hover:text-foreground">
                 Hoy
@@ -229,7 +222,7 @@ async function Week({
                 <li key={d} className="grid gap-3">
                   <h3 className={`text-2xl capitalize ${d === today ? "" : "text-foreground/80"}`}>
                     {dayLabel(d)}
-                    {d === today ? " · hoy" : ""}
+                    {d === today ? ", hoy" : ""}
                   </h3>
                   <ul className="border-t border-border">
                     {(byDay.get(d) ?? []).map((i) => (

@@ -63,7 +63,7 @@ export function ConsentRow({
       {current ? (
         <p className="text-sm text-muted-foreground">
           {current.method === "paper" ? "Registrado" : "Aceptado"} el {current.grantedAt}
-          {current.grantedBy ? ` por ${current.grantedBy}` : ""} · texto {current.version}
+          {current.grantedBy ? ` por ${current.grantedBy}` : ""}, texto {current.version}
         </p>
       ) : null}
 

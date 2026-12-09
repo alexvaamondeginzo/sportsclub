@@ -74,7 +74,7 @@ async function Answer({
       title={`¿Va ${first} al entrenamiento?`}
       description={
         <>
-          {view.groupName} · {when}
+          {view.groupName}, {when}
           {!view.isOpen ? (
             <>
               <br />

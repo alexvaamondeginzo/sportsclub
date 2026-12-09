@@ -73,7 +73,7 @@ async function Ranking({
               <span className="min-w-0">
                 <span className="block truncate font-medium">{r.name}</span>
                 <span className="block text-sm text-muted-foreground">
-                  {r.played} {r.played === 1 ? "partido" : "partidos"} · {r.won} G · {r.lost} P
+                  {r.played} {r.played === 1 ? "partido" : "partidos"}, {r.won} G, {r.lost} P
                 </span>
               </span>
               <span className="figure text-3xl tabular-nums">{r.rating}</span>

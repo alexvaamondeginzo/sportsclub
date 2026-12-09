@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -144,15 +143,11 @@ async function Treasury({
       <section aria-labelledby="t-month" className="grid gap-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex items-center gap-2">
-            <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes anterior">
-              <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
-            </Link>
+            <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes anterior">Anterior</Link>
             <h2 id="t-month" className="px-3 text-[clamp(2rem,4vw,3rem)]">
               {monthLabel(month)}
             </h2>
-            <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes siguiente">
-              <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
-            </Link>
+            <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes siguiente">Siguiente</Link>
           </div>
           {canWrite ? <GenerateChargesForm slug={ctx.slug} day={month === today.slice(0, 7) ? undefined : from} label={`Generar recibos de ${monthLabel(month)}`} /> : null}
         </div>
@@ -172,7 +167,7 @@ async function Treasury({
           <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=cargos`} className="underline hover:text-foreground" download>
             Descargar recibos (CSV)
           </a>{" "}
-          ·{" "}
+         ,{" "}
           <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=pagos`} className="underline hover:text-foreground" download>
             Descargar pagos (CSV)
           </a>
@@ -191,11 +186,10 @@ async function Treasury({
                   <span className="min-w-0">
                     <span className="display block truncate text-2xl">{d.player_name}</span>
                     <span className="text-sm text-muted-foreground">
-                      {d.charges} {Number(d.charges) === 1 ? "recibo" : "recibos"} · desde el {formatDate(`${d.oldest_due}T12:00:00Z`, ctx.timezone)}
+                      {d.charges} {Number(d.charges) === 1 ? "recibo" : "recibos"}, desde el {formatDate(`${d.oldest_due}T12:00:00Z`, ctx.timezone)}
                     </span>
                   </span>
                   <span className="figure text-3xl text-destructive">{formatEuros(d.overdue_cents)}</span>
-                  <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </Link>
               </li>
             ))}
@@ -217,7 +211,7 @@ async function Treasury({
                     {p.player_name}
                   </Link>
                   <span className="block truncate text-sm text-muted-foreground">
-                    {p.description} · {PAYMENT_METHOD_LABELS[p.method as PaymentMethod]}
+                    {p.description}, {PAYMENT_METHOD_LABELS[p.method as PaymentMethod]}
                   </span>
                 </span>
                 <span className="figure text-3xl">{formatEuros(p.amount_cents)}</span>

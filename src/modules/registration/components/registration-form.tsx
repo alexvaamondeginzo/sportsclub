@@ -33,7 +33,7 @@ function Consent({
         />
         <span>
           <span className="font-medium">{info.title}</span>
-          {info.required ? <span className="text-sm text-muted-foreground"> · {requiredLabel}</span> : null}
+          {info.required ? <span className="text-sm text-muted-foreground">, {requiredLabel}</span> : null}
           <span className="block text-sm text-muted-foreground">{info.summary}</span>
         </span>
       </label>

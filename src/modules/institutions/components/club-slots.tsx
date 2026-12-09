@@ -29,13 +29,13 @@ export async function ClubMunicipalSlots({ clubId, timezone, today }: { clubId: 
                 <span className="tabular-nums">
                   {hhmm(s.starts_at)}–{hhmm(s.ends_at)}
                 </span>{" "}
-                · {space?.facilities?.name} · {space?.name}
+               , {space?.facilities?.name}, {space?.name}
               </p>
               <p className="text-sm text-muted-foreground">
-                {[space?.facilities?.address, space?.facilities?.municipality, inst ? `Asignado por ${inst.name}` : null].filter(Boolean).join(" · ")}
-                {s.valid_from > today ? ` · desde el ${day(s.valid_from)}` : ""}
-                {s.valid_to ? ` · hasta el ${day(s.valid_to)}` : ""}
-                {s.notes ? ` · ${s.notes}` : ""}
+                {[space?.facilities?.address, space?.facilities?.municipality, inst ? `Asignado por ${inst.name}` : null].filter(Boolean).join(", ")}
+                {s.valid_from > today ? `, desde el ${day(s.valid_from)}` : ""}
+                {s.valid_to ? `, hasta el ${day(s.valid_to)}` : ""}
+                {s.notes ? `, ${s.notes}` : ""}
               </p>
             </li>
           );

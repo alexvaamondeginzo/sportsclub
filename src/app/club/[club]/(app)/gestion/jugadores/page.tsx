@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AutoFilterForm } from "@/components/forms/auto-filter-form";
 import { Suspense } from "react";
-import { ChevronRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -235,7 +235,6 @@ async function Players({
                     {p.has_account ? "Cuenta propia" : p.guardians === 0 ? "Sin tutores" : p.guardians === 1 ? "1 tutor" : `${p.guardians} tutores`}
                   </TableCell>
                   <TableCell className="w-8 text-right">
-                    <ChevronRight className="ml-auto size-4 text-muted-foreground" aria-hidden />
                   </TableCell>
                 </TableRow>
               ))}

@@ -94,7 +94,7 @@ export function SeasonChart({
           const y = diff >= 0 ? mid - Math.max(h, 4) : mid;
           return (
             <g key={g.id}>
-              <title>{`${g.dateLabel} · ${g.opponent}: ${g.score_for}–${g.score_against} (${OUTCOME_LABELS[o]})`}</title>
+              <title>{`${g.dateLabel}, ${g.opponent}: ${g.score_for}–${g.score_against} (${OUTCOME_LABELS[o]})`}</title>
               <rect x={x} y={y} width={bar} height={Math.max(h, 4)} rx={3} fill={OUTCOME_COLOR[o]} />
             </g>
           );
@@ -107,7 +107,7 @@ export function SeasonChart({
             {OUTCOME_LABELS[o]}
           </span>
         ))}
-        <span>· La altura es la diferencia de goles.</span>
+        <span> La altura es la diferencia de goles.</span>
       </p>
     </figure>
   );

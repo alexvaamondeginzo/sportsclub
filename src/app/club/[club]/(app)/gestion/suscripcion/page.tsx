@@ -68,7 +68,7 @@ async function Subscription({ params, searchParams }: PageProps<"/club/[club]/ge
               <dt className="text-sm text-muted-foreground">Estado</dt>
               <dd className="display text-2xl">
                 {s.read_only
-                  ? "Sin pagar · solo lectura"
+                  ? "Sin pagar, solo lectura"
                   : s.status === "active"
                     ? "Al día"
                     : s.status === "past_due"

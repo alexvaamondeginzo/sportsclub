@@ -78,8 +78,8 @@ async function Session({
         <PageHeader
           title={title}
           description={`${dayLabel(day)}, de ${localTime(s.starts_at, ctx.timezone)} a ${localTime(s.ends_at, ctx.timezone)}${
-            me?.court_name ? ` · ${me.venue_name ?? ""} ${me.court_name}` : ""
-          }${me?.coach_name ? ` · ${me.coach_name}` : ""}`}
+            me?.court_name ? `, ${me.venue_name ?? ""} ${me.court_name}` : ""
+          }${me?.coach_name ? `, ${me.coach_name}` : ""}`}
         >
           <div className="flex flex-wrap gap-2">
             <Badge variant={s.status === "cancelled" ? "destructive" : s.status === "completed" ? "default" : "outline"}>
@@ -124,7 +124,7 @@ async function Session({
             {plan.items.length ? (
               <span className="text-muted-foreground">
                 {totalMinutes(plan.items)} min de {plan.sessionMinutes}
-                {totalMinutes(plan.items) > plan.sessionMinutes ? " · se pasa de tiempo" : ""}
+                {totalMinutes(plan.items) > plan.sessionMinutes ? ", se pasa de tiempo" : ""}
               </span>
             ) : null}
           </div>
@@ -137,7 +137,7 @@ async function Session({
               {byPhase(plan.items).map((g) => (
                 <div key={g.phase} className="grid gap-2">
                   <h3 className="display text-2xl">
-                    {PHASE_LABELS[g.phase as Phase]} <span className="text-base text-muted-foreground">· {g.minutes} min</span>
+                    {PHASE_LABELS[g.phase as Phase]} <span className="text-base text-muted-foreground"> {g.minutes} min</span>
                   </h3>
                   <ol className="border-t border-border">
                     {g.items.map((it) => (
@@ -215,7 +215,7 @@ async function Session({
               notes: s.notes ?? "",
             }}
             courts={courtOptions(places, s.court_id)}
-            coaches={(staff ?? []).map((m) => ({ value: m.member_id, label: `${m.full_name} · ${isRole(m.role) ? ROLE_LABELS[m.role] : m.role}` }))}
+            coaches={(staff ?? []).map((m) => ({ value: m.member_id, label: `${m.full_name}, ${isRole(m.role) ? ROLE_LABELS[m.role] : m.role}` }))}
             submitLabel="Guardar sesión"
           />
           <SessionStatusControls slug={ctx.slug} sessionId={s.id} status={s.status} extra={!s.schedule_id} />
@@ -256,6 +256,6 @@ async function sessionPlan(clubId: string, sport: string | null, sessionId: stri
   const copyFrom = (others.data ?? [])
     .filter((o) => (o.session_plan_items as unknown as { count: number }[])[0]?.count > 0)
     .slice(0, 12)
-    .map((o) => ({ value: o.id, label: `${dayLabel(localDate(o.starts_at, timezone))} · ${localTime(o.starts_at, timezone)}` }));
+    .map((o) => ({ value: o.id, label: `${dayLabel(localDate(o.starts_at, timezone))}, ${localTime(o.starts_at, timezone)}` }));
   return { items: items ?? [], library, copyFrom, sessionMinutes };
 }

@@ -48,7 +48,7 @@ export async function PlayerAttendance({ ctx, playerId }: { ctx: TenantContext; 
               <li key={r.session_id} className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border py-4">
                 <span className="display w-48 text-xl capitalize">{dayLabel(localDate(r.at, ctx.timezone))}</span>
                 <span className="min-w-0 flex-1 text-muted-foreground">
-                  {[localTime(r.at, ctx.timezone), r.group].filter(Boolean).join(" · ")}
+                  {[localTime(r.at, ctx.timezone), r.group].filter(Boolean).join(", ")}
                 </span>
                 <span className={cn("display text-xl", r.status === "absent" ? "text-muted-foreground" : "text-foreground")}>
                   {ATTENDANCE_LABELS[r.status as AttendanceStatus] ?? r.status}

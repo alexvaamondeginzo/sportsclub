@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -124,8 +123,8 @@ async function Bookings({
                   {localTime(b.starts_at, ctx.timezone)}–{localTime(b.ends_at, ctx.timezone)}
                 </span>
                 <span className="min-w-0 text-muted-foreground max-sm:order-4 max-sm:col-span-2">
-                  {b.venue_name} · {b.court_name}
-                  {b.note ? ` · ${b.note}` : ""}
+                  {b.venue_name}, {b.court_name}
+                  {b.note ? `, ${b.note}` : ""}
                 </span>
                 {b.can_cancel ? (
                   <form action={cancelBooking} className="max-sm:order-2">
@@ -147,16 +146,12 @@ async function Bookings({
 
       <section aria-labelledby="t-day" className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <div className="flex flex-wrap items-center gap-2">
-          <Link href={`${base}?dia=${addDays(day, -1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Día anterior">
-            <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
-          </Link>
+          <Link href={`${base}?dia=${addDays(day, -1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Día anterior">Anterior</Link>
           <h2 id="t-day" className="px-3 text-[clamp(2rem,4vw,3rem)] capitalize">
-            {day === today ? "Hoy · " : ""}
+            {day === today ? "Hoy, " : ""}
             {dayLabel(day)}
           </h2>
-          <Link href={`${base}?dia=${addDays(day, 1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Día siguiente">
-            <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
-          </Link>
+          <Link href={`${base}?dia=${addDays(day, 1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Día siguiente">Siguiente</Link>
         </div>
         <nav aria-label="Elegir día" className="no-scrollbar flex gap-2 overflow-x-auto">
           {strip.map((d) => (

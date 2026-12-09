@@ -51,12 +51,12 @@ export async function FamilyUpcoming({ ctx, playerId }: { ctx: TenantContext; pl
                 <li key={`${s.id}:${p.id}`} className="grid gap-3 border-b border-border py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
                   <div className="min-w-0">
                     <p className="display text-2xl capitalize">
-                      {dayLabel(localDate(s.starts_at, ctx.timezone))} · {localTime(s.starts_at, ctx.timezone)}
+                      {dayLabel(localDate(s.starts_at, ctx.timezone))}, {localTime(s.starts_at, ctx.timezone)}
                     </p>
                     <p className="text-muted-foreground">
-                      {several ? `${p.first_name} · ` : ""}
+                      {several ? `${p.first_name}, ` : ""}
                       {s.group_name}
-                      {s.court_name ? ` · ${s.venue_name ?? ""} ${s.court_name}` : ""}
+                      {s.court_name ? `, ${s.venue_name ?? ""} ${s.court_name}` : ""}
                     </p>
                   </div>
                   {cancelled ? (

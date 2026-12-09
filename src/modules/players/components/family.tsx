@@ -99,8 +99,8 @@ export function GuardianRow({
       <div className="min-w-0">
         <p className="display text-3xl">{name || email}</p>
         <p className="mt-1 text-muted-foreground">
-          {relationship ? RELATIONSHIP_LABELS[relationship] : "Tutor"} · {email}
-          {phone ? ` · ${phone}` : ""}
+          {relationship ? RELATIONSHIP_LABELS[relationship] : "Tutor"}, {email}
+          {phone ? `, ${phone}` : ""}
         </p>
       </div>
       {editable ? (
@@ -144,7 +144,7 @@ export function GuardianRow({
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          {canManage ? "Puede gestionar" : "Solo consulta"} · {receivesComms ? "Recibe avisos" : "No recibe avisos"}
+          {canManage ? "Puede gestionar" : "Solo consulta"}, {receivesComms ? "Recibe avisos" : "No recibe avisos"}
         </p>
       )}
     </li>

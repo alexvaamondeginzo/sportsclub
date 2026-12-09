@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 
-/** Title block shared by every inner page: very large condensed capitals, plain description. */
+/** Title block shared by every inner page: condensed capitals almost edge to edge, plain description, then the actions (one button, the rest links). */
 export function PageHeader({
   title,
   description,
@@ -12,12 +11,12 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+    <header className="grid gap-7">
       <div className="min-w-0">
-        <h1 className="text-[clamp(3.25rem,8vw,7rem)] break-words">{title}</h1>
+        <h1 className="text-[clamp(2.75rem,12vw,11.5rem)] leading-[0.86] break-words">{title}</h1>
         {description ? <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{description}</p> : null}
       </div>
-      {children}
+      {children ? <div className="page-actions">{children}</div> : null}
     </header>
   );
 }
@@ -26,7 +25,7 @@ export function PageHeader({
 export function SectionTitle({ id, children, action }: { id?: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <h2 id={id} className="min-w-0 text-[clamp(2.25rem,5vw,3.75rem)]">
+      <h2 id={id} className="min-w-0 text-[clamp(1.75rem,3.5vw,2.5rem)]">
         {children}
       </h2>
       {action}
@@ -36,8 +35,7 @@ export function SectionTitle({ id, children, action }: { id?: string; children: 
 
 export function BackLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="display inline-flex w-fit items-center gap-2 text-lg text-muted-foreground hover:text-foreground">
-      <ArrowLeft className="size-4" aria-hidden strokeWidth={1.5} />
+    <Link href={href} className="inline-flex w-fit text-base text-muted-foreground underline underline-offset-4 hover:text-foreground">
       {children}
     </Link>
   );

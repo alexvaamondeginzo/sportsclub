@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight } from "lucide-react";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -57,17 +56,16 @@ async function Facilities({ params }: { params: PageProps<"/institucion/[slug]/i
                     <span className="mt-1 block text-sm text-muted-foreground">
                       {[f.municipality, `${hhmm(f.opens_at)}–${hhmm(f.closes_at)}`, ids.length === 1 ? "1 espacio" : `${ids.length} espacios`]
                         .filter(Boolean)
-                        .join(" · ")}
+                        .join(", ")}
                     </span>
                   </span>
                   <span className="flex items-end justify-between gap-4">
                     <span>
                       <span className="figure block text-5xl">{occ.percent} %</span>
                       <span className="text-sm text-muted-foreground">
-                        ocupado · {hoursLabel(occ.usedHours)} de {hoursLabel(occ.openHours)} a la semana
+                        ocupado, {hoursLabel(occ.usedHours)} de {hoursLabel(occ.openHours)} a la semana
                       </span>
                     </span>
-                    <ArrowRight className="size-6 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
                   </span>
                 </Link>
               </li>

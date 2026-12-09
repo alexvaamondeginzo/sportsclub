@@ -24,7 +24,7 @@ export function GroupForm({
     <form action={action} className="grid max-w-3xl gap-7 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] sm:items-end" noValidate>
       <input type="hidden" name="slug" value={slug} />
       {groupId ? <input type="hidden" name="groupId" value={groupId} /> : null}
-      <TextField name="name" label="Nombre del grupo" defaultValue={name} placeholder="Ej.: Infantil A · martes y jueves" required state={state} />
+      <TextField name="name" label="Nombre del grupo" defaultValue={name} placeholder="Ej.: Infantil A, martes y jueves" required state={state} />
       <SelectField
         name="categoryId"
         label="Categoría"

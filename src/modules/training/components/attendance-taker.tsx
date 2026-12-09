@@ -105,7 +105,7 @@ export function AttendanceTaker({
           {counts
             .filter(([, n]) => n > 0)
             .map(([s, n]) => `${n} ${n === 1 ? ATTENDANCE_LABELS[s].toLowerCase() : ATTENDANCE_PLURALS[s]}`)
-            .join(" · ")}
+            .join(", ")}
         </p>
         <Button
           type="button"

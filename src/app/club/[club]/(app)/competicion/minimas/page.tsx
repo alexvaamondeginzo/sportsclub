@@ -87,12 +87,12 @@ async function Standards({ params }: { params: PageProps<"/club/[club]/competici
               <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-4 border-b border-border py-4">
                 <span className="min-w-0">
                   <span className="block font-medium">
-                    {s.label} · {findEvent(ctx.sport, s.event)?.label ?? s.event}
+                    {s.label}, {findEvent(ctx.sport, s.event)?.label ?? s.event}
                   </span>
                   <span className="block text-sm text-muted-foreground">
                     {[s.sex ? SEX[s.sex] : "Todos", s.category_id ? catName.get(s.category_id) : null, s.pool_length ? `piscina de ${s.pool_length} m` : null, s.valid_until ? `hasta el ${formatDate(`${s.valid_until}T12:00:00Z`, ctx.timezone)}` : null]
                       .filter(Boolean)
-                      .join(" · ")}
+                      .join(", ")}
                   </span>
                   <span className="block text-sm">{who.length ? `La tienen: ${who.join(", ")}` : "Nadie la tiene todavía."}</span>
                 </span>

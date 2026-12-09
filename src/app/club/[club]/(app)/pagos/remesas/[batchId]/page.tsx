@@ -121,8 +121,8 @@ async function Batch({ params, searchParams }: PageProps<"/club/[club]/pagos/rem
                     {player.get(c?.player_id ?? "") ?? "Jugador"}
                   </Link>
                   <p className="text-sm text-muted-foreground">
-                    {c?.description} · {m?.debtor_name} · {m ? maskIban(m.iban) : ""} · {i.sequence === "FRST" ? "primer cargo" : "recurrente"}
-                    {ITEM[i.status] ? ` · ${ITEM[i.status]}` : ""}
+                    {c?.description}, {m?.debtor_name}, {m ? maskIban(m.iban) : ""}, {i.sequence === "FRST" ? "primer cargo" : "recurrente"}
+                    {ITEM[i.status] ? `, ${ITEM[i.status]}` : ""}
                   </p>
                 </div>
                 <div className="flex items-center gap-4 sm:justify-end">

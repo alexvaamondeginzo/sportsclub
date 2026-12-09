@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowRight } from "lucide-react";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getSessionUser } from "@/core/auth/session";
@@ -87,10 +86,9 @@ async function Groups({ params }: { params: PageProps<"/club/[club]/gestion/grup
                     <span className="display block text-4xl break-words">{g.name}</span>
                     <span className="mt-4 flex items-center justify-between gap-3 text-foreground/80">
                       <span>
-                        <span className="figure text-3xl">{counts.get(g.id) ?? 0}</span> jugadores ·{" "}
+                        <span className="figure text-3xl">{counts.get(g.id) ?? 0}</span> jugadores,{" "}
                         <span className="figure text-3xl">{coachCount.get(g.id) ?? 0}</span> técnicos
                       </span>
-                      <ArrowRight className="size-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
                     </span>
                   </span>
                 </Link>

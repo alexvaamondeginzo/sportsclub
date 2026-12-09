@@ -93,7 +93,7 @@ async function Evaluations({
                           <Link href={`${base}/${p.id}?trimestre=${term}`} className="flex items-center justify-between gap-4 py-4 hover:bg-muted/50">
                             <span className="font-medium">{p.name}</span>
                             <span className={cn("text-sm", !e ? "text-muted-foreground" : e.status === "published" ? "text-primary" : "")}>
-                              {!e ? "Sin evaluar" : `${e.status === "published" ? "Publicada" : "Borrador"} · media ${String(avg).replace(".", ",")}`}
+                              {!e ? "Sin evaluar" : `${e.status === "published" ? "Publicada" : "Borrador"}, media ${String(avg).replace(".", ",")}`}
                             </span>
                           </Link>
                         </li>

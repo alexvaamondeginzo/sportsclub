@@ -255,7 +255,7 @@ async function Player({
         ) : (
           <dl className="grid max-w-3xl gap-6 sm:grid-cols-2">
             {[
-              { l: "Contacto de emergencia", v: [care?.emergency_name, care?.emergency_phone].filter(Boolean).join(" · ") },
+              { l: "Contacto de emergencia", v: [care?.emergency_name, care?.emergency_phone].filter(Boolean).join(", ") },
               { l: "Alergias", v: care?.allergies },
               { l: "Enfermedades o lesiones", v: care?.conditions },
               { l: "Medicación", v: care?.medication },
@@ -350,7 +350,7 @@ async function Player({
                   <p className="whitespace-pre-line">{n.body}</p>
                   <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
                     <span>
-                      {(n.author_id && personName.get(n.author_id)) || "Alguien del club"} · {formatDate(n.created_at, ctx.timezone)}
+                      {(n.author_id && personName.get(n.author_id)) || "Alguien del club"}, {formatDate(n.created_at, ctx.timezone)}
                     </span>
                     {n.author_id === me?.id || writer ? (
                       <form action={deletePlayerNote}>
@@ -390,7 +390,7 @@ async function Player({
             {account ? (
               <li className="border-b border-border py-6">
                 <p className="display text-3xl">{account.full_name || account.email}</p>
-                <p className="mt-1 text-muted-foreground">Cuenta propia del jugador · {account.email}</p>
+                <p className="mt-1 text-muted-foreground">Cuenta propia del jugador, {account.email}</p>
               </li>
             ) : null}
             {guardians.map((g) => (
@@ -423,7 +423,7 @@ async function Player({
                   invitationId={i.invitation_id!}
                   email={i.email ?? ""}
                   detail={`${i.role === "player" ? "Cuenta del jugador" : i.relationship ? RELATIONSHIP_LABELS[i.relationship] : "Tutor"}${
-                    i.expires_at ? ` · caduca el ${formatDate(i.expires_at, ctx.timezone)}` : ""
+                    i.expires_at ? `, caduca el ${formatDate(i.expires_at, ctx.timezone)}` : ""
                   }`}
                 />
               ))}

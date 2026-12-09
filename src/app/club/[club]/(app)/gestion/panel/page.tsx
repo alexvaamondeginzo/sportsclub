@@ -47,8 +47,8 @@ async function Panel({ params }: { params: PageProps<"/club/[club]/gestion/panel
   const kpis: { label: string; value: string; detail: string; alert?: boolean }[] = g
     ? [
         { label: "Jugadores en activo", value: String(g.active_now), detail: `${change >= 0 ? "+" : ""}${change} desde el inicio de la ${seasonLabel}` },
-        { label: "Altas", value: String(g.joined_season), detail: `en la ${seasonLabel} · ${g.joined_month} este mes` },
-        { label: "Bajas", value: String(g.left_season), detail: `en la ${seasonLabel} · ${g.left_month} este mes`, alert: g.left_month > 0 },
+        { label: "Altas", value: String(g.joined_season), detail: `en la ${seasonLabel}, ${g.joined_month} este mes` },
+        { label: "Bajas", value: String(g.left_season), detail: `en la ${seasonLabel}, ${g.left_month} este mes`, alert: g.left_month > 0 },
         { label: "Deuda de más de 30 días", value: formatEuros(debtTotal), detail: `${debts.length} ${debts.length === 1 ? "jugador" : "jugadores"}`, alert: debtTotal > 0 },
       ]
     : [];
@@ -106,7 +106,7 @@ async function Panel({ params }: { params: PageProps<"/club/[club]/gestion/panel
               {a.name}
             </Link>
             <span className="text-sm text-muted-foreground">
-              {a.detail} · el más antiguo venció el {day(a.happened_on)}
+              {a.detail}, el más antiguo venció el {day(a.happened_on)}
             </span>
           </span>
           <span className="figure text-2xl text-destructive">{formatEuros(a.amount ?? 0)}</span>

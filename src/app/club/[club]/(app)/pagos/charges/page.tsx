@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AutoFilterForm } from "@/components/forms/auto-filter-form";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { BackLink, PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -78,13 +77,9 @@ async function Charges({
       <div className="grid gap-6">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-2">
-            <Link href={href(shiftMonth(month, -1))} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes anterior">
-              <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
-            </Link>
+            <Link href={href(shiftMonth(month, -1))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes anterior">Anterior</Link>
             <h2 className="px-3 text-[clamp(2rem,4vw,3rem)]">{monthLabel(month)}</h2>
-            <Link href={href(shiftMonth(month, 1))} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes siguiente">
-              <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
-            </Link>
+            <Link href={href(shiftMonth(month, 1))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes siguiente">Siguiente</Link>
           </div>
           <AutoFilterForm action={`${base}/charges`} role="search" aria-label="Buscar recibos" className="flex min-w-64 flex-1 items-end gap-3 sm:max-w-md">
             <input type="hidden" name="mes" value={month} />
@@ -117,7 +112,7 @@ async function Charges({
       ) : (
         <div className="grid gap-4">
           <p className="text-muted-foreground">
-            {rows.length} {rows.length === 1 ? "recibo" : "recibos"} · {formatEuros(total)} · pagado {formatEuros(paid)}
+            {rows.length} {rows.length === 1 ? "recibo" : "recibos"}, {formatEuros(total)}, pagado {formatEuros(paid)}
           </p>
           <div className="overflow-x-auto">
             <Table>
@@ -145,7 +140,7 @@ async function Charges({
                     <TableCell className="text-right tabular-nums">{formatEuros(c.paid_cents)}</TableCell>
                     <TableCell className={cn("display whitespace-nowrap text-lg", statusTone(c.status))}>
                       {CHARGE_STATUS_LABELS[c.status as ChargeStatus]}
-                      {(c.status === "pending" || c.status === "partially_paid") && c.due_on < today ? " · vencido" : ""}
+                      {(c.status === "pending" || c.status === "partially_paid") && c.due_on < today ? ", vencido" : ""}
                     </TableCell>
                   </TableRow>
                 ))}

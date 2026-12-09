@@ -85,8 +85,8 @@ async function Meet({
         description={
           <>
             {formatDate(`${m.held_on}T12:00:00Z`, ctx.timezone)}
-            {m.place ? ` · ${m.place}` : ""}
-            {m.pool_length ? ` · piscina de ${m.pool_length} m` : ""}
+            {m.place ? `, ${m.place}` : ""}
+            {m.pool_length ? `, piscina de ${m.pool_length} m` : ""}
           </>
         }
       />
@@ -125,7 +125,7 @@ async function Meet({
                     {r.wind_ms !== null ? (
                       <span className={windLegal(r.wind_ms) ? "text-sm text-muted-foreground" : "text-sm font-semibold text-destructive"}>
                         {formatWind(r.wind_ms)}
-                        {windLegal(r.wind_ms) ? "" : " · no homologable"}
+                        {windLegal(r.wind_ms) ? "" : ", no homologable"}
                       </span>
                     ) : null}
                     {r.d_score_milli !== null && r.e_score_milli !== null ? (
@@ -169,13 +169,13 @@ async function Meet({
                   <span className="figure text-xl text-muted-foreground">{r.position ? `${r.position}º` : "—"}</span>
                   <span className="min-w-0">
                     <span className="block font-medium">
-                      {relayList.find((e) => e.key === r.event)?.label ?? r.event} · {r.team_name}
+                      {relayList.find((e) => e.key === r.event)?.label ?? r.event}, {r.team_name}
                     </span>
                     <span className="block text-sm text-muted-foreground">
                       {[...r.meet_relay_legs]
                         .sort((a, b) => a.leg - b.leg)
                         .map((l) => name.get(l.player_id) ?? "Deportista")
-                        .join(" · ")}
+                        .join(", ")}
                     </span>
                   </span>
                   <span className="figure text-2xl">{r.time_ms ? formatTime(r.time_ms) : "—"}</span>

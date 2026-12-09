@@ -103,9 +103,9 @@ async function Fantasy({
                   <SectionTitle id={`fp-${p.id}`}>{prof ? prof.alias : `${p.first_name}, entra en la liga`}</SectionTitle>
                   {prof ? (
                     <p className="mt-1 text-muted-foreground">
-                      {p.first_name} {p.last_name} · {positionLabel(pos)}
-                      {prof.dorsal !== null ? ` · dorsal ${prof.dorsal}` : ""}
-                      {p.category_id && catName.get(p.category_id) ? ` · ${catName.get(p.category_id)}` : " · sin categoría (pídesela al club)"}
+                      {p.first_name} {p.last_name}, {positionLabel(pos)}
+                      {prof.dorsal !== null ? `, dorsal ${prof.dorsal}` : ""}
+                      {p.category_id && catName.get(p.category_id) ? `, ${catName.get(p.category_id)}` : ", sin categoría (pídesela al club)"}
                     </p>
                   ) : null}
                 </div>
@@ -126,15 +126,15 @@ async function Fantasy({
                       <li key={g.game_id} className="grid gap-x-6 gap-y-1 border-b border-border py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
                         <span className="min-w-0">
                           <span className="font-medium">
-                            vs {g.opponent} · {g.score_for}–{g.score_against}
+                            vs {g.opponent}, {g.score_for}–{g.score_against}
                           </span>
                           <span className="mt-1 block text-sm text-muted-foreground">
-                            {d(g.starts_at)} · {positionLabel(g.player_position)}
-                            {g.closed ? "" : " · jornada en curso"} ·{" "}
+                            {d(g.starts_at)}, {positionLabel(g.player_position)}
+                            {g.closed ? "" : ", jornada en curso"},{" "}
                             {Object.entries(BREAKDOWN_LABELS)
                               .filter(([k]) => b[k])
                               .map(([k, label]) => `${label} ${b[k] > 0 ? "+" : ""}${b[k]}`)
-                              .join(" · ") || "sin puntos"}
+                              .join(", ") || "sin puntos"}
                           </span>
                         </span>
                         <span className={cn("figure text-3xl", b.total > 0 ? "text-primary" : "text-muted-foreground")}>
@@ -168,7 +168,7 @@ async function Fantasy({
       {/* Clasificación */}
       <section aria-labelledby="t-table" className="grid gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle id="t-table">Clasificación{chosen ? ` · ${chosen}` : ""}</SectionTitle>
+          <SectionTitle id="t-table">Clasificación{chosen ? `, ${chosen}` : ""}</SectionTitle>
           {sportLeagues.length > 1 ? (
             <AutoFilterForm className="w-full max-w-xs">
               <label className="grid gap-1 text-sm font-medium">
@@ -267,7 +267,7 @@ async function Fantasy({
 function Tile({ label, value }: { label: string; value: string }) {
   return (
     <div className="panel grid min-w-24 content-start gap-1 px-5 py-4">
-      <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{label}</span>
+      <span className="text-xs text-muted-foreground">{label}</span>
       <span className="figure text-4xl">{value}</span>
     </div>
   );

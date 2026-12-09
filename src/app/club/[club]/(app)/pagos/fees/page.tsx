@@ -53,16 +53,16 @@ async function Fees({ params }: { params: PageProps<"/club/[club]/pagos/fees">["
                 <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
                   <span className={`display min-w-0 flex-1 text-3xl ${p.active ? "" : "text-muted-foreground"}`}>
                     {p.name}
-                    {!p.active ? <span className="ml-3 text-lg">· archivada</span> : null}
+                    {!p.active ? <span className="ml-3 text-lg"> archivada</span> : null}
                   </span>
                   <span className="figure text-3xl">
                     {formatEuros(p.amount_cents)} <span className="text-lg text-muted-foreground">{PER_LABELS[p.periodicity]}</span>
                   </span>
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  {PERIODICITY_LABELS[p.periodicity]} · {FEE_KIND_LABELS[p.kind]}
-                  {p.installments > 1 ? ` · en ${p.installments} plazos` : ""}
-                   · {players.get(p.id) ?? 0}{" "}
+                  {PERIODICITY_LABELS[p.periodicity]}, {FEE_KIND_LABELS[p.kind]}
+                  {p.installments > 1 ? `, en ${p.installments} plazos` : ""}
+                  , {players.get(p.id) ?? 0}{" "}
                   {(players.get(p.id) ?? 0) === 1 ? "jugador" : "jugadores"}
                 </p>
                 {canWrite ? (

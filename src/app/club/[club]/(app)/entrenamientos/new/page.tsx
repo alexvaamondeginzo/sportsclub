@@ -66,7 +66,7 @@ async function NewSession({
           notes: "",
         }}
         courts={courtOptions(places)}
-        coaches={(staff ?? []).map((m) => ({ value: m.member_id, label: `${m.full_name} · ${isRole(m.role) ? ROLE_LABELS[m.role] : m.role}` }))}
+        coaches={(staff ?? []).map((m) => ({ value: m.member_id, label: `${m.full_name}, ${isRole(m.role) ? ROLE_LABELS[m.role] : m.role}` }))}
         submitLabel="Crear sesión"
       />
     </div>

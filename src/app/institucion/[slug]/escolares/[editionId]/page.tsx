@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowRight } from "lucide-react";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -89,12 +88,11 @@ async function Edition({ params }: { params: PageProps<"/institucion/[slug]/esco
                   <span className="min-w-0">
                     <span className="display block text-2xl">{competitionName(c)}</span>
                     <span className="text-sm text-muted-foreground">
-                      {accepted} {accepted === 1 ? "equipo" : "equipos"} · {played} de {c.school_matches.length} partidos jugados
+                      {accepted} {accepted === 1 ? "equipo" : "equipos"}, {played} de {c.school_matches.length} partidos jugados
                     </span>
                   </span>
                   <span className="flex items-center gap-3">
                     {pending > 0 ? <Badge>{pending} por aceptar</Badge> : null}
-                    <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
                   </span>
                 </Link>
               </li>

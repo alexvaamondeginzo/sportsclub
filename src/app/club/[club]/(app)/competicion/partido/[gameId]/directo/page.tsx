@@ -59,12 +59,12 @@ async function Live({ params }: { params: PageProps<"/club/[club]/competicion/pa
         {live ? (
           <span className="flex items-center gap-2 rounded-full bg-destructive px-4 py-1 text-sm font-semibold text-white">
             <span className="size-2 animate-pulse rounded-full bg-white motion-reduce:animate-none" aria-hidden />
-            En directo · minuto {liveMinute(g.live_started_at, now)}
+            En directo, minuto {liveMinute(g.live_started_at, now)}
           </span>
         ) : g.live_ended_at ? (
           <span className="text-sm font-semibold text-muted-foreground uppercase">Final</span>
         ) : (
-          <span className="text-sm text-muted-foreground">{formatDateTime(g.starts_at, ctx.timezone)} · aún no ha empezado</span>
+          <span className="text-sm text-muted-foreground">{formatDateTime(g.starts_at, ctx.timezone)}, aún no ha empezado</span>
         )}
         <div className="grid w-full max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-4">
           <span className="display text-right text-2xl sm:text-3xl">{home}</span>
@@ -112,7 +112,7 @@ async function Live({ params }: { params: PageProps<"/club/[club]/competicion/pa
                 {e.kind === "score" ? (
                   <span className={e.side === "for" ? "font-semibold text-primary" : "font-semibold"}>
                     {label(e.points ?? 1)}
-                    {e.side === "for" ? ` · ${e.player ?? us}` : ` · ${g.opponent}`}
+                    {e.side === "for" ? `, ${e.player ?? us}` : `, ${g.opponent}`}
                   </span>
                 ) : e.kind === "sub" ? (
                   <span>
@@ -121,7 +121,7 @@ async function Live({ params }: { params: PageProps<"/club/[club]/competicion/pa
                 ) : (
                   <span className={e.kind === "red" ? "text-destructive" : undefined}>
                     {KIND_TEXT[e.kind]}
-                    {e.player ? ` · ${e.player}` : ""}
+                    {e.player ? `, ${e.player}` : ""}
                   </span>
                 )}
                 {e.note ? <span className="block text-sm text-muted-foreground">{e.note}</span> : null}
@@ -133,7 +133,7 @@ async function Live({ params }: { params: PageProps<"/club/[club]/competicion/pa
                   eventId={e.id}
                   side={e.kind === "score" ? (e.side as "for" | "against") : null}
                   points={e.kind === "score" ? (e.points ?? 1) : null}
-                  label={`${e.kind === "score" ? label(e.points ?? 1) : (KIND_TEXT[e.kind] ?? "Nota")} · min ${e.minute}`}
+                  label={`${e.kind === "score" ? label(e.points ?? 1) : (KIND_TEXT[e.kind] ?? "Nota")}, min ${e.minute}`}
                 />
               ) : (
                 <span />

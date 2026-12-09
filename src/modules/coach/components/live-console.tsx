@@ -16,11 +16,11 @@ const select =
 
 const EVT_TEXT: Record<string, string> = { yellow: "Amarilla", red: "Roja", sub: "Cambio", note: "Nota" };
 
-/** What a queued line says: «Gol · min 12», «Amarilla · min 30». */
+/** What a queued line says: «Gol, min 12», «Amarilla, min 30». */
 function describe(evt: string, minute: number, scoreLabel: (points: number) => string): string {
   const [kind, side, points] = evt.split("|");
   const what = kind === "score" ? `${scoreLabel(Number(points))}${side === "against" ? " del rival" : ""}` : (EVT_TEXT[kind] ?? "Nota");
-  return `${what} · min ${minute}`;
+  return `${what}, min ${minute}`;
 }
 
 /** The coach's live panel: minute, who, and one button per thing that happens. Works without signal. */

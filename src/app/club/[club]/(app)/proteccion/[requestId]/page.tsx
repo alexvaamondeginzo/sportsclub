@@ -46,7 +46,7 @@ async function Request({ params }: { params: PageProps<"/club/[club]/proteccion/
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <BackLink href={`/club/${ctx.slug}/proteccion`}>Protección y ayuda</BackLink>
-      <PageHeader title="Petición de ayuda" description={`Recibida el ${formatDateTime(r.created_at, ctx.timezone)} · ${REQUEST_STATUS_LABELS[r.status as RequestStatus]}`} />
+      <PageHeader title="Petición de ayuda" description={`Recibida el ${formatDateTime(r.created_at, ctx.timezone)}, ${REQUEST_STATUS_LABELS[r.status as RequestStatus]}`} />
       <section aria-labelledby="t-msg" className="grid gap-6">
         <SectionTitle id="t-msg">Mensaje</SectionTitle>
         <p className="max-w-3xl whitespace-pre-line text-lg">{r.message}</p>

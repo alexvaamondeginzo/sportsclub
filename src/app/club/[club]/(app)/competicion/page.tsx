@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ChevronRight } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -78,8 +77,8 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
             </span>
             <span className="mt-1 block text-sm text-muted-foreground">
               {formatDateTime(g.starts_at, ctx.timezone)}
-              {g.competition ? ` · ${g.competition}` : ""}
-              {g.group_id && groupName.get(g.group_id) ? ` · ${groupName.get(g.group_id)}` : ""}
+              {g.competition ? `, ${g.competition}` : ""}
+              {g.group_id && groupName.get(g.group_id) ? `, ${groupName.get(g.group_id)}` : ""}
             </span>
           </span>
           <span className="flex items-center gap-4">
@@ -93,7 +92,6 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
             ) : (
               <span className="display text-lg text-muted-foreground">{GAME_STATUS_LABELS[g.status]}</span>
             )}
-            <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
           </span>
         </Link>
       </li>
@@ -134,11 +132,11 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
 
       {record.played > 0 ? (
         <section aria-label="Resumen de la temporada" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Stat label="Jugados" value={String(record.played)} sub={`${record.wins} V · ${record.draws} E · ${record.losses} D`} />
+          <Stat label="Jugados" value={String(record.played)} sub={`${record.wins} V, ${record.draws} E, ${record.losses} D`} />
           <Stat label={scoreWord(kind)} value={`${record.scored}–${record.conceded}`} sub="a favor y en contra" />
           <Stat label="Racha" value={record.current ? String(record.current.length) : "—"} sub={streakText(record.current)} />
           <div className="panel grid content-start gap-3 p-6">
-            <span className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">Últimos</span>
+            <span className="text-sm text-muted-foreground">Últimos</span>
             <FormChips form={record.form} />
           </div>
         </section>
@@ -181,7 +179,7 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
 function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
     <div className="panel grid content-start gap-2 p-6">
-      <span className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">{label}</span>
+      <span className="text-sm text-muted-foreground">{label}</span>
       <span className="figure text-5xl">{value}</span>
       <span className="text-sm text-muted-foreground">{sub}</span>
     </div>
@@ -243,11 +241,10 @@ async function Meets({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
                   <span className="display block truncate text-3xl">{m.name}</span>
                   <span className="mt-1 block text-sm text-muted-foreground">
                     {d(m.held_on)}
-                    {m.place ? ` · ${m.place}` : ""}
-                    {m.pool_length ? ` · piscina de ${m.pool_length} m` : ""} · {count.get(m.id) ?? 0} marcas
+                    {m.place ? `, ${m.place}` : ""}
+                    {m.pool_length ? `, piscina de ${m.pool_length} m` : ""}, {count.get(m.id) ?? 0} marcas
                   </span>
                 </span>
-                <ChevronRight className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
               </Link>
             </li>
           ))}

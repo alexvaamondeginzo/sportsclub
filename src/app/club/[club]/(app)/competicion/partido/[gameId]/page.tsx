@@ -98,9 +98,9 @@ async function Game({
         description={
           <>
             {formatDateTime(g.starts_at, ctx.timezone)}
-            {g.place ? ` · ${g.place}` : ""}
-            {g.competition ? ` · ${g.competition}` : ""}
-            {groupName ? ` · ${groupName}` : ""}
+            {g.place ? `, ${g.place}` : ""}
+            {g.competition ? `, ${g.competition}` : ""}
+            {groupName ? `, ${groupName}` : ""}
           </>
         }
       >
@@ -112,7 +112,7 @@ async function Game({
             <span className={res === "win" ? "display text-xl text-primary" : "display text-xl text-muted-foreground"}>{OUTCOME_LABELS[res]}</span>
             {(periodRows ?? []).length > 0 ? (
               <span className="text-sm text-muted-foreground tabular-nums" aria-label={rule?.label}>
-                {(periodRows ?? []).map((p) => (g.is_home ? `${p.score_for}-${p.score_against}` : `${p.score_against}-${p.score_for}`)).join(" · ")}
+                {(periodRows ?? []).map((p) => (g.is_home ? `${p.score_for}-${p.score_against}` : `${p.score_against}-${p.score_for}`)).join(", ")}
               </span>
             ) : null}
           </div>
@@ -197,9 +197,9 @@ async function Game({
                   {fields
                     .filter((f) => f.column === "minutes" ? c.minutes !== null : (c[f.column] ?? 0) > 0)
                     .map((f) => `${c[f.column]} ${f.short.toLowerCase()}`)
-                    .join(" · ") || "Sin datos"}
-                  {kind === "basketball" || kind === "rugby" ? ` · ${c.goals} puntos` : ""}
-                  {kind === "basketball" && c.fouls >= BASKETBALL_FOUL_OUT ? " · eliminado por faltas" : ""}
+                    .join(", ") || "Sin datos"}
+                  {kind === "basketball" || kind === "rugby" ? `, ${c.goals} puntos` : ""}
+                  {kind === "basketball" && c.fouls >= BASKETBALL_FOUL_OUT ? ", eliminado por faltas" : ""}
                 </span>
               </li>
             ))}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight } from "lucide-react";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -59,14 +58,13 @@ async function Editions({ params }: { params: PageProps<"/institucion/[slug]/esc
                     </span>
                     <span className="display mt-3 block text-3xl">{e.name}</span>
                     <span className="mt-1 block text-sm text-muted-foreground">
-                      Del {day(e.starts_on)} al {day(e.ends_on)} · inscripción hasta el {day(e.registration_closes_on)}
+                      Del {day(e.starts_on)} al {day(e.ends_on)}, inscripción hasta el {day(e.registration_closes_on)}
                     </span>
                   </span>
                   <span className="flex items-end justify-between gap-4">
                     <span className="text-muted-foreground">
-                      {comps.length} {comps.length === 1 ? "competición" : "competiciones"} · {teams.length} {teams.length === 1 ? "equipo" : "equipos"}
+                      {comps.length} {comps.length === 1 ? "competición" : "competiciones"}, {teams.length} {teams.length === 1 ? "equipo" : "equipos"}
                     </span>
-                    <ArrowRight className="size-6 transition-transform group-hover:translate-x-1" aria-hidden strokeWidth={1.5} />
                   </span>
                 </Link>
               </li>

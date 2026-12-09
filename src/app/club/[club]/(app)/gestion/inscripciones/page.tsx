@@ -75,7 +75,7 @@ async function Registrations({ params }: { params: PageProps<"/club/[club]/gesti
                       r.group_id ? `quiere ${groupName.get(r.group_id) ?? "un grupo"}` : null,
                     ]
                       .filter(Boolean)
-                      .join(" · ")}
+                      .join(", ")}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -87,8 +87,8 @@ async function Registrations({ params }: { params: PageProps<"/club/[club]/gesti
                 <div>
                   <dt className="text-sm text-muted-foreground">{r.applicant === "self" ? "Se inscribe la propia persona" : `Inscribe su ${REL[r.relationship ?? "other"]}`}</dt>
                   <dd>
-                    {r.contact_name} · {r.contact_email}
-                    {r.contact_phone ? ` · ${r.contact_phone}` : ""}
+                    {r.contact_name}, {r.contact_email}
+                    {r.contact_phone ? `, ${r.contact_phone}` : ""}
                   </dd>
                 </div>
                 <div>

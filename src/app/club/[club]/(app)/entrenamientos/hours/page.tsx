@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -70,7 +69,7 @@ async function Hours({
     if (s.role !== "coach" && !myIds.has(s.member_id)) continue;
     const prev = people.get(s.member_id);
     const role = isRole(s.role) ? ROLE_LABELS[s.role] : s.role;
-    people.set(s.member_id, { name: s.full_name || "Miembro del equipo", role: prev ? `${prev.role} · ${role}` : role });
+    people.set(s.member_id, { name: s.full_name || "Miembro del equipo", role: prev ? `${prev.role}, ${role}` : role });
   }
 
   const byMember = new Map<string, NonNullable<typeof rows>>();
@@ -79,7 +78,7 @@ async function Hours({
   const total = (rows ?? []).reduce((n, r) => n + r.minutes, 0);
 
   const formPeople = manager
-    ? [...people.entries()].map(([memberId, p]) => ({ memberId, label: `${p.name} · ${p.role}` })).sort((a, b) => a.label.localeCompare(b.label, "es"))
+    ? [...people.entries()].map(([memberId, p]) => ({ memberId, label: `${p.name}, ${p.role}` })).sort((a, b) => a.label.localeCompare(b.label, "es"))
     : [...myIds].map((memberId) => ({ memberId, label: people.get(memberId)?.name ?? "Yo" }));
   const defaultMember = [...myIds].find((id) => people.has(id)) ?? formPeople[0]?.memberId ?? "";
 
@@ -95,15 +94,11 @@ async function Hours({
 
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex items-center gap-2">
-          <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes anterior">
-            <ArrowLeft className="size-5" aria-hidden strokeWidth={1.5} />
-          </Link>
+          <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes anterior">Anterior</Link>
           <h2 className="px-3 text-[clamp(2rem,4vw,3rem)]">
             {MONTHS[m - 1]} {y}
           </h2>
-          <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="flex size-12 items-center justify-center rounded-full border border-input hover:bg-foreground hover:text-background" aria-label="Mes siguiente">
-            <ArrowRight className="size-5" aria-hidden strokeWidth={1.5} />
-          </Link>
+          <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes siguiente">Siguiente</Link>
         </div>
         <p className="text-right">
           <span className="figure text-5xl">{minutesLabel(total)}</span>

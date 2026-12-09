@@ -92,7 +92,7 @@ async function Batches({ params }: { params: PageProps<"/club/[club]/pagos/remes
                     <span className="min-w-0">
                       <span className="display block text-2xl">Cobro del {formatDate(`${b.collection_date}T12:00:00Z`, ctx.timezone)}</span>
                       <span className={cn("text-sm", b.status === "generated" ? "text-foreground" : "text-muted-foreground")}>
-                        {BATCH_STATUS[b.status]} · {t.n} {t.n === 1 ? "recibo" : "recibos"}
+                        {BATCH_STATUS[b.status]}, {t.n} {t.n === 1 ? "recibo" : "recibos"}
                       </span>
                     </span>
                     <span className={cn("figure text-2xl", b.status === "cancelled" && "text-muted-foreground line-through")}>{formatEuros(t.cents)}</span>

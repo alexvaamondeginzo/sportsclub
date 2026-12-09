@@ -69,10 +69,10 @@ async function Receipt({ params }: { params: PageProps<"/club/[club]/pagos/recei
             ) : null}
             <p className="display text-4xl text-[#111]">{b.displayName}</p>
             <p className="mt-2 text-sm text-[#555]">
-              {[settings?.legal_name, settings?.tax_id ? `NIF ${settings.tax_id}` : null].filter(Boolean).join(" · ")}
+              {[settings?.legal_name, settings?.tax_id ? `NIF ${settings.tax_id}` : null].filter(Boolean).join(", ")}
             </p>
             {b.address ? <p className="text-sm text-[#555]">{b.address}</p> : null}
-            <p className="text-sm text-[#555]">{[b.contactEmail, b.contactPhone].filter(Boolean).join(" · ")}</p>
+            <p className="text-sm text-[#555]">{[b.contactEmail, b.contactPhone].filter(Boolean).join(", ")}</p>
           </div>
           <div className="text-right">
             <p className="display text-3xl text-[#111]">Justificante de pago</p>
@@ -87,7 +87,7 @@ async function Receipt({ params }: { params: PageProps<"/club/[club]/pagos/recei
           {row("Forma de pago", PAYMENT_METHOD_LABELS[payment.method as PaymentMethod])}
           {payment.reference ? row("Referencia", payment.reference) : null}
           {paidTotal < charge.amount_cents
-            ? row("Del recibo", `${formatEuros(charge.amount_cents)} · pagado ${formatEuros(paidTotal)} · pendiente ${formatEuros(charge.amount_cents - paidTotal)}`)
+            ? row("Del recibo", `${formatEuros(charge.amount_cents)}, pagado ${formatEuros(paidTotal)}, pendiente ${formatEuros(charge.amount_cents - paidTotal)}`)
             : null}
         </dl>
         <div className="mt-8 flex items-end justify-between gap-6">

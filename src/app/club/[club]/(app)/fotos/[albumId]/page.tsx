@@ -76,7 +76,7 @@ async function Album({ params, searchParams }: PageProps<"/club/[club]/fotos/[al
         <BackLink href={`/club/${ctx.slug}/fotos`}>Fotos</BackLink>
         <PageHeader
           title={album.title}
-          description={`${group?.name ?? "Todo el club"} · ${formatDate(`${album.taken_on}T12:00:00Z`, ctx.timezone)}${album.description ? ` · ${album.description}` : ""}`}
+          description={`${group?.name ?? "Todo el club"}, ${formatDate(`${album.taken_on}T12:00:00Z`, ctx.timezone)}${album.description ? `, ${album.description}` : ""}`}
         />
       </div>
 
@@ -100,9 +100,9 @@ async function Album({ params, searchParams }: PageProps<"/club/[club]/fotos/[al
           </div>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="text-muted-foreground">
-              {selected.caption ? <span className="text-foreground">{selected.caption} · </span> : null}
+              {selected.caption ? <span className="text-foreground">{selected.caption}, </span> : null}
               {selectedIndex + 1} de {photos.length}
-              {(taggedPlayers ?? []).length > 0 ? ` · Salen: ${(taggedPlayers ?? []).map((p) => `${p.first_name} ${p.last_name}`).join(", ")}` : ""}
+              {(taggedPlayers ?? []).length > 0 ? `, Salen: ${(taggedPlayers ?? []).map((p) => `${p.first_name} ${p.last_name}`).join(", ")}` : ""}
             </p>
             <nav aria-label="Pasar fotos" className="flex items-center gap-2">
               {prev ? (

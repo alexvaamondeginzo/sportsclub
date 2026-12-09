@@ -173,7 +173,7 @@ async function Tournament({
             t.entry_fee_cents > 0 ? `Inscripción ${formatEuros(t.entry_fee_cents)} por jugador` : null,
           ]
             .filter(Boolean)
-            .join(" · ")}
+            .join(", ")}
         >
           <span className={cn("display text-xl", status === "registration" || status === "in_progress" ? "text-foreground" : "text-muted-foreground")}>{STATUS_LABELS[status]}</span>
         </PageHeader>

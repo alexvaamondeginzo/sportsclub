@@ -4,15 +4,15 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden border border-transparent px-2 py-1 font-display text-sm leading-none font-bold tracking-[0.02em] uppercase whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-flex w-fit shrink-0 items-center gap-1 overflow-hidden text-sm leading-tight font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
       variant: {
-        default: "bg-foreground text-background [a&]:hover:bg-foreground/85",
-        secondary: "bg-muted text-foreground [a&]:hover:bg-secondary",
-        destructive: "text-destructive shadow-[inset_0_0_0_1px_var(--destructive)]",
-        outline: "text-foreground shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.4)] [a&]:hover:bg-muted",
-        ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+        default: "text-foreground [a&]:hover:underline",
+        secondary: "text-muted-foreground [a&]:hover:underline",
+        destructive: "text-destructive",
+        outline: "text-muted-foreground [a&]:hover:underline",
+        ghost: "text-muted-foreground [a&]:hover:text-foreground",
         link: "text-primary underline-offset-4 [a&]:hover:underline",
       },
     },

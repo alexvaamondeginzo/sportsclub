@@ -44,7 +44,7 @@ export function PlanItemForm({ slug, sessionId, library }: { slug: string; sessi
                   .filter((l) => l.phase === p)
                   .map((l) => (
                     <option key={l.value} value={l.value}>
-                      {l.label} · {l.minutes} min{l.club ? " · del club" : ""}
+                      {l.label}, {l.minutes} min{l.club ? ", del club" : ""}
                     </option>
                   ))}
               </optgroup>

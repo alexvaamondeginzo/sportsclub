@@ -56,7 +56,7 @@ async function Schools({ params }: { params: PageProps<"/institucion/[slug]/cent
                   <div>
                     <h3 className="display text-3xl">{s.name}</h3>
                     <p className="text-sm text-muted-foreground">
-                      {[s.municipality, SCHOOL_KIND_LABELS[s.kind as SchoolKind], s.code ? `Código ${s.code}` : null].filter(Boolean).join(" · ")}
+                      {[s.municipality, SCHOOL_KIND_LABELS[s.kind as SchoolKind], s.code ? `Código ${s.code}` : null].filter(Boolean).join(", ")}
                     </p>
                   </div>
                   <ActionButton
@@ -74,14 +74,14 @@ async function Schools({ params }: { params: PageProps<"/institucion/[slug]/cent
                     {mine.map((m) => (
                       <li key={m.row_id} className="flex flex-wrap items-center justify-between gap-3">
                         <span>
-                          {m.full_name || m.email} <span className="text-sm text-muted-foreground">· {m.email}</span>
+                          {m.full_name || m.email} <span className="text-sm text-muted-foreground"> {m.email}</span>
                         </span>
                         <ActionButton action={removeSchoolMember} fields={{ slug: ctx.slug, memberId: m.row_id }} label="Quitar acceso" />
                       </li>
                     ))}
                     {pending.map((i) => (
                       <li key={i.id} className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="text-muted-foreground">{i.email} · invitación pendiente</span>
+                        <span className="text-muted-foreground">{i.email}, invitación pendiente</span>
                         <ActionButton action={revokeInstitutionInvitation} fields={{ slug: ctx.slug, invitationId: i.id }} label="Anular" />
                       </li>
                     ))}

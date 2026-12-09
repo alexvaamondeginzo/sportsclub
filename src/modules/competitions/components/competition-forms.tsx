@@ -121,7 +121,7 @@ export function CallupForm({
           start.has(p.id) ? <input key={`s${p.id}`} type="hidden" name="starter" value={p.id} /> : null,
         ])}
       <p className="text-muted-foreground">
-        {sel.size} {sel.size === 1 ? "convocado" : "convocados"} · {[...start].filter((id) => sel.has(id)).length} {[...start].filter((id) => sel.has(id)).length === 1 ? "titular" : "titulares"}
+        {sel.size} {sel.size === 1 ? "convocado" : "convocados"}, {[...start].filter((id) => sel.has(id)).length} {[...start].filter((id) => sel.has(id)).length === 1 ? "titular" : "titulares"}
       </p>
       {players.length === 0 ? <p className="panel p-6 text-muted-foreground">No hay jugadores activos en el club.</p> : null}
       <ul className="border-t border-border">

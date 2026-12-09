@@ -93,7 +93,7 @@ export function OfflineProvider({ userId, children }: { userId: string | null; c
                 <span>
                   {!online
                     ? n > 0
-                      ? `Sin conexión · ${n} ${n === 1 ? "cambio guardado" : "cambios guardados"} en el móvil. Se enviarán solos.`
+                      ? `Sin conexión, ${n} ${n === 1 ? "cambio guardado" : "cambios guardados"} en el móvil. Se enviarán solos.`
                       : "Sin conexión. La lista y el directo siguen funcionando: se guardan en el móvil."
                     : sending
                       ? `Enviando ${n} ${n === 1 ? "cambio" : "cambios"}…`

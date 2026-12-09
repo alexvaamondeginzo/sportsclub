@@ -24,10 +24,10 @@ function MandateSummary({ ctx, m, canRevoke }: { ctx: TenantContext; m: Mandate;
     <div className="flex flex-wrap items-center justify-between gap-4">
       <p>
         <span className="block text-lg">
-          Domiciliado en {maskIban(m.iban)} · {m.debtor_name}
+          Domiciliado en {maskIban(m.iban)}, {m.debtor_name}
         </span>
         <span className="text-sm text-muted-foreground">
-          Mandato {m.reference} · firmado el {formatDate(`${m.signed_on}T12:00:00Z`, ctx.timezone)} {m.signed_online ? "en la app" : "en papel"}
+          Mandato {m.reference}, firmado el {formatDate(`${m.signed_on}T12:00:00Z`, ctx.timezone)} {m.signed_online ? "en la app" : "en papel"}
         </span>
       </p>
       {canRevoke ? (

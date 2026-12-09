@@ -82,9 +82,9 @@ async function ClubDetail({ params }: { params: PageProps<"/platform/clubs/[club
             Forma de pago
           </h2>
           <p className="max-w-2xl text-muted-foreground">
-            {BILLING_MODE_LABELS[bill.mode as keyof typeof BILLING_MODE_LABELS]} · {bill.status}
-            {bill.has_card ? " · con tarjeta" : ""}
-            {bill.read_only ? " · en solo lectura por impago" : ""}. Si pasa a una institución o a factura, Stripe deja de tocarlo (cancela su suscripción con tarjeta en Stripe si la tenía).
+            {BILLING_MODE_LABELS[bill.mode as keyof typeof BILLING_MODE_LABELS]}, {bill.status}
+            {bill.has_card ? ", con tarjeta" : ""}
+            {bill.read_only ? ", en solo lectura por impago" : ""}. Si pasa a una institución o a factura, Stripe deja de tocarlo (cancela su suscripción con tarjeta en Stripe si la tenía).
           </p>
           <BillingModeForm clubId={club.club_id} mode={bill.mode as "self" | "institution" | "invoice"} trialEndsOn={bill.trial_ends_at ? bill.trial_ends_at.slice(0, 10) : null} />
         </section>

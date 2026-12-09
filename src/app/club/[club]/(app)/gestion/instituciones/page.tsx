@@ -48,7 +48,7 @@ async function Institutions({ params }: { params: PageProps<"/club/[club]/gestio
                 <div>
                   <p className="display text-2xl">{inst?.name}</p>
                   <p className="text-sm text-muted-foreground">
-                    {INSTITUTION_KIND_LABELS[(inst?.kind ?? "other") as InstitutionKind]} · desde el {formatDate(l.created_at, ctx.timezone)}
+                    {INSTITUTION_KIND_LABELS[(inst?.kind ?? "other") as InstitutionKind]}, desde el {formatDate(l.created_at, ctx.timezone)}
                   </p>
                 </div>
                 <ActionButton

@@ -69,7 +69,7 @@ async function Library({ params }: { params: PageProps<"/club/[club]/entrenamien
                       {r.own ? <span className="ml-2 rounded-full border border-primary px-2 py-0.5 text-xs font-semibold text-primary">Del club</span> : null}
                     </span>
                     <span className="block text-sm text-muted-foreground">
-                      {[CATEGORY_LABELS[r.category as Category], `${r.minutes} min`, r.material].filter(Boolean).join(" · ")}
+                      {[CATEGORY_LABELS[r.category as Category], `${r.minutes} min`, r.material].filter(Boolean).join(", ")}
                     </span>
                     <span className="mt-1 block max-w-3xl">{r.description}</span>
                   </span>
