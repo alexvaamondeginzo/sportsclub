@@ -22,7 +22,7 @@ test("the platform sets the price and the free trial", async ({ page }) => {
 test("a club signs itself up and lands on the guide", async ({ page }) => {
   await page.goto("/alta");
   await expect(page.getByText(/Gratis durante 30 días, sin tarjeta\. Después, 39,00\s€ al mes/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "Crear cuenta" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Crear cuenta" })).toBeVisible();
 
   await login(page, USERS.cabildo.email, "/alta");
   await page.getByRole("textbox", { name: "Nombre del club" }).fill("CD Alta Directa");

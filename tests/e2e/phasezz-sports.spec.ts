@@ -50,7 +50,7 @@ test("basketball: quarters add up to the final score and points come by type", a
 
   await page.reload();
   await expect(page.getByText("71–64")).toBeVisible();
-  await expect(page.getByText("20-14 · 15-18 · 18-16 · 18-16")).toBeVisible();
+  await expect(page.getByText("20-14, 15-18, 18-16, 18-16")).toBeVisible();
   await expect(page.getByRole("spinbutton", { name: "Triples de Mateo Rey" })).toHaveValue("2");
 });
 
@@ -63,7 +63,7 @@ test("athletics: the club sets qualifying standards", async ({ page }) => {
   await page.getByRole("textbox", { name: "Tiempo" }).fill("13.80");
   await page.getByRole("button", { name: "Añadir mínima" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Mínima guardada." })).toBeVisible();
-  await expect(page.getByText("Campeonato de Canarias · 100 m")).toBeVisible();
+  await expect(page.getByText("Campeonato de Canarias, 100 m")).toBeVisible();
   await expect(page.getByText("13.80")).toBeVisible();
 });
 

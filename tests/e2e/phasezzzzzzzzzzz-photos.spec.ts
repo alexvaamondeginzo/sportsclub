@@ -63,7 +63,7 @@ test("the family sees the album and asks to take the photo down", async ({ page 
 test("the admin reviews the request and shows the photo again", async ({ page }) => {
   await login(page, USERS.adminB.email, `${APP}/fotos`);
   const queue = page.getByRole("region", { name: /Peticiones de retirada/ });
-  await queue.getByRole("link", { name: /Lucía Pérez · Torneo de Navidad/ }).click();
+  await queue.getByRole("link", { name: /Lucía Pérez, Torneo de Navidad/ }).click();
   await expect(page.getByText("Oculta: una familia ha pedido que se retire.")).toBeVisible();
   await page.getByRole("button", { name: "Volver a mostrarla" }).click();
   await expect(page.getByText("Oculta: una familia ha pedido que se retire.")).toHaveCount(0);

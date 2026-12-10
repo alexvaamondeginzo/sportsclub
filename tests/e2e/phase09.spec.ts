@@ -35,7 +35,7 @@ test("a club has no public page: its address asks to sign in, with the club's br
   await page.goto(PUBLIC);
   await expect(page).toHaveURL(/\/login\?next=%2Fclub%2Fpadel-sur%2Fmi-zona/);
   await expect(page.getByText("Accede a Pádel Sur.")).toBeVisible();
-  await expect(page.getByRole("main").locator("img")).toBeVisible();
+  await expect(page.getByRole("banner").locator("img")).toBeVisible();
   await expect(page.getByText("Con MAGMA")).toBeVisible();
   // No member or player data before signing in.
   await expect(page.getByText(/Lucía|Pérez/)).toHaveCount(0);

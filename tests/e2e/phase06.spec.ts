@@ -74,7 +74,7 @@ test("a group with a coach: the coach sees only the group's players", async ({ p
   await page.getByRole("textbox", { name: "Nombre del grupo" }).fill("Infantil A");
   await page.getByRole("button", { name: "Crear grupo" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Infantil A" })).toBeVisible();
-  await page.getByRole("combobox", { name: "Persona del equipo técnico" }).selectOption({ label: `${USERS.coachA.name} · Entrenador` });
+  await page.getByRole("combobox", { name: "Persona del equipo técnico" }).selectOption({ label: `${USERS.coachA.name}, Entrenador` });
   await page.getByRole("checkbox", { name: "Responsable del grupo" }).check();
   await page.getByRole("button", { name: "Añadir", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "Equipo técnico del grupo actualizado." })).toBeVisible();
@@ -114,7 +114,7 @@ test("the family is invited from the record and signs a consent in the app", asy
 
 test("the admin records a paper consent and sees the family on the record", async ({ page }) => {
   await login(page, USERS.adminB.email, playerUrl);
-  await expect(page.getByText("Madre · familia.sur@e2e.test", { exact: false })).toBeVisible();
+  await expect(page.getByText("Madre, familia.sur@e2e.test", { exact: false })).toBeVisible();
   await expect(page.getByRole("listitem").filter({ hasText: "Derechos de imagen" }).getByText("Aceptado en la app")).toBeVisible();
   await page.getByRole("listitem").filter({ hasText: "Tratamiento de datos" }).getByRole("button", { name: "Registrar firmado en papel" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Consentimiento en papel registrado." })).toBeVisible();

@@ -25,7 +25,7 @@ test("the admin sends a notice with a poll", async ({ page }) => {
   await expect(page.getByRole("status").filter({ hasText: "Aviso enviado." })).toBeVisible();
   const poll = page.getByRole("region", { name: /Encuesta/ });
   await expect(poll.getByText("¿Qué día hacemos la cena?")).toBeVisible();
-  await expect(poll.getByText(/Abierta · elige una · anónima/)).toBeVisible();
+  await expect(poll.getByText(/Abierta, elige una, anónima/)).toBeVisible();
 });
 
 test("the family votes and then sees the results", async ({ page }) => {

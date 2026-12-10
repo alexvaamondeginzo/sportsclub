@@ -34,7 +34,7 @@ test("the family signs the mandate for Lucía", async ({ page }) => {
   await expect(lucia.getByText("Marca la casilla para autorizar los cargos.").first()).toBeVisible();
   await lucia.getByRole("checkbox", { name: /acepto esta orden/ }).check();
   await lucia.getByRole("button", { name: "Domiciliar los recibos" }).click();
-  await expect(section.getByText("Domiciliado en ES91 •••• 1332 · Ana Pérez")).toBeVisible();
+  await expect(section.getByText("Domiciliado en ES91 •••• 1332, Ana Pérez")).toBeVisible();
   await expect(section.getByText(/firmado el .* en la app/)).toBeVisible();
 });
 
@@ -64,5 +64,5 @@ test("the admin marks the batch as collected", async ({ page }) => {
   await expect(page.getByRole("status").filter({ hasText: /^Remesa cobrada: \d+ recibos? pagados?/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Devuelto" }).first()).toBeVisible();
   await page.goto(`${APP}/pagos/remesas`);
-  await expect(page.getByText(/^Cobrada · \d+ recibos?$/).first()).toBeVisible();
+  await expect(page.getByText(/^Cobrada, \d+ recibos?$/).first()).toBeVisible();
 });

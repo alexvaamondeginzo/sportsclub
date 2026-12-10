@@ -35,7 +35,7 @@ test("attendance taken without signal is sent when the connection comes back", a
   await lucia.getByRole("button", { name: "Tarde" }).click();
   await page.getByRole("button", { name: /Guardar (lista|cambios)/ }).click();
   await expect(page.getByText(/Sin conexión: la lista queda guardada en el móvil/)).toBeVisible();
-  await expect(page.getByText(/Sin conexión · 1 cambio guardado en el móvil/)).toBeVisible();
+  await expect(page.getByText(/Sin conexión, 1 cambio guardado en el móvil/)).toBeVisible();
 
   await context.setOffline(false);
   await expect(page.getByText(/cambio guardado en el móvil|cambios? pendientes? de enviar/)).toHaveCount(0, { timeout: 30_000 });
@@ -49,7 +49,7 @@ test("if someone else marked the player later, their mark stays and the coach is
   await context.setOffline(true);
   await lucia.getByRole("button", { name: "Ausente" }).click();
   await page.getByRole("button", { name: "Guardar cambios" }).click();
-  await expect(page.getByText(/Sin conexión · 1 cambio guardado en el móvil/)).toBeVisible();
+  await expect(page.getByText(/Sin conexión, 1 cambio guardado en el móvil/)).toBeVisible();
 
   // Meanwhile, with signal, the admin marks Lucía as present.
   const other = await browser.newContext();
@@ -81,18 +81,18 @@ test("a goal noted live without signal counts at once and is sent later", async 
   await expect(page.getByText("Partido creado. Ahora haz la convocatoria.")).toBeVisible();
   await page.getByRole("link", { name: "Llevar el partido en directo" }).click();
   await page.getByRole("button", { name: "Empezar el directo" }).click();
-  await expect(page.getByText(/En directo · minuto/)).toBeVisible();
+  await expect(page.getByText(/En directo, minuto/)).toBeVisible();
 
   await context.setOffline(true);
   await page.getByRole("button", { name: "Gol del rival" }).click();
   await expect(page.getByText("Sin conexión: apuntado en el móvil. Se enviará solo.")).toBeVisible();
-  await expect(page.getByText(/^Gol del rival · min \d+$/)).toBeVisible();
+  await expect(page.getByText(/^Gol del rival, min \d+$/)).toBeVisible();
   await expect(page.getByText("0–1", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Terminar partido" })).toBeDisabled();
 
   await context.setOffline(false);
   await expect(page.getByText("En el móvil, pendiente de enviar")).toHaveCount(0, { timeout: 30_000 });
-  await expect(page.getByText(/Gol · CD Sin Cobertura/)).toBeVisible();
+  await expect(page.getByText(/Gol, CD Sin Cobertura/)).toBeVisible();
   await expect(page.getByText("0–1", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Terminar partido" })).toBeEnabled();
 

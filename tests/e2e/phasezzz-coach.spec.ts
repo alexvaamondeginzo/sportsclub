@@ -56,11 +56,11 @@ test("a match followed live fills the result and the sheet", async ({ page }) =>
 
   await page.getByRole("link", { name: "Llevar el partido en directo" }).click();
   await page.getByRole("button", { name: "Empezar el directo" }).click();
-  await expect(page.getByText(/En directo · minuto/)).toBeVisible();
+  await expect(page.getByText(/En directo, minuto/)).toBeVisible();
   await page.getByRole("combobox", { name: "Jugador" }).selectOption({ label: "Mateo Rey" });
   await page.getByRole("button", { name: "Gol", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "Apuntado." })).toBeVisible();
-  await expect(page.getByText("Gol · Mateo R.")).toBeVisible();
+  await expect(page.getByText("Gol, Mateo R.")).toBeVisible();
   await page.getByRole("button", { name: "Terminar partido" }).click();
   await expect(page).toHaveURL(/\/partido\/[0-9a-f-]+\?terminado=1$/);
   await expect(page.getByRole("status").filter({ hasText: "Partido terminado" })).toBeVisible();
