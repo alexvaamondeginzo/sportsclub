@@ -67,7 +67,7 @@ async function Panel({
           <a
             href={`${base}/export?periodo=${period.key}`}
             download
-            className="inline-flex h-10 items-center rounded-full border border-input px-5 hover:bg-foreground hover:text-background"
+            className="chip"
           >
             Descargar (CSV)
           </a>
@@ -80,7 +80,7 @@ async function Panel({
             key={x.key}
             href={`${base}?periodo=${x.key}`}
             aria-current={x.key === period.key ? "page" : undefined}
-            className="rounded-full border border-input px-4 py-2 aria-[current=page]:bg-foreground aria-[current=page]:text-background"
+            className="chip"
           >
             {x.label}
           </Link>

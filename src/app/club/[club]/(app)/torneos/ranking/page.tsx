@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { BackLink, PageHeader } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
-import { cn } from "@/lib/utils";
 import { requireTournaments } from "@/modules/tournaments/access";
 import { pairRanking, playerRanking, type RankMatch } from "@/modules/tournaments/ranking";
 
@@ -53,10 +52,7 @@ async function Ranking({
             key={m.key}
             href={`/club/${ctx.slug}/torneos/ranking?modo=${m.key}`}
             aria-current={m.key === mode ? "page" : undefined}
-            className={cn(
-              "rounded-full border border-border px-4 py-2 text-sm font-medium",
-              m.key === mode ? "bg-foreground text-background" : "hover:bg-muted",
-            )}
+            className="chip"
           >
             {m.label}
           </Link>

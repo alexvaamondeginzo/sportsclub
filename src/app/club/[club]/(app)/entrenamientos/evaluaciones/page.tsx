@@ -63,7 +63,7 @@ async function Evaluations({
             key={t}
             href={`${base}?trimestre=${t}`}
             aria-current={t === term ? "page" : undefined}
-            className={cn("rounded-full border border-border px-4 py-2 text-sm font-medium", t === term ? "bg-foreground text-background" : "hover:bg-muted")}
+            className="chip"
           >
             {TERM_LABELS[t]}
           </Link>

@@ -84,7 +84,7 @@ async function Expenses({
             key={s.id}
             href={`${base}?temporada=${s.id}`}
             aria-current={s.id === period.id ? "page" : undefined}
-            className="rounded-full border border-input px-4 py-2 aria-[current=page]:bg-foreground aria-[current=page]:text-background"
+            className="chip"
           >
             {s.name}
           </Link>
@@ -111,11 +111,11 @@ async function Expenses({
       {lines.length > 0 ? (
         <nav aria-label="Subvención" className="flex flex-wrap items-center gap-2">
           <span className="mr-2 text-sm text-muted-foreground">Por subvención:</span>
-          <Link href={`${base}${qs({ linea: null })}`} aria-current={!line ? "page" : undefined} className="rounded-full border border-input px-3 py-1 text-sm aria-[current=page]:bg-foreground aria-[current=page]:text-background">
+          <Link href={`${base}${qs({ linea: null })}`} aria-current={!line ? "page" : undefined} className="chip">
             Todos
           </Link>
           {lines.map((l) => (
-            <Link key={l} href={`${base}${qs({ linea: l })}`} aria-current={line === l ? "page" : undefined} className="rounded-full border border-input px-3 py-1 text-sm aria-[current=page]:bg-foreground aria-[current=page]:text-background">
+            <Link key={l} href={`${base}${qs({ linea: l })}`} aria-current={line === l ? "page" : undefined} className="chip">
               {l}
             </Link>
           ))}

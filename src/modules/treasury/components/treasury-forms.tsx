@@ -323,7 +323,7 @@ export function BulkChargeForm({
                 key={g.id}
                 type="button"
                 onClick={() => toggle(players.filter((p) => p.groupIds.includes(g.id)).map((p) => p.id), true)}
-                className="display px-3 py-1.5 text-lg text-muted-foreground ring-1 ring-input hover:text-foreground"
+                className="chip"
               >
                 + {g.name}
               </button>

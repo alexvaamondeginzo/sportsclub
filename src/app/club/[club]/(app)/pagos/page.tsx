@@ -143,11 +143,11 @@ async function Treasury({
       <section aria-labelledby="t-month" className="grid gap-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex items-center gap-2">
-            <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes anterior">Anterior</Link>
+            <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="chip chip-icon" aria-label="Mes anterior"><span aria-hidden>‹</span></Link>
             <h2 id="t-month" className="px-3 text-[clamp(2rem,4vw,3rem)]">
               {monthLabel(month)}
             </h2>
-            <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes siguiente">Siguiente</Link>
+            <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="chip chip-icon" aria-label="Mes siguiente"><span aria-hidden>›</span></Link>
           </div>
           {canWrite ? <GenerateChargesForm slug={ctx.slug} day={month === today.slice(0, 7) ? undefined : from} label={`Generar recibos de ${monthLabel(month)}`} /> : null}
         </div>

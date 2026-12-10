@@ -10,6 +10,7 @@ import { onlinePaymentsConfigured } from "@/core/payments/stripe";
 import { payCharge } from "@/modules/payments/actions";
 import { canPayOnline } from "@/modules/payments/rules";
 import { PendingButton } from "@/components/forms/form-controls";
+import { buttonVariants } from "@/components/ui/button";
 
 /**
  * Families: what is pending for their players, how to pay it, and the
@@ -75,7 +76,7 @@ export async function FamilyPayments({
                     <form action={payCharge}>
                       <input type="hidden" name="slug" value={ctx.slug} />
                       <input type="hidden" name="chargeId" value={c.id} />
-                      <PendingButton className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 disabled:opacity-50">
+                      <PendingButton className={cn(buttonVariants({ size: "sm" }), "disabled:opacity-50")}>
                         Pagar con tarjeta
                       </PendingButton>
                     </form>

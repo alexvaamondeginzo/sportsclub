@@ -10,7 +10,6 @@ import { isPlatformAdmin, requireUser } from "@/core/auth/session";
 import { clubAssetUrl } from "@/core/branding/assets";
 import { createClient } from "@/core/db/server";
 import { requireTenant } from "@/core/tenant/context";
-import { cn } from "@/lib/utils";
 import { fantasySport } from "@/modules/fantasy/catalog";
 import { openPack } from "@/modules/stickers/actions";
 import { KIND_LABELS, TIERS, packWeekStart, tierInfo, type Rarity } from "@/modules/stickers/catalog";
@@ -119,7 +118,7 @@ async function Stickers({
               key={p.id}
               href={`/club/${ctx.slug}/cromos?jugador=${p.id}`}
               aria-current={p.id === chosen.id ? "page" : undefined}
-              className={cn("rounded-full border px-4 py-2 text-sm", p.id === chosen.id ? "border-primary text-primary" : "border-border text-muted-foreground")}
+              className="chip"
             >
               {alias.get(p.id)}, {p.first_name}
             </Link>

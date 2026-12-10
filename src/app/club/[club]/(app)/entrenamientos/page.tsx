@@ -116,11 +116,11 @@ async function Training({
       <section aria-labelledby="t-week" className="grid gap-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex items-center gap-2">
-            <Link href={q(addDays(monday, -7))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Semana anterior">Anterior</Link>
+            <Link href={q(addDays(monday, -7))} className="chip chip-icon" aria-label="Semana anterior"><span aria-hidden>‹</span></Link>
             <h2 id="t-week" className="px-3 text-[clamp(2rem,4vw,3rem)]">
               {weekLabel(monday)}
             </h2>
-            <Link href={q(addDays(monday, 7))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Semana siguiente">Siguiente</Link>
+            <Link href={q(addDays(monday, 7))} className="chip chip-icon" aria-label="Semana siguiente"><span aria-hidden>›</span></Link>
             {monday !== mondayOf(today) ? (
               <Link href={q(mondayOf(today))} className="display ml-2 text-lg text-muted-foreground hover:text-foreground">
                 Hoy
@@ -129,7 +129,7 @@ async function Training({
           </div>
           {groups.length > 1 ? (
             <nav aria-label="Filtrar por grupo" className="flex flex-wrap gap-2">
-              <Link href={q(monday, "")} className={cn("display px-3 py-1.5 text-lg", !group ? "bg-foreground text-background" : "text-muted-foreground ring-1 ring-input hover:text-foreground")}>
+              <Link href={q(monday, "")} className={cn("chip", !group && "chip-on")}>
                 Todos
               </Link>
               {groups.map((g) => (
@@ -137,7 +137,7 @@ async function Training({
                   key={g.id}
                   href={q(monday, g.id)}
                   aria-current={group === g.id ? "true" : undefined}
-                  className={cn("display px-3 py-1.5 text-lg", group === g.id ? "bg-foreground text-background" : "text-muted-foreground ring-1 ring-input hover:text-foreground")}
+                  className={cn("chip", group === g.id && "chip-on")}
                 >
                   {g.name}
                 </Link>

@@ -146,12 +146,12 @@ async function Bookings({
 
       <section aria-labelledby="t-day" className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <div className="flex flex-wrap items-center gap-2">
-          <Link href={`${base}?dia=${addDays(day, -1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Día anterior">Anterior</Link>
+          <Link href={`${base}?dia=${addDays(day, -1)}`} className="chip chip-icon" aria-label="Día anterior"><span aria-hidden>‹</span></Link>
           <h2 id="t-day" className="px-3 text-[clamp(2rem,4vw,3rem)] capitalize">
             {day === today ? "Hoy, " : ""}
             {dayLabel(day)}
           </h2>
-          <Link href={`${base}?dia=${addDays(day, 1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Día siguiente">Siguiente</Link>
+          <Link href={`${base}?dia=${addDays(day, 1)}`} className="chip chip-icon" aria-label="Día siguiente"><span aria-hidden>›</span></Link>
         </div>
         <nav aria-label="Elegir día" className="no-scrollbar flex gap-2 overflow-x-auto">
           {strip.map((d) => (
@@ -159,7 +159,7 @@ async function Bookings({
               key={d}
               href={`${base}?dia=${d}`}
               aria-current={d === day ? "date" : undefined}
-              className={cn("display shrink-0 px-3 py-1.5 text-lg capitalize", d === day ? "bg-foreground text-background" : "text-muted-foreground ring-1 ring-input hover:text-foreground")}
+              className={cn("chip shrink-0 capitalize", d === day && "chip-on")}
             >
               {d === today ? "Hoy" : dayLabel(d).split(",")[0]}
             </Link>

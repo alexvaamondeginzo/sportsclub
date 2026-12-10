@@ -15,7 +15,7 @@ export function InstitutionNav({ items }: { items: { href: string; label: string
             key={it.href}
             href={it.href}
             aria-current={current ? "page" : undefined}
-            className="display shrink-0 rounded-full px-4 py-2 text-lg text-foreground/75 hover:text-foreground aria-[current=page]:bg-foreground aria-[current=page]:text-background"
+            className="chip shrink-0"
           >
             {it.label}
           </Link>

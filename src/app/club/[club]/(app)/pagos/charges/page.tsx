@@ -77,9 +77,9 @@ async function Charges({
       <div className="grid gap-6">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-2">
-            <Link href={href(shiftMonth(month, -1))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes anterior">Anterior</Link>
+            <Link href={href(shiftMonth(month, -1))} className="chip chip-icon" aria-label="Mes anterior"><span aria-hidden>‹</span></Link>
             <h2 className="px-3 text-[clamp(2rem,4vw,3rem)]">{monthLabel(month)}</h2>
-            <Link href={href(shiftMonth(month, 1))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes siguiente">Siguiente</Link>
+            <Link href={href(shiftMonth(month, 1))} className="chip chip-icon" aria-label="Mes siguiente"><span aria-hidden>›</span></Link>
           </div>
           <AutoFilterForm action={`${base}/charges`} role="search" aria-label="Buscar recibos" className="flex min-w-64 flex-1 items-end gap-3 sm:max-w-md">
             <input type="hidden" name="mes" value={month} />
@@ -99,7 +99,7 @@ async function Charges({
               key={k}
               href={href(month, k)}
               aria-current={filter === k ? "true" : undefined}
-              className={cn("display px-3 py-1.5 text-lg", filter === k ? "bg-foreground text-background" : "text-muted-foreground ring-1 ring-input hover:text-foreground")}
+              className={cn("chip", filter === k && "chip-on")}
             >
               {label}
             </Link>

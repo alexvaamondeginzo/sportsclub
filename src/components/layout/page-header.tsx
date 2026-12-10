@@ -58,7 +58,7 @@ export function BackLink({ href, children }: { href: string; children: React.Rea
 export function HowItWorks({ title = "Cómo funciona", children }: { title?: string; children: React.ReactNode }) {
   return (
     <details className="border-t border-border pt-6">
-      <summary className="display w-fit cursor-pointer px-3 py-1.5 text-lg text-muted-foreground ring-1 ring-input hover:text-foreground">{title}</summary>
+      <summary className="chip w-fit cursor-pointer">{title}</summary>
       <div className="mt-5 grid max-w-2xl gap-3 text-muted-foreground">{children}</div>
     </details>
   );

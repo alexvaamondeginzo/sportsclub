@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/layout/page-header";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AppHeader } from "@/components/layout/app-header";
@@ -37,10 +38,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
     <>
       <AppHeader email={user.email} />
       <main className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)] gap-20 px-5 pt-14 pb-24 md:px-12 md:pt-20">
-        <header>
-          <h1 className="text-[clamp(3.25rem,8vw,7rem)]">Mi cuenta</h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">Tus datos, tu contraseña y los clubes a los que perteneces.</p>
-        </header>
+        <PageHeader title="Mi cuenta" />
 
         {left ? (
           <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">

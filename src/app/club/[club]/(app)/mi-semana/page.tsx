@@ -171,7 +171,7 @@ async function Week({
         title="Mi semana"
       >
         {mine.length ? (
-          <Link href={`/club/${ctx.slug}/carnet`} className="display inline-flex h-12 items-center rounded-full border border-input px-6 text-lg hover:bg-foreground hover:text-background">
+          <Link href={`/club/${ctx.slug}/carnet`} className="chip">
             {mine.length === 1 ? "Carnet" : "Carnets"}
           </Link>
         ) : null}
@@ -202,11 +202,11 @@ async function Week({
       {mine.length ? (
         <section aria-labelledby="t-week" className="grid gap-8">
           <div className="flex flex-wrap items-center gap-2">
-            <Link href={q(addDays(monday, -7))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Semana anterior">Anterior</Link>
+            <Link href={q(addDays(monday, -7))} className="chip chip-icon" aria-label="Semana anterior"><span aria-hidden>‹</span></Link>
             <h2 id="t-week" className="px-3 text-[clamp(2rem,4vw,3rem)]">
               {weekLabel(monday)}
             </h2>
-            <Link href={q(addDays(monday, 7))} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Semana siguiente">Siguiente</Link>
+            <Link href={q(addDays(monday, 7))} className="chip chip-icon" aria-label="Semana siguiente"><span aria-hidden>›</span></Link>
             {monday !== mondayOf(today) ? (
               <Link href={q(mondayOf(today))} className="display ml-2 text-lg text-muted-foreground hover:text-foreground">
                 Hoy

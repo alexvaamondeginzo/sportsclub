@@ -1,6 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { FormMessage, SelectField, SubmitButton, TextField } from "@/components/forms/form-controls";
 import { centsToInput } from "@/modules/treasury/money";
 import { placeOrder, saveProduct, setOrderStatus } from "../actions";
@@ -51,7 +53,7 @@ export function OrderForm({
   const [open, setOpen] = useState(false);
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="justify-self-start rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90">
+      <button type="button" onClick={() => setOpen(true)} className={cn(buttonVariants(), "justify-self-start")}>
         Pedir {product.name}
       </button>
     );

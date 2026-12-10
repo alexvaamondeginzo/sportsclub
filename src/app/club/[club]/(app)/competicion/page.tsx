@@ -131,7 +131,7 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
       </PageHeader>
 
       {record.played > 0 ? (
-        <section aria-label="Resumen de la temporada" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-label="Resumen de la temporada" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <Stat label="Jugados" value={String(record.played)} sub={`${record.wins} V, ${record.draws} E, ${record.losses} D`} />
           <Stat label={scoreWord(kind)} value={`${record.scored}–${record.conceded}`} sub="a favor y en contra" />
           <Stat label="Racha" value={record.current ? String(record.current.length) : "—"} sub={streakText(record.current)} />
@@ -180,7 +180,7 @@ function Stat({ label, value, sub }: { label: string; value: string; sub: string
   return (
     <div className="panel grid content-start gap-2 p-6">
       <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="figure text-5xl">{value}</span>
+      <span className="figure text-4xl sm:text-5xl">{value}</span>
       <span className="text-sm text-muted-foreground">{sub}</span>
     </div>
   );

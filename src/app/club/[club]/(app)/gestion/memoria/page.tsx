@@ -62,7 +62,7 @@ async function Report({
       >
         <div className="flex flex-wrap gap-3 print:hidden">
           <PrintButton />
-          <a href={`${base}/export${period.id ? `?temporada=${period.id}` : ""}`} download className="inline-flex h-10 items-center rounded-full border border-input px-5 hover:bg-foreground hover:text-background">
+          <a href={`${base}/export${period.id ? `?temporada=${period.id}` : ""}`} download className="chip">
             Descargar (CSV)
           </a>
         </div>
@@ -71,7 +71,7 @@ async function Report({
       {(seasons ?? []).length > 1 ? (
         <nav aria-label="Temporada" className="flex flex-wrap gap-2 print:hidden">
           {(seasons ?? []).map((s) => (
-            <Link key={s.id} href={`${base}?temporada=${s.id}`} aria-current={s.id === period.id ? "page" : undefined} className="rounded-full border border-input px-4 py-2 aria-[current=page]:bg-foreground aria-[current=page]:text-background">
+            <Link key={s.id} href={`${base}?temporada=${s.id}`} aria-current={s.id === period.id ? "page" : undefined} className="chip">
               {s.name}
             </Link>
           ))}

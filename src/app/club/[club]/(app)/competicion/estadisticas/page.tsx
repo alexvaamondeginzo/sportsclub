@@ -91,7 +91,7 @@ async function Stats({
         </p>
       ) : (
         <>
-          <section aria-label="Resumen" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <section aria-label="Resumen" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <Tile label="Balance" value={`${record.wins}-${record.draws}-${record.losses}`} sub={`${record.played} jugados, V-E-D`} />
             <Tile label={words.score} value={`${record.scored}–${record.conceded}`} sub={`${(record.scored / record.played).toFixed(1).replace(".", ",")} por partido`} />
             <Tile label="Racha actual" value={record.current ? String(record.current.length) : "—"} sub={`${streakText(record.current)}, ${record.unbeaten} sin perder`} />
@@ -163,7 +163,7 @@ function Tile({ label, value, sub }: { label: string; value: string; sub: string
   return (
     <div className="panel grid content-start gap-2 p-6">
       <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="figure text-5xl">{value}</span>
+      <span className="figure text-4xl sm:text-5xl">{value}</span>
       <span className="text-sm text-muted-foreground">{sub}</span>
     </div>
   );

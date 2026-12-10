@@ -93,11 +93,11 @@ async function Hours({
 
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex items-center gap-2">
-          <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes anterior">Anterior</Link>
+          <Link href={`${base}?mes=${shiftMonth(month, -1)}`} className="chip chip-icon" aria-label="Mes anterior"><span aria-hidden>‹</span></Link>
           <h2 className="px-3 text-[clamp(2rem,4vw,3rem)]">
             {MONTHS[m - 1]} {y}
           </h2>
-          <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="text-base text-muted-foreground underline underline-offset-4 hover:text-foreground" aria-label="Mes siguiente">Siguiente</Link>
+          <Link href={`${base}?mes=${shiftMonth(month, 1)}`} className="chip chip-icon" aria-label="Mes siguiente"><span aria-hidden>›</span></Link>
         </div>
         <p className="text-right">
           <span className="figure text-5xl">{minutesLabel(total)}</span>
