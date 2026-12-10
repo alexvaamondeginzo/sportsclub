@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { MagmaLogo } from "@/components/brand/magma-logo";
 import { Wordmark } from "@/components/brand/wordmark";
 
 /**
- * Public home: one glass bar, a phone with a club's screen centred under a
- * single soft light with its shadow on the floor, the title almost edge to
+ * Public home: one glass bar, the MAGMA mark big over a warm glow, the title almost edge to
  * edge, and the small print in the corners. Plain, friendly words: these
  * are small clubs, not corporations.
  */
@@ -28,7 +28,7 @@ export default function Home() {
       </header>
 
       <main className="flex flex-1 flex-col items-center pt-10 md:pt-14">
-        <SamplePhone />
+        <BrandMark />
         <h1 className="mt-10 w-full text-center text-[clamp(2.6rem,9.6vw,10.5rem)] leading-[0.86] md:mt-14">Gestión de clubes deportivos</h1>
         <p className="mt-6 max-w-xl text-center text-lg text-muted-foreground">
           Jugadores, entrenamientos, asistencia y cuotas, con la imagen de tu club.{" "}
@@ -41,42 +41,18 @@ export default function Home() {
 
       <footer className="mt-12 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 text-xs text-muted-foreground">
         <span>Hecho en Lanzarote, para los clubes de Canarias</span>
-        <span className="text-right">
-          Pantalla de ejemplo: Auria Bádminton Club
-          <br />
-          by avg
-        </span>
+        <span>by avg</span>
       </footer>
     </div>
   );
 }
 
-/** A phone showing a club's home, lit from above with its shadow on the floor. */
-function SamplePhone() {
-  const rows: [string, string][] = [
-    ["Entrenamiento Sub-15", "18:00"],
-    ["Entrenamiento Absoluto", "20:00"],
-    ["Cuota de diciembre", "Pagada"],
-  ];
+/** The MAGMA mark (the orange G with its volcano) big, over a warm glow like lava. */
+function BrandMark() {
   return (
-    <div aria-hidden className="site-rise relative">
-      <div className="relative z-10 w-[13.5rem] rounded-[2.4rem] bg-[#1c1c1e] p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_40px_60px_-30px_#000] md:w-[15rem]">
-        <div className="overflow-hidden rounded-[2rem] bg-[#0b0b0c] px-4 pt-8 pb-6">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-[#0f6e5c] font-display text-xl text-white shadow-[0_14px_20px_-12px_#000]">AB</div>
-          <p className="display mt-3 text-center text-2xl leading-none">Auria</p>
-          <p className="mt-1 text-center text-[0.65rem] text-muted-foreground">Bádminton Club</p>
-          <p className="mt-6 text-[0.7rem] text-muted-foreground">Hoy</p>
-          <ul className="mt-1">
-            {rows.map(([a, b]) => (
-              <li key={a} className="flex justify-between gap-3 border-t border-border py-2 text-[0.72rem]">
-                <span>{a}</span>
-                <span className="text-muted-foreground">{b}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="absolute inset-x-[-15%] -bottom-6 h-10 rounded-[50%] bg-black/80 blur-xl" />
+    <div className="relative flex items-center justify-center">
+      <div aria-hidden className="absolute size-[120%] rounded-full bg-[#ff6a1a]/25 blur-[80px]" />
+      <MagmaLogo mark animate title="MAGMA" className="relative w-[9rem] md:w-[13rem]" />
     </div>
   );
 }
