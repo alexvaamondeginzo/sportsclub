@@ -313,9 +313,9 @@ body:has(.site) {
     backdrop-filter: blur(18px) saturate(140%);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
   }
-  /* Page actions: the main one is a button, the rest are boxes. */
   /* The other actions: one row of boxes that slides sideways on a phone, and wraps on a computer. */
-  .page-actions {
+  .page-actions,
+  .chip-row {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -324,14 +324,26 @@ body:has(.site) {
     margin-inline: -1.25rem;
     padding-inline: 1.25rem;
   }
-  .page-actions::-webkit-scrollbar {
+  .page-actions::-webkit-scrollbar,
+  .chip-row::-webkit-scrollbar {
     display: none;
   }
-  .page-actions > * {
+  .page-actions > *,
+  .chip-row > * {
     flex-shrink: 0;
   }
+  /* A row of filters can sit in a line with other things: on a phone it takes the whole width. */
+  .chip-row {
+    flex: 0 0 calc(100% + 2.5rem);
+    width: calc(100% + 2.5rem);
+  }
   @media (min-width: 48rem) {
-    .page-actions {
+    .chip-row {
+      flex: 0 1 auto;
+      width: auto;
+    }
+    .page-actions,
+    .chip-row {
       flex-wrap: wrap;
       overflow: visible;
       margin-inline: 0;
@@ -397,6 +409,7 @@ body:has(.site) {
     }
     [data-stack] tbody td:first-child {
       grid-column: 1 / -1;
+      font-weight: 600;
     }
     [data-stack] tbody td:not(:first-child)[data-label]::before {
       content: attr(data-label);

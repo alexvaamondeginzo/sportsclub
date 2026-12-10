@@ -128,7 +128,7 @@ async function Training({
             ) : null}
           </div>
           {groups.length > 1 ? (
-            <nav aria-label="Filtrar por grupo" className="flex flex-wrap gap-2">
+            <nav aria-label="Filtrar por grupo" className="chip-row">
               <Link href={q(monday, "")} className={cn("chip", !group && "chip-on")}>
                 Todos
               </Link>

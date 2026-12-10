@@ -308,7 +308,7 @@ function TileLink({ tile }: { tile: Tile }) {
     <Link href={tile.href} className="site-lift grid h-full content-start gap-2 pr-3">
       <span className="text-muted-foreground">{tile.label}</span>
       <span>
-        <span className={cn("figure block text-[clamp(3rem,7vw,5.25rem)] leading-none", tile.alert && "text-destructive")}>{tile.value}</span>
+        <span className={cn("figure block text-[clamp(2.25rem,7vw,5.25rem)] leading-none", tile.alert && "text-destructive")}>{tile.value}</span>
         <span className="mt-2 flex items-center justify-between gap-2 text-sm text-muted-foreground">
           {tile.detail}
         </span>

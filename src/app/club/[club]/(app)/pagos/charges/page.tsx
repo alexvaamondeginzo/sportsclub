@@ -93,7 +93,7 @@ async function Charges({
             </Button>
           </AutoFilterForm>
         </div>
-        <nav aria-label="Filtrar por estado" className="flex flex-wrap gap-2">
+        <nav aria-label="Filtrar por estado" className="chip-row">
           {FILTERS.map(([k, label]) => (
             <Link
               key={k}
