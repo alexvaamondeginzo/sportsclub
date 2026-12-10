@@ -159,10 +159,10 @@ test("the institution accepts both, schedules the match and records the result",
   await page.getByRole("combobox", { name: "Visitante" }).selectOption({ label: "Pádel Sur" });
   await page.getByLabel("Día").fill(iso(3));
   await page.getByLabel("Hora").fill("10:30");
-  await page.getByRole("combobox", { name: "Instalación" }).selectOption({ label: "Pabellón Insular · Pista 1" });
+  await page.getByRole("combobox", { name: "Instalación" }).selectOption({ label: "Pabellón Insular, Pista 1" });
   await page.getByRole("button", { name: "Añadir partido" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Partido añadido al calendario." })).toBeVisible();
-  await expect(page.getByText(/Pabellón Insular · Pista 1/).first()).toBeVisible();
+  await expect(page.getByText(/Pabellón Insular[,·] Pista 1/).first()).toBeVisible();
 
   await page.getByRole("spinbutton", { name: "Goles o puntos de CEIP Prueba" }).fill("3");
   await page.getByRole("spinbutton", { name: "Goles o puntos de Pádel Sur" }).fill("2");
