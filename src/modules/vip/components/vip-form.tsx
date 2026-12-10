@@ -53,7 +53,7 @@ export function VipForm() {
       <TextField name="contactName" label="Tu nombre" autoComplete="name" required state={state} />
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField name="email" label="Correo" type="email" autoComplete="email" required state={state} />
-        <TextField name="phone" label="WhatsApp" type="tel" autoComplete="tel" inputMode="tel" placeholder="600 000 000" hint="Te escribiremos por aquí." required state={state} />
+        <TextField name="phone" label="WhatsApp" type="tel" autoComplete="tel" inputMode="tel" placeholder="600 000 000" required state={state} />
       </div>
       <label className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
         <input

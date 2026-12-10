@@ -68,7 +68,7 @@ test("if someone else marked the player later, their mark stays and the coach is
 });
 
 test("a goal noted live without signal counts at once and is sent later", async ({ page, context }) => {
-  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes?seccion=deporte`);
   await page.getByRole("combobox", { name: "Deporte del club" }).selectOption({ label: "Fútbol" });
   await page.getByRole("button", { name: "Guardar deporte" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Deporte guardado: Fútbol." })).toBeVisible();
@@ -96,7 +96,7 @@ test("a goal noted live without signal counts at once and is sent later", async 
   await expect(page.getByText("0–1", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Terminar partido" })).toBeEnabled();
 
-  await page.goto(`${APP}/gestion/ajustes`);
+  await page.goto(`${APP}/gestion/ajustes?seccion=deporte`);
   await page.getByRole("combobox", { name: "Deporte del club" }).selectOption({ label: "Pádel" });
   await page.getByRole("button", { name: "Guardar deporte" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Deporte guardado: Pádel." })).toBeVisible();

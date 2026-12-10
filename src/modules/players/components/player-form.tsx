@@ -59,7 +59,7 @@ export function PlayerForm({
           optional
           value={birth}
           onChange={(e) => setBirth(e.target.value)}
-          hint={age !== null ? `${age} años` : "Sirve para proponer la categoría y saber si los consentimientos los firma un tutor."}
+          hint={age !== null ? `${age} años` : undefined}
           state={state}
         />
         <TextField name="joinedOn" label="Fecha de alta en el club" type="date" optional defaultValue={initial.joinedOn} state={state} />
@@ -110,7 +110,6 @@ export function PlayerForm({
             defaultValue={initial.municipality}
             list="municipalities"
             autoComplete="off"
-            hint="Donde vive. Sirve para las estadísticas del club y del Cabildo."
             state={state}
           />
           <datalist id="municipalities">
@@ -136,7 +135,6 @@ export function PlayerForm({
             optional
             type="email"
             defaultValue={initial.contactEmail}
-            hint="Del jugador o de la familia. Para que entren en la app, invítalos desde la ficha."
             state={state}
           />
           <TextField name="contactPhone" label="Teléfono" type="tel" optional defaultValue={initial.contactPhone} state={state} />

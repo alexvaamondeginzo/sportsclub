@@ -71,16 +71,12 @@ async function Live({ params }: { params: PageProps<"/club/[club]/competicion/pa
           <LiveScoreNumber gameId={g.id} serverFor={score.for} serverAgainst={score.against} isHome={g.is_home} />
           <span className="display text-left text-2xl sm:text-3xl">{away}</span>
         </div>
-        {kind === "volleyball" ? <p className="text-sm text-muted-foreground">Puntos apuntados en directo; el resultado por sets va en la ficha.</p> : null}
       </section>
 
       {manage && !g.live_started_at && g.status !== "cancelled" ? (
         <form action={startLive} className="grid justify-items-center gap-3">
           <input type="hidden" name="slug" value={ctx.slug} />
           <input type="hidden" name="gameId" value={g.id} />
-          <p className="max-w-xl text-center text-muted-foreground">
-            Al empezar, todo el club puede seguir el marcador y lo que vayas apuntando. Haz antes la convocatoria para poder elegir a los jugadores.
-          </p>
           <Button type="submit" size="lg">
             Empezar el directo
           </Button>

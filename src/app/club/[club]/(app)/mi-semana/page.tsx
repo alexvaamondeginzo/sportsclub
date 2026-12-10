@@ -242,7 +242,6 @@ async function Week({
           <PushToggle vapidKey={publicEnv().NEXT_PUBLIC_VAPID_PUBLIC_KEY} />
           <div className="panel grid gap-3 p-6">
             <p className="display text-2xl">Calendario</p>
-            <p className="text-muted-foreground">Añade los entrenamientos y partidos a Google Calendar, el calendario del iPhone u Outlook. Los cambios llegan solos.</p>
             <CalendarLinkForm slug={ctx.slug} hasFeed={Boolean(feed.data)} />
           </div>
         </div>

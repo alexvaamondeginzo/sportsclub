@@ -196,9 +196,6 @@ async function Session({
       {canManage ? (
         <section aria-labelledby="t-edit" className="grid gap-8">
           <SectionTitle id="t-edit">Cambiar esta sesión</SectionTitle>
-          <p className="max-w-3xl text-muted-foreground">
-            Solo cambia este día. Para cambiar todas las semanas, edita el horario en la página del grupo.
-          </p>
           <SessionForm
             place={ctx.terms.place}
             group={ctx.terms.group}

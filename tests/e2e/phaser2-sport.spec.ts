@@ -9,13 +9,13 @@ import { USERS, login } from "./fixtures";
 const APP = "/club/padel-sur";
 
 test("the sport picks the app's words", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes?seccion=deporte`);
   const sport = page.getByRole("combobox", { name: "Deporte del club" });
   await expect(sport).toHaveValue("padel");
   // Groups now open from Entrenamientos, with the sport's word.
   await page.goto(`${APP}/entrenamientos`);
   await expect(page.getByRole("main").getByRole("link", { name: "Grupos", exact: true })).toBeVisible();
-  await page.goto(`${APP}/gestion/ajustes`);
+  await page.goto(`${APP}/gestion/ajustes?seccion=deporte`);
 
   await sport.selectOption({ label: "Fútbol" });
   await page.getByRole("button", { name: "Guardar deporte" }).click();
@@ -27,7 +27,7 @@ test("the sport picks the app's words", async ({ page }) => {
   await expect(page.getByRole("main").getByRole("link", { name: "Equipos", exact: true })).toBeVisible();
 
   // Back to padel for anything that runs later.
-  await page.goto(`${APP}/gestion/ajustes`);
+  await page.goto(`${APP}/gestion/ajustes?seccion=deporte`);
   await page.getByRole("combobox", { name: "Deporte del club" }).selectOption({ label: "Pádel" });
   await page.getByRole("button", { name: "Guardar deporte" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Deporte guardado: Pádel." })).toBeVisible();

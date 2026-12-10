@@ -11,7 +11,7 @@ export function ProfileForm({ fullName, email }: { fullName: string; email: stri
     <form action={action} className="grid gap-5" noValidate>
       <FormMessage state={state} />
       <TextField name="fullName" label="Nombre y apellidos" defaultValue={fullName} autoComplete="name" required state={state} />
-      <TextField name="email" label="Correo electrónico" value={email} readOnly hint="Es tu usuario para entrar; no se puede cambiar desde aquí." />
+      <TextField name="email" label="Correo electrónico" value={email} readOnly />
       <div>
         <SubmitButton pendingLabel="Guardando…">Guardar nombre</SubmitButton>
       </div>

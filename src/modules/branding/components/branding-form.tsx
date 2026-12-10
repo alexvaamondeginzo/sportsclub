@@ -145,7 +145,6 @@ function Preview({ name, primary, secondary }: { name: string; primary: string; 
         >
           {initials(name || "Club")}
         </span>
-        <p className="text-sm text-muted-foreground">El color principal tiñe la portada, los botones y los detalles de la web. El distintivo aparece en la lista de clubes.</p>
       </div>
     </div>
   );

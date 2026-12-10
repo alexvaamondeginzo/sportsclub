@@ -68,11 +68,10 @@ async function Treasury({
   const base = `/club/${ctx.slug}/pagos`;
 
   const supabase = await createClient();
-  const [{ data: summary }, { data: debtors }, { data: payments }, { data: settings }, { count: plans }] = await Promise.all([
+  const [{ data: summary }, { data: debtors }, { data: payments }, { count: plans }] = await Promise.all([
     supabase.rpc("treasury_summary", { p_club: ctx.clubId, p_from: from, p_to: to }).maybeSingle(),
     supabase.rpc("treasury_debtors", { p_club: ctx.clubId }),
     supabase.rpc("club_payments", { p_club: ctx.clubId, p_from: from, p_to: to }),
-    supabase.from("treasury_settings").select("auto_charges").eq("club_id", ctx.clubId).maybeSingle(),
     supabase.from("fee_plans").select("id", { count: "exact", head: true }).eq("club_id", ctx.clubId).eq("active", true),
   ]);
   const s = summary ?? { due_cents: 0, due_paid_cents: 0, collected_cents: 0, payments: 0, overdue_cents: 0, overdue_players: 0 };
@@ -151,27 +150,23 @@ async function Treasury({
           </div>
           {canWrite ? <GenerateChargesForm slug={ctx.slug} day={month === today.slice(0, 7) ? undefined : from} label={`Generar recibos de ${monthLabel(month)}`} /> : null}
         </div>
-        <dl className="grid grid-cols-2 border-y border-border lg:grid-cols-4">
+        <dl className="figures">
           {tiles.map(([k, v, sub]) => (
-            <div key={k} className="grid gap-1 border-b border-border py-6 pr-4 odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0 [&:not(:first-child)]:lg:pl-8 even:pl-4 lg:even:pl-8">
-              <dt className="text-sm text-muted-foreground">{k}</dt>
-              <dd className="figure text-[clamp(1.75rem,3.5vw,3rem)]">{v}</dd>
-              <dd className="text-sm text-muted-foreground">{sub}</dd>
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd className="figure figure-value">{v}</dd>
+              <dd>{sub}</dd>
             </div>
           ))}
         </dl>
-        <p className="text-sm text-muted-foreground">
-          {settings?.auto_charges === false
-            ? "Los recibos automáticos están desactivados: genéralos con el botón."
-            : "Los recibos de cada periodo se crean solos la primera noche del periodo."}{" "}
-          <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=cargos`} className="underline hover:text-foreground" download>
-            Descargar recibos (CSV)
-          </a>{" "}
-         ,{" "}
-          <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=pagos`} className="underline hover:text-foreground" download>
-            Descargar pagos (CSV)
+        <div className="flex flex-wrap gap-2">
+          <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=cargos`} className="chip" download>
+            Recibos (CSV)
           </a>
-        </p>
+          <a href={`${base}/export?desde=${from}&hasta=${to}&tipo=pagos`} className="chip" download>
+            Pagos (CSV)
+          </a>
+        </div>
       </section>
 
       <section aria-labelledby="t-debt" className="grid gap-8">

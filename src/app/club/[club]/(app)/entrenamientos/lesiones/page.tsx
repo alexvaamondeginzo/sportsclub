@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { BackLink, HowItWorks, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -96,9 +96,6 @@ async function Injuries({ params }: { params: PageProps<"/club/[club]/entrenamie
       <PageHeader
         title="Lesiones"
       />
-      <p className="max-w-3xl text-sm text-muted-foreground">
-        Es información de salud: solo la ven sus entrenadores, la dirección del club y su familia. Ante cualquier duda, manda el criterio médico.
-      </p>
       {manage ? (
         <section aria-labelledby="t-new" className="grid gap-6">
           <SectionTitle id="t-new">Apuntar una lesión</SectionTitle>
@@ -115,6 +112,9 @@ async function Injuries({ params }: { params: PageProps<"/club/[club]/entrenamie
           <ul className="border-t border-border">{closed.map(item)}</ul>
         </section>
       ) : null}
+      <HowItWorks title="Quién lo ve">
+        <p>Es información de salud: solo la ven sus entrenadores, la dirección del club y su familia. Ante cualquier duda, manda el criterio médico.</p>
+      </HowItWorks>
     </div>
   );
 }

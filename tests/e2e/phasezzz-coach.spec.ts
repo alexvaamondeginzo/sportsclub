@@ -36,7 +36,7 @@ test("library, injuries and the tactic board", async ({ page }) => {
 });
 
 test("a match followed live fills the result and the sheet", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes?seccion=deporte`);
   await page.getByRole("combobox", { name: "Deporte del club" }).selectOption({ label: "Fútbol" });
   await page.getByRole("button", { name: "Guardar deporte" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Deporte guardado: Fútbol." })).toBeVisible();
@@ -67,7 +67,7 @@ test("a match followed live fills the result and the sheet", async ({ page }) =>
   await expect(page.getByText("1–0", { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("spinbutton", { name: "Goles de Mateo Rey" })).toHaveValue("1");
 
-  await page.goto(`${APP}/gestion/ajustes`);
+  await page.goto(`${APP}/gestion/ajustes?seccion=deporte`);
   await page.getByRole("combobox", { name: "Deporte del club" }).selectOption({ label: "Pádel" });
   await page.getByRole("button", { name: "Guardar deporte" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Deporte guardado: Pádel." })).toBeVisible();

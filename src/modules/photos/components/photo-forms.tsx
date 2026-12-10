@@ -169,7 +169,6 @@ export function PhotoUploader({ slug, albumId }: { slug: string; albumId: string
           {pending ? <Spinner /> : <Camera className="size-4" aria-hidden />}
           {progress ? `Subiendo ${Math.min(progress.done + 1, progress.total)} de ${progress.total}…` : "Subir fotos"}
         </Button>
-        <p className="text-sm text-muted-foreground">Desde el móvil puedes elegir varias a la vez. La app las reduce antes de subirlas y les quita la ubicación.</p>
       </div>
       {message ? (
         <p role={message.ok ? "status" : "alert"} className={message.ok ? "text-foreground" : "text-destructive"}>

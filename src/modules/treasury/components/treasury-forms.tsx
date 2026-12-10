@@ -119,7 +119,7 @@ export function AssignFeeForm({
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="playerId" value={playerId} />
       <SelectField name="feePlanId" label="Tipo de cuota" options={plans.map((p) => ({ value: p.id, label: p.label }))} state={state} />
-      <TextField name="customAmount" label="Importe propio (€)" inputMode="decimal" hint="Vacío = el de la cuota" state={state} />
+      <TextField name="customAmount" label="Importe propio (€)" inputMode="decimal" state={state} />
       <TextField name="startsOn" label="Desde" type="date" defaultValue={today} required state={state} />
       <SubmitButton pendingLabel="Asignando…">Asignar</SubmitButton>
       <SelectField

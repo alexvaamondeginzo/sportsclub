@@ -67,12 +67,12 @@ async function Panel({ params }: { params: PageProps<"/club/[club]/gestion/panel
       <PageHeader title="Panel" />
 
       {kpis.length > 0 ? (
-        <dl className="grid grid-cols-2 border-y border-border lg:grid-cols-4">
+        <dl className="figures">
           {kpis.map((k) => (
-            <div key={k.label} className="grid gap-1 border-b border-border py-6 pr-4 lg:border-r lg:border-b-0 lg:last:border-r-0 [&:not(:first-child)]:lg:pl-8">
-              <dt className="text-sm text-muted-foreground">{k.label}</dt>
-              <dd className={cn("figure text-[clamp(1.75rem,3.5vw,3rem)]", k.alert && "text-destructive")}>{k.value}</dd>
-              <dd className="text-sm text-muted-foreground">{k.detail}</dd>
+            <div key={k.label}>
+              <dt>{k.label}</dt>
+              <dd className={cn("figure figure-value", k.alert && "text-destructive")}>{k.value}</dd>
+              <dd>{k.detail}</dd>
             </div>
           ))}
         </dl>

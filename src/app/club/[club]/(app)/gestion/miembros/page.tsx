@@ -74,9 +74,6 @@ async function Members({
         <h2 id="invite" className="text-[clamp(2rem,4vw,3rem)]">
           Invitar al equipo técnico
         </h2>
-        <p className="text-sm text-muted-foreground">
-          Administradores y entrenadores. Las familias y los jugadores se invitarán desde la ficha de cada jugador.
-        </p>
         <div className="mt-3">
           <InviteMemberForm slug={ctx.slug} />
         </div>

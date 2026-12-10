@@ -76,10 +76,6 @@ export function LogoUploader({
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="grid content-start gap-5">
-        <p className="max-w-2xl text-muted-foreground">
-          PNG, JPG o WebP. Mejor con fondo transparente y en horizontal o cuadrado. Lo reducimos a 512 px y quitamos los datos ocultos de la foto.
-          Si no hay logotipo, se usan las iniciales del club.
-        </p>
         <div className="flex flex-wrap items-center gap-3">
           <input
             ref={input}
@@ -143,7 +139,6 @@ export function LogoUploader({
             <span className="max-w-24 truncate text-xs text-muted-foreground">{clubName}</span>
           </div>
         </div>
-        <p className="text-sm text-muted-foreground">En el menú del club y como icono al instalar la app en el móvil.</p>
       </div>
     </div>
   );

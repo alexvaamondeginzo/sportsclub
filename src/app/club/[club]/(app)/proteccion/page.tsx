@@ -280,9 +280,6 @@ async function Compliance({
             </table>
           </div>
         ) : null}
-        <p className="max-w-3xl text-sm text-muted-foreground">
-          Cada entrenador sube su certificado desde esta misma página («Tu certificado»). La directiva lo ve aquí y en su ficha de Equipo.
-        </p>
       </section>
 
       <section aria-labelledby="t-ajustes-prot" className="grid gap-8">

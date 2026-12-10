@@ -230,9 +230,6 @@ function TierList() {
           </li>
         ))}
       </ul>
-      <p className="text-sm text-muted-foreground">
-        Cuenta la jornada, no la temporada: cualquiera puede tener una gran semana. Los mejores sobres traen más cromos raros, épicos y legendarios.
-      </p>
     </section>
   );
 }

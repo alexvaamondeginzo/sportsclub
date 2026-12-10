@@ -167,7 +167,6 @@ export function CreateInstitutionForm() {
         name="subsidyKeyword"
         label="Palabra de sus subvenciones"
         optional
-        hint="Los gastos que los clubes imputen a una subvención que contenga esta palabra (por ejemplo «Cabildo») salen en su panel."
         state={state}
       />
       <div>
@@ -386,7 +385,7 @@ export function SlotForm({
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <TextField name="validFrom" label="Desde el" type="date" defaultValue={today} required state={state} />
-        <TextField name="validTo" label="Hasta el" type="date" optional hint="Vacío: hasta nuevo aviso." state={state} />
+        <TextField name="validTo" label="Hasta el" type="date" optional state={state} />
       </div>
       <TextField name="notes" label="Nota" optional state={state} />
       <p className="text-sm text-muted-foreground">
@@ -482,7 +481,7 @@ export function MatchForm({
           <SelectField name="spaceId" label="Instalación" options={[{ value: "", label: "Otra (escríbela abajo)" }, ...spaces.map((s) => ({ value: s.id, label: s.label }))]} state={state} />
         ) : null}
       </div>
-      <TextField name="place" label="Lugar" optional hint="Si no es una de vuestras instalaciones." state={state} />
+      <TextField name="place" label="Lugar" optional state={state} />
       <div>
         <SubmitButton pendingLabel="Añadiendo…">Añadir partido</SubmitButton>
       </div>

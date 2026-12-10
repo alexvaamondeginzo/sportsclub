@@ -15,7 +15,7 @@ const CLUB = `${APP}/mi-zona`;
 const PUBLIC = "/club/padel-sur";
 
 test("the admin uploads the club's logo and it shows in the menu", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes?seccion=imagen`);
   await page.locator("#logo-file").setInputFiles(join(__dirname, "assets", "logo.png"));
   // Either message, so a failure shows what the person would read.
   const message = page.getByRole("status").filter({ hasText: "Logotipo" }).or(page.getByRole("alert").filter({ hasText: /imagen|logotipo|permiso/i }));

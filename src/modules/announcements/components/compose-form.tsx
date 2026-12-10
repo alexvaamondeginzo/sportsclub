@@ -149,9 +149,7 @@ export function ComposeForm({
               ) : null}
             </div>
           </div>
-        ) : (
-          <p className="text-muted-foreground">Lo verán todos los miembros del club: equipo técnico, familias y jugadores.</p>
-        )}
+        ) : null}
       </fieldset>
 
       <PollFields state={state} />

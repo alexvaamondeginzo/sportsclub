@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { BackLink, HowItWorks, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { formatDate } from "@/lib/dates";
@@ -70,10 +70,6 @@ async function Batches({ params }: { params: PageProps<"/club/[club]/pagos/remes
               <BatchForm slug={ctx.slug} minDate={addDays(today, 2)} today={today} />
             </div>
           ) : null}
-          <p className="max-w-3xl text-sm text-muted-foreground">
-            Entran los recibos pendientes que vencen hasta la fecha que elijas, de los jugadores con mandato en vigor y que no estén en otra remesa
-            preparada. Las familias firman el mandato desde su inicio; el club también puede apuntarlo en la ficha económica de cada jugador.
-          </p>
         </section>
       )}
 
@@ -102,6 +98,10 @@ async function Batches({ params }: { params: PageProps<"/club/[club]/pagos/remes
           </ul>
         )}
       </section>
+      <HowItWorks title="Qué recibos entran">
+        <p>Entran los recibos pendientes que vencen hasta la fecha que elijas, de los jugadores con mandato en vigor y que no estén en otra remesa
+            preparada. Las familias firman el mandato desde su inicio; el club también puede apuntarlo en la ficha económica de cada jugador.</p>
+      </HowItWorks>
     </div>
   );
 }

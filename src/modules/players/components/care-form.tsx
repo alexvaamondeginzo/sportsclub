@@ -70,9 +70,9 @@ export function CareForm({
             «Consentimientos».
           </p>
         ) : null}
-        <Area name="allergies" label="Alergias" defaultValue={initial.allergies} disabled={!healthOpen} hint="Alimentos, medicamentos, picaduras…" />
+        <Area name="allergies" label="Alergias" defaultValue={initial.allergies} disabled={!healthOpen} />
         <Area name="conditions" label="Enfermedades o lesiones a tener en cuenta" defaultValue={initial.conditions} disabled={!healthOpen} />
-        <Area name="medication" label="Medicación" defaultValue={initial.medication} disabled={!healthOpen} hint="Y qué hacer si la necesita durante la actividad." />
+        <Area name="medication" label="Medicación" defaultValue={initial.medication} disabled={!healthOpen} />
         <Area name="notes" label="Otras observaciones" defaultValue={initial.notes} disabled={!healthOpen} />
         {!hasConsent && canConsent ? (
           <label className="flex items-start gap-3">

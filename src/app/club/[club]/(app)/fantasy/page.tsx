@@ -187,7 +187,6 @@ async function Fantasy({
             </AutoFilterForm>
           ) : null}
         </div>
-        <p className="text-sm text-muted-foreground">Cuenta hasta la última jornada cerrada (el domingo). Solo se ven alias y clubes.</p>
         {(table ?? []).length === 0 ? (
           <p className="panel p-8 text-lg text-muted-foreground">Todavía no hay puntos en esta liga. Se llenará con los partidos de esta temporada.</p>
         ) : (
@@ -257,7 +256,6 @@ async function Fantasy({
             <li key={t}>{t}</li>
           ))}
         </ul>
-        <p className="text-sm text-muted-foreground">Todo sale del acta: lo que el entrenador apunta en cada partido (minutos, goles y tarjetas) y el resultado.</p>
       </section>
     </div>
   );

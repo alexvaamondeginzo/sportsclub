@@ -111,9 +111,6 @@ async function Concussions({ params }: { params: PageProps<"/club/[club]/competi
       <PageHeader
         title="Conmociones"
       />
-      <p className="max-w-3xl text-sm text-muted-foreground">
-        Es información de salud: solo la ven quienes gestionan la competición y la familia del jugador. Ante cualquier duda, manda el criterio médico.
-      </p>
 
       {manage ? (
         <section aria-labelledby="t-new" className="grid gap-6">
@@ -139,6 +136,7 @@ async function Concussions({ params }: { params: PageProps<"/club/[club]/competi
       ) : null}
       <HowItWorks title="Protocolo">
         <p>{`Protocolo de vuelta al juego de World Rugby para el rugby no profesional: al menos ${MIN_DAYS_OUT} días sin competir (el día del golpe es el día 0) y alta médica. Menores de 19 años, además, ${MINOR_SYMPTOM_FREE_DAYS} días sin síntomas. Mientras tanto, la app no deja convocarlo.`}</p>
+        <p>Es información de salud: solo la ven quienes gestionan la competición y la familia del jugador. Ante cualquier duda, manda el criterio médico.</p>
       </HowItWorks>
     </div>
   );

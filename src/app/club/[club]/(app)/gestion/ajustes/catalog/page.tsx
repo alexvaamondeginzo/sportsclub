@@ -35,10 +35,6 @@ async function Catalog({ params }: { params: PageProps<"/club/[club]/gestion/aju
         <SectionTitle id="t-cat">Categorías</SectionTitle>
         {ctx.sport ? (
           <div className="grid max-w-4xl gap-4">
-            <p className="text-muted-foreground">
-              Vienen las habituales de {ctx.terms.label.toLowerCase()} en España. Las federaciones las cuentan por año de nacimiento y
-              temporada: cambia las edades si en tu federación son otras.
-            </p>
             <LoadSportCategories slug={ctx.slug} sportLabel={ctx.terms.label} />
           </div>
         ) : null}

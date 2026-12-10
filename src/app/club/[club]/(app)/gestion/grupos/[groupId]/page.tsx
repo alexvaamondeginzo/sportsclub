@@ -123,10 +123,6 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
           </SectionTitle>
           {canSchedule ? (
             <>
-              <p className="max-w-3xl text-muted-foreground">
-                Al guardar, se crean solas las sesiones de las próximas 8 semanas (saltando los días sin entrenamiento). Cambiar un horario mueve las
-                sesiones futuras que no se hayan tocado a mano.
-              </p>
               <div className="border-t border-border">
                 {(schedules ?? []).map((sc) => (
                   <ScheduleForm key={sc.id} place={ctx.terms.place} slug={ctx.slug} groupId={group.id} schedule={sc} courts={courtOptions(places, sc.court_id)} today={localDate(new Date(), ctx.timezone)} />

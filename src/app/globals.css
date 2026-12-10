@@ -314,16 +314,29 @@ body:has(.site) {
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
   }
   /* Page actions: the main one is a button, the rest are boxes. */
-  .page-actions,
-  .page-actions > * {
+  /* The other actions: one row of boxes that slides sideways on a phone, and wraps on a computer. */
+  .page-actions {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
   }
-  .page-actions > div,
-  .page-actions > nav {
-    display: contents;
+  .page-actions::-webkit-scrollbar {
+    display: none;
+  }
+  .page-actions > * {
+    flex-shrink: 0;
+  }
+  @media (min-width: 48rem) {
+    .page-actions {
+      flex-wrap: wrap;
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
   }
   /* A box: filters, tabs, secondary actions, previous and next. Filled when it is the one chosen. */
   .chip {
@@ -359,8 +372,110 @@ body:has(.site) {
     font-size: 1.5rem;
     line-height: 1.05;
   }
+  /* Tables on a phone: each row is a small card (see components/ui/table). */
+  @media (max-width: 39.99rem) {
+    [data-stack] thead {
+      display: none;
+    }
+    [data-stack] table,
+    [data-stack] tbody {
+      display: block;
+      width: 100%;
+    }
+    [data-stack] tbody tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem 1rem;
+      padding: 1rem 0;
+    }
+    [data-stack] tbody td {
+      display: block;
+      padding: 0;
+      white-space: normal;
+      text-align: left !important;
+      overflow-wrap: anywhere;
+    }
+    [data-stack] tbody td:first-child {
+      grid-column: 1 / -1;
+    }
+    [data-stack] tbody td:not(:first-child)[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.1rem;
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+    }
+    [data-stack] tbody td:empty {
+      display: none;
+    }
+  }
+  /* A row of figures (totals, counts, money): two by two on a phone, side by side from a laptop. */
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-block: 1px solid var(--border);
+  }
+  .figures > * {
+    display: grid;
+    align-content: start;
+    gap: 0.2rem;
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .figures > :nth-child(odd) {
+    border-right: 1px solid var(--border);
+  }
+  .figures > :nth-child(even) {
+    padding-left: 1rem;
+  }
+  .figures > :nth-last-child(-n + 2):nth-child(odd),
+  .figures > :nth-last-child(-n + 2):nth-child(odd) ~ * {
+    border-bottom: 0;
+  }
+  .figures dt {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+  .figures dd + dd {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+  .figure-value {
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+  }
+  .figures[data-cols="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .figures[data-cols="3"] > *,
+  .figures[data-cols="3"] > :nth-child(odd) {
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+    padding-left: 1rem;
+  }
+  .figures[data-cols="3"] > :first-child {
+    padding-left: 0;
+  }
+  .figures[data-cols="3"] > :last-child {
+    border-right: 0;
+  }
+  @media (min-width: 64rem) {
+    .figures:not([data-cols]) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .figures:not([data-cols]) > * {
+      border-bottom: 0;
+      border-right: 1px solid var(--border);
+      padding-left: 1.5rem;
+    }
+    .figures:not([data-cols]) > :first-child {
+      padding-left: 0;
+    }
+    .figures:not([data-cols]) > :last-child {
+      border-right: 0;
+    }
+  }
   /* Page title: on one line, as large as the width allows (about 0.54 em a letter in the display face). */
-  .page-header {
+  .page-title-box {
     container-type: inline-size;
   }
   .page-title {
@@ -401,10 +516,6 @@ body:has(.site) {
     color: var(--background);
     background: var(--foreground);
     box-shadow: none;
-  }
-  .page-actions [data-slot="button"][data-variant="default"] {
-    order: 99;
-    margin-left: auto;
   }
   /* Court line under the wordmark. */
   .court-line {

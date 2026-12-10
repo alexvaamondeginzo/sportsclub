@@ -65,10 +65,6 @@ async function Online({ params }: { params: PageProps<"/club/[club]/pagos/online
       ) : state === "not_connected" ? (
         <section aria-labelledby="t-connect" className="grid gap-4">
           <SectionTitle id="t-connect">Conectar la cuenta del club</SectionTitle>
-          <p className="max-w-3xl text-muted-foreground">
-            Se abre Stripe para dar de alta al club: datos de la entidad, de quien la representa y la cuenta bancaria donde llegará el dinero. Se tarda unos 10
-            minutos. El club tendrá su propio panel de Stripe para ver los cobros, hacer devoluciones y sacar informes.
-          </p>
           {manage ? <ConnectStripeForm slug={ctx.slug} label="Conectar con Stripe" /> : <p>Lo hace quien administra el club.</p>}
         </section>
       ) : state === "active" ? (

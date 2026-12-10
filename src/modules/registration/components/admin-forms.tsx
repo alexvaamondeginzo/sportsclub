@@ -43,7 +43,6 @@ export function RegistrationSettingsForm({
         label="Nota para las familias"
         optional
         defaultValue={note}
-        hint="Se ve encima del formulario: plazos, cuotas, qué traer el primer día…"
         state={state}
       />
       <div>

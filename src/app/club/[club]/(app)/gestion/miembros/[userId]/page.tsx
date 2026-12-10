@@ -109,9 +109,6 @@ async function Member({ params }: { params: PageProps<"/club/[club]/gestion/miem
           <h2 id="roles" className="text-[clamp(2rem,4vw,3rem)]">
             Perfil
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Lo que puede hacer cada perfil es fijo: el administrador, todo el club; el entrenador, solo sus grupos.
-          </p>
         </div>
         <MemberRolesForm slug={ctx.slug} userId={m.user_id} roles={staff} otherRoles={family} disabled={self} />
       </section>
@@ -121,9 +118,6 @@ async function Member({ params }: { params: PageProps<"/club/[club]/gestion/miem
           <h2 id="docs" className="text-[clamp(2rem,4vw,3rem)]">
             Certificado y formación
           </h2>
-          <p className="-mt-2 max-w-3xl text-sm text-muted-foreground">
-            Certificado negativo de delitos sexuales (se pide cada {months} meses), titulaciones y formación en protección de menores.
-          </p>
           <DocumentList slug={ctx.slug} rows={docRows} empty="No ha subido ningún documento." />
           <DocumentUpload slug={ctx.slug} clubId={ctx.clubId} owner="member" memberId={staffMember.id} defaultKind="background_check" />
         </section>

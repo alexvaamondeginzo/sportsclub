@@ -91,12 +91,12 @@ async function Stats({
         </p>
       ) : (
         <>
-          <section aria-label="Resumen" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <dl aria-label="Resumen" className="figures">
             <Tile label="Balance" value={`${record.wins}-${record.draws}-${record.losses}`} sub={`${record.played} jugados, V-E-D`} />
             <Tile label={words.score} value={`${record.scored}–${record.conceded}`} sub={`${(record.scored / record.played).toFixed(1).replace(".", ",")} por partido`} />
             <Tile label="Racha actual" value={record.current ? String(record.current.length) : "—"} sub={`${streakText(record.current)}, ${record.unbeaten} sin perder`} />
             <Tile label="Mejor racha" value={String(record.bestWinStreak)} sub={record.bestWinStreak === 1 ? "victoria" : "victorias seguidas"} />
-          </section>
+          </dl>
           <div className="flex flex-wrap items-center gap-4">
             <span className="text-sm text-muted-foreground">Últimos 5</span>
             <FormChips form={record.form} />
@@ -151,7 +151,6 @@ async function Stats({
                 </tbody>
               </table>
             </div>
-            <p className="text-sm text-muted-foreground">Las familias solo ven los datos de sus jugadores.</p>
           </section>
         </>
       )}
@@ -161,10 +160,10 @@ async function Stats({
 
 function Tile({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="panel grid content-start gap-2 p-6">
-      <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="figure text-4xl sm:text-5xl">{value}</span>
-      <span className="text-sm text-muted-foreground">{sub}</span>
+    <div>
+      <dt>{label}</dt>
+      <dd className="figure figure-value">{value}</dd>
+      <dd>{sub}</dd>
     </div>
   );
 }

@@ -16,7 +16,6 @@ export function CoverPhotoForm({ slug, clubId, path, url }: { slug: string; club
         name="heroPath"
         prefix="hero"
         label="Foto de portada"
-        hint="Sale arriba en Inicio. Mejor apaisada: el pabellón, el campo o un entrenamiento."
         initialPath={path}
         initialUrl={url}
         max={2000}

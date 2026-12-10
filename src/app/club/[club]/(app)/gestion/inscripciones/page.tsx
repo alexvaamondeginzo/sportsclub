@@ -114,9 +114,6 @@ async function Registrations({ params }: { params: PageProps<"/club/[club]/gesti
         <div className="grid max-w-4xl gap-6 md:grid-cols-[1fr_auto] md:items-start">
           <div className="grid gap-4">
             <CopyField label="Enlace del formulario" value={link} />
-            <p className="text-sm text-muted-foreground">
-              Ponlo en la web, en redes o en un cartel con el QR. Hay versión en inglés: {link}?lang=en
-            </p>
             {!settings?.registrations_open ? (
               <p className="panel p-4">La inscripción está cerrada: quien abra el enlace verá un aviso. Ábrela abajo.</p>
             ) : null}

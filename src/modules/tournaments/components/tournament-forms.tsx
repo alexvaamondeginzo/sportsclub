@@ -97,7 +97,7 @@ export function TournamentForm({ slug, categories, initial }: { slug: string; ca
         </div>
         <div className="grid gap-6 sm:grid-cols-3">
           <TextField name="maxEntries" label={play === "doubles" ? "Máximo de parejas" : "Máximo de inscritos"} type="number" min={2} max={128} defaultValue={initial?.max_entries ?? ""} state={state} />
-          <TextField name="fee" label="Inscripción por jugador (€)" inputMode="decimal" placeholder="0" defaultValue={initial ? centsToInput(initial.entry_fee_cents) : ""} hint="Se crea el cargo en Tesorería" state={state} />
+          <TextField name="fee" label="Inscripción por jugador (€)" inputMode="decimal" placeholder="0" defaultValue={initial ? centsToInput(initial.entry_fee_cents) : ""} state={state} />
           <SelectField name="categoryId" label="Categoría (opcional)" defaultValue={initial?.category_id ?? ""} options={[{ value: "", label: "Todas" }, ...categories]} />
         </div>
         <label className="flex items-start gap-4">

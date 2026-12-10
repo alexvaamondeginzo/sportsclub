@@ -3,13 +3,37 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+/**
+ * On a phone each row turns into a small card: the first cell on top, the
+ * rest below with their column name. The names are copied from the header
+ * once the table is on screen. `stack={false}` keeps the plain table.
+ */
+function Table({ className, stack = true, ...props }: React.ComponentProps<"table"> & { stack?: boolean }) {
+  const ref = React.useRef<HTMLTableElement>(null)
+  React.useEffect(() => {
+    const table = ref.current
+    if (!stack || !table) return
+    const label = () => {
+      const heads = Array.from(table.querySelectorAll("thead th")).map((th) => th.textContent?.trim() ?? "")
+      table.querySelectorAll("tbody tr").forEach((tr) => {
+        Array.from(tr.children).forEach((td, i) => {
+          if (heads[i] && td.getAttribute("data-label") !== heads[i]) td.setAttribute("data-label", heads[i])
+        })
+      })
+    }
+    label()
+    const watch = new MutationObserver(label)
+    watch.observe(table, { childList: true, subtree: true })
+    return () => watch.disconnect()
+  }, [stack])
   return (
     <div
       data-slot="table-container"
+      data-stack={stack ? "" : undefined}
       className="relative w-full overflow-x-auto"
     >
       <table
+        ref={ref}
         data-slot="table"
         className={cn("w-full caption-bottom text-[15px]", className)}
         {...props}

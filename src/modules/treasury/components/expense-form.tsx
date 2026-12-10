@@ -67,7 +67,6 @@ export function ExpenseForm({ slug, clubId, today, lines }: { slug: string; club
             optional
             list="subsidy-lines"
             placeholder="Cabildo, base 2026/27"
-            hint="Para sacar después la justificación de esa subvención."
             state={state}
           />
           <datalist id="subsidy-lines">

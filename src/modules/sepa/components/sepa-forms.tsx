@@ -45,7 +45,7 @@ export function MandateForm({
       </div>
       {staff ? (
         <div className="grid gap-5 sm:grid-cols-2">
-          <TextField name="reference" label="Referencia del mandato" optional hint="Vacío = la crea la app" state={state} />
+          <TextField name="reference" label="Referencia del mandato" optional state={state} />
           <TextField name="signedOn" label="Firmado el" type="date" defaultValue={today} max={today} required state={state} />
         </div>
       ) : (

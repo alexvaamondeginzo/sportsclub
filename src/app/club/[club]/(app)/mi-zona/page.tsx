@@ -78,14 +78,13 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
             </span>
           )}
           <h1 className="mt-8 w-full text-center text-[clamp(2.6rem,10vw,11rem)] leading-[0.86] break-words">{ctx.branding.displayName}</h1>
-          <div className="mt-8 flex w-full flex-wrap items-end justify-between gap-x-6 gap-y-3">
-            <p className="text-muted-foreground">
-              <span className="text-foreground">{firstName ? `Hola, ${firstName}` : "Hola"}</span>
-              <br />
-              <span className="first-letter:uppercase">{ctx.roles.map((r) => ROLE_LABELS[r].toLowerCase()).join(" y ")}</span>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-center">
+            <p className="text-lg">
+              <span>{firstName ? `Hola, ${firstName}` : "Hola"}</span>
+              <span className="text-muted-foreground">, {ctx.roles.map((r) => ROLE_LABELS[r].toLowerCase()).join(" y ")}</span>
             </p>
             {admin ? (
-              <Link href={`/club/${ctx.slug}/gestion/miembros`} className="text-muted-foreground underline underline-offset-4 hover:text-foreground">
+              <Link href={`/club/${ctx.slug}/gestion/miembros`} className="chip">
                 Invitar al equipo
               </Link>
             ) : null}

@@ -186,7 +186,6 @@ async function Shop({ params }: { params: PageProps<"/club/[club]/tienda">["para
               </tbody>
             </table>
           )}
-          <p className="text-sm text-muted-foreground">Cuando hagas el encargo, marca cada pedido como «encargado al proveedor» y desaparecerá de esta lista.</p>
         </section>
       ) : null}
 

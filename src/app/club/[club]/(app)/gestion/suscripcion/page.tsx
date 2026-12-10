@@ -119,7 +119,6 @@ async function Subscription({ params, searchParams }: PageProps<"/club/[club]/ge
           {s.stripe_customer_id && billingConfigured() ? (
             <form action={openBillingPortal} className="grid gap-3">
               {hidden}
-              <p className="text-muted-foreground">Cambia la tarjeta, descarga las facturas o cancela la suscripción.</p>
               <SubmitButton variant="outline" className="w-fit" pendingLabel="Abriendo…">
                 Gestionar el pago y las facturas
               </SubmitButton>

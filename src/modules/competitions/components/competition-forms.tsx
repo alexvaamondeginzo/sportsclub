@@ -325,7 +325,6 @@ export function ResultForm({
               </tbody>
             </table>
           </div>
-          <p className="text-sm text-muted-foreground">Deja vacío lo que no quieras apuntar. Los minutos sirven para las gráficas de la temporada.</p>
         </fieldset>
       ) : null}
       {status === "played" && rows.length === 0 ? (

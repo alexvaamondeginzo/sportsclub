@@ -42,10 +42,6 @@ async function Calendar({ params }: { params: PageProps<"/club/[club]/entrenamie
 
       <section aria-labelledby="t-closed" className="grid gap-8">
         <SectionTitle id="t-closed">Días sin entrenamiento</SectionTitle>
-        <p className="max-w-3xl text-muted-foreground">
-          Festivos, vacaciones o cierres de la instalación. Las sesiones de esos días se cancelan con el motivo, y no se vuelven a crear. Si quitas el día,
-          vuelven.
-        </p>
         {(closures ?? []).length > 0 ? (
           <ul className="border-t border-border">
             {(closures ?? []).map((c) => (
@@ -73,10 +69,6 @@ async function Calendar({ params }: { params: PageProps<"/club/[club]/entrenamie
       {can(ctx, "club.manage") ? (
         <section aria-labelledby="t-deadline" className="grid gap-8">
           <SectionTitle id="t-deadline">Convocatoria</SectionTitle>
-          <p className="max-w-3xl text-muted-foreground">
-            Se cuenta con que cada jugador va. Las familias avisan si no puede ir, hasta este momento. Si activas el correo,
-            esa misma mañana les llega un «¿Vienes?» con dos botones (Va / No va) que funcionan sin entrar en la app.
-          </p>
           <DeadlineForm slug={ctx.slug} hours={clubRow?.rsvp_close_hours ?? 0} reminders={clubRow?.training_reminders ?? false} />
         </section>
       ) : null}

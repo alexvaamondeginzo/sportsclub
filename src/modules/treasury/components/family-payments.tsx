@@ -108,7 +108,7 @@ export async function FamilyPayments({
           <ul className="border-t border-border">
             {(payments ?? []).slice(0, 12).map((p) => (
               <li key={p.id} className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b border-border py-3">
-                <span className="min-w-0 flex-1 truncate">{desc.get(p.charge_id)?.description}</span>
+                <span className="w-full min-w-0 font-medium sm:w-auto sm:flex-1 sm:truncate">{desc.get(p.charge_id)?.description}</span>
                 <span className="text-muted-foreground">{formatDate(`${p.paid_on}T12:00:00Z`, ctx.timezone)}</span>
                 <span className="figure text-2xl">{formatEuros(p.amount_cents)}</span>
                 <Link href={`/club/${ctx.slug}/pagos/receipts/${p.id}`} className="text-sm underline-offset-4 hover:underline">

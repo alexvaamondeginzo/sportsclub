@@ -234,9 +234,6 @@ async function Player({
 
       <section aria-labelledby="t-care" className="grid gap-8">
         <SectionTitle id="t-care">Emergencia y salud</SectionTitle>
-        <p className="-mt-4 max-w-2xl text-sm text-muted-foreground">
-          Solo lo ven la directiva, los entrenadores de {p.first_name} y su familia.
-        </p>
         {canEditCare ? (
           <CareForm
             slug={ctx.slug}

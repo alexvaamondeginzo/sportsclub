@@ -38,7 +38,7 @@ export function HelpForm({ slug }: { slug: string }) {
         <input type="checkbox" name="wantsContact" defaultChecked className="mt-1 size-5 accent-foreground" />
         <span>Quiero que me contacten</span>
       </label>
-      <TextField name="contactPhone" label="Teléfono para contactarte" type="tel" optional hint="Si prefieres que te llamen en vez de escribirte por la app." state={state} />
+      <TextField name="contactPhone" label="Teléfono para contactarte" type="tel" optional state={state} />
       <div>
         <SubmitButton pendingLabel="Enviando…">Enviar al delegado</SubmitButton>
       </div>
@@ -74,7 +74,7 @@ export function ProtectionSettingsForm({
         state={state}
       />
       <div className="grid gap-8 sm:grid-cols-2">
-        <TextField name="email" label="Correo de contacto" type="email" optional defaultValue={email} hint="Lo ven todos los miembros." state={state} />
+        <TextField name="email" label="Correo de contacto" type="email" optional defaultValue={email} state={state} />
         <TextField name="phone" label="Teléfono de contacto" type="tel" optional defaultValue={phone} state={state} />
       </div>
       <TextField
@@ -84,7 +84,6 @@ export function ProtectionSettingsForm({
         min={1}
         max={60}
         defaultValue={String(months)}
-        hint="Pasado ese tiempo desde su fecha, el certificado aparece como caducado y hay que pedir uno nuevo."
         state={state}
       />
       <div>

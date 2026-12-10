@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { BackLink, HowItWorks, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { SubmitButton } from "@/components/forms/form-controls";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -92,12 +92,12 @@ async function Fees({ params }: { params: PageProps<"/club/[club]/pagos/fees">["
           <div className="panel p-6 sm:p-8">
             <FeePlanForm slug={ctx.slug} />
           </div>
-          <p className="max-w-3xl text-sm text-muted-foreground">
-            Trimestres y temporadas siguen el mes de inicio de temporada del club (Ajustes de pagos). Un jugador que empieza a mitad de periodo paga el
-            periodo entero; si no corresponde, perdona la diferencia desde su ficha.
-          </p>
         </section>
       ) : null}
+      <HowItWorks title="Cómo se calcula">
+        <p>Trimestres y temporadas siguen el mes de inicio de temporada del club (Ajustes de pagos). Un jugador que empieza a mitad de periodo paga el
+            periodo entero; si no corresponde, perdona la diferencia desde su ficha.</p>
+      </HowItWorks>
     </div>
   );
 }

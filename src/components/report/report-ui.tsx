@@ -2,12 +2,12 @@
 
 export function Figures({ items }: { items: [string, string, string?][] }) {
   return (
-    <dl className="grid grid-cols-2 border-y border-border lg:grid-cols-4 print:border-black">
+    <dl className="figures print:border-black">
       {items.map(([k, v, sub]) => (
-        <div key={k} className="grid gap-1 border-b border-border py-6 pr-4 odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0 [&:not(:first-child)]:lg:pl-8 even:pl-4 lg:even:pl-8">
-          <dt className="text-sm text-muted-foreground">{k}</dt>
-          <dd className="figure text-[clamp(1.75rem,3.5vw,3rem)]">{v}</dd>
-          {sub ? <dd className="text-sm text-muted-foreground">{sub}</dd> : null}
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd className="figure figure-value">{v}</dd>
+          {sub ? <dd>{sub}</dd> : null}
         </div>
       ))}
     </dl>

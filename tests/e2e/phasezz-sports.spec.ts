@@ -11,14 +11,14 @@ const APP = "/club/padel-sur";
 const iso = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
 
 async function setSport(page: Page, label: string) {
-  await page.goto(`${APP}/gestion/ajustes`);
+  await page.goto(`${APP}/gestion/ajustes?seccion=deporte`);
   await page.getByRole("combobox", { name: "Deporte del club" }).selectOption({ label });
   await page.getByRole("button", { name: "Guardar deporte" }).click();
   await expect(page.getByRole("status").filter({ hasText: `Deporte guardado: ${label}.` })).toBeVisible();
 }
 
 test("basketball: quarters add up to the final score and points come by type", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes?seccion=deporte`);
   await setSport(page, "Baloncesto");
 
   await page.goto(`${APP}/competicion/nuevo`);
@@ -55,7 +55,7 @@ test("basketball: quarters add up to the final score and points come by type", a
 });
 
 test("athletics: the club sets qualifying standards", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes?seccion=deporte`);
   await setSport(page, "Atletismo");
   await page.goto(`${APP}/competicion/minimas`);
   await page.getByRole("textbox", { name: "Mínima para" }).fill("Campeonato de Canarias");
@@ -68,7 +68,7 @@ test("athletics: the club sets qualifying standards", async ({ page }) => {
 });
 
 test("padel: the tournaments ranking", async ({ page }) => {
-  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes`);
+  await login(page, USERS.adminB.email, `${APP}/gestion/ajustes?seccion=deporte`);
   await setSport(page, "Pádel");
   await page.goto(`${APP}/torneos`);
   await page.getByRole("link", { name: "Ranking" }).click();

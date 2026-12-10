@@ -66,10 +66,6 @@ async function NewAnnouncement({
         players={allowedPlayers.map((p) => ({ id: p.id, name: `${p.last_name}, ${p.first_name}` })).sort((a, b) => a.name.localeCompare(b.name, "es"))}
         preselectedGroup={pre}
       />
-      <p className="max-w-3xl text-sm text-muted-foreground">
-        Por ahora los avisos se ven dentro de la app, con un contador de no leídos en el menú. El envío por correo llegará cuando la plataforma tenga su
-        dominio.
-      </p>
     </div>
   );
 }

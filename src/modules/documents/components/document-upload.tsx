@@ -117,7 +117,7 @@ export function DocumentUpload({
           label="Caduca el"
           type="date"
           optional={!EXPIRING_KINDS.includes(kind)}
-          hint={EXPIRING_KINDS.includes(kind) ? "Te avisaremos antes de que caduque." : undefined}
+          
           state={state}
         />
       </div>

@@ -91,17 +91,17 @@ async function Expenses({
         ))}
       </nav>
 
-      <dl className="grid grid-cols-2 border-y border-border lg:grid-cols-4">
+      <dl className="figures">
         {[
           ["Gastado", formatEuros(total), line ? `en «${line}»` : period.label],
           ["Ingresado", formatEuros(collected), "cobros de cuotas y recibos"],
           ["Saldo", formatEuros(collected - total), collected - total >= 0 ? "a favor" : "en contra"],
           ["Sin factura", String(missing), missing === 1 ? "gasto" : "gastos"],
         ].map(([k, v, sub]) => (
-          <div key={k} className="grid gap-1 border-b border-border py-6 pr-4 odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0 [&:not(:first-child)]:lg:pl-8 even:pl-4 lg:even:pl-8">
-            <dt className="text-sm text-muted-foreground">{k}</dt>
-            <dd className="figure text-[clamp(1.75rem,3.5vw,3rem)]">{v}</dd>
-            <dd className="text-sm text-muted-foreground">{sub}</dd>
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd className="figure figure-value">{v}</dd>
+            <dd>{sub}</dd>
           </div>
         ))}
       </dl>

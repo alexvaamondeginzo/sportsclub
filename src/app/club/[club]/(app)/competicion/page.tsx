@@ -131,15 +131,17 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
       </PageHeader>
 
       {record.played > 0 ? (
-        <section aria-label="Resumen de la temporada" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <dl aria-label="Resumen de la temporada" className="figures">
           <Stat label="Jugados" value={String(record.played)} sub={`${record.wins} V, ${record.draws} E, ${record.losses} D`} />
           <Stat label={scoreWord(kind)} value={`${record.scored}–${record.conceded}`} sub="a favor y en contra" />
           <Stat label="Racha" value={record.current ? String(record.current.length) : "—"} sub={streakText(record.current)} />
-          <div className="panel grid content-start gap-3 p-6">
-            <span className="text-sm text-muted-foreground">Últimos</span>
-            <FormChips form={record.form} />
+          <div>
+            <dt>Últimos</dt>
+            <dd className="pt-1">
+              <FormChips form={record.form} />
+            </dd>
           </div>
-        </section>
+        </dl>
       ) : null}
 
       {list.length === 0 ? (
@@ -178,10 +180,10 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
 
 function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="panel grid content-start gap-2 p-6">
-      <span className="text-sm text-muted-foreground">{label}</span>
-      <span className="figure text-4xl sm:text-5xl">{value}</span>
-      <span className="text-sm text-muted-foreground">{sub}</span>
+    <div>
+      <dt>{label}</dt>
+      <dd className="figure figure-value">{value}</dd>
+      <dd>{sub}</dd>
     </div>
   );
 }

@@ -29,6 +29,7 @@ import {
   Wallet,
   X,
   Lock,
+  ChevronDown,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -150,28 +151,7 @@ export function ClubHeader({ slug, clubName, logoUrl, member }: Props) {
             <span className="truncate pr-1 text-[0.95rem] font-medium xl:hidden">{clubName}</span>
           </Link>
 
-          <nav aria-label="Secciones del club" className="hidden items-center gap-x-5 text-[0.95rem] font-medium xl:flex">
-            {items.map((i) => {
-              const active = isActive(pathname, i.href, home);
-              return (
-                <Link
-                  key={i.id}
-                  href={i.href}
-                  aria-current={active ? "page" : undefined}
-                  className={cn("relative flex items-center gap-1.5 py-1 whitespace-nowrap", active ? "text-white" : "text-[#c7c7cc] hover:text-white")}
-                >
-                  {i.label}
-                  {i.locked ? <LockMark className="size-3.5" /> : null}
-                  {i.badge ? (
-                    <span className="rounded-full bg-[var(--site-brand,#111)] px-1.5 text-[0.7rem] leading-4 text-white">
-                      {badgeLabel(i.badge)}
-                      <span className="sr-only"> sin leer</span>
-                    </span>
-                  ) : null}
-                </Link>
-              );
-            })}
-          </nav>
+          <DesktopNav items={items} home={home} pathname={pathname} />
 
           <div className="flex shrink-0 items-center gap-2">
             <AccountMenu member={member} />
@@ -181,6 +161,68 @@ export function ClubHeader({ slug, clubName, logoUrl, member }: Props) {
       </header>
       <BottomBar items={items} home={home} pathname={pathname} />
     </>
+  );
+}
+
+/** How many sections the computer bar shows; the rest go under «Más». Sections still on their way never take one of these places. */
+const DESKTOP_MAIN = 6;
+
+function NavLabel({ item }: { item: MemberNavItem }) {
+  return (
+    <>
+      {item.label}
+      {item.locked ? <LockMark className="size-3.5" /> : null}
+      {item.badge ? (
+        <span className="rounded-full bg-[var(--site-brand,#111)] px-1.5 text-[0.7rem] leading-4 text-white">
+          {badgeLabel(item.badge)}
+          <span className="sr-only"> sin leer</span>
+        </span>
+      ) : null}
+    </>
+  );
+}
+
+function DesktopNav({ items, home, pathname }: { items: MemberNavItem[]; home: string; pathname: string }) {
+  const open = items.filter((i) => !i.locked);
+  const mainIds = new Set((open.length > DESKTOP_MAIN + 1 ? open.slice(0, DESKTOP_MAIN) : open).map((i) => i.id));
+  const main = items.filter((i) => mainIds.has(i.id));
+  const more = items.filter((i) => !mainIds.has(i.id));
+  const moreActive = more.some((i) => isActive(pathname, i.href, home));
+  const moreBadge = more.some((i) => i.badge);
+  return (
+    <nav aria-label="Secciones del club" className="hidden items-center gap-x-5 text-[0.95rem] font-medium xl:flex">
+      {main.map((i) => {
+        const active = isActive(pathname, i.href, home);
+        return (
+          <Link
+            key={i.id}
+            href={i.href}
+            aria-current={active ? "page" : undefined}
+            className={cn("relative flex items-center gap-1.5 py-1 whitespace-nowrap", active ? "text-white" : "text-[#c7c7cc] hover:text-white")}
+          >
+            <NavLabel item={i} />
+          </Link>
+        );
+      })}
+      {more.length ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger className={cn("flex items-center gap-1 py-1 whitespace-nowrap outline-none", moreActive ? "text-white" : "text-[#c7c7cc] hover:text-white")}>
+            Más
+            {moreBadge ? <span aria-hidden className="size-1.5 rounded-full bg-[var(--site-brand,#ff6a1a)]" /> : null}
+            <ChevronDown aria-hidden className="size-4" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="center" className="w-56">
+            {more.map((i) => (
+              <DropdownMenuItem key={i.id} asChild>
+                <Link href={i.href} aria-current={isActive(pathname, i.href, home) ? "page" : undefined} className="flex items-center gap-1.5">
+                  <NavLabel item={i} />
+                </Link>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : null}
+    </nav>
   );
 }
 

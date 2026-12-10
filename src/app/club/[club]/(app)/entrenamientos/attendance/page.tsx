@@ -64,15 +64,15 @@ async function Attendance({
         </Button>
       </AutoFilterForm>
 
-      <dl className="grid grid-cols-3 border-y border-border">
+      <dl className="figures" data-cols="3">
         {[
           ["Sesiones", String(stats.sessions)],
           ["Con lista pasada", String(stats.recorded)],
           ["Asistencia", pct(stats.rate)],
         ].map(([k, v]) => (
-          <div key={k} className="grid gap-1 border-r border-border py-6 pr-4 last:border-r-0 [&:not(:first-child)]:pl-4 sm:[&:not(:first-child)]:pl-8">
-            <dt className="text-sm text-muted-foreground">{k}</dt>
-            <dd className="figure text-5xl">{v}</dd>
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd className="figure figure-value">{v}</dd>
           </div>
         ))}
       </dl>
@@ -139,7 +139,6 @@ async function Attendance({
             </Table>
           </div>
         )}
-        <p className="text-sm text-muted-foreground">La asistencia cuenta «Presente» y «Tarde» sobre las sesiones en que se pasó lista.</p>
       </section>
     </div>
   );
