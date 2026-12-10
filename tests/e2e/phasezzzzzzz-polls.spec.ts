@@ -48,6 +48,6 @@ test("the admin sees the participation and closes the poll", async ({ page }) =>
   const poll = page.getByRole("region", { name: /Encuesta/ });
   await expect(poll.getByText(/1 persona ha votado/)).toBeVisible();
   await poll.getByRole("button", { name: "Cerrar la encuesta" }).click();
-  await expect(poll.getByText(/^Cerrada ·/)).toBeVisible();
+  await expect(poll.getByText(/^Cerrada,/)).toBeVisible();
   await expect(poll.getByRole("button", { name: "Votar" })).toHaveCount(0);
 });

@@ -91,7 +91,7 @@ test("the institution gives the club a weekly slot and the club sees it", async 
 
   await login(page, USERS.adminB.email, `${CLUB}/entrenamientos`);
   const municipal = page.locator("section", { has: page.getByRole("heading", { name: "Horarios en instalaciones municipales" }) });
-  await expect(municipal.getByText(/Pabellón Insular · Pista 1/)).toBeVisible();
+  await expect(municipal.getByText(/Pabellón Insular, Pista 1/)).toBeVisible();
   await expect(municipal.getByText(/Asignado por Cabildo de Prueba/)).toBeVisible();
   await logout(page);
 });

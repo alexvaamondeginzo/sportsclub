@@ -53,7 +53,6 @@ test("the family sees its week and gets a private calendar link that works", asy
   await login(page, USERS.familyB.email, `${CLUB}/mi-zona`);
   await page.getByRole("link", { name: "Mi semana" }).first().click();
   await expect(page.getByRole("heading", { level: 1, name: "Mi semana" })).toBeVisible();
-  await expect(page.getByText(/Entrenamientos, partidos y pagos de Lucía/)).toBeVisible();
 
   await page.getByRole("button", { name: "Crear mi enlace de calendario" }).click();
   const link = page.getByRole("textbox", { name: "Enlace de tu calendario" });

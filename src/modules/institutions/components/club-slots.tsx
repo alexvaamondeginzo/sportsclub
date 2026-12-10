@@ -28,8 +28,8 @@ export async function ClubMunicipalSlots({ clubId, timezone, today }: { clubId: 
                 <span className="display text-2xl">{WEEKDAY_LABELS[s.weekday]}</span>{" "}
                 <span className="tabular-nums">
                   {hhmm(s.starts_at)}–{hhmm(s.ends_at)}
-                </span>{" "}
-               , {space?.facilities?.name}, {space?.name}
+                </span>
+                , {space?.facilities?.name}, {space?.name}
               </p>
               <p className="text-sm text-muted-foreground">
                 {[space?.facilities?.address, space?.facilities?.municipality, inst ? `Asignado por ${inst.name}` : null].filter(Boolean).join(", ")}

@@ -33,7 +33,7 @@ test("the family orders one for Lucía and it becomes a charge", async ({ page }
   const orders = page.getByRole("region", { name: /Tus pedidos/ });
   await expect(orders.getByText("Camiseta oficial, talla 10")).toBeVisible();
   await page.goto(`${APP}/mi-zona`);
-  await expect(page.getByText("Camiseta oficial, talla 10").first()).toBeVisible();
+  await expect(page.getByText("Camiseta oficial · talla 10").first()).toBeVisible();
 });
 
 test("the admin sees what to ask the supplier", async ({ page }) => {
