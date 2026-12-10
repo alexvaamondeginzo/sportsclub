@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { HowItWorks, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Figures, Table } from "@/components/report/report-ui";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -60,7 +60,7 @@ async function Panel({
     <>
       <PageHeader
         title="Panel"
-        meta={`${ctx.name}, ${period.label}, del ${day(r.from)} al ${day(r.to)}. Cifras de los clubes que han autorizado compartirlas, por meses completos. Nunca hay nombres: las cifras de 1 o 2 personas se muestran como «<3».`}
+        meta={`${ctx.name}, ${period.label}, del ${day(r.from)} al ${day(r.to)}`}
       >
         <div className="flex flex-wrap gap-3 print:hidden">
           <PrintButton />
@@ -189,6 +189,9 @@ async function Panel({
           )}
         </section>
       ) : null}
+      <HowItWorks title="De dónde salen las cifras">
+        <p>Cifras de los clubes que han autorizado compartirlas, por meses completos. Nunca hay nombres: las cifras de 1 o 2 personas se muestran como «&lt;3».</p>
+      </HowItWorks>
     </>
   );
 }

@@ -58,7 +58,7 @@ async function Report({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16 print:gap-10">
       <PageHeader
         title="Memoria de temporada"
-        meta={`${ctx.branding.displayName}${ctx.sport ? `, ${ctx.terms.label}` : ""}, ${period.label}, del ${day(r.from)} al ${day(r.to)}. Cifras sacadas de los datos del club, listas para la memoria de actividad y la justificación de subvenciones.`}
+        meta={`${ctx.branding.displayName}${ctx.sport ? `, ${ctx.terms.label}` : ""}, ${period.label}, del ${day(r.from)} al ${day(r.to)}`}
       >
         <div className="flex flex-wrap gap-3 print:hidden">
           <PrintButton />
