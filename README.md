@@ -50,3 +50,4 @@ docs/             DATABASE, SECURITY, SETUP, DESIGN
 Proyecto independiente: no comparte código en ejecución, base de datos ni usuarios con ninguna otra aplicación.
 
 
+
