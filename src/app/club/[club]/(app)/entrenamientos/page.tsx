@@ -113,7 +113,7 @@ async function Training({
 
       {family && !staff ? <FamilyUpcoming ctx={ctx} /> : null}
 
-      <section aria-labelledby="t-week" className="grid gap-8">
+      <section aria-labelledby="t-week" className="grid grid-cols-[minmax(0,1fr)] gap-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex items-center gap-2">
             <Link href={q(addDays(monday, -7))} className="chip chip-icon" aria-label="Semana anterior"><span aria-hidden>‹</span></Link>
