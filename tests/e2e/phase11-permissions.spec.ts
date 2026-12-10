@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { USERS, login } from "./fixtures";
+import { USERS, login, sections } from "./fixtures";
 
 /**
  * Phase 11: a sweep of what each role can open in club B (Pádel Sur).
@@ -20,11 +20,9 @@ const ADMIN_ONLY = [`${APP}/gestion/miembros`, `${APP}/gestion/miembros/roles`, 
 
 test("families only reach their own screens", async ({ page }) => {
   await login(page, USERS.familyB.email, CLUB);
-  const header = page.getByRole("banner");
-  await expect(header.getByRole("link", { name: "Inicio", exact: true })).toBeVisible();
-  for (const label of ["Equipo", "Ajustes del club", "Pagos", "Jugadores"]) {
-    await expect(header.getByRole("link", { name: label, exact: true })).toHaveCount(0);
-  }
+  const bar = await sections(page);
+  expect(bar).toContain("Inicio");
+  for (const label of ["Equipo", "Ajustes del club", "Pagos", "Jugadores"]) expect(bar).not.toContain(label);
   // /pagos shows families their own payments («Mis pagos»), so it is not in this list for them.
   for (const path of [...ADMIN_ONLY.filter((p) => p !== `${APP}/pagos`), `${APP}/gestion/jugadores`, `${APP}/entrenamientos/hours`, `${APP}/avisos/new`, "/platform"]) {
     await expectNotFound(page, path);
@@ -33,13 +31,11 @@ test("families only reach their own screens", async ({ page }) => {
 
 test("coaches do not reach admin or treasury screens", async ({ page }) => {
   await login(page, USERS.coachA.email, CLUB);
-  const header = page.getByRole("banner");
-  await expect(header.getByRole("link", { name: "Pagos", exact: true })).toHaveCount(0);
+  const bar = await sections(page);
+  expect(bar).not.toContain("Pagos");
   // Coaches see players and groups in the bar, but not the team or club settings.
-  await expect(header.getByRole("link", { name: "Jugadores", exact: true })).toBeVisible();
-  for (const label of ["Equipo", "Ajustes del club"]) {
-    await expect(header.getByRole("link", { name: label, exact: true })).toHaveCount(0);
-  }
+  expect(bar).toContain("Jugadores");
+  for (const label of ["Equipo", "Ajustes del club"]) expect(bar).not.toContain(label);
   for (const path of [...ADMIN_ONLY, "/platform"]) {
     await expectNotFound(page, path);
   }

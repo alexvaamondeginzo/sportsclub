@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { USERS, login, logout } from "./fixtures";
+import { USERS, login, logout, sections } from "./fixtures";
 import { brandPalette } from "../../src/core/branding/theme";
 
 /**
@@ -68,7 +68,7 @@ test("admin A joins club A through the invitation link", async ({ page }) => {
   const header = page.getByRole("banner");
   await expect(header.getByRole("link", { name: "Inicio", exact: true })).toBeVisible();
   // One bar with every section; club settings in the account menu.
-  await expect(header.getByRole("link", { name: "Equipo", exact: true })).toBeVisible();
+  expect(await sections(page)).toContain("Equipo");
   await header.getByRole("button", { name: /Mi cuenta/ }).click();
   await expect(page.getByRole("menuitem", { name: "Ajustes del club" })).toBeVisible();
 });
@@ -103,7 +103,7 @@ test("admin A invites a coach, who joins with fewer permissions", async ({ page 
   await login(page, USERS.coachA.email, link);
   await page.getByRole("button", { name: "Unirme a Club Tenis Norte" }).click();
   await expect(page).toHaveURL(/\/club\/club-tenis-norte\/mi-zona$/);
-  await expect(page.getByRole("banner").getByRole("link", { name: "Equipo", exact: true })).toHaveCount(0);
+  expect(await sections(page)).not.toContain("Equipo");
   await page.getByRole("banner").getByRole("button", { name: /Mi cuenta/ }).click();
   await expect(page.getByRole("menuitem", { name: "Ajustes del club" })).toHaveCount(0);
   await page.keyboard.press("Escape");

@@ -32,7 +32,6 @@ export function SignOutButton({ compact = false }: { compact?: boolean }) {
     <form action={signOut}>
       <button
         type="submit"
-        aria-label="Cerrar sesión"
         className={
           compact
             ? "display flex h-10 items-center rounded-full bg-foreground px-5 text-base text-background hover:opacity-90"
@@ -41,6 +40,7 @@ export function SignOutButton({ compact = false }: { compact?: boolean }) {
       >
         {compact ? null : <LogOut aria-hidden className="size-4" strokeWidth={1.25} />}
         <span>Salir</span>
+        <span className="sr-only"> (cerrar sesión)</span>
       </button>
     </form>
   );

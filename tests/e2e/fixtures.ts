@@ -26,3 +26,21 @@ export async function login(page: Page, email: string, next?: string) {
 export async function logout(page: Page) {
   await page.context().clearCookies();
 }
+
+/**
+ * Every section in the club's top bar, including the ones under «Más» (the
+ * computer bar shows six and folds the rest). Leaves the menu closed.
+ */
+export async function sections(page: Page): Promise<string[]> {
+  const nav = page.getByRole("banner").getByRole("navigation", { name: "Secciones del club" });
+  await expect(nav).toBeVisible();
+  const clean = (t: string) => t.split("\n")[0].replace(/\(próximamente\)/, "").trim();
+  const names = (await nav.getByRole("link").allInnerTexts()).map(clean);
+  const more = nav.getByRole("button", { name: /^Más/ });
+  if (await more.count()) {
+    await more.click();
+    names.push(...(await page.getByRole("menuitem").allInnerTexts()).map(clean));
+    await page.keyboard.press("Escape");
+  }
+  return names;
+}
