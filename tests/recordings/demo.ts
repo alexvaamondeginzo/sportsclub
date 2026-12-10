@@ -183,6 +183,15 @@ export default async function seedDemo() {
     todaySession = must(await db.from("training_sessions").insert({ club_id: clubId, group_id: alevin.id, starts_at: s.toISOString(), ends_at: new Date(s.getTime() + 90 * 60_000).toISOString(), venue_id: venue.id, coach_member_id: coachMembers[0] }).select("id").single(), "today").id;
   }
 
+  // Three families already said their child will not come today (video 5).
+  {
+    const alevin = groups.find((g) => g.team.name === "Alevín A")!;
+    await check(
+      db.from("session_rsvps").insert([2, 6, 9].map((i) => ({ club_id: clubId, session_id: todaySession, player_id: alevin.players[i], response: "no" as const }))),
+      "rsvps",
+    );
+  }
+
   // Matches: last weekend's results, one live now and next weekend's fixtures.
   const games = [];
   for (const [gi, g] of groups.entries()) {
