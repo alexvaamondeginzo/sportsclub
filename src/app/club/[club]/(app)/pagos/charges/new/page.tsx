@@ -42,7 +42,7 @@ async function NewCharge({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <div className="grid gap-10">
         <BackLink href={pre ? `/club/${ctx.slug}/pagos/players/${pre}` : `/club/${ctx.slug}/pagos`}>{pre ? "Ficha económica" : "Pagos"}</BackLink>
-        <PageHeader title="Nuevo recibo" description="Un cobro suelto (licencia, torneo, material…) a uno o varios jugadores. Las cuotas periódicas se crean solas." />
+        <PageHeader title="Nuevo recibo" />
       </div>
       <BulkChargeForm
         slug={ctx.slug}

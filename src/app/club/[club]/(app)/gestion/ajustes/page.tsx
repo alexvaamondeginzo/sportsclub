@@ -30,7 +30,6 @@ async function Settings({ params }: { params: PageProps<"/club/[club]/gestion/aj
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <PageHeader
         title="Ajustes del club"
-        description="Deporte, logotipo, foto de portada, nombre, colores y datos de contacto. Se aplican a toda la aplicación de tu club y a la app instalada en el móvil."
       />
       <div className="flex flex-wrap gap-3">
         <Button asChild variant="outline" className="h-auto min-h-12 max-w-full py-3 whitespace-normal">

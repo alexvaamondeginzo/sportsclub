@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { HowItWorks, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getSessionUser } from "@/core/auth/session";
@@ -67,7 +67,6 @@ async function Protection({ params }: { params: PageProps<"/club/[club]/protecci
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-20">
       <PageHeader
         title="Protección y ayuda"
-        description="Si algo te preocupa en el club (a ti o a un menor), puedes contarlo aquí. Lo atiende el delegado o delegada de protección, como pide la ley de protección de la infancia (LOPIVI)."
       />
 
       <section aria-labelledby="t-quien" className="grid gap-8">
@@ -141,6 +140,9 @@ async function Protection({ params }: { params: PageProps<"/club/[club]/protecci
       {myMember ? <MyCertificate ctx={ctx} memberId={myMember.id} months={months} /> : null}
 
       {admin ? <Compliance ctx={ctx} months={months} settings={settings} /> : null}
+      <HowItWorks title="Quién lo atiende">
+        <p>Si algo te preocupa en el club (a ti o a un menor), puedes contarlo aquí. Lo atiende el delegado o delegada de protección, como pide la ley de protección de la infancia (LOPIVI).</p>
+      </HowItWorks>
     </div>
   );
 }

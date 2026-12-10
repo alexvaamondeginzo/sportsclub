@@ -41,11 +41,6 @@ async function Photos({ params }: { params: PageProps<"/club/[club]/fotos">["par
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <PageHeader
         title="Fotos"
-        description={
-          manage
-            ? "Álbumes de fotos y vídeos de cada equipo. Los ven sus jugadores y familias; los del club, todo el club. Nada es público."
-            : "Las fotos y vídeos de tus equipos y del club. Solo los ve la gente del club."
-        }
       />
 
       {(queue ?? []).length > 0 ? (

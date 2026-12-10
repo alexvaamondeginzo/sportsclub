@@ -33,7 +33,7 @@ async function Settings({ params }: { params: PageProps<"/club/[club]/pagos/sett
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <div className="grid gap-10">
         <BackLink href={`/club/${ctx.slug}/pagos`}>Pagos</BackLink>
-        <PageHeader title="Ajustes de pagos" description="Cuándo se cobra y qué datos salen en los justificantes y en las instrucciones de pago a las familias." />
+        <PageHeader title="Ajustes de pagos" />
       </div>
       <TreasurySettingsForm
         slug={ctx.slug}

@@ -69,7 +69,6 @@ async function Training({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <PageHeader
         title="Entrenamientos"
-        description={staff ? "Las sesiones de la semana. Abre una para pasar lista o cambiarla." : "Los entrenamientos de tus jugadores."}
       >
         {staff ? (
           <div className="flex flex-wrap gap-3">

@@ -54,7 +54,7 @@ async function Tournaments({ params }: { params: PageProps<"/club/[club]/torneos
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
-      <PageHeader title="Torneos" description="Cuadros, ligas y americanos del club.">
+      <PageHeader title="Torneos">
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="outline">
             <Link href={`/club/${ctx.slug}/torneos/ranking`}>Ranking</Link>

@@ -76,7 +76,7 @@ async function Album({ params, searchParams }: PageProps<"/club/[club]/fotos/[al
         <BackLink href={`/club/${ctx.slug}/fotos`}>Fotos</BackLink>
         <PageHeader
           title={album.title}
-          description={`${group?.name ?? "Todo el club"}, ${formatDate(`${album.taken_on}T12:00:00Z`, ctx.timezone)}${album.description ? `, ${album.description}` : ""}`}
+          meta={`${group?.name ?? "Todo el club"}, ${formatDate(`${album.taken_on}T12:00:00Z`, ctx.timezone)}${album.description ? `, ${album.description}` : ""}`}
         />
       </div>
 

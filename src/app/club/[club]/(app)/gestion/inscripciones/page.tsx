@@ -53,7 +53,6 @@ async function Registrations({ params }: { params: PageProps<"/club/[club]/gesti
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <PageHeader
         title="Inscripciones"
-        description="Las familias rellenan el formulario desde un enlace o un QR (en español o inglés). Al aprobar, se crea la ficha con sus autorizaciones y la familia recibe su acceso."
       />
 
       <section aria-labelledby="t-new" className="grid gap-6">

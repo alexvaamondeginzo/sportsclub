@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { BackLink, HowItWorks, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { can } from "@/core/tenant/context";
@@ -52,7 +52,6 @@ async function Sanctions({ params }: { params: PageProps<"/club/[club]/competici
       <BackLink href={`/club/${ctx.slug}/competicion`}>Partidos</BackLink>
       <PageHeader
         title="Tarjetas y sanciones"
-        description={`Se calculan solas con las fichas de los partidos: un partido por cada ${cycle} amarillas en la misma competición, por doble amarilla y por roja directa. Es una ayuda: manda siempre el acta y lo que diga la federación.`}
       />
 
       {can(ctx, "club.manage") ? (
@@ -131,6 +130,9 @@ async function Sanctions({ params }: { params: PageProps<"/club/[club]/competici
           </div>
         )}
       </section>
+      <HowItWorks>
+        <p>{`Se calculan solas con las fichas de los partidos: un partido por cada ${cycle} amarillas en la misma competición, por doble amarilla y por roja directa. Es una ayuda: manda siempre el acta y lo que diga la federación.`}</p>
+      </HowItWorks>
     </div>
   );
 }

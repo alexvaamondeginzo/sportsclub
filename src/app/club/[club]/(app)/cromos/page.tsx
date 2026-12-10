@@ -60,7 +60,6 @@ async function Stickers({
   const header = (
     <PageHeader
       title="Cromos"
-      description="Cada lunes, al cerrarse la jornada del Fantasy, tienes un sobre nuevo. Cuanto mejor juegues esa semana, mejor sobre."
     />
   );
   if (players.length === 0) {

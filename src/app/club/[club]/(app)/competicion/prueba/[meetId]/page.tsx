@@ -82,7 +82,7 @@ async function Meet({
       <BackLink href={`/club/${ctx.slug}/competicion`}>Competiciones</BackLink>
       <PageHeader
         title={m.name}
-        description={
+        meta={
           <>
             {formatDate(`${m.held_on}T12:00:00Z`, ctx.timezone)}
             {m.place ? `, ${m.place}` : ""}

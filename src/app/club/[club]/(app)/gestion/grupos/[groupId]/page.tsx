@@ -90,7 +90,7 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-20">
       <div className="grid gap-10">
         <BackLink href={`/club/${ctx.slug}/gestion/grupos`}>Grupos</BackLink>
-        <PageHeader title={group.name} description={group.category_id ? cat.get(group.category_id) : "Varias categorías"}>
+        <PageHeader title={group.name} meta={group.category_id ? cat.get(group.category_id) : "Varias categorías"}>
           {!group.active ? <Badge variant="outline">Archivado</Badge> : null}
         </PageHeader>
       </div>

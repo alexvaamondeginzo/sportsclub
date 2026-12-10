@@ -72,7 +72,7 @@ async function Member({ params }: { params: PageProps<"/club/[club]/gestion/miem
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <BackLink href={`/club/${ctx.slug}/gestion/miembros`}>Todos los miembros</BackLink>
 
-      <PageHeader title={name} description={m.full_name ? m.email : undefined}>
+      <PageHeader title={name} meta={m.full_name ? m.email : undefined}>
         <div className="flex flex-wrap items-center gap-2">
           {roles.map((r) => (
             <Badge key={r} variant="outline">

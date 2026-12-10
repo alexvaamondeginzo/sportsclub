@@ -107,7 +107,7 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <KeepForOffline urls={keep.map((g) => `/club/${ctx.slug}/competicion/partido/${g.id}/directo`)} />
-      <PageHeader title="Partidos" description="Convocatorias, resultados y estadísticas de la temporada.">
+      <PageHeader title="Partidos">
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="outline">
             <Link href={`/club/${ctx.slug}/competicion/estadisticas`}>Estadísticas</Link>
@@ -201,7 +201,7 @@ async function Meets({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
-      <PageHeader title="Competiciones" description="Pruebas, marcas y marcas personales de tus deportistas.">
+      <PageHeader title="Competiciones">
         <div className="flex flex-wrap gap-3">
           {hasEvents ? (
             <>

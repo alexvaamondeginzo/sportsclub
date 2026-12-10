@@ -64,7 +64,6 @@ async function Players({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <PageHeader
         title="Jugadores"
-        description={can(ctx, "players.read.all") ? "Todas las fichas del club." : "Los jugadores de tus grupos."}
       >
         <div className="flex flex-wrap gap-3">
           {writer ? (

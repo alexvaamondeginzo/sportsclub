@@ -169,7 +169,6 @@ async function Week({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <PageHeader
         title="Mi semana"
-        description={mine.length ? `Entrenamientos, partidos y pagos de ${mine.map((p) => p.first_name).join(", ")}.` : "Aquí verás la semana de tus jugadores."}
       >
         {mine.length ? (
           <Link href={`/club/${ctx.slug}/carnet`} className="display inline-flex h-12 items-center rounded-full border border-input px-6 text-lg hover:bg-foreground hover:text-background">

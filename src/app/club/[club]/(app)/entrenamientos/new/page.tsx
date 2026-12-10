@@ -50,7 +50,7 @@ async function NewSession({
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <BackLink href={`/club/${ctx.slug}/entrenamientos`}>Entrenamientos</BackLink>
-      <PageHeader title="Sesión extra" description="Un entrenamiento fuera del horario semanal: un refuerzo, un partido amistoso, una recuperación." />
+      <PageHeader title="Sesión extra" />
       <SessionForm
         place={ctx.terms.place}
         group={ctx.terms.group}

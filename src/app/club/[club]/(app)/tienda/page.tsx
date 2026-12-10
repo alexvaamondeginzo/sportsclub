@@ -99,11 +99,6 @@ async function Shop({ params }: { params: PageProps<"/club/[club]/tienda">["para
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <PageHeader
         title="Tienda"
-        description={
-          staff
-            ? "Las equipaciones del club. Las familias piden desde aquí y cada pedido crea su recibo, que se paga como las cuotas."
-            : "Equipaciones del club. Cada pedido crea un recibo que puedes pagar como las cuotas."
-        }
       />
 
       <section aria-labelledby="t-items" className="grid gap-8">

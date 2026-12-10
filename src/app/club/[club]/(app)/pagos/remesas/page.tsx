@@ -49,7 +49,6 @@ async function Batches({ params }: { params: PageProps<"/club/[club]/pagos/remes
         <BackLink href={base}>Pagos</BackLink>
         <PageHeader
           title="Remesas"
-          description="Cobro de recibos por domiciliación bancaria. La app prepara el fichero SEPA; tú lo subes a la banca online del club y, cuando el banco cobra, lo marcas aquí."
         />
       </div>
 

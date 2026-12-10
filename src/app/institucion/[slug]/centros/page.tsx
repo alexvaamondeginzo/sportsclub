@@ -40,7 +40,6 @@ async function Schools({ params }: { params: PageProps<"/institucion/[slug]/cent
     <>
       <PageHeader
         title="Centros"
-        description="Colegios e institutos que participan en los Juegos Escolares. Cada centro tiene su propia cuenta para inscribir equipos y ver calendario y resultados."
       />
 
       <section aria-labelledby="t-list" className="grid gap-6">

@@ -29,7 +29,6 @@ async function Catalog({ params }: { params: PageProps<"/club/[club]/gestion/aju
         <BackLink href={`/club/${ctx.slug}/gestion/ajustes`}>Ajustes del club</BackLink>
         <PageHeader
           title="Catálogos del club"
-          description={`Categorías (por edad), niveles (por habilidad) y las sedes y ${ctx.terms.places} donde se entrena. Archivar no borra: lo que ya los usa los conserva.`}
         />
       </div>
       <section aria-labelledby="t-cat" className="grid gap-8">

@@ -95,7 +95,6 @@ async function Injuries({ params }: { params: PageProps<"/club/[club]/entrenamie
       <BackLink href={`/club/${ctx.slug}/entrenamientos`}>Entrenamientos</BackLink>
       <PageHeader
         title="Lesiones"
-        description="Mientras un jugador está lesionado sale como «no disponible» al pasar lista y al convocar. Para darle el alta, apunta el día desde el que está recuperado."
       />
       <p className="max-w-3xl text-sm text-muted-foreground">
         Es información de salud: solo la ven sus entrenadores, la dirección del club y su familia. Ante cualquier duda, manda el criterio médico.

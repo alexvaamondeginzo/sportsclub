@@ -32,7 +32,6 @@ async function Import({ params }: { params: PageProps<"/club/[club]/gestion/juga
       <BackLink href={`/club/${ctx.slug}/gestion/jugadores`}>Jugadores</BackLink>
       <PageHeader
         title="Importar jugadores"
-        description="Sube un Excel o CSV. Antes de guardar verás qué filas están bien, cuáles ya existen y qué hay que corregir. No se guarda nada hasta que lo confirmes."
       />
       <ImportPlayers
         slug={ctx.slug}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { BackLink, HowItWorks, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -110,7 +110,6 @@ async function Concussions({ params }: { params: PageProps<"/club/[club]/competi
       <BackLink href={`/club/${ctx.slug}/competicion`}>Partidos</BackLink>
       <PageHeader
         title="Conmociones"
-        description={`Protocolo de vuelta al juego de World Rugby para el rugby no profesional: al menos ${MIN_DAYS_OUT} días sin competir (el día del golpe es el día 0) y alta médica. Menores de 19 años, además, ${MINOR_SYMPTOM_FREE_DAYS} días sin síntomas. Mientras tanto, la app no deja convocarlo.`}
       />
       <p className="max-w-3xl text-sm text-muted-foreground">
         Es información de salud: solo la ven quienes gestionan la competición y la familia del jugador. Ante cualquier duda, manda el criterio médico.
@@ -138,6 +137,9 @@ async function Concussions({ params }: { params: PageProps<"/club/[club]/competi
           <ul className="border-t border-border">{closed.map(item)}</ul>
         </section>
       ) : null}
+      <HowItWorks title="Protocolo">
+        <p>{`Protocolo de vuelta al juego de World Rugby para el rugby no profesional: al menos ${MIN_DAYS_OUT} días sin competir (el día del golpe es el día 0) y alta médica. Menores de 19 años, además, ${MINOR_SYMPTOM_FREE_DAYS} días sin síntomas. Mientras tanto, la app no deja convocarlo.`}</p>
+      </HowItWorks>
     </div>
   );
 }

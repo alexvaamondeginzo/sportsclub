@@ -148,12 +148,17 @@ async function PlayerTreasury({ params }: { params: PageProps<"/club/[club]/pago
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <div className="grid gap-10">
         <BackLink href={base}>Pagos</BackLink>
-        <PageHeader title={name} description={<Link href={`/club/${ctx.slug}/gestion/jugadores/${player.id}`} className="underline-offset-4 hover:underline">Ver ficha del jugador</Link>}>
-          {canWrite ? (
+        <PageHeader title={name}>
+          <div>
             <Button asChild variant="outline">
-              <Link href={`${base}/charges/new?jugador=${player.id}`}>Recibo suelto</Link>
+              <Link href={`/club/${ctx.slug}/gestion/jugadores/${player.id}`}>Ficha del jugador</Link>
             </Button>
-          ) : null}
+            {canWrite ? (
+              <Button asChild variant="outline">
+                <Link href={`${base}/charges/new?jugador=${player.id}`}>Recibo suelto</Link>
+              </Button>
+            ) : null}
+          </div>
         </PageHeader>
       </div>
 

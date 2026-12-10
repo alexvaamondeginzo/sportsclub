@@ -26,7 +26,7 @@ async function Games({ params }: { params: PageProps<"/club/[club]/escolares">["
   const ids = (links ?? []).map((l) => l.institution_id);
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
-      <PageHeader title="Juegos Escolares" description="Los Juegos Escolares de las instituciones con las que el club está vinculado. Inscribe equipos y sigue calendario y clasificación." />
+      <PageHeader title="Juegos Escolares" />
       {ids.length === 0 ? (
         <p className="panel p-8 text-lg text-muted-foreground">
           Para participar, primero{" "}

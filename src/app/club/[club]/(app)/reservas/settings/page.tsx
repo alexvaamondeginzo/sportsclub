@@ -25,7 +25,7 @@ async function Settings({ params }: { params: PageProps<"/club/[club]/reservas/s
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <div className="grid gap-10">
         <BackLink href={`/club/${ctx.slug}/reservas`}>Reservas</BackLink>
-        <PageHeader title="Normas de reserva" description="Cuándo y cuánto pueden reservar los socios y las familias. El club no tiene estos límites." />
+        <PageHeader title="Normas de reserva" />
       </div>
       <BookingSettingsForm slug={ctx.slug} settings={settings} />
     </div>

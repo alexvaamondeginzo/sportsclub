@@ -62,7 +62,6 @@ async function Standards({ params }: { params: PageProps<"/club/[club]/competici
       <BackLink href={`/club/${ctx.slug}/competicion`}>Competiciones</BackLink>
       <PageHeader
         title="Mínimas"
-        description="Las marcas que pide cada campeonato. Cuando un deportista llega a una, su marca sale con la etiqueta «Mínima». Las marcas con viento de más de +2,0 m/s no cuentan."
       />
 
       {manage ? (

@@ -48,7 +48,6 @@ async function FollowUp({ params }: { params: PageProps<"/club/[club]/seguimient
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <PageHeader
         title="Seguimiento"
-        description="Las evaluaciones que publica el entrenador cada trimestre y las lesiones que ha apuntado el club."
       />
       {mine.length === 0 ? <p className="text-muted-foreground">No tienes jugadores en este club.</p> : null}
       {mine.map((p) => {

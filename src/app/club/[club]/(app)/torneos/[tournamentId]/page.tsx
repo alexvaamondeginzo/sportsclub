@@ -166,7 +166,7 @@ async function Tournament({
         <BackLink href={`/club/${ctx.slug}/torneos`}>Torneos</BackLink>
         <PageHeader
           title={t.name}
-          description={[
+          meta={[
             FORMAT_LABELS[t.format as Format],
             PLAY_LABELS[t.play],
             t.starts_on ? (t.ends_on && t.ends_on !== t.starts_on ? `${d(t.starts_on)} – ${d(t.ends_on)}` : d(t.starts_on)) : null,

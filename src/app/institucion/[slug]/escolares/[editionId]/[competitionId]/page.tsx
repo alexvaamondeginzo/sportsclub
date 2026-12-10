@@ -41,7 +41,7 @@ async function Competition({ params }: { params: PageProps<"/institucion/[slug]/
     <>
       <div className="grid gap-6">
         <BackLink href={`/institucion/${ctx.slug}/escolares/${editionId}`}>{data.edition.name}</BackLink>
-        <PageHeader title={competitionName(data.competition)} description={`${accepted.length} equipos aceptados, ${data.matches.length} partidos en el calendario.`} />
+        <PageHeader title={competitionName(data.competition)} meta={`${accepted.length} equipos aceptados, ${data.matches.length} partidos en el calendario.`} />
       </div>
 
       <section aria-labelledby="t-table" className="grid gap-6">

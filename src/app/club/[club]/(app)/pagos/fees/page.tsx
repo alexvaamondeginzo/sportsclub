@@ -38,7 +38,6 @@ async function Fees({ params }: { params: PageProps<"/club/[club]/pagos/fees">["
         <BackLink href={`/club/${ctx.slug}/pagos`}>Pagos</BackLink>
         <PageHeader
           title="Tipos de cuota"
-          description="Lo que el club cobra de forma periódica. Se asignan a cada jugador desde su ficha económica. Si a un jugador le cobráis otra cantidad (hermanos, becas o lo que decida el club), ponle un importe propio en su ficha económica."
         />
       </div>
 

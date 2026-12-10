@@ -24,7 +24,6 @@ async function School({ params }: { params: PageProps<"/centro/[schoolId]">["par
     <>
       <PageHeader
         title={ctx.schoolName}
-        description={`Juegos Escolares de ${ctx.institutionName}. Inscribe los equipos del centro y sigue el calendario y la clasificación.`}
       />
       <ParticipantGames
         entrant={`school:${ctx.schoolId}`}

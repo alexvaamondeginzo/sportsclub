@@ -59,7 +59,7 @@ async function Charges({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <div className="grid gap-10">
         <BackLink href={base}>Pagos</BackLink>
-        <PageHeader title="Recibos" description="Lo que debe cada jugador, por fecha de vencimiento.">
+        <PageHeader title="Recibos">
           {canWrite ? (
             <Button asChild>
               <Link href={`${base}/charges/new`}>Nuevo recibo</Link>

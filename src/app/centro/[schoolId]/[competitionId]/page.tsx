@@ -28,7 +28,7 @@ async function Competition({ params }: { params: PageProps<"/centro/[schoolId]/[
     <>
       <div className="grid gap-6">
         <BackLink href={`/centro/${ctx.schoolId}`}>{data.edition.name}</BackLink>
-        <PageHeader title={competitionName(data.competition)} description={ctx.institutionName} />
+        <PageHeader title={competitionName(data.competition)} meta={ctx.institutionName} />
       </div>
       <section aria-labelledby="t-table" className="grid gap-6">
         <SectionTitle id="t-table">Clasificación</SectionTitle>

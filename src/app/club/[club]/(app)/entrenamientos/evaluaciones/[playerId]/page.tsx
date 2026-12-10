@@ -53,7 +53,7 @@ async function Evaluation({
       <BackLink href={`/club/${ctx.slug}/entrenamientos/evaluaciones?trimestre=${term}`}>Evaluaciones</BackLink>
       <PageHeader
         title={name}
-        description={`${TERM_LABELS[term]}, temporada ${season.name}${current ? (current.status === "published" ? ", publicada" : ", borrador") : ""}`}
+        meta={`${TERM_LABELS[term]}, temporada ${season.name}${current ? (current.status === "published" ? ", publicada" : ", borrador") : ""}`}
       />
       {manage ? (
         <section aria-labelledby="t-form" className="grid gap-6">

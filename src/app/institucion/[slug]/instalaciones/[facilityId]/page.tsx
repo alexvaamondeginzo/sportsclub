@@ -64,7 +64,7 @@ async function Facility({ params }: { params: PageProps<"/institucion/[slug]/ins
         <BackLink href={b}>Instalaciones</BackLink>
         <PageHeader
           title={f.name}
-          description={[f.address, f.municipality, `Abierta de ${hhmm(f.opens_at)} a ${hhmm(f.closes_at)}`].filter(Boolean).join(" · ")}
+          meta={[f.address, f.municipality, `Abierta de ${hhmm(f.opens_at)} a ${hhmm(f.closes_at)}`].filter(Boolean).join(" · ")}
         />
       </div>
 

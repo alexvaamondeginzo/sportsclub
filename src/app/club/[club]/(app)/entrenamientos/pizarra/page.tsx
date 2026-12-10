@@ -26,7 +26,7 @@ async function Boards({ params }: { params: PageProps<"/club/[club]/entrenamient
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-10">
       <BackLink href={`/club/${ctx.slug}/entrenamientos`}>Entrenamientos</BackLink>
-      <PageHeader title="Pizarra táctica" description="Jugadas del cuerpo técnico: mueve las fichas, dibuja flechas y guárdalas para enseñarlas en el entreno o antes del partido.">
+      <PageHeader title="Pizarra táctica">
         <Button asChild>
           <Link href={`/club/${ctx.slug}/entrenamientos/pizarra/nueva`}>Nueva jugada</Link>
         </Button>

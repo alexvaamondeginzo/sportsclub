@@ -42,7 +42,7 @@ async function Subscription({ params, searchParams }: PageProps<"/club/[club]/ge
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-12">
-      <PageHeader title="Suscripción" description="Cómo paga tu club MAGMA." />
+      <PageHeader title="Suscripción" />
 
       {sp.tarjeta === "1" ? (
         <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">

@@ -48,7 +48,7 @@ async function Treasury({
     if (!ctx.roles.some((r) => r === "guardian" || r === "player")) notFound();
     return (
       <div className="page grid gap-10">
-        <PageHeader title="Mis pagos" description="Lo que tienes pendiente con el club, cómo pagarlo y los justificantes de lo pagado." />
+        <PageHeader title="Mis pagos" />
         {typeof sp.pago === "string" && PAY_MESSAGES[sp.pago] ? (
           <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
             {PAY_MESSAGES[sp.pago]}
@@ -87,7 +87,7 @@ async function Treasury({
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
-      <PageHeader title="Pagos" description="Lo que debe cada jugador y lo que ya ha pagado.">
+      <PageHeader title="Pagos">
         <div className="flex flex-wrap gap-3">
           {canWrite ? (
             <Button asChild>

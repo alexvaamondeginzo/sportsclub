@@ -80,7 +80,6 @@ async function Fantasy({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <PageHeader
         title="Fantasy"
-        description="Tu liga contra los jugadores de los demás clubes de MAGMA. Sumas puntos con lo que haces en cada partido: goles, minutos, tarjetas y goles encajados."
       />
 
       {/* Mi perfil de juego */}

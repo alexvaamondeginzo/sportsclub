@@ -46,7 +46,6 @@ async function Library({ params }: { params: PageProps<"/club/[club]/entrenamien
       <BackLink href={`/club/${ctx.slug}/entrenamientos`}>Entrenamientos</BackLink>
       <PageHeader
         title="Biblioteca de ejercicios"
-        description={`Los ejercicios para montar el plan de cada sesión: ${(templates ?? []).length} de base de MAGMA para ${ctx.terms.label.toLowerCase()} y para cualquier deporte, y los que añada el club, que solo ve vuestro cuerpo técnico.`}
       />
       {manage ? (
         <section aria-labelledby="t-new" className="grid gap-6">

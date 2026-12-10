@@ -25,7 +25,7 @@ async function NewPlayer({ params }: { params: PageProps<"/club/[club]/gestion/j
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <BackLink href={`/club/${ctx.slug}/gestion/jugadores`}>Jugadores</BackLink>
-      <PageHeader title="Nuevo jugador" description="Solo los datos necesarios para la actividad deportiva: sin datos de salud ni documentos de identidad." />
+      <PageHeader title="Nuevo jugador" />
       <PlayerForm
         slug={ctx.slug}
         initial={{ firstName: "", lastName: "", birthDate: "", contactEmail: "", contactPhone: "", categoryId: "", levelId: "", joinedOn: "", sex: "", municipality: "", adapted: false }}

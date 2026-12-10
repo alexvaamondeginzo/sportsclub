@@ -37,7 +37,7 @@ async function Calendar({ params }: { params: PageProps<"/club/[club]/entrenamie
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-20">
       <div className="grid gap-10">
         <BackLink href={`/club/${ctx.slug}/entrenamientos`}>Entrenamientos</BackLink>
-        <PageHeader title="Calendario del club" description="Días sin entrenamiento y hasta cuándo pueden avisar las familias." />
+        <PageHeader title="Calendario del club" />
       </div>
 
       <section aria-labelledby="t-closed" className="grid gap-8">

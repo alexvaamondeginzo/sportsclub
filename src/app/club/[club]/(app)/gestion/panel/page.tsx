@@ -64,7 +64,7 @@ async function Panel({ params }: { params: PageProps<"/club/[club]/gestion/panel
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
-      <PageHeader title="Panel" description="Cómo va el club y lo que conviene mirar hoy. Se calcula con lo que ya está en la app: listas, recibos y documentos." />
+      <PageHeader title="Panel" />
 
       {kpis.length > 0 ? (
         <dl className="grid grid-cols-2 border-y border-border lg:grid-cols-4">

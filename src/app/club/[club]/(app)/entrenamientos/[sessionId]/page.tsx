@@ -77,7 +77,7 @@ async function Session({
         ) : null}
         <PageHeader
           title={title}
-          description={`${dayLabel(day)}, de ${localTime(s.starts_at, ctx.timezone)} a ${localTime(s.ends_at, ctx.timezone)}${
+          meta={`${dayLabel(day)}, de ${localTime(s.starts_at, ctx.timezone)} a ${localTime(s.ends_at, ctx.timezone)}${
             me?.court_name ? `, ${me.venue_name ?? ""} ${me.court_name}` : ""
           }${me?.coach_name ? `, ${me.coach_name}` : ""}`}
         >

@@ -95,7 +95,7 @@ async function Game({
             {home} <span className="text-muted-foreground">–</span> {away}
           </>
         }
-        description={
+        meta={
           <>
             {formatDateTime(g.starts_at, ctx.timezone)}
             {g.place ? `, ${g.place}` : ""}

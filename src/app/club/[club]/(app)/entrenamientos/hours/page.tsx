@@ -88,7 +88,6 @@ async function Hours({
         <BackLink href={`/club/${ctx.slug}/entrenamientos`}>Entrenamientos</BackLink>
         <PageHeader
           title={manager ? "Horas del equipo técnico" : "Mis horas"}
-          description="Se apuntan solas al pasar lista. Añade aquí lo que no sea un entrenamiento."
         />
       </div>
 

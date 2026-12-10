@@ -60,7 +60,7 @@ async function Panel({
     <>
       <PageHeader
         title="Panel"
-        description={`${ctx.name}, ${period.label}, del ${day(r.from)} al ${day(r.to)}. Cifras de los clubes que han autorizado compartirlas, por meses completos. Nunca hay nombres: las cifras de 1 o 2 personas se muestran como «<3».`}
+        meta={`${ctx.name}, ${period.label}, del ${day(r.from)} al ${day(r.to)}. Cifras de los clubes que han autorizado compartirlas, por meses completos. Nunca hay nombres: las cifras de 1 o 2 personas se muestran como «<3».`}
       >
         <div className="flex flex-wrap gap-3 print:hidden">
           <PrintButton />

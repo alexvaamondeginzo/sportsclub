@@ -63,7 +63,7 @@ async function Stats({
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <BackLink href={`/club/${ctx.slug}/competicion`}>Partidos</BackLink>
-      <PageHeader title="Estadísticas" description="La temporada en números: resultados, rachas, minutos y goles de cada jugador.">
+      <PageHeader title="Estadísticas">
         {(groups ?? []).length > 1 ? (
           <AutoFilterForm className="w-full max-w-xs">
             <label className="grid gap-1 text-sm font-medium">

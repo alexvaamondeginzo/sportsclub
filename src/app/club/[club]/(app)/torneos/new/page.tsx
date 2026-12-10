@@ -26,7 +26,7 @@ async function NewTournament({ params }: { params: PageProps<"/club/[club]/torne
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <div className="grid gap-10">
         <BackLink href={`/club/${ctx.slug}/torneos`}>Torneos</BackLink>
-        <PageHeader title="Nuevo torneo" description="Se crea como borrador: nadie lo ve hasta que abras las inscripciones." />
+        <PageHeader title="Nuevo torneo" />
       </div>
       <TournamentForm slug={ctx.slug} categories={catalogs.categories.filter((c) => c.active).map((c) => ({ value: c.id, label: c.name }))} />
     </div>

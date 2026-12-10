@@ -54,7 +54,7 @@ async function Edition({ params }: { params: PageProps<"/institucion/[slug]/esco
         <BackLink href={b}>Juegos Escolares</BackLink>
         <PageHeader
           title={e.name}
-          description={`Del ${day(e.starts_on)} al ${day(e.ends_on)}. Inscripción hasta el ${day(e.registration_closes_on)}.`}
+          meta={`Del ${day(e.starts_on)} al ${day(e.ends_on)}. Inscripción hasta el ${day(e.registration_closes_on)}.`}
         />
       </div>
 

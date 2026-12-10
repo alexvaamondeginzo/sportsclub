@@ -36,7 +36,6 @@ async function Editions({ params }: { params: PageProps<"/institucion/[slug]/esc
     <>
       <PageHeader
         title="Juegos Escolares"
-        description="Cada edición tiene sus competiciones (deporte, categoría y modalidad). Los centros y los clubes vinculados inscriben equipos; vosotros los aceptáis, hacéis el calendario y apuntáis los resultados."
       />
       <section aria-labelledby="t-list" className="grid gap-6">
         {(editions ?? []).length === 0 ? <p className="text-muted-foreground">Crea la primera edición más abajo.</p> : null}

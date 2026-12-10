@@ -33,7 +33,7 @@ async function Announcements({ params }: { params: PageProps<"/club/[club]/aviso
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
-      <PageHeader title="Avisos" description="Lo que el club y los entrenadores te cuentan, y sus encuestas.">
+      <PageHeader title="Avisos">
         {canSend ? (
           <Button asChild>
             <Link href={`${base}/new`}>Nuevo aviso</Link>

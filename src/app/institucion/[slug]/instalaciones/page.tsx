@@ -37,7 +37,6 @@ async function Facilities({ params }: { params: PageProps<"/institucion/[slug]/i
     <>
       <PageHeader
         title="Instalaciones"
-        description="Pabellones, campos y piscinas que gestionáis. Asignáis franjas semanales a los clubes vinculados y veis la ocupación de cada espacio."
       />
       <section aria-labelledby="t-list" className="grid gap-6">
         {(facilities ?? []).length === 0 ? <p className="text-muted-foreground">Todavía no hay instalaciones. Añade la primera más abajo.</p> : null}

@@ -56,7 +56,6 @@ async function Online({ params }: { params: PageProps<"/club/[club]/pagos/online
       <BackLink href={`/club/${ctx.slug}/pagos`}>Pagos</BackLink>
       <PageHeader
         title="Cobro online"
-        description="Las familias pagan los recibos con tarjeta, Apple Pay o Google Pay desde la app. El dinero va directo a la cuenta de Stripe del club y el recibo se marca como pagado solo. MAGMA no cobra comisión: solo la de Stripe."
       />
 
       {!configured ? (

@@ -34,7 +34,6 @@ async function Institutions({ params }: { params: PageProps<"/club/[club]/gestio
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <PageHeader
         title="Instituciones"
-        description="Vincula el club con el Cabildo o tu ayuntamiento. Así pueden apoyar al club con datos reales sin ver nunca a quién: cifras agregadas, horarios en sus instalaciones y los Juegos Escolares."
       />
 
       <section aria-labelledby="t-linked" className="grid gap-6">

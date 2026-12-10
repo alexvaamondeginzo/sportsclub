@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { cn } from "@/lib/utils";
 import { requireTournaments } from "@/modules/tournaments/access";
-import { pairRanking, playerRanking, START_RATING, type RankMatch } from "@/modules/tournaments/ranking";
+import { pairRanking, playerRanking, type RankMatch } from "@/modules/tournaments/ranking";
 
 export const metadata: Metadata = { title: "Ranking" };
 
@@ -46,7 +46,6 @@ async function Ranking({
       <BackLink href={`/club/${ctx.slug}/torneos`}>Torneos</BackLink>
       <PageHeader
         title="Ranking"
-        description={`Se calcula solo con los partidos jugados en los torneos del club. Todos empiezan con ${START_RATING} puntos; ganar a alguien mejor clasificado da más puntos que ganar a alguien peor.`}
       />
       <nav aria-label="Tipo de ranking" className="flex flex-wrap gap-2">
         {MODES.map((m) => (

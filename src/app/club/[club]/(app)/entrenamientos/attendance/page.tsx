@@ -47,7 +47,7 @@ async function Attendance({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <div className="grid gap-10">
         <BackLink href={`/club/${ctx.slug}/entrenamientos`}>Entrenamientos</BackLink>
-        <PageHeader title="Asistencia" description="Quién vino a entrenar, por grupo y por jugador.">
+        <PageHeader title="Asistencia">
           <Button asChild variant="outline">
             <a href={`${base}/export?desde=${range.from}&hasta=${range.to}`} download>
               Descargar CSV

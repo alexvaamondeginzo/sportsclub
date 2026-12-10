@@ -46,7 +46,7 @@ async function Team({ params }: { params: PageProps<"/institucion/[slug]/equipo"
 
   return (
     <>
-      <PageHeader title="Equipo" description={`Las personas de ${ctx.name} que entran en esta zona. Solo administración invita y quita.`} />
+      <PageHeader title="Equipo" />
 
       <section aria-labelledby="t-team" className="grid gap-6">
         <SectionTitle id="t-team">Personas</SectionTitle>

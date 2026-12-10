@@ -48,7 +48,6 @@ async function Cards({ params }: { params: PageProps<"/club/[club]/carnet">["par
         <BackLink href={`/club/${ctx.slug}/mi-semana`}>Mi semana</BackLink>
         <PageHeader
           title={mine.length === 1 ? "Carnet" : "Carnets"}
-          description="Enséñalo en una competición o un torneo: al escanear el código se ve que es válido, con el nombre, el club, la categoría y la temporada. Nada más."
         />
       </div>
       {mine.length === 0 ? <p className="panel p-8 text-lg text-muted-foreground">No tienes ningún jugador vinculado.</p> : null}

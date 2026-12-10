@@ -60,7 +60,7 @@ async function Bests({
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <BackLink href={`/club/${ctx.slug}/competicion`}>Competiciones</BackLink>
-      <PageHeader title="Marcas personales" description={pool ? "La mejor marca de cada deportista en cada prueba, separada por piscina de 25 y de 50 m." : "La mejor marca de cada deportista en cada prueba."}>
+      <PageHeader title="Marcas personales">
         {athletes.length > 1 ? (
           <AutoFilterForm className="w-full max-w-xs">
             <label className="grid gap-1 text-sm font-medium">

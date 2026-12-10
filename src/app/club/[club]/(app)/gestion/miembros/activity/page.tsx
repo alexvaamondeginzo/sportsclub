@@ -43,7 +43,6 @@ async function Activity({
       <BackLink href={base}>Miembros</BackLink>
       <PageHeader
         title="Actividad"
-        description="Quién invitó, cambió roles o permisos, suspendió o quitó a alguien, y cuándo. No se puede editar ni borrar."
       />
 
       {error ? (

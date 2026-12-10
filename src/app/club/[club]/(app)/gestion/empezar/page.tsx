@@ -30,7 +30,7 @@ async function Start({ params, searchParams }: PageProps<"/club/[club]/gestion/e
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-12">
       <PageHeader
         title={sp.bienvenida === "1" ? `¡${ctx.branding.displayName} ya está en MAGMA!` : "Primeros pasos"}
-        description={
+        meta={
           done === steps.length
             ? "El club está listo. Ya puedes usar MAGMA en el día a día."
             : `Llevas ${done} de ${steps.length}. Ve en orden: cada paso se marca solo cuando está hecho. No hace falta hacerlo todo hoy.`

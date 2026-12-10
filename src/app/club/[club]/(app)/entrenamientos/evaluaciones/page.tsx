@@ -50,18 +50,12 @@ async function Evaluations({
     if (!groups.has(m.group_id)) groups.set(m.group_id, { name: m.groups.name, players: [] });
     groups.get(m.group_id)!.players.push({ id: m.player_id, name: `${m.players.first_name} ${m.players.last_name ?? ""}`.trim() });
   }
-  const done = (evals ?? []).filter((e) => e.status === "published").length;
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-12">
       <BackLink href={`/club/${ctx.slug}/entrenamientos`}>Entrenamientos</BackLink>
       <PageHeader
         title="Evaluaciones"
-        description={
-          season
-            ? `Temporada ${season.name}. Puntúa a cada jugador del 1 al 5 y publica la evaluación cuando quieras que la vea su familia. Publicadas este trimestre: ${done}.`
-            : "Para evaluar hace falta una temporada marcada como actual en Ajustes."
-        }
       />
       <nav aria-label="Trimestre" className="flex flex-wrap gap-2">
         {TERMS.map((t) => (

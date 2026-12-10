@@ -54,7 +54,7 @@ async function Members({
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
-      <PageHeader title="Equipo" description={`Las personas con acceso a ${ctx.branding.displayName} y su perfil: administrador, entrenador o jugador / familia.`}>
+      <PageHeader title="Equipo">
         <div className="flex flex-wrap gap-3">
           {can(ctx, "audit.read") ? (
             <Button asChild variant="outline">

@@ -76,7 +76,7 @@ async function Expenses({
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-16">
       <BackLink href={`/club/${ctx.slug}/pagos`}>Pagos</BackLink>
-      <PageHeader title="Gastos" description="Lo que paga el club, con su factura. Sirve para la cuenta de la temporada y para justificar las subvenciones." />
+      <PageHeader title="Gastos" />
 
       <nav aria-label="Temporada" className="flex flex-wrap gap-2">
         {(seasons ?? []).map((s) => (

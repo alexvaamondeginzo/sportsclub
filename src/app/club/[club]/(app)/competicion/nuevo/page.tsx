@@ -27,7 +27,7 @@ async function New({ params }: { params: PageProps<"/club/[club]/competicion/nue
     return (
       <div className="page grid grid-cols-[minmax(0,1fr)] gap-10">
         {back}
-        <PageHeader title="Nueva competición" description="Después podrás apuntar las marcas de cada deportista." />
+        <PageHeader title="Nueva competición" />
         <MeetForm slug={ctx.slug} pool={usesPool(ctx.sport)} />
       </div>
     );
@@ -37,7 +37,7 @@ async function New({ params }: { params: PageProps<"/club/[club]/competicion/nue
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-10">
       {back}
-      <PageHeader title="Nuevo partido" description={`Elige el ${ctx.terms.group.toLowerCase()} y después haz la convocatoria.`} />
+      <PageHeader title="Nuevo partido" />
       <GameForm slug={ctx.slug} groups={(groups ?? []).map((g) => ({ value: g.id, label: g.name }))} groupWord={ctx.terms.group} />
     </div>
   );

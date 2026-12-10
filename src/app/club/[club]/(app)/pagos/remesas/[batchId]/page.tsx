@@ -59,7 +59,7 @@ async function Batch({ params, searchParams }: PageProps<"/club/[club]/pagos/rem
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <div className="grid gap-10">
         <BackLink href={`${base}/remesas`}>Remesas</BackLink>
-        <PageHeader title={`Cobro del ${formatDate(`${batch.collection_date}T12:00:00Z`, ctx.timezone)}`} description={STATUS[batch.status]}>
+        <PageHeader title={`Cobro del ${formatDate(`${batch.collection_date}T12:00:00Z`, ctx.timezone)}`} meta={STATUS[batch.status]}>
           {batch.status !== "cancelled" ? (
             <Button asChild>
               <a href={`${base}/remesas/${batch.id}/fichero`} download>

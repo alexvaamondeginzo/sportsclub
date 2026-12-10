@@ -41,7 +41,7 @@ async function NewBooking({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <div className="grid gap-10">
         <BackLink href={`/club/${ctx.slug}/reservas?dia=${sp.dia}`}>Reservas</BackLink>
-        <PageHeader title={`${court.name}, ${sp.hora}`} description={`${court.venue}, ${dayLabel(sp.dia)}`} />
+        <PageHeader title={`${court.name}, ${sp.hora}`} meta={`${court.venue}, ${dayLabel(sp.dia)}`} />
       </div>
       {durations.length === 0 ? (
         <p className="panel p-8 text-lg text-muted-foreground">A esa hora ya no se puede reservar.</p>

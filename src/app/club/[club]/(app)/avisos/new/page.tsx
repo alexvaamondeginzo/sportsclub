@@ -57,7 +57,6 @@ async function NewAnnouncement({
         <BackLink href={`/club/${ctx.slug}/avisos`}>Avisos</BackLink>
         <PageHeader
           title="Nuevo aviso"
-          description={canAll ? "A todo el club, a un rol, a grupos o a jugadores concretos." : "A tus grupos o a jugadores de tus grupos."}
         />
       </div>
       <ComposeForm

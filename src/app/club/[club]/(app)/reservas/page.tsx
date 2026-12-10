@@ -95,7 +95,7 @@ async function Bookings({
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
-      <PageHeader title="Reservas" description="Reserva pista dentro de las normas del club. Los entrenamientos bloquean su pista solos.">
+      <PageHeader title="Reservas">
         {manage ? (
           <Button asChild variant="outline">
             <Link href={`${base}/settings`}>Normas de reserva</Link>
