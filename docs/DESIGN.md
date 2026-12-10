@@ -222,3 +222,16 @@ Módulo `competitions`, incluido en el plan. La sección de la barra cambia de n
 - **Suscripción** (menú de la cuenta, administradores): estado, precio, fin de la prueba o próximo cobro, «Añadir tarjeta» (Stripe Checkout; no se cobra hasta que acaba la prueba) y «Gestionar el pago y las facturas» (portal de Stripe). Si lo paga una institución o es a medida, lo dice y no hay botones.
 - **Aviso** bajo la barra: «Te quedan 5 días de prueba gratis», «No se ha podido cobrar…» o, en rojo, «solo lectura». Los entrenadores ven por qué no pueden cambiar nada.
 - **Consola**: «Precio y alta directa» (precio, días de prueba, alta abierta), columna «Pago» en la lista de clubes y «Forma de pago» en cada club.
+
+## Orden y limpieza (10 de diciembre de 2026)
+
+Reglas que pidió la dirección para que toda la app se vea limpia y premium. Valen para cualquier pantalla nueva.
+
+- **Título en una línea.** `PageHeader` ajusta el tamaño al ancho (hasta 24 letras); los títulos más largos (un nombre, un partido) pasan a dos líneas más pequeñas.
+- **Sin explicaciones en letra pequeña.** Ni bajo el título ni bajo los subtítulos ni como ayuda de los formularios. Quedan los avisos de lista vacía, los datos de esa pantalla (`meta`: fecha, lugar, correo), las reglas de formato (contraseña, dirección del club) y los avisos antes de algo que no se puede deshacer. Lo que hay que saber pero no a diario (datos de salud, cómo se calculan cuotas o remesas, protocolo de conmociones, quién atiende protección) va plegado al final en `HowItWorks` («Cómo funciona»). Las explicaciones largas irán en vídeos tutoriales por sección.
+- **Cajas (`.chip`).** Filtros, pestañas, acciones secundarias, descargas, «volver» (`BackLink`, con ‹) y anterior/siguiente (‹ ›) son cajas con borde fino; la elegida va rellena (`aria-current` o `.chip-on`). Nada de pastillas redondas ni enlaces subrayados para esto.
+- **Un botón principal por página**, a la altura del título en el ordenador y debajo en el móvil. El resto de acciones de la cabecera, en una fila de cajas que en el móvil se desliza de lado (`.page-actions`); los filtros largos igual (`.chip-row`).
+- **Menú de arriba en el ordenador:** seis apartados y el resto en «Más» (las secciones «próximamente» nunca ocupan uno de los seis).
+- **Cifras (`.figures`):** un solo bloque compacto, de dos en dos en el móvil y en fila desde el portátil; `data-cols="3"` para tres.
+- **Tablas:** en el móvil cada fila es una tarjeta con el nombre de cada columna (`Table` copia los títulos; `stack={false}` lo desactiva).
+- **Ajustes del club** en pestañas (Nombre y colores, Escudo y portada, Deporte), por `?seccion=`.
