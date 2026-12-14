@@ -50,7 +50,7 @@ const COACHES = [
 ];
 const RIVALS = ["UD Costa Norte", "AD Vista Mar", "CF Las Palmeras", "CD Puerto Alto", "Atlético Faro", "UD San Roque"];
 
-export type DemoIds = { clubId: string; sessionId: string; groupId: string; liveGameId: string; playedGameId: string; playerId: string };
+export type DemoIds = { clubId: string; sessionId: string; groupId: string; liveGameId: string; playedGameId: string; nextGameId: string; alevinId: string; playerId: string };
 export const readIds = (): DemoIds => JSON.parse(readFileSync(`${OUT}/demo.json`, "utf8"));
 
 export default async function seedDemo() {
@@ -202,6 +202,7 @@ export default async function seedDemo() {
   }
   const gameRows = must(await db.from("games").insert(games).select("id, group_id, status"), "games");
   const playedGameId = gameRows.find((r) => r.group_id === groups[0].id && r.status === "played")!.id;
+  const nextGameId = gameRows.find((r) => r.group_id === groups[0].id && r.status === "scheduled")!.id;
   // Who scored in last weekend's games, for the statistics.
   const goals = [];
   for (const r of gameRows.filter((x) => x.status === "played")) {
@@ -229,6 +230,29 @@ export default async function seedDemo() {
     await check(db.from("payments").insert(paid.map((c, i) => ({ club_id: clubId, charge_id: c.id, amount_cents: g.team.fee, method: i % 3 ? ("bank_transfer" as const) : ("cash" as const), recorded_by: adminId }))), "payments");
   }
 
+  // What families and players see in their tutorials: news from the club,
+  // clothes to order, last term's evaluation and an old injury of Adrián.
+  {
+    const a = must(
+      await db.from("announcements").insert({ club_id: clubId, author_id: adminId, title: "Cena de Navidad del club", body: "El sábado 20 celebramos la cena de Navidad en el local social a las 21:00. Apuntaos antes del jueves con vuestro entrenador. ¡Os esperamos!", published_at: new Date(now - 26 * 3600_000).toISOString() }).select("id").single(),
+      "announcement",
+    );
+    await check(db.from("announcement_targets").insert({ club_id: clubId, announcement_id: a.id, kind: "club" }), "announcement target");
+    await check(
+      db.from("shop_products").insert([
+        { club_id: clubId, name: "Sudadera del club", description: "Azul marino con el escudo bordado", price_cents: 3200, sizes: ["8", "10", "12", "14", "S", "M", "L", "XL"], personalization: false },
+        { club_id: clubId, name: "Chándal de paseo", description: "Chaqueta y pantalón", price_cents: 4500, sizes: ["8", "10", "12", "14", "S", "M", "L"], personalization: true },
+      ]),
+      "shop products",
+    );
+    await check(
+      db.from("player_evaluations").insert({ club_id: clubId, player_id: playerAccountId, season_id: season.id, term: 1, scores: { tecnica: 4, tactica: 3, fisico: 4, actitud: 5, equipo: 4 }, comment: "Muy buen trimestre. Gran actitud en cada entreno; tiene que seguir trabajando la colocación sin balón.", status: "published", published_at: new Date(now - 3 * 86400_000).toISOString(), author_id: adminId }),
+      "evaluation",
+    );
+    const day0 = (d: number) => new Date(now + d * 86400_000).toISOString().slice(0, 10);
+    await check(db.from("injuries").insert({ club_id: clubId, player_id: playerAccountId, kind: "muscle", body_part: "Isquiotibial derecho", happened_on: day0(-40), expected_return_on: day0(-25), returned_on: day0(-24), created_by: adminId }), "injury");
+  }
+
   // ---------------------------------------------------------------- the other sports
   for (const o of OTHER_CLUBS) {
     const id = await makeClub({ ...o, cover: o.cover });
@@ -248,6 +272,6 @@ export default async function seedDemo() {
   mkdirSync(OUT, { recursive: true });
   writeFileSync(
     `${OUT}/demo.json`,
-    JSON.stringify({ clubId, sessionId: todaySession, groupId: groups[4].id, liveGameId: live.id, playedGameId, playerId: playerAccountId } satisfies DemoIds, null, 2),
+    JSON.stringify({ clubId, sessionId: todaySession, groupId: groups[4].id, liveGameId: live.id, playedGameId, nextGameId, alevinId: groups.find((g) => g.team.name === "Alevín A")!.id, playerId: playerAccountId } satisfies DemoIds, null, 2),
   );
 }
