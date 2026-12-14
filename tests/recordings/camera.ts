@@ -151,7 +151,9 @@ export class Camera {
 
   /** Typing, one character per few frames, so the field fills in on screen. */
   async type(target: Locator, text: string, perChar = 0.12) {
-    await target.click();
+    // Focus, not click: a field low on the screen can sit under the floating bar.
+    await target.scrollIntoViewIfNeeded();
+    await target.focus();
     await target.press("ControlOrMeta+a");
     await target.press("Backspace");
     await this.hold(0.15);
