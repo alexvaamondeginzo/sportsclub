@@ -1,0 +1,66 @@
+{
+  "frames": 1287,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "semana"
+    },
+    {
+      "frame": 138,
+      "label": "flechas"
+    },
+    {
+      "frame": 201,
+      "label": "filtro"
+    },
+    {
+      "frame": 252,
+      "label": "abrir"
+    },
+    {
+      "frame": 297,
+      "label": "lista"
+    },
+    {
+      "frame": 414,
+      "label": "guardar"
+    },
+    {
+      "frame": 474,
+      "label": "extra"
+    },
+    {
+      "frame": 558,
+      "label": "equipos"
+    },
+    {
+      "frame": 624,
+      "label": "asistencia"
+    },
+    {
+      "frame": 720,
+      "label": "horas"
+    },
+    {
+      "frame": 816,
+      "label": "calendario"
+    },
+    {
+      "frame": 912,
+      "label": "biblioteca"
+    },
+    {
+      "frame": 1008,
+      "label": "evaluaciones"
+    },
+    {
+      "frame": 1104,
+      "label": "lesiones"
+    },
+    {
+      "frame": 1200,
+      "label": "pizarra"
+    }
+  ]
+}
