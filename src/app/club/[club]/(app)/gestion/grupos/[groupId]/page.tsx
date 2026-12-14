@@ -222,15 +222,15 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
           <SectionTitle id="t-archive">{group.active ? "Archivar" : "Recuperar"}</SectionTitle>
           <p className="max-w-2xl text-muted-foreground">
             {group.active
-              ? "Un grupo archivado deja de aparecer en la lista, pero conserva sus jugadores y su historial."
-              : "Vuelve a aparecer en la lista de grupos."}
+              ? `Al archivarlo deja de aparecer en la lista, pero conserva sus jugadores y su historial.`
+              : `Vuelve a aparecer en la lista de ${ctx.terms.groups.toLowerCase()}.`}
           </p>
           <form action={setGroupActive}>
             <input type="hidden" name="slug" value={hidden.slug} />
             <input type="hidden" name="groupId" value={hidden.groupId} />
             <input type="hidden" name="active" value={group.active ? "false" : "true"} />
             <SubmitButton variant="outline">
-              {group.active ? "Archivar grupo" : "Recuperar grupo"}
+              {group.active ? `Archivar ${ctx.terms.group.toLowerCase()}` : `Recuperar ${ctx.terms.group.toLowerCase()}`}
             </SubmitButton>
           </form>
         </section>

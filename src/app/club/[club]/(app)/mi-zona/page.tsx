@@ -33,11 +33,11 @@ export async function generateMetadata(props: PageProps<"/club/[club]/mi-zona">)
 // «Tu club»: one card per section this person can open (the same as the menu).
 const DESCRIPTIONS: Record<string, string> = {
   players: "Fichas, categorías y familias",
-  groups: "Grupos, entrenadores y horarios",
+  groups: "Jugadores, entrenadores y horarios",
   training: "Calendario, convocatorias y asistencia",
   treasury: "Recibos, cobros y cuotas",
-  comms: "Comunicados a grupos y familias",
-  bookings: "Pistas, horarios y normas del club",
+  comms: "Comunicados a jugadores y familias",
+  bookings: "Horarios y normas para reservar",
   tournaments: "Inscripciones, cuadros y resultados",
   competitions: "Convocatorias, resultados, estadísticas y marcas",
   fantasy: "Tu liga fantasy contra los jugadores de otros clubes",

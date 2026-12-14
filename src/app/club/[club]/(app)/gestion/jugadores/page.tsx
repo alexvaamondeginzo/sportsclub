@@ -182,7 +182,7 @@ async function Players({
               {all.length === 0
                 ? writer
                   ? "Todavía no hay jugadores. Da de alta el primero o impórtalos desde un Excel."
-                  : "Todavía no tienes jugadores en tus grupos."
+                  : `Todavía no tienes jugadores en tus ${ctx.terms.groups.toLowerCase()}.`
                 : "Ningún jugador coincide con los filtros."}
             </p>
             {all.length === 0 && writer ? (
@@ -203,7 +203,7 @@ async function Players({
                 <TableHead>Jugador</TableHead>
                 <TableHead>Edad</TableHead>
                 <TableHead>Categoría</TableHead>
-                <TableHead>Grupos</TableHead>
+                <TableHead>{ctx.terms.groups}</TableHead>
                 <TableHead>Familia</TableHead>
                 <TableHead>
                   <span className="sr-only">Abrir</span>

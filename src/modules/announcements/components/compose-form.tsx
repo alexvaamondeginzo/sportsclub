@@ -17,6 +17,7 @@ export function ComposeForm({
   groups,
   players,
   preselectedGroup,
+  terms = { group: "Grupo", groups: "Grupos" },
 }: {
   slug: string;
   /** comms.send.all: whole club and roles; otherwise only own groups and their players. */
@@ -24,6 +25,8 @@ export function ComposeForm({
   groups: Option[];
   players: Option[];
   preselectedGroup?: string;
+  /** The club's words: «Equipo»/«Equipos» in team sports. */
+  terms?: { group: string; groups: string };
 }) {
   const [state, action] = useActionState(postAnnouncement, null);
   const [audience, setAudience] = useState<"club" | "some">(canAll && !preselectedGroup ? "club" : "some");
@@ -102,9 +105,9 @@ export function ComposeForm({
               </div>
             ) : null}
             <div className="grid gap-3">
-              <p className="text-sm text-muted-foreground">{canAll ? "Por grupo (sus entrenadores y las familias)" : "Tus grupos (sus entrenadores y las familias)"}</p>
+              <p className="text-sm text-muted-foreground">{canAll ? `Por ${terms.group.toLowerCase()} (sus entrenadores y las familias)` : `Tus ${terms.groups.toLowerCase()} (sus entrenadores y las familias)`}</p>
               {groups.length === 0 ? (
-                <p className="text-muted-foreground">No hay grupos.</p>
+                <p className="text-muted-foreground">No hay {terms.groups.toLowerCase()}.</p>
               ) : (
                 <div className="flex flex-wrap gap-x-6 gap-y-3">
                   {groups.map((g) => (

@@ -65,6 +65,7 @@ async function NewAnnouncement({
         groups={allowedGroups}
         players={allowedPlayers.map((p) => ({ id: p.id, name: `${p.last_name}, ${p.first_name}` })).sort((a, b) => a.name.localeCompare(b.name, "es"))}
         preselectedGroup={pre}
+        terms={{ group: ctx.terms.group, groups: ctx.terms.groups }}
       />
     </div>
   );

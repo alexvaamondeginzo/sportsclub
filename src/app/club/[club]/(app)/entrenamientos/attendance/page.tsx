@@ -78,7 +78,7 @@ async function Attendance({
       </dl>
 
       <section aria-labelledby="t-groups" className="grid gap-8">
-        <SectionTitle id="t-groups">Por grupo</SectionTitle>
+        <SectionTitle id="t-groups">Por {ctx.terms.group.toLowerCase()}</SectionTitle>
         {stats.groups.length === 0 ? (
           <p className="text-muted-foreground">No hubo sesiones en estas fechas.</p>
         ) : (
