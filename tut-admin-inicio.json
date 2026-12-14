@@ -1,0 +1,31 @@
+{
+  "frames": 507,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "portada"
+    },
+    {
+      "frame": 54,
+      "label": "hoy"
+    },
+    {
+      "frame": 138,
+      "label": "entrenos"
+    },
+    {
+      "frame": 222,
+      "label": "tuclub"
+    },
+    {
+      "frame": 372,
+      "label": "menu"
+    },
+    {
+      "frame": 441,
+      "label": "invitar"
+    }
+  ],
+  "skipped": []
+}
