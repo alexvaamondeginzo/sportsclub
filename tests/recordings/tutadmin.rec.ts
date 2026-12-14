@@ -367,6 +367,8 @@ test("admin-reservas", async ({ browser }) => {
     await cam.type(page.getByRole("textbox", { name: "Para qué es" }), "Amistoso Alevín A", 0.05);
     await cam.hold(0.6);
     await cam.tap(page.getByRole("button", { name: "Reservar" }), { navigates: true, wait: 1500 });
+    await cam.hold(1.2);
+    await cam.scroll(page.getByText("Amistoso Alevín A").first(), 1.4, 380);
     await cam.hold(1.6);
   });
   await visit(cam, home, "normas", (p) => chip(p, "Normas de reserva"), page, 400);
@@ -462,7 +464,7 @@ test("admin-ajustes", async ({ browser }) => {
   });
   const tabs = page.getByRole("navigation", { name: "Apartados de los ajustes" });
   for (const [name, label] of [
-    ["Imagen", "imagen"],
+    ["Escudo y portada", "imagen"],
     ["Deporte", "deporte"],
   ] as const) {
     await cam.step(label, async () => {
@@ -477,7 +479,6 @@ test("admin-ajustes", async ({ browser }) => {
   await visit(cam, home, "inscripcion", (p) => chip(p, "Inscripción online"), page, 400);
   await visit(cam, home, "memoria", (p) => chip(p, "Memoria de temporada"), page, 500);
   await visit(cam, home, "proteccion", (p) => chip(p, "Protección de menores"), page, 400);
-  await visit(cam, home, "instituciones", (p) => chip(p, "Instituciones"), page, 300);
   cam.done();
   await ctx.close();
 });
