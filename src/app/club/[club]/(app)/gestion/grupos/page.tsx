@@ -57,17 +57,24 @@ async function Groups({ params }: { params: PageProps<"/club/[club]/gestion/grup
 
       {manager ? (
         <section aria-labelledby="t-new" className="grid gap-8">
-          <SectionTitle id="t-new">Nuevo grupo</SectionTitle>
-          <GroupForm slug={ctx.slug} name="" categoryId="" categories={catalogs.categories.filter((c) => c.active)} submitLabel="Crear grupo" />
+          <SectionTitle id="t-new">Nuevo {ctx.terms.group.toLowerCase()}</SectionTitle>
+          <GroupForm
+            slug={ctx.slug}
+            name=""
+            categoryId=""
+            categories={catalogs.categories.filter((c) => c.active)}
+            submitLabel={`Crear ${ctx.terms.group.toLowerCase()}`}
+            term={ctx.terms.group.toLowerCase()}
+          />
         </section>
       ) : null}
 
       <section aria-labelledby="t-groups" className="grid gap-8">
         <SectionTitle id="t-groups">
-          {manager ? "Grupos del club" : "Tus grupos"} <span className="ml-3 text-muted-foreground">{active.length}</span>
+          {manager ? `${ctx.terms.groups} del club` : `Tus ${ctx.terms.groups.toLowerCase()}`} <span className="ml-3 text-muted-foreground">{active.length}</span>
         </SectionTitle>
         {active.length === 0 ? (
-          <p className="text-lg text-muted-foreground">{manager ? "Todavía no hay grupos. Crea el primero arriba." : "Todavía no tienes grupos asignados."}</p>
+          <p className="text-lg text-muted-foreground">{manager ? `Todavía no hay ${ctx.terms.groups.toLowerCase()}. Crea el primero arriba.` : `Todavía no tienes ${ctx.terms.groups.toLowerCase()} asignados.`}</p>
         ) : (
           <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {active.map((g) => (

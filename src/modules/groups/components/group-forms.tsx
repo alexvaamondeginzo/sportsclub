@@ -11,6 +11,7 @@ export function GroupForm({
   categoryId,
   categories,
   submitLabel,
+  term = "grupo",
 }: {
   slug: string;
   groupId?: string;
@@ -18,13 +19,15 @@ export function GroupForm({
   categoryId: string;
   categories: { id: string; name: string }[];
   submitLabel: string;
+  /** The club's word for a group, in lower case: «equipo» in team sports. */
+  term?: string;
 }) {
   const [state, action] = useActionState(saveGroup, null);
   return (
     <form action={action} className="grid max-w-3xl gap-7 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] sm:items-end" noValidate>
       <input type="hidden" name="slug" value={slug} />
       {groupId ? <input type="hidden" name="groupId" value={groupId} /> : null}
-      <TextField name="name" label="Nombre del grupo" defaultValue={name} placeholder="Ej.: Infantil A, martes y jueves" required state={state} />
+      <TextField name="name" label={`Nombre del ${term}`} defaultValue={name} placeholder="Ej.: Infantil A, martes y jueves" required state={state} />
       <SelectField
         name="categoryId"
         label="Categoría"

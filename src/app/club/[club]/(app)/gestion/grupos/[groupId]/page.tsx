@@ -89,7 +89,7 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-20">
       <div className="grid gap-10">
-        <BackLink href={`/club/${ctx.slug}/gestion/grupos`}>Grupos</BackLink>
+        <BackLink href={`/club/${ctx.slug}/gestion/grupos`}>{ctx.terms.groups}</BackLink>
         <PageHeader title={group.name} meta={group.category_id ? cat.get(group.category_id) : "Varias categorías"}>
           {!group.active ? <Badge variant="outline">Archivado</Badge> : null}
         </PageHeader>
@@ -97,7 +97,7 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
 
       {manager ? (
         <section aria-labelledby="t-edit" className="grid gap-8">
-          <SectionTitle id="t-edit">Datos del grupo</SectionTitle>
+          <SectionTitle id="t-edit">Datos del {ctx.terms.group.toLowerCase()}</SectionTitle>
           <GroupForm
             slug={ctx.slug}
             groupId={group.id}
@@ -105,6 +105,7 @@ async function Group({ params }: { params: PageProps<"/club/[club]/gestion/grupo
             categoryId={group.category_id ?? ""}
             categories={catalogs.categories.filter((c) => c.active || c.id === group.category_id)}
             submitLabel="Guardar"
+            term={ctx.terms.group.toLowerCase()}
           />
         </section>
       ) : null}
