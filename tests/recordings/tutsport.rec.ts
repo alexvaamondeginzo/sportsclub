@@ -63,6 +63,8 @@ for (const [slug, rival] of [
     });
     await cam.step("resultado", async () => {
       await cam.scroll(page.getByRole("heading", { name: /Resultado/ }), 1.0, 110);
+      await cam.hold(0.6);
+      await page.getByRole("combobox", { name: "Estado" }).selectOption("played");
       await cam.hold(1.0);
       await cam.scroll(450, 1.4);
       await cam.hold(1.4);
@@ -72,8 +74,17 @@ for (const [slug, rival] of [
     await cam.step("directo", async () => {
       await cam.scroll(-3000, 0.1);
       await cam.tap(page.getByRole("link", { name: /en directo/i }).first(), { navigates: true });
-      await cam.hold(1.6);
-      await cam.scroll(450, 1.4);
+      await cam.hold(1.0);
+      await cam.tap(page.getByRole("button", { name: "Empezar el directo" }), { wait: 1500 });
+      await cam.hold(0.8);
+      const buttons = { "cb-marea": ["Triple", "Canasta de 2"], "cv-oleaje": ["Punto", "Punto"], "cr-titanes": ["Ensayo", "Conversión"] }[slug];
+      for (const b of buttons) {
+        const btn = page.getByRole("button", { name: b, exact: true }).first();
+        await cam.scroll(btn, 0.6, 360);
+        await cam.tap(btn, { wait: 900 });
+        await cam.hold(0.6);
+      }
+      await cam.scroll(-2000, 0.8);
       await cam.hold(1.4);
     });
     await cam.step("estadisticas", async () => {
@@ -126,21 +137,24 @@ for (const [slug, meet, mark] of [
       await cam.hold(1.4);
     });
     await cam.step("marca", async () => {
-      const who = page.getByRole("combobox", { name: "Deportista" });
+      const form = page.locator("form").filter({ has: page.getByRole("button", { name: "Añadir marca" }) }).first();
+      const who = form.getByRole("combobox", { name: "Deportista" });
       await cam.scroll(who, 1.0, 300);
       await who.selectOption({ index: 1 });
       await cam.hold(0.4);
-      await page.getByRole("combobox", { name: "Prueba" }).selectOption({ index: 1 });
+      await form.getByRole("combobox", { name: "Prueba" }).selectOption({ index: 1 });
       await cam.hold(0.4);
       if (mark) {
-        await cam.type(page.getByRole("textbox", { name: "Tiempo" }), mark, 0.1);
+        await cam.type(form.getByRole("textbox", { name: "Tiempo" }), mark, 0.1);
+      } else if (await form.getByRole("textbox", { name: "Nota D" }).count()) {
+        await cam.type(form.getByRole("textbox", { name: "Nota D" }), "4,800", 0.1);
+        await cam.type(form.getByRole("textbox", { name: "Nota E" }), "8,350", 0.1);
       } else {
-        await cam.type(page.getByRole("textbox", { name: "Nota D" }), "4,800", 0.1);
-        await cam.type(page.getByRole("textbox", { name: "Nota E" }), "8,350", 0.1);
+        await cam.type(form.getByRole("textbox", { name: "Nota", exact: true }), "13,150", 0.1);
       }
-      await cam.type(page.getByRole("textbox", { name: "Puesto" }), "2", 0.1);
+      await cam.type(form.getByRole("textbox", { name: "Puesto" }), "2", 0.1);
       await cam.hold(0.4);
-      await cam.tap(page.getByRole("button", { name: "Añadir marca" }), { wait: 1500 });
+      await cam.tap(form.getByRole("button", { name: "Añadir marca" }), { wait: 1500 });
       await cam.hold(1.0);
       await cam.scroll(-400, 1.0);
       await cam.hold(1.4);
@@ -148,7 +162,6 @@ for (const [slug, meet, mark] of [
     for (const [name, label] of [
       ["Marcas personales", "marcas"],
       ["Mínimas", "minimas"],
-      ["Estadísticas", "estadisticas"],
     ] as const) {
       await cam.step(label, async () => {
         await back(cam, home);
