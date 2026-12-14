@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { devices, expect, type Browser, type Locator, type Page } from "@playwright/test";
 import { OUT, PASSWORD } from "./demo";
 
@@ -37,6 +37,7 @@ export class Camera {
   private n = 0;
   private last = "";
   private marks: { frame: number; label: string }[] = [];
+  private skipped: { label: string; error: string }[] = [];
   constructor(
     private page: Page,
     private take: string,
@@ -65,6 +66,25 @@ export class Camera {
 
   mark(label: string) {
     this.marks.push({ frame: this.n, label });
+  }
+
+  /**
+   * One step of a tutorial: a mark, then what it films. If anything in it
+   * fails (a button that is not there), the step is cut out of the take
+   * and the rest goes on, so one wrong selector never loses a whole video.
+   */
+  async step(label: string, run: () => Promise<void>) {
+    const start = this.n;
+    this.mark(label);
+    try {
+      await run();
+    } catch (e) {
+      this.n = start;
+      this.marks = this.marks.filter((m) => m.frame < start || m.label !== label);
+      this.skipped.push({ label, error: String(e).split("\n")[0].slice(0, 240) });
+      console.log(`camera: ${this.take} · step «${label}» skipped: ${String(e).split("\n")[0]}`);
+      await this.page.evaluate(() => document.getElementById("rec-touch")?.remove()).catch(() => {});
+    }
   }
 
   /** Let the page settle (navigation, data) without filming it. */
@@ -147,6 +167,8 @@ export class Camera {
   }
 
   done() {
-    writeFileSync(`${OUT}/${this.take}.json`, JSON.stringify({ frames: this.n, fps: FPS, marks: this.marks }, null, 2));
+    // Frames left over from a step that was cut out.
+    for (let i = this.n; existsSync(this.file(i)); i++) rmSync(this.file(i));
+    writeFileSync(`${OUT}/${this.take}.json`, JSON.stringify({ frames: this.n, fps: FPS, marks: this.marks, skipped: this.skipped }, null, 2));
   }
 }

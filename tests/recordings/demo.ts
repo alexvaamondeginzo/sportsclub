@@ -122,6 +122,8 @@ export default async function seedDemo() {
   }
   const season = must(await db.from("seasons").insert({ club_id: clubId, name: "2026/27", starts_on: "2026-09-01", ends_on: "2027-06-30", is_current: true }).select("id").single(), "season");
   const venue = must(await db.from("venues").insert({ club_id: clubId, name: "Campo Municipal Los Arenales", address: "Avenida del Mar, 12" }).select("id").single(), "venue");
+  // Two fields the families can book (tutorial of Reservas).
+  await check(db.from("courts").insert([{ club_id: clubId, venue_id: venue.id, name: "Campo 1" }, { club_id: clubId, venue_id: venue.id, name: "Campo 2" }]), "courts");
 
   const groups: { id: string; team: (typeof TEAMS)[number]; players: string[] }[] = [];
   let playerAccountId = "";

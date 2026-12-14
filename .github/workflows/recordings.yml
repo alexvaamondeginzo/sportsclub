@@ -10,6 +10,10 @@ on:
         description: "Qué grabar (explore o tour)"
         required: true
         default: tour
+      only:
+        description: "Solo las escenas cuyo nombre encaje (opcional, p. ej. pagos|avisos)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -17,7 +21,7 @@ permissions:
 jobs:
   record:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -47,9 +51,15 @@ jobs:
       - name: Record the scenes
         env:
           SPEC: ${{ inputs.spec }}
+          ONLY: ${{ inputs.only }}
         run: |
           [[ "$SPEC" =~ ^[a-z]+$ ]] || { echo "Nombre no válido"; exit 1; }
-          npx playwright test -c playwright.recordings.config.ts "tests/recordings/$SPEC.rec.ts"
+          [[ -z "$ONLY" || "$ONLY" =~ ^[a-z|-]+$ ]] || { echo "Filtro no válido"; exit 1; }
+          if [ -n "$ONLY" ]; then
+            npx playwright test -c playwright.recordings.config.ts "tests/recordings/$SPEC.rec.ts" --grep "($ONLY)"
+          else
+            npx playwright test -c playwright.recordings.config.ts "tests/recordings/$SPEC.rec.ts"
+          fi
       - name: Turn the frame folders into videos
         if: always()
         run: |
@@ -66,10 +76,13 @@ jobs:
         run: find test-results -name error-context.md -print -exec cat {} \; || true
       - name: Publish to the recordings branch
         if: always()
+        env:
+          SPEC: ${{ inputs.spec }}
         run: |
           cd recordings || exit 0
           rm -rf tmp-* demo.json
           git init -q -b recordings
           git add .
           git -c user.name="magma-bot" -c user.email="bot@users.noreply.github.com" commit -q -m "Grabaciones ${GITHUB_SHA::7}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" recordings
+          # Each spec has its own branch, so several can record at once.
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" "recordings:rec-$SPEC"
