@@ -231,7 +231,8 @@ export default async function seedDemo() {
   }
 
   // What families and players see in their tutorials: news from the club,
-  // clothes to order, last term's evaluation and an old injury of Adrián.
+  // clothes to order and an old injury of Adrián (his evaluation is
+  // published by his coach in tutplayer: the service role cannot score).
   {
     const a = must(
       await db.from("announcements").insert({ club_id: clubId, author_id: adminId, title: "Cena de Navidad del club", body: "El sábado 20 celebramos la cena de Navidad en el local social a las 21:00. Apuntaos antes del jueves con vuestro entrenador. ¡Os esperamos!", published_at: new Date(now - 26 * 3600_000).toISOString() }).select("id").single(),
@@ -244,10 +245,6 @@ export default async function seedDemo() {
         { club_id: clubId, name: "Chándal de paseo", description: "Chaqueta y pantalón", price_cents: 4500, sizes: ["8", "10", "12", "14", "S", "M", "L"], personalization: true },
       ]),
       "shop products",
-    );
-    await check(
-      db.from("player_evaluations").insert({ club_id: clubId, player_id: playerAccountId, season_id: season.id, term: 1, scores: { tecnica: 4, tactica: 3, fisico: 4, actitud: 5, equipo: 4 }, comment: "Muy buen trimestre. Gran actitud en cada entreno; tiene que seguir trabajando la colocación sin balón.", status: "published", published_at: new Date(now - 3 * 86400_000).toISOString(), author_id: adminId }),
-      "evaluation",
     );
     const day0 = (d: number) => new Date(now + d * 86400_000).toISOString().slice(0, 10);
     await check(db.from("injuries").insert({ club_id: clubId, player_id: playerAccountId, kind: "muscle", body_part: "Isquiotibial derecho", happened_on: day0(-40), expected_return_on: day0(-25), returned_on: day0(-24), created_by: adminId }), "injury");

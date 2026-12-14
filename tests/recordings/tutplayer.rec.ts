@@ -30,6 +30,20 @@ test("jugador-0-preparar", async ({ browser }) => {
   await (await chooser).setFiles([1, 2, 3, 4].map((i) => `${ASSETS}/album-${i}.jpg`));
   await page.getByRole("status").filter({ hasText: /subid/ }).waitFor({ timeout: 60_000 });
   await ctx.close();
+
+  // Last term's evaluation of Adrián, published by his coach.
+  const { playerId } = readIds();
+  const coach = await signIn(browser, DEMO.coach.email);
+  await coach.page.goto(`${base}/entrenamientos/evaluaciones/${playerId}`);
+  const sets = coach.page.locator("form fieldset");
+  const notes = [4, 3, 4, 5, 4];
+  for (let i = 0; i < (await sets.count()); i++) {
+    await sets.nth(i).locator("label").filter({ hasText: new RegExp(`^\\s*${notes[i] ?? 4}\\s*$`) }).first().click();
+  }
+  await coach.page.getByRole("textbox", { name: /Comentario para la familia/ }).fill("Muy buen trimestre. Gran actitud en cada entreno; tiene que seguir trabajando la colocación sin balón.");
+  await coach.page.getByRole("button", { name: /Publicar para la familia/ }).click();
+  await coach.page.waitForTimeout(2500);
+  await coach.ctx.close();
 });
 
 test("jugador-inicio", async ({ browser }) => {
