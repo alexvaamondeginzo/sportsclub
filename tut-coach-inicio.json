@@ -1,0 +1,19 @@
+{
+  "frames": 360,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "portada"
+    },
+    {
+      "frame": 54,
+      "label": "hoy"
+    },
+    {
+      "frame": 210,
+      "label": "tuclub"
+    }
+  ],
+  "skipped": []
+}
