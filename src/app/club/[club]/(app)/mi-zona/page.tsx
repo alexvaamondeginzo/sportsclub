@@ -113,7 +113,7 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
                         href={`/club/${ctx.slug}${entry.path}`}
                         className="site-lift flex h-full max-w-full flex-col border-t border-border pt-4 pb-8"
                       >
-                        <span className="display min-w-0 text-[clamp(1.6rem,3vw,2.2rem)] break-words">
+                        <span className="display min-w-0 text-[clamp(1.25rem,5.2vw,2.2rem)] break-words">
                           {navLabel(entry, ctx.terms)}
                           {locked ? <Lock aria-hidden className="ml-2 inline size-[0.7em] align-baseline text-muted-foreground" strokeWidth={1.75} /> : null}
                         </span>
