@@ -13,7 +13,7 @@ export function EvaluationHistory({
   if (!rows.length) return <p className="text-muted-foreground">Todavía no hay evaluaciones.</p>;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[36rem] border-collapse text-left">
+      <table className={rows.length > 3 ? "w-full min-w-[36rem] border-collapse text-left" : "w-full border-collapse text-left"}>
         <thead>
           <tr className="border-b border-border text-sm text-muted-foreground uppercase">
             <th className="py-2 pr-4 font-semibold">Criterio</th>

@@ -29,6 +29,17 @@ test("jugador-0-preparar", async ({ browser }) => {
   await page.getByRole("button", { name: "Subir fotos" }).click();
   await (await chooser).setFiles([1, 2, 3, 4].map((i) => `${ASSETS}/album-${i}.jpg`));
   await page.getByRole("status").filter({ hasText: /subid/ }).waitFor({ timeout: 60_000 });
+
+  // A notice with a poll for the whole club.
+  await page.goto(`${base}/avisos/new`);
+  await page.getByRole("textbox", { name: "Título" }).fill("¿Quién viene a la cena?");
+  await page.getByRole("textbox", { name: "Aviso" }).fill("Para reservar mesa necesitamos saber cuántos seremos el sábado 20. ¡Votad antes del jueves!");
+  await page.getByRole("checkbox", { name: /Añadir una encuesta/ }).check();
+  await page.getByRole("textbox", { name: "Pregunta" }).fill("¿Vienes a la cena?");
+  await page.getByRole("textbox", { name: "Opción 1" }).fill("Sí, voy");
+  await page.getByRole("textbox", { name: "Opción 2" }).fill("No puedo");
+  await page.getByRole("button", { name: "Enviar aviso" }).click();
+  await page.waitForURL(/\/avisos\/[0-9a-f-]{36}/, { timeout: 20_000 });
   await ctx.close();
 
   // Last term's evaluation of Adrián, published by his coach.
@@ -43,6 +54,20 @@ test("jugador-0-preparar", async ({ browser }) => {
   await coach.page.getByRole("textbox", { name: /Comentario para la familia/ }).fill("Muy buen trimestre. Gran actitud en cada entreno; tiene que seguir trabajando la colocación sin balón.");
   await coach.page.getByRole("button", { name: /Publicar para la familia/ }).click();
   await coach.page.waitForTimeout(2500);
+
+  // Adrián, called up for the next match.
+  const { nextGameId } = readIds();
+  await coach.page.goto(`${base}/competicion/partido/${nextGameId}`);
+  const rows = coach.page.locator("form li");
+  const adrian = rows.filter({ hasText: "Adrián Torres" });
+  await adrian.getByRole("checkbox", { name: "Convocado" }).check();
+  await adrian.getByRole("checkbox", { name: "Titular" }).check();
+  for (let i = 0; i < 12; i++) {
+    const box = rows.nth(i).getByRole("checkbox", { name: "Convocado" });
+    if (!(await box.isChecked())) await box.check();
+  }
+  await coach.page.getByRole("button", { name: "Guardar convocatoria" }).click();
+  await coach.page.getByText(/Convocatoria guardada/).waitFor({ timeout: 15_000 });
   await coach.ctx.close();
 });
 
@@ -212,8 +237,17 @@ test("jugador-avisos", async ({ browser }) => {
   await cam.step("leer", async () => {
     await cam.tap(page.getByRole("main").getByRole("link", { name: /Cena de Navidad/ }).first(), { navigates: true });
     await cam.hold(2.4);
-    await cam.scroll(300, 1.0);
-    await cam.hold(1.0);
+  });
+  await cam.step("votar", async () => {
+    await cam.go(`${base}/avisos`);
+    await cam.hold(0.3);
+    await cam.tap(page.getByRole("main").getByRole("link", { name: /Quién viene a la cena/ }).first(), { navigates: true });
+    await cam.hold(1.2);
+    const yes = page.getByText("Sí, voy", { exact: true }).first();
+    await cam.scroll(yes, 1.0, 360);
+    await cam.tap(yes, { wait: 300 });
+    await cam.tap(page.getByRole("button", { name: "Votar" }), { wait: 1500 });
+    await cam.hold(1.8);
   });
   cam.done();
   await ctx.close();
