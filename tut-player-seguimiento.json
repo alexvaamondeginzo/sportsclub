@@ -1,0 +1,15 @@
+{
+  "frames": 282,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "evaluaciones"
+    },
+    {
+      "frame": 192,
+      "label": "lesiones"
+    }
+  ],
+  "skipped": []
+}

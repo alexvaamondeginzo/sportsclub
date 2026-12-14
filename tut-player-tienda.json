@@ -1,0 +1,19 @@
+{
+  "frames": 341,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "prendas"
+    },
+    {
+      "frame": 108,
+      "label": "pedido"
+    },
+    {
+      "frame": 257,
+      "label": "mispedidos"
+    }
+  ],
+  "skipped": []
+}

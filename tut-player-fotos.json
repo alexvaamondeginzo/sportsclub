@@ -1,0 +1,19 @@
+{
+  "frames": 246,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "lista"
+    },
+    {
+      "frame": 48,
+      "label": "album"
+    },
+    {
+      "frame": 177,
+      "label": "foto"
+    }
+  ],
+  "skipped": []
+}

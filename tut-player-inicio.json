@@ -1,0 +1,23 @@
+{
+  "frames": 432,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "portada"
+    },
+    {
+      "frame": 48,
+      "label": "hoy"
+    },
+    {
+      "frame": 204,
+      "label": "ficha"
+    },
+    {
+      "frame": 282,
+      "label": "proximos"
+    }
+  ],
+  "skipped": []
+}

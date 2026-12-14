@@ -1,0 +1,31 @@
+{
+  "frames": 516,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "semana"
+    },
+    {
+      "frame": 120,
+      "label": "avisar"
+    },
+    {
+      "frame": 195,
+      "label": "siva"
+    },
+    {
+      "frame": 234,
+      "label": "flechas"
+    },
+    {
+      "frame": 294,
+      "label": "calendario"
+    },
+    {
+      "frame": 432,
+      "label": "carnet"
+    }
+  ],
+  "skipped": []
+}

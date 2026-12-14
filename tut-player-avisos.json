@@ -1,0 +1,19 @@
+{
+  "frames": 285,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "lista"
+    },
+    {
+      "frame": 48,
+      "label": "leer"
+    },
+    {
+      "frame": 129,
+      "label": "votar"
+    }
+  ],
+  "skipped": []
+}

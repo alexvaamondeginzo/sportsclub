@@ -1,0 +1,23 @@
+{
+  "frames": 516,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "lista"
+    },
+    {
+      "frame": 174,
+      "label": "proximo"
+    },
+    {
+      "frame": 276,
+      "label": "jugado"
+    },
+    {
+      "frame": 390,
+      "label": "estadisticas"
+    }
+  ],
+  "skipped": []
+}

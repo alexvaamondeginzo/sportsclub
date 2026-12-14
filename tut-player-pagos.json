@@ -1,0 +1,15 @@
+{
+  "frames": 138,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "resumen"
+    },
+    {
+      "frame": 54,
+      "label": "pagado"
+    }
+  ],
+  "skipped": []
+}

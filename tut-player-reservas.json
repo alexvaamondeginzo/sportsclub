@@ -1,0 +1,19 @@
+{
+  "frames": 347,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "cuadro"
+    },
+    {
+      "frame": 81,
+      "label": "reservar"
+    },
+    {
+      "frame": 263,
+      "label": "mias"
+    }
+  ],
+  "skipped": []
+}
