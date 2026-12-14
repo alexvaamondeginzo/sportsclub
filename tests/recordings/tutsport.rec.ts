@@ -152,7 +152,7 @@ for (const [slug, meet, mark] of [
       } else {
         await cam.type(form.getByRole("textbox", { name: "Nota", exact: true }), "13,150", 0.1);
       }
-      await cam.type(form.getByRole("textbox", { name: "Puesto" }), "2", 0.1);
+      await cam.type(form.getByRole("spinbutton", { name: "Puesto" }), "2", 0.1);
       await cam.hold(0.4);
       await cam.tap(form.getByRole("button", { name: "Añadir marca" }), { wait: 1500 });
       await cam.hold(1.0);
