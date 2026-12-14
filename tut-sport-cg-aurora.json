@@ -1,0 +1,27 @@
+{
+  "frames": 670,
+  "fps": 30,
+  "marks": [
+    {
+      "frame": 0,
+      "label": "inicio"
+    },
+    {
+      "frame": 42,
+      "label": "nueva"
+    },
+    {
+      "frame": 234,
+      "label": "marca"
+    },
+    {
+      "frame": 442,
+      "label": "marcas"
+    },
+    {
+      "frame": 556,
+      "label": "minimas"
+    }
+  ],
+  "skipped": []
+}
