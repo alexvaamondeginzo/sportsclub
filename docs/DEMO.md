@@ -73,3 +73,13 @@ En el Cabildo demo (`demo_cabildo.sql`, repetible), la lucha canaria tiene su «
 - **Lesiones**: una abierta (sale en pasar lista y al convocar) y otra ya curada en cada club.
 - **Directo**: el último partido jugado de fútbol y de fútbol sala tiene su minuto a minuto (goles y una amarilla), que cuadra con el resultado y las fichas.
 - **Pizarra**: la jugada «Salida de balón (demo)» en cada club de equipo.
+
+## Grabaciones para vídeos y tutoriales
+
+Los vídeos de redes y los tutoriales de cada apartado se graban con la app real en un club inventado (CD Arenales, fútbol, y un club más por deporte: CB Marea, CV Oleaje, CR Titanes, Club Pádel Brisa, CN Corales y CG Aurora), sobre una base de datos local que se crea y se tira en cada grabación. Nunca toca Supabase de desarrollo ni de producción.
+
+- Los datos salen de `tests/recordings/demo.ts`; cada escena es un `tests/recordings/<nombre>.rec.ts`.
+- Tutoriales: `tutadmin` (directiva), `tutcoach` (entrenador), `tutplayer` (jugador y familia; su primera escena, sin grabar, deja un álbum, un aviso con encuesta, la evaluación y la convocatoria de Adrián) y `tutsport` (Partidos o Competiciones de cada deporte y Torneos de pádel).
+- Se lanzan desde GitHub → Actions → **Grabar vídeos de la app**: en «spec» el nombre del archivo (p. ej. `tutadmin`) y, si solo hacen falta algunas escenas, en «only» parte de su nombre separado por `|` (p. ej. `avisos|tienda`).
+- Cada grabación deja sus fotogramas en vídeo (`<toma>.mp4`) y sus marcas de paso (`<toma>.json`) en la rama `rec-<spec>`, que se reemplaza en cada ejecución.
+- Si un paso falla (un botón que no está), se corta de la toma y la grabación sigue; el `.json` lo apunta en `skipped`.
