@@ -28,6 +28,10 @@ export const OTHER_CLUBS = [
   { slug: "cb-marea", name: "CB Marea", sport: "baloncesto", logo: "marea.png", cover: "baloncesto.webp", primary: "#6d28d9", secondary: "#1e1033", admin: { email: "laura.vidal@demo.magma.test", name: "Laura Vidal" }, groups: ["Junior masculino", "Cadete femenino", "Infantil mixto", "Minibasket"] },
   { slug: "padel-brisa", name: "Club Pádel Brisa", sport: "padel", logo: "brisa.png", cover: "padel.webp", primary: "#059669", secondary: "#052e22", admin: { email: "sergio.leon@demo.magma.test", name: "Sergio León" }, groups: ["Escuela de adultos", "Competición", "Menores iniciación"] },
   { slug: "cn-corales", name: "CN Corales", sport: "natacion", logo: "corales.png", cover: null, primary: "#0284c7", secondary: "#082f49", admin: { email: "elena.prieto@demo.magma.test", name: "Elena Prieto" }, groups: ["Máster", "Absoluto", "Infantil", "Alevín"] },
+  // Only for the tutorials of each sport (Partidos/Competiciones).
+  { slug: "cv-oleaje", name: "CV Oleaje", sport: "voleibol", logo: "oleaje.png", cover: null, primary: "#ea580c", secondary: "#431407", admin: { email: "nerea.soto@demo.magma.test", name: "Nerea Soto" }, groups: ["Juvenil femenino", "Cadete femenino", "Infantil mixto"] },
+  { slug: "cr-titanes", name: "CR Titanes", sport: "rugby", logo: "titanes.png", cover: null, primary: "#16a34a", secondary: "#052e16", admin: { email: "ivan.rey@demo.magma.test", name: "Iván Rey" }, groups: ["Sénior", "Sub-18", "Sub-16"] },
+  { slug: "cg-aurora", name: "CG Aurora", sport: "gimnasia", logo: "aurora.png", cover: null, primary: "#be185d", secondary: "#500724", admin: { email: "clara.nieto@demo.magma.test", name: "Clara Nieto" }, groups: ["Base", "Promoción", "Competición"] },
 ] as const;
 
 const FIRST = ["Hugo", "Lucía", "Pablo", "Martina", "Álvaro", "Sara", "Daniel", "Paula", "Adrián", "Carla", "Marcos", "Elena", "Mario", "Noa", "Iker", "Vega", "Leo", "Alba", "Bruno", "Irene", "Diego", "Claudia", "Pedro", "Nerea", "Gonzalo", "Lola", "Rubén", "Aitana", "Óscar", "Julia", "Samuel", "Valeria", "Izan", "Carmen", "Raúl", "Ainhoa"];
