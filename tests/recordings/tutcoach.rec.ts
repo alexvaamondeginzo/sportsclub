@@ -121,9 +121,13 @@ test("coach-entrenamientos", async ({ browser }) => {
   });
   await cam.step("plan", async () => {
     await cam.scroll(page.getByRole("heading", { name: /Plan de la sesión/ }).first(), 1.2, 110);
-    await cam.hold(1.2);
-    await cam.scroll(400, 1.2);
-    await cam.hold(0.8);
+    await cam.hold(1.0);
+    const add = page.getByRole("button", { name: "Añadir al plan" });
+    await cam.scroll(add, 0.8, 420);
+    await cam.tap(add, { wait: 1500 });
+    await cam.hold(0.6);
+    await cam.scroll(page.getByRole("heading", { name: /Plan de la sesión/ }).first(), 1.0, 110);
+    await cam.hold(1.4);
   });
   await cam.step("extra", async () => {
     await back(cam, home);
@@ -148,7 +152,7 @@ test("coach-entrenamientos", async ({ browser }) => {
     const sets = page.locator("form fieldset");
     const notes = [4, 3, 4, 5, 4];
     for (let i = 0; i < Math.min(5, await sets.count()); i++) {
-      const pick = sets.nth(i).locator("label").filter({ hasText: new RegExp(`^\\s*${notes[i]}\\s*$`) }).first();
+      const pick = sets.nth(i).locator("label").nth(notes[i] - 1);
       await cam.scroll(sets.nth(i), 0.5, 200);
       await cam.tap(pick, { wait: 150 });
     }
@@ -178,7 +182,13 @@ test("coach-entrenamientos", async ({ browser }) => {
     await cam.scroll(500, 1.2);
     await cam.hold(1.2);
   });
-  await visit(cam, home, "pizarra", page, "Pizarra", 0);
+  await cam.step("pizarra", async () => {
+    await back(cam, home);
+    await cam.tap(chip(page, "Pizarra"), { navigates: true });
+    await cam.hold(0.8);
+    await cam.tap(main(page, "Nueva jugada"), { navigates: true, wait: 1200 });
+    await cam.hold(2.4);
+  });
   cam.done();
   await ctx.close();
 });

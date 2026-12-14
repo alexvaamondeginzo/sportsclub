@@ -38,7 +38,7 @@ test("jugador-0-preparar", async ({ browser }) => {
   const sets = coach.page.locator("form fieldset");
   const notes = [4, 3, 4, 5, 4];
   for (let i = 0; i < (await sets.count()); i++) {
-    await sets.nth(i).locator("label").filter({ hasText: new RegExp(`^\\s*${notes[i] ?? 4}\\s*$`) }).first().click();
+    await sets.nth(i).locator("label").nth((notes[i] ?? 4) - 1).click();
   }
   await coach.page.getByRole("textbox", { name: /Comentario para la familia/ }).fill("Muy buen trimestre. Gran actitud en cada entreno; tiene que seguir trabajando la colocación sin balón.");
   await coach.page.getByRole("button", { name: /Publicar para la familia/ }).click();
@@ -147,13 +147,6 @@ test("jugador-entrenamientos", async ({ browser }) => {
     await cam.tap(page.getByRole("link", { name: "Semana siguiente" }), { navigates: true });
     await cam.hold(1.4);
   });
-  await cam.step("abrir", async () => {
-    const first = page.getByRole("main").locator('a[href*="/entrenamientos/"]').first();
-    await cam.tap(first, { navigates: true });
-    await cam.hold(1.4);
-    await cam.scroll(400, 1.2);
-    await cam.hold(1.0);
-  });
   cam.done();
   await ctx.close();
 });
@@ -259,10 +252,14 @@ test("jugador-tienda", async ({ browser }) => {
     await cam.hold(1.0);
   });
   await cam.step("pedido", async () => {
-    const form = page.locator("form").filter({ has: page.getByRole("button", { name: "Hacer pedido" }) }).first();
-    await cam.scroll(form, 0.8, 300);
+    const open = page.getByRole("button", { name: "Pedir Chándal de paseo" });
+    await cam.scroll(open, 0.8, 360);
+    await cam.tap(open, { wait: 400 });
+    const form = page.getByRole("form", { name: "Pedir Chándal de paseo" });
     await form.getByRole("combobox", { name: "Talla" }).selectOption({ label: "M" });
-    await cam.hold(0.6);
+    await cam.hold(0.5);
+    await cam.type(form.getByRole("textbox", { name: /Nombre y dorsal/ }), "ADRIÁN 9", 0.1);
+    await cam.hold(0.5);
     await cam.tap(form.getByRole("button", { name: "Hacer pedido" }), { wait: 1500 });
     await cam.hold(1.6);
   });
