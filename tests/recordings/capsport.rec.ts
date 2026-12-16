@@ -60,8 +60,7 @@ for (const [slug, rival, buttons, periods, live, stats] of [
     if (slug === "cr-titanes") {
       await s.shot("Conmociones", [[page.locator("main h1").first(), "Apunta cada golpe en la cabeza y sigue la vuelta al juego hasta el alta médica."]], async () => {
         await page.goto(`${base}/competicion`);
-        await chip(page, "Conmociones").click();
-        await page.waitForURL(/conmociones/);
+        await s.open(chip(page, "Conmociones"));
       });
     }
     s.done();
@@ -109,13 +108,11 @@ for (const [slug, meet, word] of [
       await form.getByRole("button", { name: "Añadir marca" }).click();
       await s.settle(1200);
       await page.goto(`${base}/competicion`);
-      await chip(page, "Marcas personales").click();
-      await page.waitForURL(/marcas/);
+      await s.open(chip(page, "Marcas personales"));
     });
     await s.shot("Mínimas", [[page.locator("main h1").first(), "Lo que pide cada campeonato. Quien llega sale con la etiqueta «Mínima»."]], async () => {
       await page.goto(`${base}/competicion`);
-      await chip(page, "Mínimas").click();
-      await page.waitForURL(/minimas/);
+      await s.open(chip(page, "Mínimas"));
     });
     s.done();
     await ctx.close();
@@ -151,8 +148,7 @@ test("cap-sport-padel-brisa", async ({ browser }) => {
   });
   await s.shot("Ranking", [[page.locator("main h1").first(), "Individual, dobles por jugador y por parejas, con los partidos que se juegan."]], async () => {
     await page.goto(`${base}/torneos`);
-    await chip(page, "Ranking").click();
-    await page.waitForURL(/ranking/);
+    await s.open(chip(page, "Ranking"));
   });
   s.done();
   await ctx.close();

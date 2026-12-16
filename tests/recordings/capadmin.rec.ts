@@ -25,16 +25,16 @@ test("cap-admin-inicio", async ({ browser }) => {
   await s.shot(
     "Cómo está el club hoy",
     [
-      [page.locator(".figures > *").filter({ hasText: "Entrenamientos" }), "Cuántos entrenamientos hay hoy y cuántos faltan por pasar lista."],
-      [page.locator(".figures > *").filter({ hasText: "Recibos atrasados" }), "Lo que se debe al club y cuántos jugadores tienen recibos atrasados."],
+      [inMain(page).getByText("Entrenamientos hoy").locator("xpath=.."), "Cuántos entrenamientos hay hoy y cuántos faltan por pasar lista."],
+      [inMain(page).getByText("Recibos atrasados").locator("xpath=.."), "Lo que se debe al club y cuántos jugadores tienen recibos atrasados."],
     ],
     () => s.top(H(page, "Hoy")),
   );
   await s.shot(
     "En el campo hoy",
     [
-      [inMain(page).getByRole("link", { name: /Pasar lista/i }), "Toca «Pasar lista» para marcar quién ha venido a entrenar."],
-      [inMain(page).getByText(/Lista pasada/i), "Los entrenamientos que ya tienen la lista pasada."],
+      [inMain(page).getByText(/^Pasar lista$/i), "Toca «Pasar lista» para marcar quién ha venido a entrenar."],
+      [inMain(page).getByText(/^Lista pasada$/i), "Los entrenamientos que ya tienen la lista pasada."],
     ],
     () => s.top(H(page, /En el campo hoy/i)),
   );
@@ -71,7 +71,7 @@ test("cap-admin-jugadores", async ({ browser }) => {
     "Filtra la lista",
     [
       [page.getByRole("combobox").first(), "Filtra por categoría, nivel, equipo o estado."],
-      [inMain(page).locator('a[href*="/gestion/jugadores/"]').first(), "Cada jugador con su edad, categoría, equipo y familia. Tócalo para abrir su ficha."],
+      [inMain(page).locator('a[href*="/gestion/jugadores/"]'), "Cada jugador con su edad, categoría, equipo y familia. Tócalo para abrir su ficha."],
     ],
     () => s.top(page.getByRole("combobox").first(), 140),
   );
@@ -92,7 +92,7 @@ test("cap-admin-jugadores", async ({ browser }) => {
   );
   await s.shot("Emergencia y salud", [[H(page, /Emergencia/), "Contacto de emergencia, alergias, enfermedades y medicación."]], () => s.top(H(page, /Emergencia/)));
   await s.shot("Documentos", [[H(page, "Documentos"), "Sube el reconocimiento médico, la licencia o el seguro, con su fecha de caducidad."]], () => s.top(H(page, "Documentos")));
-  await s.shot("Equipo y cuota", [[H(page, /Tipo de cuota/), "En qué equipo juega, quién le entrena y qué cuota paga. Cámbialo aquí."]], () => s.top(H(page, /Equipos?$/), 110));
+  await s.shot("Equipo y cuota", [[H(page, /Tipo de cuota/), "En qué equipo juega, quién le entrena y qué cuota paga. Cámbialo aquí."]], () => s.top(H(page, /Tipo de cuota/), 380));
   await s.shot(
     "Observaciones",
     [[page.getByRole("textbox", { name: "Nueva observación" }), "Notas del equipo técnico sobre el jugador. La familia nunca las ve."]],
@@ -152,8 +152,7 @@ test("cap-admin-entrenamientos", async ({ browser }) => {
   ] as const) {
     await s.shot(title, [[page.locator("main h1").first(), text]], async () => {
       await page.goto(`${base}/entrenamientos`);
-      await chip(page, name).click();
-      await page.waitForURL(/entrenamientos\/.+/);
+      await s.open(chip(page, name));
     });
   }
   s.done();
@@ -186,8 +185,7 @@ test("cap-admin-partidos", async ({ browser }) => {
   await s.shot("Partido en directo", [[page.getByRole("link", { name: /en directo/i }).first(), "Lleva el partido desde el campo: goles, tarjetas, cambios y notas, minuto a minuto."]]);
   await s.shot("Tarjetas y sanciones", [[page.locator("main h1").first(), "Cuántas amarillas son un partido de sanción, quién está sancionado y las tarjetas acumuladas."]], async () => {
     await page.goto(`${base}/competicion`);
-    await chip(page, "Tarjetas y sanciones").click();
-    await page.waitForURL(/sanciones/);
+    await s.open(chip(page, "Tarjetas y sanciones"));
   });
   s.done();
   await ctx.close();
@@ -213,8 +211,7 @@ test("cap-admin-pagos", async ({ browser }) => {
   ] as const) {
     await s.shot(name, [[page.locator("main h1").first(), text]], async () => {
       await page.goto(`${base}/pagos`);
-      await chip(page, name).click();
-      await page.waitForURL(/pagos\/.+/);
+      await s.open(chip(page, name));
     });
   }
   s.done();
@@ -339,8 +336,7 @@ test("cap-admin-reservas", async ({ browser }) => {
   });
   await s.shot("Normas de reserva", [[page.locator("main h1").first(), "Horario, duración de las franjas, días de antelación y cuántas reservas puede tener cada persona."]], async () => {
     await page.goto(`${base}/reservas`);
-    await chip(page, "Normas de reserva").click();
-    await page.waitForURL(/reservas\/.+/);
+    await s.open(chip(page, "Normas de reserva"));
   });
   s.done();
   await ctx.close();
@@ -369,8 +365,7 @@ test("cap-admin-equipo", async ({ browser }) => {
   await s.shot("Con acceso", [[H(page, /Con acceso/), "Todas las personas con acceso, con su rol y desde cuándo."]], () => s.top(H(page, /Con acceso/)));
   await s.shot("Actividad", [[page.locator("main h1").first(), "Quién invitó, cambió roles o quitó a alguien, y cuándo. No se puede editar ni borrar."]], async () => {
     await page.goto(`${base}/gestion/miembros`);
-    await chip(page, "Actividad").click();
-    await page.waitForURL(/miembros\/.+/);
+    await s.open(chip(page, "Actividad"));
   });
   s.done();
   await ctx.close();
@@ -402,7 +397,7 @@ test("cap-admin-ajustes", async ({ browser }) => {
     [tabs, "Nombre y colores, escudo y portada, y deporte: cada pestaña, una parte."],
     [chips(page), "Catálogos, inscripción online, memoria de la temporada y protección de menores."],
   ]);
-  await s.shot("Escudo y portada", [[page.locator("main form").first(), "Sube el escudo y la foto de portada del club."]], async () => {
+  await s.shot("Escudo y portada", [[H(page, "Escudo"), "Sube el escudo y la foto de portada del club. Así se verá en toda la app."]], async () => {
     await tabs.getByRole("link", { name: "Escudo y portada" }).click();
     await s.settle(800);
   });
@@ -418,8 +413,7 @@ test("cap-admin-ajustes", async ({ browser }) => {
   ] as const) {
     await s.shot(name, [[page.locator("main h1").first(), text]], async () => {
       await page.goto(`${base}/gestion/ajustes`);
-      await chip(page, name).click();
-      await page.waitForURL(/ajustes\/.+|memoria|proteccion|inscrip/);
+      await s.open(chip(page, name));
     });
   }
   s.done();

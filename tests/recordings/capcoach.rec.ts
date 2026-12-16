@@ -22,14 +22,14 @@ test("cap-coach-inicio", async ({ browser }) => {
   await s.shot(
     "Tu día",
     [
-      [page.locator(".figures > *").filter({ hasText: "Entrenamientos" }), "Tus entrenamientos de hoy y cuántos faltan por pasar lista."],
-      [page.locator(".figures > *").filter({ hasText: "Avisos" }), "Los avisos que aún no has leído."],
+      [inMain(page).getByText("Entrenamientos hoy").locator("xpath=.."), "Tus entrenamientos de hoy y cuántos faltan por pasar lista."],
+      [inMain(page).getByText("Avisos sin leer").first().locator("xpath=.."), "Los avisos que aún no has leído."],
     ],
     () => s.top(H(page, "Hoy")),
   );
   await s.shot(
     "En el campo hoy",
-    [[inMain(page).getByRole("link", { name: /Pasar lista/i }), "Toca «Pasar lista» al empezar el entrenamiento."]],
+    [[inMain(page).getByText(/^Pasar lista$/i), "Toca «Pasar lista» al empezar el entrenamiento."]],
     () => s.top(H(page, /En el campo hoy/i)),
   );
   s.done();
@@ -102,7 +102,7 @@ test("cap-coach-entrenamientos", async ({ browser }) => {
   await s.shot(
     "Evalúa a un jugador",
     [
-      [page.locator("form fieldset").first(), "Puntúa del 1 al 5 técnica, táctica, condición física, actitud y trabajo en equipo."],
+      [page.locator("form fieldset"), "Puntúa del 1 al 5 técnica, táctica, condición física, actitud y trabajo en equipo."],
       [page.getByRole("textbox", { name: /Comentario para la familia/ }), "Añade un comentario para la familia."],
     ],
     async () => {
@@ -126,8 +126,7 @@ test("cap-coach-entrenamientos", async ({ browser }) => {
       [page.getByRole("button", { name: "Apuntar lesión" }), "Mientras dure, sale como no disponible al pasar lista y al convocar."],
     ],
     async () => {
-      await chip(page, "Lesiones").click();
-      await page.waitForURL(/lesiones/);
+      await s.open(chip(page, "Lesiones"));
       await page.getByRole("combobox", { name: "Jugador" }).selectOption({ index: 3 });
       await page.getByRole("textbox", { name: "Zona" }).fill("Tobillo derecho");
       await s.top(page.getByRole("combobox", { name: "Jugador" }), 220);
@@ -135,14 +134,12 @@ test("cap-coach-entrenamientos", async ({ browser }) => {
   );
   await s.shot("Mis horas", [[page.locator("main h1").first(), "Tus horas se apuntan solas al pasar lista. Aquí añades lo que no sea un entrenamiento."]], async () => {
     await page.goto(`${base}/entrenamientos`);
-    await chip(page, "Mis horas").click();
-    await page.waitForURL(/horas/);
+    await s.open(chip(page, "Mis horas"));
   });
   await s.shot("Pizarra", [[page.locator("main h1").first(), "Mueve las fichas, dibuja flechas y guarda tus jugadas."]], async () => {
     await page.goto(`${base}/entrenamientos`);
-    await chip(page, "Pizarra").click();
-    await page.waitForURL(/pizarra/);
-    await main(page, "Nueva jugada").click();
+    await s.open(chip(page, "Pizarra"));
+    await s.open(main(page, "Nueva jugada"));
     await s.settle(1200);
   });
   s.done();
@@ -181,8 +178,7 @@ test("cap-coach-partidos", async ({ browser }) => {
   );
   await s.shot("Estadísticas", [[page.locator("main h1").first(), "Balance, goles, rachas, minutos y goleadores."]], async () => {
     await page.goto(`${base}/competicion`);
-    await chip(page, "Estadísticas").click();
-    await page.waitForURL(/estadisticas/);
+    await s.open(chip(page, "Estadísticas"));
   });
   s.done();
   await ctx.close();

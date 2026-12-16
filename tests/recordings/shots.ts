@@ -33,6 +33,14 @@ export class Shots {
     await this.page.waitForTimeout(ms);
   }
 
+  /** Taps a link and waits for the next page. */
+  async open(link: Locator) {
+    const before = this.page.url();
+    await link.first().click();
+    await this.page.waitForURL((u) => u.toString() !== before, { timeout: 15_000 });
+    await this.settle();
+  }
+
   /** Scrolls so that `target` sits `offset` CSS px below the top of the screen. */
   async top(target: Locator, offset = 110) {
     const box = await target.first().boundingBox({ timeout: 8_000 });
@@ -50,12 +58,14 @@ export class Shots {
       for (const [loc, text] of callouts) {
         let box: Box | null = null;
         if (loc) {
-          const b = await loc
-            .first()
-            .boundingBox({ timeout: 4_000 })
-            .catch(() => null);
-          if (b && b.y + b.height > 0 && b.y < 844) box = { x: b.x, y: b.y, w: b.width, h: b.height };
-          else this.missing.push(`${title}: ${text.slice(0, 40)}`);
+          // The first match that is on screen: «first()» can be one scrolled away.
+          await loc.first().waitFor({ state: "attached", timeout: 4_000 }).catch(() => {});
+          const n = Math.min(await loc.count(), 25);
+          for (let i = 0; i < n && !box; i++) {
+            const b = await loc.nth(i).boundingBox().catch(() => null);
+            if (b && b.width > 0 && b.y >= -4 && b.y + b.height <= 848) box = { x: b.x, y: b.y, w: b.width, h: b.height };
+          }
+          if (!box) this.missing.push(`${title}: ${text.slice(0, 40)}`);
         }
         out.push({ text, box });
       }

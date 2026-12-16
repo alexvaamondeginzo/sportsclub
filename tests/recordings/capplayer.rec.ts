@@ -78,7 +78,11 @@ test("cap-player-inicio", async ({ browser }) => {
   await s.shot("Tu portada", [[page.getByRole("button", { name: "Menú" }), "El menú: todos los apartados del club y tu cuenta."]]);
   await s.shot(
     "Tu día",
-    [[page.locator(".figures").first(), "Tu próximo entrenamiento, lo que tienes pendiente de pago y los avisos sin leer."]],
+    [
+      [page.getByRole("button", { name: /^Avisar que no va/ }), "Tu próximo entrenamiento. Si no puedes ir, avisa con un toque."],
+      [inMain(page).getByText("Al día", { exact: true }), "Si tienes algo pendiente de pago."],
+      [inMain(page).getByText("Sin leer", { exact: true }), "Los avisos que aún no has leído."],
+    ],
     () => s.top(H(page, "Hoy")),
   );
   await s.shot(
