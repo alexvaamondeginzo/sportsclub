@@ -12,7 +12,7 @@ export function BillingNotice({ ctx }: { ctx: TenantContext }) {
     <div
       role={notice.tone === "info" ? "status" : "alert"}
       className={cn(
-        "flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-5 py-2.5 text-center text-sm print:hidden",
+        "relative z-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-5 py-2.5 text-center text-sm print:hidden",
         notice.tone === "blocked" ? "bg-destructive text-white" : notice.tone === "warning" ? "bg-[#f5b942] text-black" : "bg-muted text-foreground",
       )}
     >

@@ -1,6 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
+import { Check, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { SubmitButton } from "@/components/forms/form-controls";
 import { answerSession } from "../actions";
 
@@ -23,7 +25,10 @@ export function RsvpButton({
   const [state, action] = useActionState(answerSession, null);
   return (
     <div className="flex flex-wrap items-center justify-end gap-3">
-      <span className={attending ? "display text-xl" : "display text-xl text-destructive"}>{attending ? "Va" : "No va"}</span>
+      <span className={cn("inline-flex items-center gap-1.5 text-sm font-semibold", attending ? "text-foreground" : "text-destructive")}>
+        {attending ? <Check aria-hidden className="size-4" strokeWidth={2.5} /> : <X aria-hidden className="size-4" strokeWidth={2.5} />}
+        {attending ? "Va" : "No va"}
+      </span>
       {open ? (
         <form action={action}>
           <input type="hidden" name="slug" value={slug} />

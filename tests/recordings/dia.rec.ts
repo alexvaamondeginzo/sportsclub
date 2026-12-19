@@ -16,7 +16,7 @@ test("semana", async ({ browser }) => {
   const quick = page.getByRole("navigation", { name: "Accesos rápidos" });
   await cam.go(`${base}/mi-zona`);
   await cam.hold(0.8);
-  await cam.tap(quick.getByRole("link", { name: "Entrenamientos" }), { navigates: true });
+  await cam.tap(quick.getByRole("link", { name: "Entrenos" }), { navigates: true });
   cam.mark("entrenamientos");
   await cam.hold(0.8);
   await cam.scroll(700, 2.4);

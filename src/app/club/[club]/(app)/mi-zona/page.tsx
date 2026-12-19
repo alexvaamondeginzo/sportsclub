@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Check, Lock } from "lucide-react";
 import { SectionTitle } from "@/components/layout/page-header";
+import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser, isPlatformAdmin } from "@/core/auth/session";
@@ -65,23 +66,29 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
 
   return (
     <>
-      {/* The club's crest under one soft light, its name almost edge to edge, who you are in the corner. */}
-      <section className="studio-light relative isolate">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center px-5 pt-10 pb-10 md:px-8 md:pt-16 md:pb-14">
-          {cover.url ? (
-            <span className="site-rise relative block size-28 overflow-hidden rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_30px_40px_-24px_#000] md:size-36">
-              <Image src={cover.url} alt="" fill preload sizes="144px" className="object-cover" />
-            </span>
-          ) : (
-            <span className="site-rise block shadow-[0_30px_40px_-24px_#000] [&>*]:rounded-full">
-              <HeaderCrest clubName={ctx.branding.displayName} logoUrl={clubAssetUrl(ctx.branding.logoPath)} size={128} round />
-            </span>
+      {/* The club's crest and its name almost edge to edge, who you are underneath. With a cover photo, the photo
+          blurred behind it all (reaching up under the floating bar) and fading into the page. */}
+      <section className={cn("relative isolate", !cover.url && "studio-light")}>
+        {cover.url ? (
+          <div aria-hidden className="absolute inset-x-0 -top-[4.25rem] bottom-0 -z-10 overflow-hidden sm:-top-[4.75rem]">
+            <Image src={cover.url} alt="" fill preload sizes="50vw" className="scale-125 object-cover opacity-90 blur-xl saturate-[1.2]" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_11_12/0.25)_0%,rgb(11_11_12/0.55)_50%,rgb(11_11_12/0.85)_78%,#0b0b0c_100%)]" />
+          </div>
+        ) : null}
+        <div
+          className={cn(
+            "mx-auto flex max-w-[1440px] flex-col items-center px-5 pt-10 md:px-8 md:pt-16",
+            cover.url ? "pb-14 md:pb-20" : "pb-10 md:pb-14",
           )}
+        >
+          <span className="site-rise block drop-shadow-[0_18px_22px_rgb(0_0_0/0.55)]">
+            <HeaderCrest clubName={ctx.branding.displayName} logoUrl={clubAssetUrl(ctx.branding.logoPath)} size={128} round />
+          </span>
           <h1 className="mt-8 w-full text-center text-[clamp(2.6rem,10vw,11rem)] leading-[0.86] break-words">{ctx.branding.displayName}</h1>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 text-center">
             <p className="text-lg">
               <span>{firstName ? `Hola, ${firstName}` : "Hola"}</span>
-              <span className="text-muted-foreground">, {ctx.roles.map((r) => ROLE_LABELS[r].toLowerCase()).join(" y ")}</span>
+              <span className={cover.url ? "text-white/70" : "text-muted-foreground"}>, {ctx.roles.map((r) => ROLE_LABELS[r].toLowerCase()).join(" y ")}</span>
             </p>
             {admin ? (
               <Link href={`/club/${ctx.slug}/gestion/miembros`} className="chip">

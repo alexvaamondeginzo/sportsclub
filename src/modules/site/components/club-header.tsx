@@ -363,6 +363,10 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
   );
 }
 
+/** Names too long for a fifth of a phone, in the short form everyone uses (the full name stays in the menu). */
+const BAR_LABELS: Record<string, string> = { Entrenamientos: "Entrenos", Competiciones: "Competición" };
+const barLabel = (label: string) => BAR_LABELS[label] ?? label;
+
 /** Phones: the first sections at the bottom of the screen, the rest under «Más». */
 function BottomBar({ items, home, pathname }: { items: MemberNavItem[]; home: string; pathname: string }) {
   if (items.length === 0) return null;
@@ -385,7 +389,7 @@ function BottomBar({ items, home, pathname }: { items: MemberNavItem[]; home: st
                 className={cn("relative flex min-h-[3.75rem] flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold", active ? "text-white" : "text-[#c7c7cc]")}
               >
                 <Icon aria-hidden className="size-5" strokeWidth={1.5} />
-                <span className="max-w-full truncate px-1">{i.label}</span>
+                <span className={cn("max-w-full truncate px-1", barLabel(i.label).length > 11 && "text-[0.62rem] tracking-tight")}>{barLabel(i.label)}</span>
                 {i.locked ? <span className="sr-only"> (próximamente)</span> : null}
                 {i.badge ? (
                   <span className="absolute top-2 left-1/2 ml-2 rounded-full bg-[var(--site-brand,#111)] px-1.5 text-[0.65rem] leading-4 text-white">

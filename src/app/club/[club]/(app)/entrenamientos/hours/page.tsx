@@ -119,16 +119,19 @@ async function Hours({
               <ul className="border-t border-border">
                 {list.map((r) => (
                   <li key={r.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-border py-4">
-                    <span className="display w-44 text-xl capitalize">{dayLabel(r.worked_on)}</span>
-                    <span className="min-w-0 flex-1 text-muted-foreground">
-                      {r.session_id ? (
-                        <Link href={`/club/${ctx.slug}/entrenamientos/${r.session_id}`} className="hover:text-foreground hover:underline">
-                          Entrenamiento
-                        </Link>
-                      ) : (
-                        r.notes || "Otras horas"
-                      )}
-                    </span>
+                    {/* Day and what it was: stacked on phones, side by side from tablets up. */}
+                    <div className="min-w-0 flex-1 sm:flex sm:items-center sm:gap-6">
+                      <span className="display block text-xl capitalize sm:w-44 sm:shrink-0">{dayLabel(r.worked_on)}</span>
+                      <span className="block truncate text-sm text-muted-foreground sm:text-base">
+                        {r.session_id ? (
+                          <Link href={`/club/${ctx.slug}/entrenamientos/${r.session_id}`} className="hover:text-foreground hover:underline">
+                            Entrenamiento
+                          </Link>
+                        ) : (
+                          r.notes || "Otras horas"
+                        )}
+                      </span>
+                    </div>
                     {manager ? (
                       <>
                         <HoursEdit slug={ctx.slug} hoursId={r.id} minutes={r.minutes} />

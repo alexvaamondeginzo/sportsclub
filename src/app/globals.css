@@ -332,6 +332,14 @@ body:has(.site) {
   .chip-row > * {
     flex-shrink: 0;
   }
+  /* On a phone the row fades out at the right edge, so it reads as «there is more» rather than cut off. */
+  @media (max-width: 47.99rem) {
+    .page-actions,
+    .chip-row {
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 1.75rem), transparent);
+      mask-image: linear-gradient(90deg, #000 calc(100% - 1.75rem), transparent);
+    }
+  }
   /* A row of filters can sit in a line with other things: on a phone it takes the whole width. */
   .chip-row {
     flex: 0 0 calc(100% + 2.5rem);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { cn } from "@/lib/utils";
 import { z } from "zod";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -177,12 +178,22 @@ async function Player({
         <dl className="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
           {[
             { l: "Edad", v: age !== null ? `${age}` : "—" },
-            { l: "Nacimiento", v: p.birth_date ? formatDate(`${p.birth_date}T12:00:00Z`, ctx.timezone) : "—" },
-            { l: "En el club desde", v: formatDate(`${p.joined_on}T12:00:00Z`, ctx.timezone) },
+            { l: "Nacimiento", v: p.birth_date ? formatDate(`${p.birth_date}T12:00:00Z`, ctx.timezone) : "—", date: true },
+            { l: "En el club desde", v: formatDate(`${p.joined_on}T12:00:00Z`, ctx.timezone), date: true },
             { l: ctx.terms.groups, v: groups.length ? String(groups.length) : "—" },
           ].map((s, i) => (
-            <div key={s.l} className={i % 2 === 1 || i === 2 ? "min-w-0 border-l border-border pl-6" : "min-w-0 pr-4"}>
-              <dd className="figure text-[clamp(2.5rem,5vw,4rem)]">{s.v}</dd>
+            <div
+              key={s.l}
+              className={cn(
+                "min-w-0",
+                i % 2 === 1 ? "border-l border-border pl-6" : "pr-4",
+                i === 2 && "lg:border-l lg:border-border lg:pl-6",
+              )}
+            >
+              {/* Dates in a smaller size so «16 dic 2026» stays on one line. */}
+              <dd className={cn("figure whitespace-nowrap", s.date ? "text-[clamp(1.75rem,4vw,3rem)] leading-[1.15]" : "text-[clamp(2.5rem,5vw,4rem)]")}>
+                {s.v}
+              </dd>
               <dt className="mt-2 text-muted-foreground">{s.l}</dt>
             </div>
           ))}

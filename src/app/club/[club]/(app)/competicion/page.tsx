@@ -138,7 +138,7 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
           <div>
             <dt>Últimos</dt>
             <dd className="pt-1">
-              <FormChips form={record.form} className="flex-wrap [&>li]:size-7 sm:[&>li]:size-8" />
+              <FormChips form={record.form} className="gap-1 [&>li]:size-6 [&>li]:text-sm sm:gap-1.5 sm:[&>li]:size-8 sm:[&>li]:text-base" />
             </dd>
           </div>
         </dl>

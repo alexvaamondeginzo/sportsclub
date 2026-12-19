@@ -88,6 +88,7 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
   ]);
 
   const todays = sessions.filter((s) => localDate(s.starts_at, ctx.timezone) === today && (s.can_record || s.can_manage));
+  const nextToRecord = todays.find((s) => s.status !== "cancelled" && s.recorded === 0)?.id;
 
   // ------------------------------------------------------------------
   // Families and players
@@ -268,8 +269,10 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
             {todays.map((s) => {
               const done = s.recorded > 0;
               const cancelled = s.status === "cancelled";
+              // Only the next list to take is the filled button; the rest wait their turn as boxes.
+              const next = s.id === nextToRecord;
               return (
-                <li key={s.id} className="grid gap-3 border-b border-border py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+                <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border py-4">
                   <div className="min-w-0">
                     <p className={cn("display text-2xl", cancelled && "text-muted-foreground line-through")}>
                       {localTime(s.starts_at, ctx.timezone)}, {s.group_name}
@@ -281,7 +284,7 @@ export async function HomeToday({ ctx }: { ctx: TenantContext }) {
                     </p>
                   </div>
                   {cancelled ? null : (
-                    <Button asChild variant={done ? "outline" : "default"}>
+                    <Button asChild variant={next ? "default" : "outline"} size="sm">
                       <Link href={`${base}/entrenamientos/${s.id}`}>
                         {done ? (
                           <>
