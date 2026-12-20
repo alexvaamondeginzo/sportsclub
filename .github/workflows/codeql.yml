@@ -4,9 +4,10 @@ name: CodeQL
 # (injection, unsafe redirects, XSS sinks…). The repository is private
 # without GitHub Code Security, so results are not uploaded: the job
 # prints them and fails if there is any error or warning.
+# Once a week and on pull requests, not on every push: the analysis takes several
+# minutes of the monthly Actions allowance and the code changes little between weeks.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
   pull_request:
     branches: [main]
   schedule:
