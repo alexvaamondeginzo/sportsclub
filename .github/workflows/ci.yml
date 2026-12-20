@@ -1,23 +1,9 @@
 name: CI
 
-# Changes that cannot break the app (docs, video recording scripts) do not run CI:
-# the account has a monthly allowance of Actions minutes for private repositories.
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
-      - "tests/recordings/**"
-      - ".github/workflows/recordings.yml"
-      - ".github/workflows/fetch-media.yml"
   pull_request:
-    paths-ignore:
-      - "docs/**"
-      - "**/*.md"
-      - "tests/recordings/**"
-      - ".github/workflows/recordings.yml"
-      - ".github/workflows/fetch-media.yml"
 
 permissions:
   contents: read
