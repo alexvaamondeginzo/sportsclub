@@ -11,12 +11,14 @@ export function videoSource(url: string): string {
   } catch {
     return "Vídeo";
   }
-  if (host === "youtu.be" || host.endsWith("youtube.com")) return "YouTube";
-  if (host.endsWith("vimeo.com")) return "Vimeo";
+  // The domain itself or one of its subdomains («m.youtube.com»), never a look-alike («fakeyoutube.com»).
+  const is = (domain: string) => host === domain || host.endsWith(`.${domain}`);
+  if (host === "youtu.be" || is("youtube.com")) return "YouTube";
+  if (is("vimeo.com")) return "Vimeo";
   if (host === "drive.google.com") return "Google Drive";
-  if (host.endsWith("instagram.com")) return "Instagram";
-  if (host.endsWith("tiktok.com")) return "TikTok";
-  if (host.endsWith("dropbox.com")) return "Dropbox";
-  if (host.endsWith("onedrive.live.com") || host === "1drv.ms" || host.endsWith("sharepoint.com")) return "OneDrive";
+  if (is("instagram.com")) return "Instagram";
+  if (is("tiktok.com")) return "TikTok";
+  if (is("dropbox.com")) return "Dropbox";
+  if (is("onedrive.live.com") || host === "1drv.ms" || is("sharepoint.com")) return "OneDrive";
   return host;
 }
