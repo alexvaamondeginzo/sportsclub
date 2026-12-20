@@ -67,18 +67,19 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
   return (
     <>
       {/* The club's crest and its name almost edge to edge, who you are underneath. With a cover photo, the photo
-          blurred behind it all (reaching up under the floating bar) and fading into the page. */}
+          behind it all, sharp, shaded just enough to read the text, reaching up under the floating bar and fading
+          into the page. */}
       <section className={cn("relative isolate", !cover.url && "studio-light")}>
         {cover.url ? (
           <div aria-hidden className="absolute inset-x-0 -top-[4.25rem] bottom-0 -z-10 overflow-hidden sm:-top-[4.75rem]">
-            <Image src={cover.url} alt="" fill preload sizes="50vw" className="scale-125 object-cover opacity-90 blur-xl saturate-[1.2]" />
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_11_12/0.25)_0%,rgb(11_11_12/0.55)_50%,rgb(11_11_12/0.85)_78%,#0b0b0c_100%)]" />
+            <Image src={cover.url} alt="" fill preload sizes="100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_11_12/0.5)_0%,rgb(11_11_12/0.3)_30%,rgb(11_11_12/0.55)_66%,#0b0b0c_100%)]" />
           </div>
         ) : null}
         <div
           className={cn(
             "mx-auto flex max-w-[1440px] flex-col items-center px-5 pt-10 md:px-8 md:pt-16",
-            cover.url ? "pb-14 md:pb-20" : "pb-10 md:pb-14",
+            cover.url ? "pb-14 [text-shadow:0_2px_24px_rgb(0_0_0/0.55)] md:pb-20" : "pb-10 md:pb-14",
           )}
         >
           <span className="site-rise block drop-shadow-[0_18px_22px_rgb(0_0_0/0.55)]">
