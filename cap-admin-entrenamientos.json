@@ -1,0 +1,182 @@
+{
+  "frames": 10,
+  "shots": [
+    {
+      "title": "Calendario semanal",
+      "callouts": [
+        {
+          "text": "Las flechas cambian la semana que se muestra.",
+          "box": {
+            "x": 266.25,
+            "y": 330.3125,
+            "w": 36,
+            "h": 37.1875
+          }
+        },
+        {
+          "text": "Filtra los entrenamientos por equipo.",
+          "box": {
+            "x": 0,
+            "y": 391.5,
+            "w": 390,
+            "h": 34.5
+          }
+        },
+        {
+          "text": "Cada entrenamiento muestra la hora, el campo, el entrenador y los asistentes previstos. Al pulsarlo se abre el detalle.",
+          "box": {
+            "x": 20,
+            "y": 512.59375,
+            "w": 350,
+            "h": 71
+          }
+        }
+      ]
+    },
+    {
+      "title": "Herramientas",
+      "callouts": [
+        {
+          "text": "Crea un entrenamiento puntual fuera del horario habitual, como un refuerzo o una recuperación.",
+          "box": {
+            "x": 20,
+            "y": 167.8125,
+            "w": 150.171875,
+            "h": 48
+          }
+        },
+        {
+          "text": "Accesos a equipos, asistencia, horas, festivos, ejercicios, evaluaciones, lesiones y pizarra.",
+          "box": {
+            "x": 0,
+            "y": 239.8125,
+            "w": 390,
+            "h": 34.5
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pasar lista",
+      "callouts": [
+        {
+          "text": "Estado de asistencia de cada jugador: presente, tarde, justificado o ausente.",
+          "box": {
+            "x": 20,
+            "y": 262.8125,
+            "w": 350,
+            "h": 48
+          }
+        },
+        {
+          "text": "Los jugadores cuya familia ha avisado de que no asistirán aparecen ya marcados.",
+          "box": {
+            "x": 20,
+            "y": 189.21875,
+            "w": 350,
+            "h": 138.59375
+          }
+        }
+      ]
+    },
+    {
+      "title": "Guardar la lista",
+      "callouts": [
+        {
+          "text": "«Guardar» registra la asistencia y suma automáticamente las horas del entrenador.",
+          "box": {
+            "x": 20,
+            "y": 560.34375,
+            "w": 186.609375,
+            "h": 56
+          }
+        }
+      ]
+    },
+    {
+      "title": "Equipos",
+      "callouts": [
+        {
+          "text": "Equipos del club con su entrenador y su horario. Los entrenamientos de cada semana se generan a partir de ese horario.",
+          "box": {
+            "x": 20,
+            "y": 91,
+            "w": 283.25,
+            "h": 112
+          }
+        }
+      ]
+    },
+    {
+      "title": "Asistencia",
+      "callouts": [
+        {
+          "text": "Informe de asistencia por equipo y por jugador, que se puede descargar.",
+          "box": {
+            "x": 20,
+            "y": 172.296875,
+            "w": 279.25,
+            "h": 78
+          }
+        }
+      ]
+    },
+    {
+      "title": "Horas",
+      "callouts": [
+        {
+          "text": "Registro de horas de cada entrenador. Se suman automáticamente al pasar lista.",
+          "box": {
+            "x": 20,
+            "y": 179.296875,
+            "w": 282.375,
+            "h": 34
+          }
+        }
+      ]
+    },
+    {
+      "title": "Días sin entrenamiento",
+      "callouts": [
+        {
+          "text": "Festivos, vacaciones y cierres. Los entrenamientos de esos días se cancelan automáticamente.",
+          "box": {
+            "x": 20,
+            "y": 178.296875,
+            "w": 279.25,
+            "h": 41
+          }
+        }
+      ]
+    },
+    {
+      "title": "Evaluaciones",
+      "callouts": [
+        {
+          "text": "Evaluaciones trimestrales de cada jugador, puntuadas del 1 al 5. La familia las ve cuando se publican.",
+          "box": {
+            "x": 20,
+            "y": 182.296875,
+            "w": 293.25,
+            "h": 65
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lesiones",
+      "callouts": [
+        {
+          "text": "Registro de lesiones. El jugador lesionado figura como no disponible al pasar lista y al convocar hasta que recibe el alta.",
+          "box": {
+            "x": 20,
+            "y": 186.296875,
+            "w": 284.25,
+            "h": 97
+          }
+        }
+      ]
+    }
+  ],
+  "missing": []
+}
