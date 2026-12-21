@@ -19,9 +19,9 @@
    "text": "Crea un entrenamiento puntual fuera del horario habitual.",
    "box": [
     0.0359,
-    0.1915,
-    0.4162,
-    0.0715
+    0.1917,
+    0.4158,
+    0.0711
    ]
   },
   {
@@ -63,9 +63,9 @@
    "text": "«Guardar» registra la asistencia y suma automáticamente tus horas.",
    "box": [
     0.0359,
-    0.6564,
-    0.5111,
-    0.081
+    0.6568,
+    0.5093,
+    0.0806
    ]
   },
   {
@@ -74,9 +74,9 @@
    "text": "Plan de la sesión: ejercicios de la biblioteca con su parte del entrenamiento y su duración.",
    "box": [
     0.0359,
-    0.6066,
-    0.4564,
-    0.0715
+    0.6067,
+    0.4552,
+    0.0711
    ]
   },
   {
@@ -84,10 +84,10 @@
    "title": "Evaluar a un jugador",
    "text": "Puntuación del 1 al 5 en técnica, táctica, condición física, actitud y trabajo en equipo.",
    "box": [
-    0.0359,
-    0.064,
-    0.8128,
-    0.1422
+    0.0462,
+    0.0687,
+    0.7923,
+    0.1327
    ]
   },
   {

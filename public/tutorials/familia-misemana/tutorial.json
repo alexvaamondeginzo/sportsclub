@@ -7,10 +7,10 @@
    "title": "Calendario semanal",
    "text": "Las flechas cambian la semana que se muestra.",
    "box": [
-    0.6667,
-    0.3294,
-    0.1239,
-    0.0592
+    0.6673,
+    0.3299,
+    0.1231,
+    0.0583
    ]
   },
   {
@@ -18,10 +18,10 @@
    "title": "Calendario semanal",
    "text": "Carnet del jugador. Se presenta en competiciones y, al escanear su código, muestra si es válido.",
    "box": [
-    0.3479,
+    0.3475,
     0.2227,
-    0.2214,
-    0.0549
+    0.2219,
+    0.0551
    ]
   },
   {
@@ -29,10 +29,10 @@
    "title": "Avisar de una ausencia",
    "text": "«Avisar que no va» comunica la ausencia al entrenador, que la ve al pasar lista. El aviso se puede deshacer.",
    "box": [
-    0.5769,
+    0.578,
     0.419,
-    0.3872,
-    0.0573
+    0.3861,
+    0.0569
    ]
   },
   {

@@ -7,10 +7,10 @@
    "title": "Reservar un campo",
    "text": "Selección del día de la reserva.",
    "box": [
-    0.6487,
-    0.3389,
-    0.1239,
-    0.0585
+    0.6494,
+    0.3391,
+    0.1231,
+    0.0583
    ]
   },
   {
@@ -30,9 +30,9 @@
    "text": "Nota opcional y confirmación de la reserva.",
    "box": [
     0.0359,
-    0.7117,
-    0.4085,
-    0.0814
+    0.7116,
+    0.4067,
+    0.0806
    ]
   },
   {
@@ -41,8 +41,8 @@
    "text": "Tus reservas, con la opción de anularlas.",
    "box": [
     0.0359,
-    0.1177,
-    0.4017,
+    0.1175,
+    0.4018,
     0.0545
    ]
   }

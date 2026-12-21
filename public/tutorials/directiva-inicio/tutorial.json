@@ -7,10 +7,10 @@
    "title": "Inicio",
    "text": "Abre la invitación para dar acceso a la app a entrenadores y directivos del club.",
    "box": [
-    0.1171,
-    0.4186,
-    0.4214,
-    0.0652
+    0.1409,
+    0.4334,
+    0.386,
+    0.0456
    ]
   },
   {
@@ -18,10 +18,10 @@
    "title": "Inicio",
    "text": "Menú principal: acceso a todos los apartados del club, a tu cuenta y a los ajustes.",
    "box": [
-    0.6179,
-    0.064,
-    0.2923,
-    0.0569
+    0.7051,
+    0.0213,
+    0.1128,
+    0.0521
    ]
   },
   {
@@ -51,10 +51,10 @@
    "title": "En el campo hoy",
    "text": "«Pasar lista» abre la lista del entrenamiento para registrar la asistencia de cada jugador.",
    "box": [
-    0.6615,
-    0.6548,
-    0.3026,
-    0.0577
+    0.6621,
+    0.6547,
+    0.302,
+    0.0569
    ]
   },
   {
@@ -62,10 +62,10 @@
    "title": "En el campo hoy",
    "text": "«Lista pasada» indica que la asistencia de ese entrenamiento ya está registrada.",
    "box": [
-    0.5949,
-    0.1892,
-    0.3692,
-    0.0573
+    0.5951,
+    0.1891,
+    0.369,
+    0.0569
    ]
   },
   {

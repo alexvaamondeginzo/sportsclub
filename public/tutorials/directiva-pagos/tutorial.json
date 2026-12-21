@@ -8,9 +8,9 @@
    "text": "Las flechas cambian el mes que se muestra.",
    "box": [
     0.0359,
-    0.4562,
+    0.4566,
     0.1231,
-    0.0592
+    0.0583
    ]
   },
   {
@@ -30,9 +30,9 @@
    "text": "Crea un cobro puntual a uno o varios jugadores, por ejemplo una licencia, un torneo o material.",
    "box": [
     0.0359,
-    0.2543,
-    0.4188,
-    0.0719
+    0.2546,
+    0.4184,
+    0.0711
    ]
   },
   {
@@ -62,10 +62,10 @@
    "title": "Recibos",
    "text": "Recibos del mes, con búsqueda y filtro por estado: pendiente, pagado o pago parcial.",
    "box": [
-    0.0359,
-    0.2231,
-    0.7564,
-    0.1576
+    0.0462,
+    0.2279,
+    0.7359,
+    0.1126
    ]
   },
   {
@@ -95,10 +95,10 @@
    "title": "Gastos",
    "text": "Gastos del club con su factura y saldo de la temporada.",
    "box": [
-    0.0359,
-    0.2539,
-    0.8068,
-    0.1742
+    0.0462,
+    0.2587,
+    0.7863,
+    0.1647
    ]
   },
   {

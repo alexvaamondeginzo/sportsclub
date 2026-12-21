@@ -8,7 +8,7 @@
    "text": "Abre el formulario de alta de un jugador nuevo.",
    "box": [
     0.0359,
-    0.218,
+    0.2179,
     0.4573,
     0.0711
    ]
@@ -74,8 +74,8 @@
    "text": "Datos personales del jugador. Los cambios se aplican al pulsar «Guardar».",
    "box": [
     0.0359,
-    0.6442,
-    0.1889,
+    0.6441,
+    0.189,
     0.0545
    ]
   },
@@ -96,8 +96,8 @@
    "text": "Documentos del jugador (reconocimiento médico, licencia o seguro) con su fecha de caducidad.",
    "box": [
     0.0359,
-    0.1169,
-    0.3675,
+    0.117,
+    0.3677,
     0.0545
    ]
   },
@@ -107,8 +107,8 @@
    "text": "Equipo asignado, entrenador y cuota que paga el jugador.",
    "box": [
     0.0359,
-    0.4376,
-    0.4094,
+    0.4375,
+    0.4098,
     0.0545
    ]
   },
@@ -142,7 +142,7 @@
     0.1179,
     0.5213,
     0.3282,
-    0.0371
+    0.0367
    ]
   }
  ]

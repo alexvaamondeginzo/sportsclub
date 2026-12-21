@@ -19,7 +19,7 @@
    "text": "Opciones de respuesta de la encuesta.",
    "box": [
     0.1718,
-    0.5004,
+    0.5005,
     0.1615,
     0.0403
    ]
@@ -30,9 +30,9 @@
    "text": "«Votar» envía la respuesta. El club ve los resultados al instante.",
    "box": [
     0.0359,
-    0.6469,
-    0.2855,
-    0.0715
+    0.6474,
+    0.2844,
+    0.0711
    ]
   }
  ]

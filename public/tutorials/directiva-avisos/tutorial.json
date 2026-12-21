@@ -19,8 +19,8 @@
    "text": "Destinatarios: todo el club, un rol, un equipo o jugadores concretos. El aviso llega también a sus familias y entrenadores.",
    "box": [
     0.0359,
-    0.1177,
-    0.353,
+    0.1179,
+    0.3526,
     0.0569
    ]
   },
@@ -41,8 +41,8 @@
    "text": "Estado del aviso enviado: quién lo ha leído y resultados de la encuesta.",
    "box": [
     0.0359,
-    0.5466,
-    0.5085,
+    0.5467,
+    0.5087,
     0.0545
    ]
   }

@@ -96,11 +96,11 @@ function fit(px, iw, ih, k, b) {
 
   // Nothing found worth the name: keep the element's own box.
   if (t.w < 30 || t.h < 10 || t.w * t.h < 0.12 * orig.w * orig.h) return orig;
-  // Small controls (a button, a box to tick): their own box is right; only grow it if the letters stick out.
-  if (orig.w <= 200 && orig.h <= 70) {
-    const ax = Math.min(orig.x, t.x), ay = Math.min(orig.y, t.y);
-    t = { x: ax, y: ay, w: Math.max(orig.x + orig.w, t.x + t.w) - ax, h: Math.max(orig.y + orig.h, t.y + t.h) - ay };
-  }
+  // Small things (a button, a box to tick, a short text) are measured exactly when captured: their box stays.
+  if (orig.w <= 200 && orig.h <= 70) return orig;
+  // Over a photo everything looks drawn: there the box is not grown.
+  const spread = Math.max(...sur.map((a) => (a.length ? a[Math.floor(a.length * 0.9)] - a[Math.floor(a.length * 0.1)] : 0)));
+  if (spread > 40) return t;
   // No edge may cut through letters: each side moves out while the line just beyond it has something
   // drawn, until there are 2 px of empty space (a field's label right above it, the tail of a «g»…).
   const has = (fromX, toX, fromY, toY) => {
@@ -134,9 +134,46 @@ function fit(px, iw, ih, k, b) {
   return t;
 }
 
-const pad = (b) => {
-  const x = Math.max(1, b.x - PAD), y = Math.max(1, b.y - PAD);
-  const r = Math.min(W - 1, b.x + b.w + PAD), d = Math.min(H - 1, b.y + b.h + PAD);
+/**
+ * The margin around a box: PAD, or less if something else is drawn closer than
+ * that on any side (a label just above), so the highlight never runs over it.
+ * The same on all four sides.
+ */
+function margin(px, iw, ih, k, b) {
+  const at = (x, y) => (y * iw + x) * 3;
+  // Background: the colour just outside the box, at the farthest distance looked at.
+  const ring = [];
+  for (let x = Math.round(b.x * k); x < Math.round((b.x + b.w) * k); x += 3) {
+    const y = Math.round((b.y - PAD - 1) * k);
+    if (y >= 0 && x >= 0 && x < iw) ring.push(at(x, y));
+  }
+  const ref = ring.length ? ring[ring.length >> 1] : null;
+  if (ref === null) return PAD;
+  const bg = [px[ref], px[ref + 1], px[ref + 2]];
+  const drawn = (x0, x1, y0, y1) => {
+    let n = 0;
+    for (let y = Math.max(0, y0); y < Math.min(ih, y1); y++)
+      for (let x = Math.max(0, x0); x < Math.min(iw, x1); x++) {
+        const i = at(x, y);
+        if (Math.max(Math.abs(px[i] - bg[0]), Math.abs(px[i + 1] - bg[1]), Math.abs(px[i + 2] - bg[2])) > 34 && ++n >= 3) return true;
+      }
+    return false;
+  };
+  const X0 = Math.round(b.x * k), X1 = Math.round((b.x + b.w) * k), Y0 = Math.round(b.y * k), Y1 = Math.round((b.y + b.h) * k);
+  let free = PAD;
+  for (let d = 1; d <= PAD; d++) {
+    const s = Math.round(d * k), e = Math.round((d + 1) * k);
+    if (drawn(X0, X1, Y0 - e, Y0 - s) || drawn(X0, X1, Y1 + s, Y1 + e) || drawn(X0 - e, X0 - s, Y0, Y1) || drawn(X1 + s, X1 + e, Y0, Y1)) {
+      free = d - 1;
+      break;
+    }
+  }
+  return Math.max(2, free);
+}
+
+const pad = (b, m) => {
+  const x = Math.max(1, b.x - m), y = Math.max(1, b.y - m);
+  const r = Math.min(W - 1, b.x + b.w + m), d = Math.min(H - 1, b.y + b.h + m);
   return [x / W, y / H, (r - x) / W, (d - y) / H].map((v) => Math.round(v * 10000) / 10000);
 };
 
@@ -167,7 +204,7 @@ for (const [id, [take, section, profile]] of Object.entries(TUTORIALS)) {
     for (const c of shot.callouts) {
       let box = c.box ? fit(px, info.width, info.height, k, c.box) : null;
       if (box && box.y + box.h - Math.max(box.y, NAV_TOP) > box.h / 2) box = null;
-      steps.push({ image, title: shot.title, text: c.text, box: box ? pad(box) : null });
+      steps.push({ image, title: shot.title, text: c.text, box: box ? pad(box, margin(px, info.width, info.height, k, box)) : null });
     }
   }
   writeFileSync(path.join(out, "tutorial.json"), JSON.stringify({ section, profile, steps }, null, 1) + "\n");
