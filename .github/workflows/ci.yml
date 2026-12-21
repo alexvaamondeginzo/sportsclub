@@ -17,7 +17,7 @@ jobs:
     name: Lint, types, unit tests and build
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -46,7 +46,7 @@ jobs:
     name: Secret scan
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # the whole history: a key removed later is still leaked
       - name: gitleaks (no key, token or password anywhere in the history)
@@ -69,7 +69,7 @@ jobs:
       PGPORT: 54322
       PGUSER: postgres
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Install PostgreSQL ${{ matrix.pg }} and pgTAP
         run: |
           sudo apt-get update -qq
@@ -92,7 +92,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 22
