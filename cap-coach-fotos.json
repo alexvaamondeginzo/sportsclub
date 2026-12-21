@@ -1,0 +1,34 @@
+{
+  "frames": 2,
+  "shots": [
+    {
+      "title": "Nuevo álbum",
+      "callouts": [
+        {
+          "text": "Datos del álbum: título, fecha y equipo.",
+          "box": {
+            "x": 20,
+            "y": 752.40625,
+            "w": 146.984375,
+            "h": 48
+          }
+        }
+      ]
+    },
+    {
+      "title": "Subir fotos",
+      "callouts": [
+        {
+          "text": "Subida de fotos: permite seleccionar varias a la vez. Se eliminan los datos de ubicación de cada foto.",
+          "box": {
+            "x": 20,
+            "y": 423.515625,
+            "w": 156.984375,
+            "h": 48
+          }
+        }
+      ]
+    }
+  ],
+  "missing": []
+}

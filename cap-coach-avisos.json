@@ -1,0 +1,48 @@
+{
+  "frames": 3,
+  "shots": [
+    {
+      "title": "Nuevo aviso",
+      "callouts": [
+        {
+          "text": "Título y texto del aviso.",
+          "box": {
+            "x": 20,
+            "y": 367.46875,
+            "w": 350,
+            "h": 48
+          }
+        }
+      ]
+    },
+    {
+      "title": "Destinatarios",
+      "callouts": [
+        {
+          "text": "Al elegir un equipo, el aviso llega a sus jugadores, sus familias y sus entrenadores.",
+          "box": {
+            "x": 132,
+            "y": 227.46875,
+            "w": 20,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "title": "Aviso enviado",
+      "callouts": [
+        {
+          "text": "Estado del aviso enviado: quién lo ha leído.",
+          "box": {
+            "x": 20,
+            "y": 418.390625,
+            "w": 186.390625,
+            "h": 34
+          }
+        }
+      ]
+    }
+  ],
+  "missing": []
+}

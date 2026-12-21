@@ -1,0 +1,66 @@
+{
+  "frames": 3,
+  "shots": [
+    {
+      "title": "Jugadores",
+      "callouts": [
+        {
+          "text": "Busca jugadores por nombre o apellidos.",
+          "box": {
+            "x": 20,
+            "y": 308.421875,
+            "w": 350,
+            "h": 44
+          }
+        },
+        {
+          "text": "Filtra la lista por equipo, categoría, nivel o estado.",
+          "box": {
+            "x": 20,
+            "y": 392.421875,
+            "w": 350,
+            "h": 44
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ficha del jugador",
+      "callouts": [
+        {
+          "text": "Contacto de emergencia e información de salud del jugador.",
+          "box": {
+            "x": 20,
+            "y": 104.515625,
+            "w": 215.53125,
+            "h": 34
+          }
+        }
+      ]
+    },
+    {
+      "title": "Nueva observación",
+      "callouts": [
+        {
+          "text": "Notas sobre el jugador. Solo son visibles para el equipo técnico.",
+          "box": {
+            "x": 20,
+            "y": 221.515625,
+            "w": 350,
+            "h": 65
+          }
+        },
+        {
+          "text": "Al guardar, la nota queda registrada en la ficha con su fecha.",
+          "box": {
+            "x": 20,
+            "y": 298.515625,
+            "w": 211.421875,
+            "h": 48
+          }
+        }
+      ]
+    }
+  ],
+  "missing": []
+}

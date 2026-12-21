@@ -1,0 +1,71 @@
+{
+  "frames": 4,
+  "shots": [
+    {
+      "title": "Convocatoria",
+      "callouts": [
+        {
+          "text": "Casilla «Convocado»: incluye al jugador en la convocatoria del partido.",
+          "box": {
+            "x": 188,
+            "y": 222.328125,
+            "w": 20,
+            "h": 20
+          }
+        },
+        {
+          "text": "Casilla «Titular»: indica que el jugador forma parte de la alineación inicial.",
+          "box": {
+            "x": 302,
+            "y": 222.328125,
+            "w": 20,
+            "h": 20
+          }
+        }
+      ]
+    },
+    {
+      "title": "Guardar la convocatoria",
+      "callouts": [
+        {
+          "text": "La convocatoria guardada es visible en la app para la familia de cada jugador convocado.",
+          "box": {
+            "x": 20,
+            "y": 540.328125,
+            "w": 221.609375,
+            "h": 48
+          }
+        }
+      ]
+    },
+    {
+      "title": "Partido en directo",
+      "callouts": [
+        {
+          "text": "Modo directo: registra goles, tarjetas, cambios y notas con su minuto durante el partido.",
+          "box": {
+            "x": 20,
+            "y": 200.296875,
+            "w": 259,
+            "h": 40
+          }
+        }
+      ]
+    },
+    {
+      "title": "Estadísticas",
+      "callouts": [
+        {
+          "text": "Estadísticas de la temporada: balance, goles, rachas, minutos jugados y goleadores.",
+          "box": {
+            "x": 20,
+            "y": 190.296875,
+            "w": 280.25,
+            "h": 65
+          }
+        }
+      ]
+    }
+  ],
+  "missing": []
+}

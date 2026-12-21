@@ -1,0 +1,177 @@
+{
+  "frames": 9,
+  "shots": [
+    {
+      "title": "Calendario semanal",
+      "callouts": [
+        {
+          "text": "Entrenamientos de tus equipos con hora, campo y asistentes previstos. Al pulsar uno se abre el detalle.",
+          "box": {
+            "x": 20,
+            "y": 662.59375,
+            "w": 350,
+            "h": 71
+          }
+        },
+        {
+          "text": "Crea un entrenamiento puntual fuera del horario habitual.",
+          "box": {
+            "x": 20,
+            "y": 167.8125,
+            "w": 150.171875,
+            "h": 48
+          }
+        },
+        {
+          "text": "Accesos a tus equipos, asistencia, horas, biblioteca de ejercicios, evaluaciones, lesiones y pizarra.",
+          "box": {
+            "x": 0,
+            "y": 239.8125,
+            "w": 390,
+            "h": 34.5
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pasar lista",
+      "callouts": [
+        {
+          "text": "Estado de asistencia de cada jugador: presente, tarde, justificado o ausente.",
+          "box": {
+            "x": 20,
+            "y": 262.8125,
+            "w": 350,
+            "h": 48
+          }
+        },
+        {
+          "text": "Los jugadores cuya familia ha avisado de que no asistirán aparecen ya marcados.",
+          "box": {
+            "x": 20,
+            "y": 189.21875,
+            "w": 350,
+            "h": 138.59375
+          }
+        }
+      ]
+    },
+    {
+      "title": "Guardar la lista",
+      "callouts": [
+        {
+          "text": "«Guardar» registra la asistencia y suma automáticamente tus horas.",
+          "box": {
+            "x": 20,
+            "y": 560.34375,
+            "w": 186.609375,
+            "h": 56
+          }
+        }
+      ]
+    },
+    {
+      "title": "Plan de la sesión",
+      "callouts": [
+        {
+          "text": "Plan de la sesión: ejercicios de la biblioteca con su parte del entrenamiento y su duración.",
+          "box": {
+            "x": 20,
+            "y": 518.09375,
+            "w": 165.53125,
+            "h": 48
+          }
+        }
+      ]
+    },
+    {
+      "title": "Evaluar a un jugador",
+      "callouts": [
+        {
+          "text": "Puntuación del 1 al 5 en técnica, táctica, condición física, actitud y trabajo en equipo.",
+          "box": {
+            "x": 20,
+            "y": 6.96875,
+            "w": 350,
+            "h": 160.78125
+          }
+        },
+        {
+          "text": "Comentario de la evaluación, visible para la familia cuando se publica.",
+          "box": {
+            "x": 20,
+            "y": 603.3125,
+            "w": 350,
+            "h": 65
+          }
+        }
+      ]
+    },
+    {
+      "title": "Publicar la evaluación",
+      "callouts": [
+        {
+          "text": "«Publicar» hace visible la evaluación en el seguimiento de la familia. Como borrador solo la ve el equipo técnico.",
+          "box": {
+            "x": 20,
+            "y": 520.3125,
+            "w": 235.328125,
+            "h": 48
+          }
+        }
+      ]
+    },
+    {
+      "title": "Nueva lesión",
+      "callouts": [
+        {
+          "text": "Registro de una lesión: jugador, tipo de lesión y zona.",
+          "box": {
+            "x": 20,
+            "y": 220.21875,
+            "w": 350,
+            "h": 48
+          }
+        },
+        {
+          "text": "Mientras la lesión está activa, el jugador figura como no disponible al pasar lista y al convocar.",
+          "box": {
+            "x": 20,
+            "y": 758.21875,
+            "w": 167.53125,
+            "h": 48
+          }
+        }
+      ]
+    },
+    {
+      "title": "Mis horas",
+      "callouts": [
+        {
+          "text": "Registro de horas. Las de entrenamiento se suman al pasar lista; aquí se añaden otras horas de trabajo.",
+          "box": {
+            "x": 20,
+            "y": 171.296875,
+            "w": 279.25,
+            "h": 86
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pizarra",
+      "callouts": [
+        {
+          "text": "Pizarra táctica: permite mover fichas, dibujar flechas y guardar jugadas.",
+          "box": {
+            "x": 20,
+            "y": 174.296875,
+            "w": 297.25,
+            "h": 65
+          }
+        }
+      ]
+    }
+  ],
+  "missing": []
+}

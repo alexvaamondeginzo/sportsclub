@@ -1,0 +1,57 @@
+{
+  "frames": 3,
+  "shots": [
+    {
+      "title": "Inicio",
+      "callouts": [
+        {
+          "text": "Menú principal: apartados disponibles para tu perfil y acceso a tu cuenta.",
+          "box": {
+            "x": 277,
+            "y": 20,
+            "w": 40,
+            "h": 40
+          }
+        }
+      ]
+    },
+    {
+      "title": "Resumen del día",
+      "callouts": [
+        {
+          "text": "Entrenamientos de hoy y cuántos están pendientes de pasar lista.",
+          "box": {
+            "x": 20,
+            "y": 185.015625,
+            "w": 175,
+            "h": 90.59375
+          }
+        },
+        {
+          "text": "Avisos pendientes de leer.",
+          "box": {
+            "x": 216,
+            "y": 185.015625,
+            "w": 154,
+            "h": 90.59375
+          }
+        }
+      ]
+    },
+    {
+      "title": "En el campo hoy",
+      "callouts": [
+        {
+          "text": "«Pasar lista» abre la lista del entrenamiento para registrar la asistencia.",
+          "box": {
+            "x": 264.234375,
+            "y": 322.1875,
+            "w": 105.765625,
+            "h": 36
+          }
+        }
+      ]
+    }
+  ],
+  "missing": []
+}
