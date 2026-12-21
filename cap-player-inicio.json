@@ -1,0 +1,66 @@
+{
+  "frames": 3,
+  "shots": [
+    {
+      "title": "Inicio",
+      "callouts": [
+        {
+          "text": "Menú principal: apartados del club y acceso a tu cuenta.",
+          "box": {
+            "x": 277,
+            "y": 20,
+            "w": 40,
+            "h": 40
+          }
+        }
+      ]
+    },
+    {
+      "title": "Resumen del día",
+      "callouts": [
+        {
+          "text": "Próximo entrenamiento, con la opción de avisar si no vas a asistir.",
+          "box": {
+            "x": 69,
+            "y": 325.40625,
+            "w": 138.5625,
+            "h": 36
+          }
+        },
+        {
+          "text": "Pagos pendientes con el club, si los hay.",
+          "box": {
+            "x": 20,
+            "y": 402.40625,
+            "w": 69,
+            "h": 43
+          }
+        },
+        {
+          "text": "Avisos pendientes de leer.",
+          "box": {
+            "x": 20,
+            "y": 555.59375,
+            "w": 45,
+            "h": 17
+          }
+        }
+      ]
+    },
+    {
+      "title": "Próximos entrenamientos",
+      "callouts": [
+        {
+          "text": "Por defecto figuras como asistente. Si no puedes ir, avisa antes de que empiece el entrenamiento.",
+          "box": {
+            "x": 231.4375,
+            "y": 342.4375,
+            "w": 138.5625,
+            "h": 36
+          }
+        }
+      ]
+    }
+  ],
+  "missing": []
+}
