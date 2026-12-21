@@ -87,7 +87,7 @@ test("cap-player-inicio", async ({ browser }) => {
   );
   await s.shot(
     "Próximos entrenamientos",
-    [[page.getByRole("button", { name: /^Avisar que no va/ }).first(), "Por defecto figuras como asistente. Si no puedes ir, avisa antes de que empiece el entrenamiento."]],
+    [[page.getByRole("button", { name: /^Avisar que no va/ }), "Por defecto figuras como asistente. Si no puedes ir, avisa antes de que empiece el entrenamiento."]],
     () => s.top(H(page, /Próximos entrenamientos/)),
   );
   s.done();

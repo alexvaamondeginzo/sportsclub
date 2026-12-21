@@ -28,7 +28,12 @@
    "image": "01.webp",
    "title": "Calendario semanal",
    "text": "Cada entrenamiento muestra la hora, el campo, el entrenador y los asistentes previstos. Al pulsarlo se abre el detalle.",
-   "box": null
+   "box": [
+    0.0419,
+    0.6185,
+    0.9214,
+    0.064
+   ]
   },
   {
    "image": "02.webp",

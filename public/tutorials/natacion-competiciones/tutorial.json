@@ -16,7 +16,7 @@
   {
    "image": "02.webp",
    "title": "Apunta las marcas",
-   "text": "Elige al nadador y la prueba.",
+   "text": "Selección del nadador y de la prueba en la que compite.",
    "box": [
     0.0359,
     0.2346,
@@ -38,7 +38,7 @@
   {
    "image": "03.webp",
    "title": "Marcas personales",
-   "text": "La mejor marca de cada nadador en cada prueba.",
+   "text": "Mejor marca de cada nadador en cada prueba, actualizada con cada resultado registrado.",
    "box": [
     0.0385,
     0.2346,

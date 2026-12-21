@@ -61,7 +61,12 @@
    "image": "03.webp",
    "title": "En el campo hoy",
    "text": "«Lista pasada» indica que la asistencia de ese entrenamiento ya está registrada.",
-   "box": null
+   "box": [
+    0.5949,
+    0.1892,
+    0.3692,
+    0.0573
+   ]
   },
   {
    "image": "04.webp",
