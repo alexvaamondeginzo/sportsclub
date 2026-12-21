@@ -1,0 +1,45 @@
+{
+ "section": "Fotos",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Nuevo álbum",
+   "text": "Crea un álbum indicando título, fecha y equipo.",
+   "box": null
+  },
+  {
+   "image": "02.webp",
+   "title": "Subir fotos",
+   "text": "Subida de fotos: permite seleccionar varias a la vez. Se eliminan los datos de ubicación de cada foto.",
+   "box": [
+    0.0359,
+    0.5347,
+    0.4333,
+    0.0711
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Álbum",
+   "text": "Los vídeos se añaden mediante un enlace de YouTube o Vimeo.",
+   "box": [
+    0.0359,
+    0.3231,
+    0.9282,
+    0.049
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Álbum",
+   "text": "Fotos del álbum, visibles para las familias en la app.",
+   "box": [
+    0.0359,
+    0.6248,
+    0.1915,
+    0.0545
+   ]
+  }
+ ]
+}

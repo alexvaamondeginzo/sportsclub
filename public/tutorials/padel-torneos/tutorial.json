@@ -1,0 +1,61 @@
+{
+ "section": "Torneos",
+ "profile": "Pádel",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Torneos",
+   "text": "Crea un torneo con formato de cuadro, liga o americano.",
+   "box": [
+    0.0359,
+    0.2389,
+    0.4338,
+    0.0711
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Nuevo torneo",
+   "text": "Nombre y formato del torneo.",
+   "box": [
+    0.0359,
+    0.2757,
+    0.9282,
+    0.0506
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Nuevo torneo",
+   "text": "Modalidad individual o por parejas, con fechas, plazas y precio de inscripción.",
+   "box": [
+    0.0359,
+    0.5178,
+    0.9282,
+    0.09
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Torneo creado",
+   "text": "El torneo se crea como borrador. Después se inscriben las parejas, se abren las inscripciones y se realiza el sorteo.",
+   "box": [
+    0.0359,
+    0.2239,
+    0.2461,
+    0.0545
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Ranking",
+   "text": "Rankings individual, de dobles por jugador y por parejas, con los partidos disputados.",
+   "box": [
+    0.0436,
+    0.2231,
+    0.7957,
+    0.0932
+   ]
+  }
+ ]
+}

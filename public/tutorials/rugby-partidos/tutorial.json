@@ -1,0 +1,72 @@
+{
+ "section": "Partidos",
+ "profile": "Rugby",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Nuevo partido",
+   "text": "Datos del partido: rival, si se juega en casa o fuera, fecha, hora, equipo y competición.",
+   "box": [
+    0.0359,
+    0.3811,
+    0.9282,
+    0.0904
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Convocatoria",
+   "text": "Convocatoria: se marcan los convocados y los titulares y se pulsa «Guardar».",
+   "box": [
+    0.0359,
+    0.1168,
+    0.4197,
+    0.0545
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Resultado",
+   "text": "Marcador de cada parte.",
+   "box": [
+    0.0385,
+    0.1868,
+    0.6726,
+    0.0399
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Estadísticas de cada jugador",
+   "text": "Estadísticas por jugador: ensayos, conversiones, golpes de castigo, drops y tarjetas.",
+   "box": [
+    0.0393,
+    0.1805,
+    0.9205,
+    0.0462
+   ]
+  },
+  {
+   "image": "05.webp",
+   "title": "Partido en directo",
+   "text": "Registro de ensayos, conversiones, golpes de castigo y drops. El marcador se actualiza automáticamente.",
+   "box": [
+    0.0359,
+    0.4908,
+    0.3595,
+    0.0806
+   ]
+  },
+  {
+   "image": "06.webp",
+   "title": "Conmociones",
+   "text": "Registro de golpes en la cabeza y seguimiento del protocolo de vuelta al juego hasta el alta médica.",
+   "box": [
+    0.0393,
+    0.2374,
+    0.806,
+    0.064
+   ]
+  }
+ ]
+}

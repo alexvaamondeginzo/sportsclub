@@ -1,0 +1,61 @@
+{
+ "section": "Partidos",
+ "profile": "Entrenador",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Convocatoria",
+   "text": "Casilla «Convocado»: incluye al jugador en la convocatoria del partido.",
+   "box": [
+    0.4667,
+    0.2563,
+    0.0821,
+    0.0379
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Convocatoria",
+   "text": "Casilla «Titular»: indica que el jugador forma parte de la alineación inicial.",
+   "box": [
+    0.759,
+    0.2563,
+    0.0821,
+    0.0379
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Guardar la convocatoria",
+   "text": "La convocatoria guardada es visible en la app para la familia de cada jugador convocado.",
+   "box": [
+    0.0359,
+    0.6327,
+    0.6,
+    0.0711
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Partido en directo",
+   "text": "Modo directo: registra goles, tarjetas, cambios y notas con su minuto durante el partido.",
+   "box": [
+    0.0359,
+    0.2299,
+    0.6957,
+    0.0616
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Estadísticas",
+   "text": "Estadísticas de la temporada: balance, goles, rachas, minutos jugados y goleadores.",
+   "box": [
+    0.0402,
+    0.2251,
+    0.741,
+    0.0715
+   ]
+  }
+ ]
+}

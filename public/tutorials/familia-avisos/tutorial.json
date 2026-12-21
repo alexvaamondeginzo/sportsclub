@@ -1,0 +1,39 @@
+{
+ "section": "Avisos",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Avisos",
+   "text": "Avisos del club y del entrenador. Al pulsar uno se abre completo.",
+   "box": [
+    0.0359,
+    0.3957,
+    0.8205,
+    0.1647
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Responder a la encuesta",
+   "text": "Opciones de respuesta de la encuesta.",
+   "box": [
+    0.1718,
+    0.5005,
+    0.1615,
+    0.0403
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Responder a la encuesta",
+   "text": "«Votar» envía la respuesta. El club ve los resultados al instante.",
+   "box": [
+    0.0359,
+    0.6474,
+    0.2844,
+    0.0711
+   ]
+  }
+ ]
+}

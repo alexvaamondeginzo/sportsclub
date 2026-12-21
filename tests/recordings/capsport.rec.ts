@@ -16,22 +16,22 @@ const nextSaturday = () => {
 };
 
 for (const [slug, rival, buttons, periods, live, stats] of [
-  ["cb-marea", "CB Puerto Alto", ["Triple", "Canasta de 2"], "El marcador de cada cuarto y de la prórroga.", "Tiros libres, canastas de 2 y triples: un toque y el marcador se suma solo.", "Por jugador: minutos, tiros libres, canastas de 2, triples, asistencias y faltas."],
-  ["cv-oleaje", "CV Costa Norte", ["Punto", "Punto"], "Los puntos de cada set.", "Un toque por punto, del equipo o del rival: el marcador se lleva solo.", "Por jugador: minutos y puntos."],
-  ["cr-titanes", "Atlético Faro RC", ["Ensayo", "Conversión"], "El marcador de cada parte.", "Ensayo, conversión, golpe o drop: un toque y el marcador se suma solo.", "Por jugador: ensayos, conversiones, golpes de castigo, drops y tarjetas."],
+  ["cb-marea", "CB Puerto Alto", ["Triple", "Canasta de 2"], "Marcador por cuartos y prórroga.", "Registro de tiros libres, canastas de 2 y triples. El marcador se actualiza automáticamente.", "Estadísticas por jugador: minutos, tiros libres, canastas de 2, triples, asistencias y faltas."],
+  ["cv-oleaje", "CV Costa Norte", ["Punto", "Punto"], "Puntos de cada set.", "Registro de cada punto, propio o del rival. El marcador se actualiza automáticamente.", "Estadísticas por jugador: minutos y puntos."],
+  ["cr-titanes", "Atlético Faro RC", ["Ensayo", "Conversión"], "Marcador de cada parte.", "Registro de ensayos, conversiones, golpes de castigo y drops. El marcador se actualiza automáticamente.", "Estadísticas por jugador: ensayos, conversiones, golpes de castigo, drops y tarjetas."],
 ] as const) {
   test(`cap-sport-${slug}`, async ({ browser }) => {
     const base = `/club/${slug}`;
     const { ctx, page } = await signIn(browser, club(slug).admin.email);
     const s = new Shots(page, `cap-sport-${slug}`);
     await s.go(`${base}/competicion/nuevo`);
-    await s.shot("Nuevo partido", [[page.getByRole("textbox", { name: "Rival" }), "Rival, en casa o fuera, día, hora, equipo y competición."]], async () => {
+    await s.shot("Nuevo partido", [[page.getByRole("textbox", { name: "Rival" }), "Datos del partido: rival, si se juega en casa o fuera, fecha, hora, equipo y competición."]], async () => {
       await page.getByRole("textbox", { name: "Rival" }).fill(rival);
       await page.getByLabel("Día").fill(nextSaturday());
       await page.getByRole("combobox", { name: /Equipo|Grupo/ }).selectOption({ index: 1 });
       await page.getByRole("textbox", { name: /Competición/ }).fill("Liga");
     });
-    await s.shot("La convocatoria", [[H(page, "Convocatoria"), "Marca a los convocados y a los titulares, y guarda."]], async () => {
+    await s.shot("Convocatoria", [[H(page, "Convocatoria"), "Convocatoria: se marcan los convocados y los titulares y se pulsa «Guardar»."]], async () => {
       await page.getByRole("button", { name: "Crear partido" }).click();
       await page.waitForURL(/\/partido\/[0-9a-f-]{36}/);
       await s.settle(600);
@@ -41,7 +41,7 @@ for (const [slug, rival, buttons, periods, live, stats] of [
       await s.settle(1200);
       await s.top(H(page, "Convocatoria"));
     });
-    await s.shot("El resultado", [[page.getByText(/Marcador por/).first(), periods]], async () => {
+    await s.shot("Resultado", [[page.getByText(/Marcador por/).first(), periods]], async () => {
       await page.getByRole("combobox", { name: "Estado" }).selectOption("played");
       await s.top(page.getByText(/Marcador por/).first(), 160);
     });
@@ -58,7 +58,7 @@ for (const [slug, rival, buttons, periods, live, stats] of [
       await s.top(page.getByRole("button", { name: buttons[0], exact: true }).first(), 420);
     });
     if (slug === "cr-titanes") {
-      await s.shot("Conmociones", [[page.locator("main h1").first(), "Apunta cada golpe en la cabeza y sigue la vuelta al juego hasta el alta médica."]], async () => {
+      await s.shot("Conmociones", [[page.locator("main h1").first(), "Registro de golpes en la cabeza y seguimiento del protocolo de vuelta al juego hasta el alta médica."]], async () => {
         await page.goto(`${base}/competicion`);
         await s.open(chip(page, "Conmociones"));
       });
@@ -79,7 +79,7 @@ for (const [slug, meet, word] of [
     await s.go(`${base}/competicion/nuevo`);
     await s.shot(
       "Nueva competición",
-      [[page.getByRole("textbox", { name: "Nombre" }), slug === "cn-corales" ? "Nombre, día, piscina de 25 o 50 metros y lugar." : "Nombre, día y lugar."]],
+      [[page.getByRole("textbox", { name: "Nombre" }), slug === "cn-corales" ? "Datos de la competición: nombre, fecha, piscina de 25 o 50 metros y lugar." : "Datos de la competición: nombre, fecha y lugar."]],
       async () => {
         await page.getByRole("textbox", { name: "Nombre" }).fill(meet);
         await page.getByLabel("Día").fill(nextSaturday());
@@ -90,8 +90,8 @@ for (const [slug, meet, word] of [
     await s.shot(
       slug === "cn-corales" ? "Apunta las marcas" : "Apunta las notas",
       [
-        [form.getByRole("combobox", { name: "Deportista" }), `Elige al ${word} y la prueba.`],
-        [form.getByRole("textbox").first(), slug === "cn-corales" ? "Su tiempo y su puesto, y añade la marca." : "Su nota y su puesto, y añade la marca."],
+        [form.getByRole("combobox", { name: "Deportista" }), `Selección del ${word} y de la prueba en la que compite.`],
+        [form.getByRole("textbox").first(), slug === "cn-corales" ? "Resultado de cada nadador: tiempo y puesto. Se puede registrar como marca." : "Resultado de cada gimnasta: nota y puesto. Se puede registrar como marca."],
       ],
       async () => {
         await page.getByRole("button", { name: "Crear competición" }).click();
@@ -104,13 +104,13 @@ for (const [slug, meet, word] of [
         await s.top(form.getByRole("combobox", { name: "Deportista" }), 220);
       },
     );
-    await s.shot("Marcas personales", [[page.locator("main h1").first(), `La mejor marca de cada ${word} en cada prueba.`]], async () => {
+    await s.shot("Marcas personales", [[page.locator("main h1").first(), `Mejor marca de cada ${word} en cada prueba, actualizada con cada resultado registrado.`]], async () => {
       await form.getByRole("button", { name: "Añadir marca" }).click();
       await s.settle(1200);
       await page.goto(`${base}/competicion`);
       await s.open(chip(page, "Marcas personales"));
     });
-    await s.shot("Mínimas", [[page.locator("main h1").first(), "Lo que pide cada campeonato. Quien llega sale con la etiqueta «Mínima»."]], async () => {
+    await s.shot("Mínimas", [[page.locator("main h1").first(), "Marcas mínimas de cada campeonato. Los deportistas que las alcanzan aparecen con la etiqueta «Mínima»."]], async () => {
       await page.goto(`${base}/competicion`);
       await s.open(chip(page, "Mínimas"));
     });
@@ -124,12 +124,12 @@ test("cap-sport-padel-brisa", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, club("padel-brisa").admin.email);
   const s = new Shots(page, "cap-sport-padel-brisa");
   await s.go(`${base}/torneos`);
-  await s.shot("Torneos", [[main(page, "Nuevo torneo"), "Crea un torneo: cuadro, liga o americano."]]);
+  await s.shot("Torneos", [[main(page, "Nuevo torneo"), "Crea un torneo con formato de cuadro, liga o americano."]]);
   await s.shot(
     "Nuevo torneo",
     [
-      [page.getByRole("textbox", { name: "Nombre" }), "Nombre y formato."],
-      [page.getByRole("combobox", { name: "Se juega" }), "Individual o por parejas, con sus fechas, plazas y precio de inscripción."],
+      [page.getByRole("textbox", { name: "Nombre" }), "Nombre y formato del torneo."],
+      [page.getByRole("combobox", { name: "Se juega" }), "Modalidad individual o por parejas, con fechas, plazas y precio de inscripción."],
     ],
     async () => {
       await page.goto(`${base}/torneos/new`);
@@ -137,7 +137,7 @@ test("cap-sport-padel-brisa", async ({ browser }) => {
       await s.top(page.getByRole("textbox", { name: "Nombre" }), 220);
     },
   );
-  await s.shot("Tu torneo", [[H(page, /Gestión/), "Se crea como borrador: inscribe parejas, abre las inscripciones y haz el sorteo cuando quieras."]], async () => {
+  await s.shot("Torneo creado", [[H(page, /Gestión/), "El torneo se crea como borrador. Después se inscriben las parejas, se abren las inscripciones y se realiza el sorteo."]], async () => {
     const d = nextSaturday();
     await page.getByLabel("Empieza").fill(d);
     await page.getByLabel("Termina").fill(d);
@@ -146,7 +146,7 @@ test("cap-sport-padel-brisa", async ({ browser }) => {
     await s.settle(800);
     await s.top(H(page, /Gestión/), 200);
   });
-  await s.shot("Ranking", [[page.locator("main h1").first(), "Individual, dobles por jugador y por parejas, con los partidos que se juegan."]], async () => {
+  await s.shot("Ranking", [[page.locator("main h1").first(), "Rankings individual, de dobles por jugador y por parejas, con los partidos disputados."]], async () => {
     await page.goto(`${base}/torneos`);
     await s.open(chip(page, "Ranking"));
   });

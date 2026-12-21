@@ -1,0 +1,149 @@
+{
+ "section": "Jugadores",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Jugadores",
+   "text": "Abre el formulario de alta de un jugador nuevo.",
+   "box": [
+    0.0359,
+    0.2179,
+    0.4573,
+    0.0711
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Jugadores",
+   "text": "Opciones para importar jugadores desde un archivo Excel y gestionar las inscripciones online.",
+   "box": [
+    0.0359,
+    0.3033,
+    0.9615,
+    0.0545
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Jugadores",
+   "text": "Busca jugadores por nombre o apellidos.",
+   "box": [
+    0.0359,
+    0.4566,
+    0.9282,
+    0.0482
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Filtros",
+   "text": "Filtra la lista por categoría, nivel, equipo o estado.",
+   "box": [
+    0.0359,
+    0.1785,
+    0.9282,
+    0.0466
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Filtros",
+   "text": "Cada fila muestra la edad, la categoría, el equipo y la familia del jugador. Al pulsarla se abre su ficha.",
+   "box": [
+    0.0376,
+    0.6619,
+    0.4564,
+    0.0375
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Ficha del jugador",
+   "text": "Datos básicos del jugador: edad, fecha de nacimiento y fecha de alta en el club.",
+   "box": [
+    0.0368,
+    0.2077,
+    0.7632,
+    0.0486
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Ficha del jugador",
+   "text": "Datos personales del jugador. Los cambios se aplican al pulsar «Guardar».",
+   "box": [
+    0.0359,
+    0.6441,
+    0.189,
+    0.0545
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Emergencia y salud",
+   "text": "Contacto de emergencia e información médica: alergias, enfermedades y medicación.",
+   "box": [
+    0.0385,
+    0.1268,
+    0.5786,
+    0.0383
+   ]
+  },
+  {
+   "image": "05.webp",
+   "title": "Documentos",
+   "text": "Documentos del jugador (reconocimiento médico, licencia o seguro) con su fecha de caducidad.",
+   "box": [
+    0.0359,
+    0.117,
+    0.3677,
+    0.0545
+   ]
+  },
+  {
+   "image": "06.webp",
+   "title": "Equipo y cuota",
+   "text": "Equipo asignado, entrenador y cuota que paga el jugador.",
+   "box": [
+    0.0359,
+    0.4375,
+    0.4098,
+    0.0545
+   ]
+  },
+  {
+   "image": "07.webp",
+   "title": "Observaciones",
+   "text": "Notas internas del equipo técnico sobre el jugador. No son visibles para la familia.",
+   "box": [
+    0.0359,
+    0.2729,
+    0.9282,
+    0.0731
+   ]
+  },
+  {
+   "image": "08.webp",
+   "title": "Invitar a la familia",
+   "text": "Correo del padre, madre o tutor. Al enviarlo, recibe una invitación para acceder a la app.",
+   "box": [
+    0.0393,
+    0.1339,
+    0.6171,
+    0.0391
+   ]
+  },
+  {
+   "image": "08.webp",
+   "title": "Invitar a la familia",
+   "text": "«Puede gestionar» permite a la familia firmar consentimientos y responder a convocatorias. Sin esta opción, solo puede consultar.",
+   "box": [
+    0.1179,
+    0.5213,
+    0.3282,
+    0.0367
+   ]
+  }
+ ]
+}

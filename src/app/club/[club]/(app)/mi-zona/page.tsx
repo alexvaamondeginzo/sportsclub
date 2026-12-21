@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { Check, Lock } from "lucide-react";
 import { SectionTitle } from "@/components/layout/page-header";
 import { cn } from "@/lib/utils";
+import { TutorialButton } from "@/modules/tutorials/components/tutorial-button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser, isPlatformAdmin } from "@/core/auth/session";
@@ -96,6 +97,7 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
                 Invitar al equipo
               </Link>
             ) : null}
+            <TutorialButton />
           </div>
         </div>
       </section>

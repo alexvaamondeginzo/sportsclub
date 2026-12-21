@@ -1,0 +1,28 @@
+{
+ "section": "Protección y ayuda",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Protección y ayuda",
+   "text": "Delegado de protección del club y teléfonos de ayuda.",
+   "box": [
+    0.0385,
+    0.1173,
+    0.7504,
+    0.0525
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Comunicar una preocupación",
+   "text": "Formulario confidencial para comunicar una preocupación. Solo lo lee el delegado de protección del club.",
+   "box": [
+    0.0359,
+    0.3009,
+    0.9282,
+    0.2002
+   ]
+  }
+ ]
+}

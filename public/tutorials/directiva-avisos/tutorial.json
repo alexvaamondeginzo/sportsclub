@@ -1,0 +1,50 @@
+{
+ "section": "Avisos",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Nuevo aviso",
+   "text": "Título y texto del aviso.",
+   "box": [
+    0.0359,
+    0.4498,
+    0.9282,
+    0.049
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Destinatarios",
+   "text": "Destinatarios: todo el club, un rol, un equipo o jugadores concretos. El aviso llega también a sus familias y entrenadores.",
+   "box": [
+    0.0359,
+    0.1179,
+    0.3526,
+    0.0569
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Encuesta",
+   "text": "Encuesta opcional: los destinatarios responden eligiendo una de las opciones.",
+   "box": [
+    0.0923,
+    0.282,
+    0.8718,
+    0.09
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Aviso enviado",
+   "text": "Estado del aviso enviado: quién lo ha leído y resultados de la encuesta.",
+   "box": [
+    0.0359,
+    0.5467,
+    0.5087,
+    0.0545
+   ]
+  }
+ ]
+}

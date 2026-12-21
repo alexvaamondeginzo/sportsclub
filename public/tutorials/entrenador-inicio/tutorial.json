@@ -1,0 +1,50 @@
+{
+ "section": "Inicio",
+ "profile": "Entrenador",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Inicio",
+   "text": "Menú principal: apartados disponibles para tu perfil y acceso a tu cuenta.",
+   "box": [
+    0.7051,
+    0.0213,
+    0.1128,
+    0.0521
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Resumen del día",
+   "text": "Entrenamientos de hoy y cuántos están pendientes de pasar lista.",
+   "box": [
+    0.0393,
+    0.22,
+    0.394,
+    0.1118
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Resumen del día",
+   "text": "Avisos pendientes de leer.",
+   "box": [
+    0.5402,
+    0.22,
+    0.2897,
+    0.1082
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "En el campo hoy",
+   "text": "«Pasar lista» abre la lista del entrenamiento para registrar la asistencia.",
+   "box": [
+    0.6621,
+    0.3746,
+    0.302,
+    0.0569
+   ]
+  }
+ ]
+}

@@ -18,36 +18,36 @@ test("cap-admin-inicio", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.admin.email);
   const s = new Shots(page, "cap-admin-inicio");
   await s.go(`${base}/mi-zona`);
-  await s.shot("La portada del club", [
-    [inMain(page).getByRole("link", { name: /Invitar al equipo/i }), "Invita a entrenadores y directivos a la app del club."],
-    [page.getByRole("button", { name: "Menú" }), "El menú: todos los apartados, tu cuenta y los ajustes del club."],
+  await s.shot("Inicio", [
+    [inMain(page).getByRole("link", { name: /Invitar al equipo/i }), "Abre la invitación para dar acceso a la app a entrenadores y directivos del club."],
+    [page.getByRole("button", { name: "Menú" }), "Menú principal: acceso a todos los apartados del club, a tu cuenta y a los ajustes."],
   ]);
   await s.shot(
-    "Cómo está el club hoy",
+    "Resumen del día",
     [
-      [inMain(page).getByText("Entrenamientos hoy").locator("xpath=.."), "Cuántos entrenamientos hay hoy y cuántos faltan por pasar lista."],
-      [inMain(page).getByText("Recibos atrasados").locator("xpath=.."), "Lo que se debe al club y cuántos jugadores tienen recibos atrasados."],
+      [inMain(page).getByText("Entrenamientos hoy").locator("xpath=.."), "Número de entrenamientos programados hoy y cuántos están pendientes de pasar lista."],
+      [inMain(page).getByText("Recibos atrasados").locator("xpath=.."), "Importe pendiente de cobro y número de jugadores con recibos vencidos."],
     ],
     () => s.top(H(page, "Hoy")),
   );
   await s.shot(
     "En el campo hoy",
     [
-      [inMain(page).getByText(/^Pasar lista$/i), "Toca «Pasar lista» para marcar quién ha venido a entrenar."],
-      [inMain(page).getByText(/^Lista pasada$/i), "Los entrenamientos que ya tienen la lista pasada."],
+      [inMain(page).getByText(/^Pasar lista$/i), "«Pasar lista» abre la lista del entrenamiento para registrar la asistencia de cada jugador."],
+      [inMain(page).getByRole("link", { name: /Lista pasada/i }), "«Lista pasada» indica que la asistencia de ese entrenamiento ya está registrada."],
     ],
     () => s.top(H(page, /En el campo hoy/i)),
   );
   await s.shot(
-    "Tu club",
-    [[inMain(page).getByRole("link", { name: /^Jugadores/ }).last(), "Cada apartado del club, con lo que encontrarás dentro. Tócalo para entrar."]],
+    "Apartados del club",
+    [[inMain(page).getByRole("link", { name: /^Jugadores/ }).last(), "Acceso a cada apartado del club, con un resumen de su contenido."]],
     () => s.top(H(page, "Tu club")),
   );
   await s.shot(
-    "El menú",
+    "Menú",
     [
-      [page.getByRole("dialog").getByRole("link", { name: "Jugadores" }), "Todos los apartados del club, siempre a un toque."],
-      [page.getByRole("dialog").getByRole("link", { name: /Panel del club/ }), "Tu cuenta, el panel del club, la suscripción y los ajustes."],
+      [page.getByRole("dialog").getByRole("link", { name: "Jugadores" }), "Lista de los apartados disponibles para tu perfil."],
+      [page.getByRole("dialog").getByRole("link", { name: /Panel del club/ }), "Acceso a tu cuenta, al panel del club, a la suscripción y a los ajustes."],
     ],
     async () => {
       await page.evaluate(() => window.scrollTo(0, 0));
@@ -62,25 +62,25 @@ test("cap-admin-jugadores", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.admin.email);
   const s = new Shots(page, "cap-admin-jugadores");
   await s.go(`${base}/gestion/jugadores`);
-  await s.shot("Todos los jugadores", [
-    [main(page, "Nuevo jugador"), "Da de alta a un jugador rellenando su ficha."],
-    [chips(page), "Importa todos tus jugadores desde Excel o recibe inscripciones online."],
-    [page.getByRole("searchbox"), "Busca por nombre o apellidos."],
+  await s.shot("Jugadores", [
+    [main(page, "Nuevo jugador"), "Abre el formulario de alta de un jugador nuevo."],
+    [chips(page), "Opciones para importar jugadores desde un archivo Excel y gestionar las inscripciones online."],
+    [page.getByRole("searchbox"), "Busca jugadores por nombre o apellidos."],
   ]);
   await s.shot(
-    "Filtra la lista",
+    "Filtros",
     [
-      [page.getByRole("combobox").first(), "Filtra por categoría, nivel, equipo o estado."],
-      [inMain(page).locator('a[href*="/gestion/jugadores/"]'), "Cada jugador con su edad, categoría, equipo y familia. Tócalo para abrir su ficha."],
+      [page.getByRole("combobox").first(), "Filtra la lista por categoría, nivel, equipo o estado."],
+      [inMain(page).locator('a[href*="/gestion/jugadores/"]'), "Cada fila muestra la edad, la categoría, el equipo y la familia del jugador. Al pulsarla se abre su ficha."],
     ],
     () => s.top(page.getByRole("combobox").first(), 140),
   );
   const firstPlayer = inMain(page).getByRole("link", { name: /Torres Medina/ }).first();
   await s.shot(
-    "Su ficha",
+    "Ficha del jugador",
     [
-      [page.locator("main h1").first(), "Su nombre, edad, fecha de nacimiento y desde cuándo está en el club."],
-      [H(page, "Datos"), "Sus datos personales. Toca un campo para cambiarlo y guarda."],
+      [page.locator("main h1").first(), "Datos básicos del jugador: edad, fecha de nacimiento y fecha de alta en el club."],
+      [H(page, "Datos"), "Datos personales del jugador. Los cambios se aplican al pulsar «Guardar»."],
     ],
     async () => {
       await page.getByRole("searchbox").fill("Torres");
@@ -90,19 +90,19 @@ test("cap-admin-jugadores", async ({ browser }) => {
       await page.waitForURL(/\/gestion\/jugadores\/[0-9a-f-]{36}/);
     },
   );
-  await s.shot("Emergencia y salud", [[H(page, /Emergencia/), "Contacto de emergencia, alergias, enfermedades y medicación."]], () => s.top(H(page, /Emergencia/)));
-  await s.shot("Documentos", [[H(page, "Documentos"), "Sube el reconocimiento médico, la licencia o el seguro, con su fecha de caducidad."]], () => s.top(H(page, "Documentos")));
-  await s.shot("Equipo y cuota", [[H(page, /Tipo de cuota/), "En qué equipo juega, quién le entrena y qué cuota paga. Cámbialo aquí."]], () => s.top(H(page, /Tipo de cuota/), 380));
+  await s.shot("Emergencia y salud", [[H(page, /Emergencia/), "Contacto de emergencia e información médica: alergias, enfermedades y medicación."]], () => s.top(H(page, /Emergencia/)));
+  await s.shot("Documentos", [[H(page, "Documentos"), "Documentos del jugador (reconocimiento médico, licencia o seguro) con su fecha de caducidad."]], () => s.top(H(page, "Documentos")));
+  await s.shot("Equipo y cuota", [[H(page, /Tipo de cuota/), "Equipo asignado, entrenador y cuota que paga el jugador."]], () => s.top(H(page, /Tipo de cuota/), 380));
   await s.shot(
     "Observaciones",
-    [[page.getByRole("textbox", { name: "Nueva observación" }), "Notas del equipo técnico sobre el jugador. La familia nunca las ve."]],
+    [[page.getByRole("textbox", { name: "Nueva observación" }), "Notas internas del equipo técnico sobre el jugador. No son visibles para la familia."]],
     () => s.top(H(page, /Observaciones/)),
   );
   await s.shot(
-    "Invita a la familia",
+    "Invitar a la familia",
     [
-      [H(page, /Invitar a la familia/), "Escribe el correo de su madre, padre o tutor y se le envía la invitación."],
-      [page.getByText(/Puede gestionar/).first(), "Con «Puede gestionar», la familia firma consentimientos y responde a convocatorias. Sin marcarlo, solo consulta."],
+      [H(page, /Invitar a la familia/), "Correo del padre, madre o tutor. Al enviarlo, recibe una invitación para acceder a la app."],
+      [page.getByText(/Puede gestionar/).first(), "«Puede gestionar» permite a la familia firmar consentimientos y responder a convocatorias. Sin esta opción, solo puede consultar."],
     ],
     () => s.top(H(page, /Invitar a la familia/)),
   );
@@ -115,40 +115,40 @@ test("cap-admin-entrenamientos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.admin.email);
   const s = new Shots(page, "cap-admin-entrenamientos");
   await s.go(`${base}/entrenamientos`);
-  await s.shot("La semana de todos los equipos", [
-    [page.getByRole("link", { name: "Semana siguiente" }), "Cambia de semana con las flechas."],
-    [page.getByRole("navigation", { name: "Filtrar por grupo" }), "Toca un equipo para ver solo sus entrenamientos."],
-    [inMain(page).locator(`a[href*="/entrenamientos/${sessionId}"]`), "Cada entrenamiento con su hora, campo, entrenador y cuántos van. Tócalo para abrirlo."],
+  await s.shot("Calendario semanal", [
+    [page.getByRole("link", { name: "Semana siguiente" }), "Las flechas cambian la semana que se muestra."],
+    [page.getByRole("navigation", { name: "Filtrar por grupo" }), "Filtra los entrenamientos por equipo."],
+    [inMain(page).locator('a[href*="/entrenamientos/"]').filter({ hasText: /\d{1,2}:\d{2}/ }), "Cada entrenamiento muestra la hora, el campo, el entrenador y los asistentes previstos. Al pulsarlo se abre el detalle."],
   ]);
   await s.shot(
-    "Todas las herramientas",
+    "Herramientas",
     [
-      [main(page, "Sesión extra"), "Añade un entrenamiento fuera del horario: un refuerzo, un amistoso o una recuperación."],
-      [chips(page), "Equipos, asistencia, horas, festivos, ejercicios, evaluaciones, lesiones y pizarra."],
+      [main(page, "Sesión extra"), "Crea un entrenamiento puntual fuera del horario habitual, como un refuerzo o una recuperación."],
+      [chips(page), "Accesos a equipos, asistencia, horas, festivos, ejercicios, evaluaciones, lesiones y pizarra."],
     ],
     () => page.evaluate(() => window.scrollTo(0, 0)).then(() => {}),
   );
   await s.go(`${base}/entrenamientos/${sessionId}`);
   await s.shot(
-    "Pasa lista",
+    "Pasar lista",
     [
-      [page.getByRole("group", { name: /^Asistencia de / }).first(), "Marca a cada jugador: presente, tarde, justificado o ausente."],
-      [page.locator("li").filter({ hasText: "La familia avisó" }).first(), "Si la familia avisó de que no venía, ya sale marcado."],
+      [page.getByRole("group", { name: /^Asistencia de / }).first(), "Estado de asistencia de cada jugador: presente, tarde, justificado o ausente."],
+      [page.locator("li").filter({ hasText: "La familia avisó" }).first(), "Los jugadores cuya familia ha avisado de que no asistirán aparecen ya marcados."],
     ],
     () => s.top(H(page, "Pasar lista"), 70),
   );
   await s.shot(
-    "Guarda la lista",
-    [[page.getByRole("button", { name: /Guardar (lista|cambios)/ }), "Al guardar, la asistencia y las horas del entrenador quedan apuntadas."]],
+    "Guardar la lista",
+    [[page.getByRole("button", { name: /Guardar (lista|cambios)/ }), "«Guardar» registra la asistencia y suma automáticamente las horas del entrenador."]],
     () => s.top(page.getByRole("button", { name: /Guardar (lista|cambios)/ }), 560),
   );
   for (const [name, title, text] of [
-    ["Equipos", "Equipos", "Crea los equipos, elige su entrenador y su horario. Los entrenamientos de cada semana salen solos."],
-    ["Asistencia", "Asistencia", "Quién vino a entrenar, por equipo y por jugador. Descárgala si la necesitas."],
-    ["Horas", "Horas", "Las horas de cada entrenador se apuntan solas al pasar lista."],
-    ["Días sin entrenamiento", "Días sin entrenamiento", "Festivos, vacaciones o cierres: los entrenamientos de esos días se cancelan solos."],
-    ["Evaluaciones", "Evaluaciones", "Puntúa a cada jugador del 1 al 5 cada trimestre y publícalo cuando quieras que lo vea su familia."],
-    ["Lesiones", "Lesiones", "Un lesionado sale como no disponible al pasar lista y al convocar, hasta que le des el alta."],
+    ["Equipos", "Equipos", "Equipos del club con su entrenador y su horario. Los entrenamientos de cada semana se generan a partir de ese horario."],
+    ["Asistencia", "Asistencia", "Informe de asistencia por equipo y por jugador, que se puede descargar."],
+    ["Horas", "Horas", "Registro de horas de cada entrenador. Se suman automáticamente al pasar lista."],
+    ["Días sin entrenamiento", "Días sin entrenamiento", "Festivos, vacaciones y cierres. Los entrenamientos de esos días se cancelan automáticamente."],
+    ["Evaluaciones", "Evaluaciones", "Evaluaciones trimestrales de cada jugador, puntuadas del 1 al 5. La familia las ve cuando se publican."],
+    ["Lesiones", "Lesiones", "Registro de lesiones. El jugador lesionado figura como no disponible al pasar lista y al convocar hasta que recibe el alta."],
   ] as const) {
     await s.shot(title, [[page.locator("main h1").first(), text]], async () => {
       await page.goto(`${base}/entrenamientos`);
@@ -164,26 +164,26 @@ test("cap-admin-partidos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.admin.email);
   const s = new Shots(page, "cap-admin-partidos");
   await s.go(`${base}/competicion`);
-  await s.shot("La temporada", [
-    [main(page, "Nuevo partido"), "Crea un partido: rival, en casa o fuera, día, hora, equipo y competición."],
-    [page.locator(".figures").first(), "Partidos jugados, goles a favor y en contra y la racha."],
-    [chips(page), "Estadísticas de la temporada y tarjetas y sanciones."],
+  await s.shot("Resumen de la temporada", [
+    [main(page, "Nuevo partido"), "Crea un partido indicando rival, si se juega en casa o fuera, fecha, hora, equipo y competición."],
+    [page.locator(".figures").first(), "Resumen de la temporada: partidos jugados, goles a favor y en contra y últimos resultados."],
+    [chips(page), "Accesos a las estadísticas de la temporada y a las tarjetas y sanciones."],
   ]);
   await s.shot(
-    "Todos los partidos",
-    [[inMain(page).locator('a[href*="/partido/"]').first(), "Los que esperan resultado, los próximos y los jugados. Toca uno para abrirlo."]],
+    "Partidos",
+    [[inMain(page).locator('a[href*="/partido/"]').first(), "Partidos pendientes de resultado, próximos y jugados. Al pulsar uno se abre su ficha."]],
     () => s.top(inMain(page).locator('a[href*="/partido/"]').first(), 200),
   );
   await s.go(`${base}/competicion/partido/${playedGameId}`);
-  await s.shot("La convocatoria", [[H(page, "Convocatoria"), "Marca quién va convocado y quién sale de titular, y guarda."]], () => s.top(H(page, "Convocatoria")));
+  await s.shot("Convocatoria", [[H(page, "Convocatoria"), "Convocatoria del partido: se marcan los convocados y los titulares y se pulsa «Guardar»."]], () => s.top(H(page, "Convocatoria")));
   await s.shot(
     "Resultado y estadísticas",
-    [[H(page, /Resultado/), "Apunta el marcador y, con la convocatoria hecha, las estadísticas de cada jugador."]],
+    [[H(page, /Resultado/), "Registro del resultado y, si hay convocatoria, de las estadísticas de cada jugador."]],
     () => s.top(H(page, /Resultado/)),
   );
   await s.go(`${base}/competicion/partido/${liveGameId}`);
-  await s.shot("Partido en directo", [[page.getByRole("link", { name: /en directo/i }).first(), "Lleva el partido desde el campo: goles, tarjetas, cambios y notas, minuto a minuto."]]);
-  await s.shot("Tarjetas y sanciones", [[page.locator("main h1").first(), "Cuántas amarillas son un partido de sanción, quién está sancionado y las tarjetas acumuladas."]], async () => {
+  await s.shot("Partido en directo", [[page.getByRole("link", { name: /en directo/i }).first(), "Modo directo: registra goles, tarjetas, cambios y notas con su minuto durante el partido."]]);
+  await s.shot("Tarjetas y sanciones", [[page.locator("main h1").first(), "Número de amarillas que suponen un partido de sanción, jugadores sancionados y tarjetas acumuladas."]], async () => {
     await page.goto(`${base}/competicion`);
     await s.open(chip(page, "Tarjetas y sanciones"));
   });
@@ -195,19 +195,19 @@ test("cap-admin-pagos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.admin.email);
   const s = new Shots(page, "cap-admin-pagos");
   await s.go(`${base}/pagos`);
-  await s.shot("El dinero del mes", [
-    [page.getByRole("link", { name: "Mes anterior" }), "Cambia de mes con las flechas."],
-    [page.locator(".figures").first(), "Lo que hay que cobrar, lo cobrado y lo vencido sin pagar."],
-    [main(page, "Nuevo recibo"), "Un cobro suelto a uno o varios jugadores: una licencia, un torneo, material…"],
+  await s.shot("Resumen del mes", [
+    [page.getByRole("link", { name: "Mes anterior" }), "Las flechas cambian el mes que se muestra."],
+    [page.locator(".figures").first(), "Resumen del mes: importe a cobrar, importe cobrado e importe vencido sin pagar."],
+    [main(page, "Nuevo recibo"), "Crea un cobro puntual a uno o varios jugadores, por ejemplo una licencia, un torneo o material."],
   ]);
-  await s.shot("Pagos vencidos", [[H(page, /Pagos vencidos/), "Quién debe, cuánto y desde qué día."]], () => s.top(H(page, /Pagos vencidos/)));
-  await s.shot("Pagos del mes", [[H(page, /Pagos de/), "Quién ha pagado, qué y cómo: transferencia o efectivo."]], () => s.top(H(page, /Pagos de/)));
+  await s.shot("Pagos vencidos", [[H(page, /Pagos vencidos/), "Recibos vencidos: jugador, importe y fecha de vencimiento."]], () => s.top(H(page, /Pagos vencidos/)));
+  await s.shot("Pagos del mes", [[H(page, /Pagos de/), "Cobros registrados: jugador, concepto y método de pago (transferencia o efectivo)."]], () => s.top(H(page, /Pagos de/)));
   for (const [name, text] of [
-    ["Recibos", "Todos los recibos del mes. Busca y filtra los que están sin pagar o pagados en parte."],
-    ["Tipos de cuota", "Lo que el club cobra cada mes. Se asigna a cada jugador desde su ficha."],
-    ["Remesas", "Cobra los recibos por domiciliación: la app prepara el fichero SEPA para tu banco."],
-    ["Gastos", "Lo que paga el club, con su factura. El saldo de la temporada, siempre al día."],
-    ["Ajustes", "Recibos automáticos cada mes, recordatorios por correo a las familias y los datos de los justificantes."],
+    ["Recibos", "Recibos del mes, con búsqueda y filtro por estado: pendiente, pagado o pago parcial."],
+    ["Tipos de cuota", "Cuotas del club. A cada jugador se le asigna la suya desde su ficha."],
+    ["Remesas", "Remesas de domiciliación: generan el fichero SEPA que se envía al banco para cobrar los recibos."],
+    ["Gastos", "Gastos del club con su factura y saldo de la temporada."],
+    ["Ajustes", "Configuración de cobros: recibos mensuales automáticos, recordatorios por correo y datos de los justificantes."],
   ] as const) {
     await s.shot(name, [[page.locator("main h1").first(), text]], async () => {
       await page.goto(`${base}/pagos`);
@@ -222,13 +222,13 @@ test("cap-admin-avisos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.admin.email);
   const s = new Shots(page, "cap-admin-avisos");
   await s.go(`${base}/avisos/new`);
-  await s.shot("Escribe un aviso", [[page.getByRole("textbox", { name: "Título" }), "Un título corto y el mensaje."]], async () => {
+  await s.shot("Nuevo aviso", [[page.getByRole("textbox", { name: "Título" }), "Título y texto del aviso."]], async () => {
     await page.getByRole("textbox", { name: "Título" }).fill("Cambio de horario el viernes");
     await page.getByRole("textbox", { name: "Aviso" }).fill("El entrenamiento del viernes pasa a las 18:30 por el partido del primer equipo. ¡Nos vemos en el campo!");
   });
   await s.shot(
-    "Elige a quién llega",
-    [[page.getByText("Para quién").first(), "A todo el club, por rol, por equipo o a jugadores concretos. Llega a sus familias y entrenadores."]],
+    "Destinatarios",
+    [[page.getByText("Para quién").first(), "Destinatarios: todo el club, un rol, un equipo o jugadores concretos. El aviso llega también a sus familias y entrenadores."]],
     async () => {
       await page.getByText("Elegir destinatarios", { exact: true }).click();
       await page.getByRole("checkbox", { name: "Alevín A" }).check();
@@ -236,8 +236,8 @@ test("cap-admin-avisos", async ({ browser }) => {
     },
   );
   await s.shot(
-    "Añade una encuesta",
-    [[page.getByRole("textbox", { name: "Pregunta" }), "Quien lo reciba podrá votar: qué día hacemos la cena, quién lleva coche…"]],
+    "Encuesta",
+    [[page.getByRole("textbox", { name: "Pregunta" }), "Encuesta opcional: los destinatarios responden eligiendo una de las opciones."]],
     async () => {
       await page.getByRole("checkbox", { name: /Añadir una encuesta/ }).check();
       await page.getByRole("textbox", { name: "Pregunta" }).fill("¿Podéis venir a las 18:30?");
@@ -247,8 +247,8 @@ test("cap-admin-avisos", async ({ browser }) => {
     },
   );
   await s.shot(
-    "Enviado",
-    [[H(page, /Quién lo ha leído/), "Ves quién lo ha leído y cómo va la encuesta."]],
+    "Aviso enviado",
+    [[H(page, /Quién lo ha leído/), "Estado del aviso enviado: quién lo ha leído y resultados de la encuesta."]],
     async () => {
       await page.getByRole("button", { name: "Enviar aviso" }).click();
       await page.waitForURL(/\/avisos\/[0-9a-f-]{36}/);
@@ -264,12 +264,12 @@ test("cap-admin-fotos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.admin.email);
   const s = new Shots(page, "cap-admin-fotos");
   await s.go(`${base}/fotos`);
-  await s.shot("Crea un álbum", [[page.getByRole("button", { name: "Crear álbum" }), "Ponle título, fecha y el equipo al que pertenece, y créalo."]], async () => {
+  await s.shot("Nuevo álbum", [[page.getByRole("button", { name: "Crear álbum" }), "Crea un álbum indicando título, fecha y equipo."]], async () => {
     await page.getByText("Nuevo álbum", { exact: true }).click();
     await page.getByRole("textbox", { name: "Título" }).fill("Partido contra el Atlético Faro");
     await page.getByRole("combobox", { name: "Equipo" }).selectOption({ label: "Alevín A" });
   });
-  await s.shot("Sube las fotos", [[page.getByRole("button", { name: "Subir fotos" }), "Elige varias desde el móvil y se suben de una vez, sin los datos de ubicación."]], async () => {
+  await s.shot("Subir fotos", [[page.getByRole("button", { name: "Subir fotos" }), "Subida de fotos: permite seleccionar varias a la vez. Se eliminan los datos de ubicación de cada foto."]], async () => {
     await page.getByRole("button", { name: "Crear álbum" }).click();
     await page.getByRole("button", { name: "Subir fotos" }).waitFor();
     const chooser = page.waitForEvent("filechooser");
@@ -279,10 +279,10 @@ test("cap-admin-fotos", async ({ browser }) => {
     await s.settle(1200);
   });
   await s.shot(
-    "El álbum",
+    "Álbum",
     [
-      [page.getByRole("textbox", { name: /enlace|vídeo/i }).first(), "Los vídeos se añaden con un enlace de YouTube o Vimeo."],
-      [H(page, "Fotos"), "Las fotos del álbum. Las familias las ven en la app."],
+      [page.getByRole("textbox", { name: /enlace|vídeo/i }).first(), "Los vídeos se añaden mediante un enlace de YouTube o Vimeo."],
+      [H(page, "Fotos"), "Fotos del álbum, visibles para las familias en la app."],
     ],
     () => s.top(page.getByRole("textbox", { name: /enlace|vídeo/i }).first(), 260),
   );
@@ -294,12 +294,12 @@ test("cap-admin-tienda", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.admin.email);
   const s = new Shots(page, "cap-admin-tienda");
   await s.go(`${base}/tienda`);
-  await s.shot("La tienda del club", [[H(page, "Prendas"), "Las prendas que las familias pueden pedir desde la app."]], () => s.top(H(page, "Prendas")));
+  await s.shot("Tienda del club", [[H(page, "Prendas"), "Catálogo de prendas que las familias pueden pedir desde la app."]], () => s.top(H(page, "Prendas")));
   await s.shot(
-    "Añade una prenda",
+    "Nueva prenda",
     [
-      [page.getByRole("textbox", { name: /Tallas/ }), "Nombre, precio y tallas separadas por comas."],
-      [page.getByRole("checkbox", { name: /personalizar/ }), "Márcalo si se puede personalizar con nombre y dorsal."],
+      [page.getByRole("textbox", { name: /Tallas/ }), "Nombre de la prenda, precio y tallas disponibles, separadas por comas."],
+      [page.getByRole("checkbox", { name: /personalizar/ }), "Indica si la prenda admite personalización con nombre y dorsal."],
     ],
     async () => {
       await page.getByRole("textbox", { name: "Prenda" }).fill("Camiseta oficial");
@@ -309,7 +309,7 @@ test("cap-admin-tienda", async ({ browser }) => {
       await s.top(H(page, "Nueva prenda"));
     },
   );
-  await s.shot("Pedidos", [[H(page, /proveedor/i), "Los pedidos nuevos, para encargarlos al proveedor (en CSV), y los que están en curso."]], () => s.top(H(page, /proveedor/i)));
+  await s.shot("Pedidos", [[H(page, /proveedor/i), "Pedidos nuevos, exportables en CSV para enviarlos al proveedor, y pedidos en curso."]], () => s.top(H(page, /proveedor/i)));
   s.done();
   await ctx.close();
 });
@@ -319,22 +319,22 @@ test("cap-admin-reservas", async ({ browser }) => {
   const s = new Shots(page, "cap-admin-reservas");
   await s.go(`${base}/reservas`);
   await s.shot(
-    "El cuadro de reservas",
+    "Cuadro de reservas",
     [
-      [page.getByRole("link", { name: "Día siguiente" }), "Cambia de día con las flechas o tocando el día de la semana."],
-      [page.getByRole("link", { name: /^Libre: reservar/ }).first(), "Cada campo, hora a hora. Toca una hora libre para reservarla."],
+      [page.getByRole("link", { name: "Día siguiente" }), "El día se cambia con las flechas o desde la barra de días de la semana."],
+      [page.getByRole("link", { name: /^Libre: reservar/ }).first(), "Ocupación de cada campo por horas. Al pulsar una hora libre se inicia la reserva."],
     ],
     async () => {
       await page.getByRole("link", { name: "Día siguiente" }).click();
       await s.settle(800);
     },
   );
-  await s.shot("Reserva un hueco", [[page.getByRole("combobox", { name: "Tipo" }), "Como club, también puedes reservar para un partido o bloquear el campo."]], async () => {
+  await s.shot("Reserva del club", [[page.getByRole("combobox", { name: "Tipo" }), "El club puede reservar un campo para un partido o bloquearlo."]], async () => {
     await page.getByRole("link", { name: /Libre: reservar Campo 1 a las 18/ }).first().click();
     await page.getByRole("combobox", { name: "Tipo" }).selectOption("club");
     await page.getByRole("textbox", { name: "Para qué es" }).fill("Amistoso Alevín A");
   });
-  await s.shot("Normas de reserva", [[page.locator("main h1").first(), "Horario, duración de las franjas, días de antelación y cuántas reservas puede tener cada persona."]], async () => {
+  await s.shot("Normas de reserva", [[page.locator("main h1").first(), "Configuración de reservas: horario, duración de las franjas, antelación máxima y límite de reservas por persona."]], async () => {
     await page.goto(`${base}/reservas`);
     await s.open(chip(page, "Normas de reserva"));
   });
@@ -347,23 +347,23 @@ test("cap-admin-equipo", async ({ browser }) => {
   const s = new Shots(page, "cap-admin-equipo");
   await s.go(`${base}/gestion/miembros`);
   await s.shot(
-    "Invita a alguien",
+    "Invitar a una persona",
     [
-      [page.getByRole("textbox", { name: "Correo electrónico" }), "Escribe su correo."],
-      [page.getByRole("combobox", { name: "Rol" }), "Elige su rol: entrenador, directivo…"],
+      [page.getByRole("textbox", { name: "Correo electrónico" }), "Correo de la persona a la que se invita."],
+      [page.getByRole("combobox", { name: "Rol" }), "Rol de la persona invitada, que determina a qué apartados accede."],
     ],
     async () => {
       await page.getByRole("textbox", { name: "Correo electrónico" }).fill("lucia.ramos@ejemplo.com");
       await s.top(page.getByRole("textbox", { name: "Correo electrónico" }), 220);
     },
   );
-  await s.shot("Envíale el enlace", [[page.getByRole("textbox", { name: "Enlace de invitación" }), "Mándale este enlace por WhatsApp o correo. Caduca en 7 días."]], async () => {
+  await s.shot("Enlace de invitación", [[page.getByRole("textbox", { name: "Enlace de invitación" }), "Enlace de invitación para enviar por WhatsApp o correo. Caduca a los 7 días."]], async () => {
     await page.getByRole("button", { name: "Invitar" }).click();
     await page.getByRole("textbox", { name: "Enlace de invitación" }).waitFor();
     await s.top(page.getByRole("textbox", { name: "Enlace de invitación" }), 300);
   });
-  await s.shot("Con acceso", [[H(page, /Con acceso/), "Todas las personas con acceso, con su rol y desde cuándo."]], () => s.top(H(page, /Con acceso/)));
-  await s.shot("Actividad", [[page.locator("main h1").first(), "Quién invitó, cambió roles o quitó a alguien, y cuándo. No se puede editar ni borrar."]], async () => {
+  await s.shot("Personas con acceso", [[H(page, /Con acceso/), "Personas con acceso al club, con su rol y su fecha de alta."]], () => s.top(H(page, /Con acceso/)));
+  await s.shot("Actividad", [[page.locator("main h1").first(), "Registro de cambios: invitaciones, cambios de rol y bajas, con su fecha. No se puede editar ni borrar."]], async () => {
     await page.goto(`${base}/gestion/miembros`);
     await s.open(chip(page, "Actividad"));
   });
@@ -375,12 +375,12 @@ test("cap-admin-panel", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.admin.email);
   const s = new Shots(page, "cap-admin-panel");
   await s.go(`${base}/gestion/panel`);
-  await s.shot("Cómo va el club", [[page.locator(".figures").first(), "Jugadores activos, altas y bajas de la temporada y la deuda de más de 30 días."]]);
+  await s.shot("Indicadores", [[page.locator(".figures").first(), "Indicadores de la temporada: jugadores activos, altas, bajas y deuda con más de 30 días."]]);
   await s.shot(
-    "Lo que conviene mirar",
+    "Alertas",
     [
-      [H(page, /Han dejado de venir/), "Quién lleva semanas sin venir a entrenar."],
-      [H(page, /Documentos que caducan/), "Los documentos que caducan pronto. Todo se calcula solo."],
+      [H(page, /Han dejado de venir/), "Jugadores que llevan varias semanas sin asistir a los entrenamientos."],
+      [H(page, /Documentos que caducan/), "Documentos próximos a caducar. Los datos del panel se calculan automáticamente."],
     ],
     () => s.top(H(page, /Han dejado de venir/)),
   );
@@ -394,22 +394,22 @@ test("cap-admin-ajustes", async ({ browser }) => {
   await s.go(`${base}/gestion/ajustes`);
   const tabs = page.getByRole("navigation", { name: "Apartados de los ajustes" });
   await s.shot("Nombre y colores", [
-    [tabs, "Nombre y colores, escudo y portada, y deporte: cada pestaña, una parte."],
-    [chips(page), "Catálogos, inscripción online, memoria de la temporada y protección de menores."],
+    [tabs, "Pestañas de configuración: nombre y colores, escudo y portada, y deporte."],
+    [chips(page), "Accesos a catálogos, inscripción online, memoria de la temporada y protección de menores."],
   ]);
-  await s.shot("Escudo y portada", [[H(page, "Escudo"), "Sube el escudo y la foto de portada del club. Así se verá en toda la app."]], async () => {
+  await s.shot("Escudo y portada", [[H(page, "Escudo"), "Escudo y foto de portada del club, que se muestran en toda la app."]], async () => {
     await tabs.getByRole("link", { name: "Escudo y portada" }).click();
     await s.settle(800);
   });
-  await s.shot("Deporte", [[page.locator("main form").first(), "El deporte del club adapta las palabras de la app: campos, equipos, partidos."]], async () => {
+  await s.shot("Deporte", [[page.locator("main form").first(), "Deporte del club. Determina la terminología de la app: campos, equipos y partidos."]], async () => {
     await tabs.getByRole("link", { name: "Deporte" }).click();
     await s.settle(800);
   });
   for (const [name, text] of [
-    ["Catálogos", "Las categorías con sus edades, los niveles y las sedes y campos del club."],
-    ["Inscripción online", "El enlace y el QR del formulario de inscripción. Ábrela cuando quieras recibir solicitudes."],
-    ["Memoria de temporada", "Los números de la temporada por categoría, sexo y municipio. Imprímela o guárdala en PDF."],
-    ["Protección de menores", "Quién es el delegado de protección y un canal para pedir ayuda, como pide la ley."],
+    ["Catálogos", "Categorías con sus edades, niveles, y sedes y campos del club."],
+    ["Inscripción online", "Enlace y código QR del formulario de inscripción online, que se puede abrir y cerrar."],
+    ["Memoria de temporada", "Memoria de la temporada: datos por categoría, sexo y municipio, que se puede imprimir o guardar en PDF."],
+    ["Protección de menores", "Delegado de protección y canal para pedir ayuda, según exige la ley."],
   ] as const) {
     await s.shot(name, [[page.locator("main h1").first(), text]], async () => {
       await page.goto(`${base}/gestion/ajustes`);

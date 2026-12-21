@@ -1,0 +1,39 @@
+{
+ "section": "Partidos",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Partidos",
+   "text": "Próximos partidos y resultados. Al pulsar uno se abre su ficha.",
+   "box": [
+    0.0376,
+    0.2567,
+    0.9265,
+    0.0632
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Tu convocatoria",
+   "text": "Convocatoria: si estás convocado y si eres titular, con la fecha, la hora y el lugar del partido.",
+   "box": [
+    0.0359,
+    0.4782,
+    0.4197,
+    0.0545
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Partidos jugados",
+   "text": "Resultado y convocatoria de cada partido.",
+   "box": [
+    0.0385,
+    0.235,
+    0.5889,
+    0.0841
+   ]
+  }
+ ]
+}

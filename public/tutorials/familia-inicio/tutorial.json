@@ -1,0 +1,61 @@
+{
+ "section": "Inicio",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Inicio",
+   "text": "Menú principal: apartados del club y acceso a tu cuenta.",
+   "box": [
+    0.7051,
+    0.0213,
+    0.1128,
+    0.0521
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Resumen del día",
+   "text": "Próximo entrenamiento, con la opción de avisar si no vas a asistir.",
+   "box": [
+    0.1615,
+    0.3784,
+    0.3861,
+    0.0569
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Resumen del día",
+   "text": "Pagos pendientes con el club, si los hay.",
+   "box": [
+    0.0436,
+    0.4732,
+    0.1923,
+    0.0581
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Resumen del día",
+   "text": "Avisos pendientes de leer.",
+   "box": [
+    0.0359,
+    0.6512,
+    0.1462,
+    0.0344
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Próximos entrenamientos",
+   "text": "Por defecto figuras como asistente. Si no puedes ir, avisa antes de que empiece el entrenamiento.",
+   "box": [
+    0.578,
+    0.3986,
+    0.3861,
+    0.0569
+   ]
+  }
+ ]
+}

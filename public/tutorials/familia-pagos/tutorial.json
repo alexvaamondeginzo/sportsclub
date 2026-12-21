@@ -1,0 +1,28 @@
+{
+ "section": "Pagos",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Mis pagos",
+   "text": "Importe pendiente con el club. Si no hay recibos pendientes, se indica que estás al día.",
+   "box": [
+    0.0359,
+    0.305,
+    0.2666,
+    0.0545
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Mis pagos",
+   "text": "Recibos pagados, con su justificante.",
+   "box": [
+    0.0359,
+    0.4457,
+    0.2044,
+    0.0486
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "section": "Reservas",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Reservar un campo",
+   "text": "Selección del día de la reserva.",
+   "box": [
+    0.6494,
+    0.3391,
+    0.1231,
+    0.0583
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Reservar un campo",
+   "text": "Horas libres del campo. Al pulsar una se selecciona.",
+   "box": [
+    0.2423,
+    0.5508,
+    0.6641,
+    0.08
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Confirmar la reserva",
+   "text": "Nota opcional y confirmación de la reserva.",
+   "box": [
+    0.0359,
+    0.7116,
+    0.4067,
+    0.0806
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Tus reservas",
+   "text": "Tus reservas, con la opción de anularlas.",
+   "box": [
+    0.0359,
+    0.1175,
+    0.4018,
+    0.0545
+   ]
+  }
+ ]
+}

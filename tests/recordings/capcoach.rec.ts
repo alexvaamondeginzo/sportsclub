@@ -18,18 +18,18 @@ test("cap-coach-inicio", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.coach.email);
   const s = new Shots(page, "cap-coach-inicio");
   await s.go(`${base}/mi-zona`);
-  await s.shot("Tu portada", [[page.getByRole("button", { name: "Menú" }), "El menú: todos los apartados que puedes abrir y tu cuenta."]]);
+  await s.shot("Inicio", [[page.getByRole("button", { name: "Menú" }), "Menú principal: apartados disponibles para tu perfil y acceso a tu cuenta."]]);
   await s.shot(
-    "Tu día",
+    "Resumen del día",
     [
-      [inMain(page).getByText("Entrenamientos hoy").locator("xpath=.."), "Tus entrenamientos de hoy y cuántos faltan por pasar lista."],
-      [inMain(page).getByText("Avisos sin leer").first().locator("xpath=.."), "Los avisos que aún no has leído."],
+      [inMain(page).getByText("Entrenamientos hoy").locator("xpath=.."), "Entrenamientos de hoy y cuántos están pendientes de pasar lista."],
+      [inMain(page).getByText("Avisos sin leer").first().locator("xpath=.."), "Avisos pendientes de leer."],
     ],
     () => s.top(H(page, "Hoy")),
   );
   await s.shot(
     "En el campo hoy",
-    [[inMain(page).getByText(/^Pasar lista$/i), "Toca «Pasar lista» al empezar el entrenamiento."]],
+    [[inMain(page).getByText(/^Pasar lista$/i), "«Pasar lista» abre la lista del entrenamiento para registrar la asistencia."]],
     () => s.top(H(page, /En el campo hoy/i)),
   );
   s.done();
@@ -40,13 +40,13 @@ test("cap-coach-jugadores", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.coach.email);
   const s = new Shots(page, "cap-coach-jugadores");
   await s.go(`${base}/gestion/jugadores`);
-  await s.shot("Tus jugadores", [
-    [page.getByRole("searchbox"), "Busca por nombre o apellidos."],
-    [page.getByRole("combobox").first(), "Filtra por equipo, categoría, nivel o estado."],
+  await s.shot("Jugadores", [
+    [page.getByRole("searchbox"), "Busca jugadores por nombre o apellidos."],
+    [page.getByRole("combobox").first(), "Filtra la lista por equipo, categoría, nivel o estado."],
   ]);
   await s.shot(
-    "Su ficha",
-    [[H(page, /Emergencia/), "El contacto de emergencia y lo que hay que saber de su salud, siempre a mano."]],
+    "Ficha del jugador",
+    [[H(page, /Emergencia/), "Contacto de emergencia e información de salud del jugador."]],
     async () => {
       await inMain(page).locator('a[href*="/gestion/jugadores/"]').first().click();
       await page.waitForURL(/\/gestion\/jugadores\/[0-9a-f-]{36}/);
@@ -55,10 +55,10 @@ test("cap-coach-jugadores", async ({ browser }) => {
     },
   );
   await s.shot(
-    "Apunta una observación",
+    "Nueva observación",
     [
-      [page.getByRole("textbox", { name: "Nueva observación" }), "Lo que veas en los entrenamientos. Solo lo ve el equipo técnico, nunca la familia."],
-      [page.getByRole("button", { name: "Guardar observación" }), "Guárdala y queda en su ficha con la fecha."],
+      [page.getByRole("textbox", { name: "Nueva observación" }), "Notas sobre el jugador. Solo son visibles para el equipo técnico."],
+      [page.getByRole("button", { name: "Guardar observación" }), "Al guardar, la nota queda registrada en la ficha con su fecha."],
     ],
     async () => {
       await page.getByRole("textbox", { name: "Nueva observación" }).fill("Mejora mucho con la pierna izquierda. Trabajar el pase largo.");
@@ -74,36 +74,36 @@ test("cap-coach-entrenamientos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.coach.email);
   const s = new Shots(page, "cap-coach-entrenamientos");
   await s.go(`${base}/entrenamientos`);
-  await s.shot("Tu semana", [
-    [inMain(page).locator(`a[href*="/entrenamientos/${sessionId}"]`), "Los entrenamientos de tus equipos, con hora, campo y cuántos van. Toca uno para abrirlo."],
-    [main(page, "Sesión extra"), "Añade un entrenamiento fuera del horario."],
-    [chips(page), "Tus equipos, asistencia, tus horas, biblioteca, evaluaciones, lesiones y pizarra."],
+  await s.shot("Calendario semanal", [
+    [inMain(page).locator(`a[href*="/entrenamientos/${sessionId}"]`), "Entrenamientos de tus equipos con hora, campo y asistentes previstos. Al pulsar uno se abre el detalle."],
+    [main(page, "Sesión extra"), "Crea un entrenamiento puntual fuera del horario habitual."],
+    [chips(page), "Accesos a tus equipos, asistencia, horas, biblioteca de ejercicios, evaluaciones, lesiones y pizarra."],
   ]);
   await s.go(`${base}/entrenamientos/${sessionId}`);
   await s.shot(
-    "Pasa lista",
+    "Pasar lista",
     [
-      [page.getByRole("group", { name: /^Asistencia de / }).first(), "Presente, tarde, justificado o ausente: un toque por jugador."],
-      [page.locator("li").filter({ hasText: "La familia avisó" }).first(), "Si la familia avisó de que no venía, ya sale marcado."],
+      [page.getByRole("group", { name: /^Asistencia de / }).first(), "Estado de asistencia de cada jugador: presente, tarde, justificado o ausente."],
+      [page.locator("li").filter({ hasText: "La familia avisó" }).first(), "Los jugadores cuya familia ha avisado de que no asistirán aparecen ya marcados."],
     ],
     () => s.top(H(page, "Pasar lista"), 70),
   );
   await s.shot(
-    "Guarda la lista",
-    [[page.getByRole("button", { name: /Guardar (lista|cambios)/ }), "Al guardar, tus horas se apuntan solas."]],
+    "Guardar la lista",
+    [[page.getByRole("button", { name: /Guardar (lista|cambios)/ }), "«Guardar» registra la asistencia y suma automáticamente tus horas."]],
     () => s.top(page.getByRole("button", { name: /Guardar (lista|cambios)/ }), 560),
   );
   await s.shot(
     "Plan de la sesión",
-    [[page.getByRole("button", { name: "Añadir al plan" }), "Añade ejercicios de la biblioteca con su parte y sus minutos."]],
+    [[page.getByRole("button", { name: "Añadir al plan" }), "Plan de la sesión: ejercicios de la biblioteca con su parte del entrenamiento y su duración."]],
     () => s.top(H(page, /Plan de la sesión/)),
   );
   await s.go(`${base}/entrenamientos/evaluaciones/${playerId}`);
   await s.shot(
-    "Evalúa a un jugador",
+    "Evaluar a un jugador",
     [
-      [page.locator("form fieldset"), "Puntúa del 1 al 5 técnica, táctica, condición física, actitud y trabajo en equipo."],
-      [page.getByRole("textbox", { name: /Comentario para la familia/ }), "Añade un comentario para la familia."],
+      [page.locator("form fieldset"), "Puntuación del 1 al 5 en técnica, táctica, condición física, actitud y trabajo en equipo."],
+      [page.getByRole("textbox", { name: /Comentario para la familia/ }), "Comentario de la evaluación, visible para la familia cuando se publica."],
     ],
     async () => {
       const sets = page.locator("form fieldset");
@@ -114,16 +114,16 @@ test("cap-coach-entrenamientos", async ({ browser }) => {
     },
   );
   await s.shot(
-    "Publícala",
-    [[page.getByRole("button", { name: /Publicar para la familia/ }), "La familia la ve en su seguimiento. Si aún no, guárdala como borrador."]],
+    "Publicar la evaluación",
+    [[page.getByRole("button", { name: /Publicar para la familia/ }), "«Publicar» hace visible la evaluación en el seguimiento de la familia. Como borrador solo la ve el equipo técnico."]],
     () => s.top(page.getByRole("button", { name: /Publicar para la familia/ }), 520),
   );
   await s.go(`${base}/entrenamientos`);
   await s.shot(
-    "Apunta una lesión",
+    "Nueva lesión",
     [
-      [page.getByRole("combobox", { name: "Jugador" }), "Elige al jugador, el tipo de lesión y la zona."],
-      [page.getByRole("button", { name: "Apuntar lesión" }), "Mientras dure, sale como no disponible al pasar lista y al convocar."],
+      [page.getByRole("combobox", { name: "Jugador" }), "Registro de una lesión: jugador, tipo de lesión y zona."],
+      [page.getByRole("button", { name: "Apuntar lesión" }), "Mientras la lesión está activa, el jugador figura como no disponible al pasar lista y al convocar."],
     ],
     async () => {
       await s.open(chip(page, "Lesiones"));
@@ -132,11 +132,11 @@ test("cap-coach-entrenamientos", async ({ browser }) => {
       await s.top(page.getByRole("combobox", { name: "Jugador" }), 220);
     },
   );
-  await s.shot("Mis horas", [[page.locator("main h1").first(), "Tus horas se apuntan solas al pasar lista. Aquí añades lo que no sea un entrenamiento."]], async () => {
+  await s.shot("Mis horas", [[page.locator("main h1").first(), "Registro de horas. Las de entrenamiento se suman al pasar lista; aquí se añaden otras horas de trabajo."]], async () => {
     await page.goto(`${base}/entrenamientos`);
     await s.open(chip(page, "Mis horas"));
   });
-  await s.shot("Pizarra", [[page.locator("main h1").first(), "Mueve las fichas, dibuja flechas y guarda tus jugadas."]], async () => {
+  await s.shot("Pizarra", [[page.locator("main h1").first(), "Pizarra táctica: permite mover fichas, dibujar flechas y guardar jugadas."]], async () => {
     await page.goto(`${base}/entrenamientos`);
     await s.open(chip(page, "Pizarra"));
     await s.open(main(page, "Nueva jugada"));
@@ -153,10 +153,10 @@ test("cap-coach-partidos", async ({ browser }) => {
   await s.go(`${base}/competicion/partido/${nextGameId}`);
   const rows = page.locator("form li");
   await s.shot(
-    "Haz la convocatoria",
+    "Convocatoria",
     [
-      [rows.first().getByRole("checkbox", { name: "Convocado" }), "Marca a los convocados…"],
-      [rows.first().getByRole("checkbox", { name: "Titular" }), "…y a los que salen de titulares."],
+      [rows.first().getByRole("checkbox", { name: "Convocado" }), "Casilla «Convocado»: incluye al jugador en la convocatoria del partido."],
+      [rows.first().getByRole("checkbox", { name: "Titular" }), "Casilla «Titular»: indica que el jugador forma parte de la alineación inicial."],
     ],
     async () => {
       for (let i = 0; i < 6; i++) {
@@ -167,16 +167,16 @@ test("cap-coach-partidos", async ({ browser }) => {
     },
   );
   await s.shot(
-    "Guárdala",
-    [[page.getByRole("button", { name: "Guardar convocatoria" }), "La familia de cada convocado la ve en la app."]],
+    "Guardar la convocatoria",
+    [[page.getByRole("button", { name: "Guardar convocatoria" }), "La convocatoria guardada es visible en la app para la familia de cada jugador convocado."]],
     () => s.top(page.getByRole("button", { name: "Guardar convocatoria" }), 540),
   );
   await s.go(`${base}/competicion/partido/${liveGameId}`);
   await s.shot(
     "Partido en directo",
-    [[page.getByRole("link", { name: /en directo/i }).first(), "Apunta goles, tarjetas, cambios y notas desde el campo, minuto a minuto."]],
+    [[page.getByRole("link", { name: /en directo/i }).first(), "Modo directo: registra goles, tarjetas, cambios y notas con su minuto durante el partido."]],
   );
-  await s.shot("Estadísticas", [[page.locator("main h1").first(), "Balance, goles, rachas, minutos y goleadores."]], async () => {
+  await s.shot("Estadísticas", [[page.locator("main h1").first(), "Estadísticas de la temporada: balance, goles, rachas, minutos jugados y goleadores."]], async () => {
     await page.goto(`${base}/competicion`);
     await s.open(chip(page, "Estadísticas"));
   });
@@ -188,21 +188,21 @@ test("cap-coach-avisos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.coach.email);
   const s = new Shots(page, "cap-coach-avisos");
   await s.go(`${base}/avisos/new`);
-  await s.shot("Escribe un aviso", [[page.getByRole("textbox", { name: "Título" }), "Un título y el mensaje."]], async () => {
+  await s.shot("Nuevo aviso", [[page.getByRole("textbox", { name: "Título" }), "Título y texto del aviso."]], async () => {
     await page.getByRole("textbox", { name: "Título" }).fill("Convocatoria del sábado");
     await page.getByRole("textbox", { name: "Aviso" }).fill("Quedamos a las 9:15 en el campo con la equipación azul. Traed agua.");
   });
   await s.shot(
-    "Elige el equipo",
-    [[page.getByRole("checkbox", { name: "Primer equipo" }), "Llega a sus jugadores, a sus familias y a sus entrenadores."]],
+    "Destinatarios",
+    [[page.getByRole("checkbox", { name: "Primer equipo" }), "Al elegir un equipo, el aviso llega a sus jugadores, sus familias y sus entrenadores."]],
     async () => {
       await page.getByRole("checkbox", { name: "Primer equipo" }).check();
       await s.top(page.getByText("Para quién").first(), 140);
     },
   );
   await s.shot(
-    "Enviado",
-    [[H(page, /Quién lo ha leído/), "Ves quién lo ha leído."]],
+    "Aviso enviado",
+    [[H(page, /Quién lo ha leído/), "Estado del aviso enviado: quién lo ha leído."]],
     async () => {
       await page.getByRole("button", { name: "Enviar aviso" }).click();
       await page.waitForURL(/\/avisos\/[0-9a-f-]{36}/);
@@ -218,12 +218,12 @@ test("cap-coach-fotos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.coach.email);
   const s = new Shots(page, "cap-coach-fotos");
   await s.go(`${base}/fotos`);
-  await s.shot("Crea un álbum", [[page.getByRole("button", { name: "Crear álbum" }), "Título, fecha y equipo."]], async () => {
+  await s.shot("Nuevo álbum", [[page.getByRole("button", { name: "Crear álbum" }), "Datos del álbum: título, fecha y equipo."]], async () => {
     await page.getByText("Nuevo álbum", { exact: true }).click();
     await page.getByRole("textbox", { name: "Título" }).fill("Entreno de Navidad");
     await page.getByRole("combobox", { name: "Equipo" }).selectOption({ label: "Alevín A" }).catch(() => {});
   });
-  await s.shot("Sube las fotos", [[page.getByRole("button", { name: "Subir fotos" }), "Elige varias desde el móvil y se suben de una vez, sin los datos de ubicación."]], async () => {
+  await s.shot("Subir fotos", [[page.getByRole("button", { name: "Subir fotos" }), "Subida de fotos: permite seleccionar varias a la vez. Se eliminan los datos de ubicación de cada foto."]], async () => {
     await page.getByRole("button", { name: "Crear álbum" }).click();
     await page.getByRole("button", { name: "Subir fotos" }).waitFor();
     const chooser = page.waitForEvent("filechooser");

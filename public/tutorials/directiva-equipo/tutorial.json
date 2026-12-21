@@ -1,0 +1,61 @@
+{
+ "section": "Equipo",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Invitar a una persona",
+   "text": "Correo de la persona a la que se invita.",
+   "box": [
+    0.0359,
+    0.2757,
+    0.9282,
+    0.0506
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Invitar a una persona",
+   "text": "Rol de la persona invitada, que determina a qué apartados accede.",
+   "box": [
+    0.0359,
+    0.3669,
+    0.9282,
+    0.0502
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Enlace de invitación",
+   "text": "Enlace de invitación para enviar por WhatsApp o correo. Caduca a los 7 días.",
+   "box": [
+    0.0359,
+    0.3689,
+    0.6026,
+    0.0506
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Personas con acceso",
+   "text": "Personas con acceso al club, con su rol y su fecha de alta.",
+   "box": [
+    0.0359,
+    0.1176,
+    0.4742,
+    0.0592
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Actividad",
+   "text": "Registro de cambios: invitaciones, cambios de rol y bajas, con su fecha. No se puede editar ni borrar.",
+   "box": [
+    0.0385,
+    0.2488,
+    0.7479,
+    0.0754
+   ]
+  }
+ ]
+}

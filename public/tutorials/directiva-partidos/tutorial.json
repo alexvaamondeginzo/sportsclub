@@ -1,0 +1,94 @@
+{
+ "section": "Partidos",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Resumen de la temporada",
+   "text": "Crea un partido indicando rival, si se juega en casa o fuera, fecha, hora, equipo y competición.",
+   "box": [
+    0.0359,
+    0.2271,
+    0.4419,
+    0.0711
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Resumen de la temporada",
+   "text": "Resumen de la temporada: partidos jugados, goles a favor y en contra y últimos resultados.",
+   "box": [
+    0.0368,
+    0.4467,
+    0.8692,
+    0.2062
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Resumen de la temporada",
+   "text": "Accesos a las estadísticas de la temporada y a las tarjetas y sanciones.",
+   "box": [
+    0.0359,
+    0.3128,
+    0.9615,
+    0.0545
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Partidos",
+   "text": "Partidos pendientes de resultado, próximos y jugados. Al pulsar uno se abre su ficha.",
+   "box": [
+    0.0376,
+    0.2567,
+    0.9265,
+    0.0632
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Convocatoria",
+   "text": "Convocatoria del partido: se marcan los convocados y los titulares y se pulsa «Guardar».",
+   "box": [
+    0.0359,
+    0.1176,
+    0.4197,
+    0.0545
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Resultado y estadísticas",
+   "text": "Registro del resultado y, si hay convocatoria, de las estadísticas de cada jugador.",
+   "box": [
+    0.0385,
+    0.1205,
+    0.7368,
+    0.0446
+   ]
+  },
+  {
+   "image": "05.webp",
+   "title": "Partido en directo",
+   "text": "Modo directo: registra goles, tarjetas, cambios y notas con su minuto durante el partido.",
+   "box": [
+    0.0359,
+    0.2299,
+    0.6957,
+    0.0616
+   ]
+  },
+  {
+   "image": "06.webp",
+   "title": "Tarjetas y sanciones",
+   "text": "Número de amarillas que suponen un partido de sanción, jugadores sancionados y tarjetas acumuladas.",
+   "box": [
+    0.0376,
+    0.2334,
+    0.753,
+    0.0419
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "section": "Competiciones",
+ "profile": "Gimnasia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Nueva competición",
+   "text": "Datos de la competición: nombre, fecha y lugar.",
+   "box": [
+    0.0359,
+    0.3697,
+    0.9282,
+    0.09
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Apunta las notas",
+   "text": "Selección del gimnasta y de la prueba en la que compite.",
+   "box": [
+    0.0359,
+    0.2346,
+    0.9282,
+    0.09
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Apunta las notas",
+   "text": "Resultado de cada gimnasta: nota y puesto. Se puede registrar como marca.",
+   "box": [
+    0.0359,
+    0.4479,
+    0.9282,
+    0.09
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Marcas personales",
+   "text": "Mejor marca de cada gimnasta en cada prueba, actualizada con cada resultado registrado.",
+   "box": [
+    0.0385,
+    0.2346,
+    0.7966,
+    0.0466
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Mínimas",
+   "text": "Marcas mínimas de cada campeonato. Los deportistas que las alcanzan aparecen con la etiqueta «Mínima».",
+   "box": [
+    0.0427,
+    0.2227,
+    0.7521,
+    0.1126
+   ]
+  }
+ ]
+}

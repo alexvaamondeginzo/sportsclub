@@ -1,0 +1,23 @@
+{
+ "section": "Fotos",
+ "profile": "Entrenador",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Nuevo álbum",
+   "text": "Datos del álbum: título, fecha y equipo.",
+   "box": null
+  },
+  {
+   "image": "02.webp",
+   "title": "Subir fotos",
+   "text": "Subida de fotos: permite seleccionar varias a la vez. Se eliminan los datos de ubicación de cada foto.",
+   "box": [
+    0.0359,
+    0.4947,
+    0.4333,
+    0.0711
+   ]
+  }
+ ]
+}

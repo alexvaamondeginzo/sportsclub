@@ -75,19 +75,19 @@ test("cap-player-inicio", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.player.email);
   const s = new Shots(page, "cap-player-inicio");
   await s.go(`${base}/mi-zona`);
-  await s.shot("Tu portada", [[page.getByRole("button", { name: "Menú" }), "El menú: todos los apartados del club y tu cuenta."]]);
+  await s.shot("Inicio", [[page.getByRole("button", { name: "Menú" }), "Menú principal: apartados del club y acceso a tu cuenta."]]);
   await s.shot(
-    "Tu día",
+    "Resumen del día",
     [
-      [page.getByRole("button", { name: /^Avisar que no va/ }), "Tu próximo entrenamiento. Si no puedes ir, avisa con un toque."],
-      [inMain(page).getByText("Al día", { exact: true }), "Si tienes algo pendiente de pago."],
-      [inMain(page).getByText("Sin leer", { exact: true }), "Los avisos que aún no has leído."],
+      [page.getByRole("button", { name: /^Avisar que no va/ }), "Próximo entrenamiento, con la opción de avisar si no vas a asistir."],
+      [inMain(page).getByText("Al día", { exact: true }), "Pagos pendientes con el club, si los hay."],
+      [inMain(page).getByText("Sin leer", { exact: true }), "Avisos pendientes de leer."],
     ],
     () => s.top(H(page, "Hoy")),
   );
   await s.shot(
     "Próximos entrenamientos",
-    [[page.getByRole("button", { name: /^Avisar que no va/ }).first(), "Se cuenta con que vas. Si no puedes ir, avisa con un toque antes de que empiece."]],
+    [[page.getByRole("button", { name: /^Avisar que no va/ }), "Por defecto figuras como asistente. Si no puedes ir, avisa antes de que empiece el entrenamiento."]],
     () => s.top(H(page, /Próximos entrenamientos/)),
   );
   s.done();
@@ -98,18 +98,18 @@ test("cap-player-misemana", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.player.email);
   const s = new Shots(page, "cap-player-misemana");
   await s.go(`${base}/mi-semana`);
-  await s.shot("Tu semana", [
-    [page.getByRole("link", { name: "Semana siguiente" }), "Cambia de semana con las flechas."],
-    [chip(page, "Carnet"), "Tu carnet: enséñalo en una competición y al escanearlo se ve que es válido."],
+  await s.shot("Calendario semanal", [
+    [page.getByRole("link", { name: "Semana siguiente" }), "Las flechas cambian la semana que se muestra."],
+    [chip(page, "Carnet"), "Carnet del jugador. Se presenta en competiciones y, al escanear su código, muestra si es válido."],
   ]);
   await s.shot(
-    "¿No puedes ir?",
-    [[page.getByRole("button", { name: /^Avisar que no va/ }).first(), "Toca «Avisar que no va» y el entrenador lo verá al pasar lista. Si al final vas, cámbialo."]],
+    "Avisar de una ausencia",
+    [[page.getByRole("button", { name: /^Avisar que no va/ }).first(), "«Avisar que no va» comunica la ausencia al entrenador, que la ve al pasar lista. El aviso se puede deshacer."]],
     () => s.top(page.getByRole("button", { name: /^Avisar que no va/ }).first(), 360),
   );
   await s.shot(
-    "En tu calendario",
-    [[page.getByRole("button", { name: /enlace de calendario/i }).first(), "Crea tu enlace y tendrás entrenamientos y partidos en el calendario del móvil."]],
+    "Calendario del móvil",
+    [[page.getByRole("button", { name: /enlace de calendario/i }).first(), "Enlace de calendario: añade los entrenamientos y partidos al calendario del móvil."]],
     () => s.top(H(page, /En tu móvil/)),
   );
   s.done();
@@ -120,9 +120,9 @@ test("cap-player-seguimiento", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.player.email);
   const s = new Shots(page, "cap-player-seguimiento");
   await s.go(`${base}/seguimiento`);
-  await s.shot("Tus evaluaciones", [[inMain(page).locator("table").first(), "La nota de cada criterio, del 1 al 5, trimestre a trimestre."]], () => s.top(H(page, "Evaluaciones")));
-  await s.shot("El comentario", [[inMain(page).getByText(/Muy buen trimestre/).first(), "Lo que dice tu entrenador de cómo vas."]], () => s.top(inMain(page).getByText(/Muy buen trimestre/).first(), 300));
-  await s.shot("Tus lesiones", [[H(page, "Lesiones"), "Las lesiones que ha apuntado el club y desde cuándo estás recuperado."]], () => s.top(H(page, "Lesiones")));
+  await s.shot("Tus evaluaciones", [[inMain(page).locator("table").first(), "Nota de cada criterio, del 1 al 5, por trimestre."]], () => s.top(H(page, "Evaluaciones")));
+  await s.shot("Comentario del entrenador", [[inMain(page).getByText(/Muy buen trimestre/).first(), "Comentario del entrenador en la evaluación."]], () => s.top(inMain(page).getByText(/Muy buen trimestre/).first(), 300));
+  await s.shot("Tus lesiones", [[H(page, "Lesiones"), "Lesiones registradas por el club y fecha de alta."]], () => s.top(H(page, "Lesiones")));
   s.done();
   await ctx.close();
 });
@@ -132,11 +132,11 @@ test("cap-player-partidos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.player.email);
   const s = new Shots(page, "cap-player-partidos");
   await s.go(`${base}/competicion`);
-  await s.shot("Los partidos", [[inMain(page).locator('a[href*="/partido/"]').first(), "Los próximos partidos y los resultados. Toca uno para abrirlo."]], () => s.top(inMain(page).locator('a[href*="/partido/"]').first(), 200));
+  await s.shot("Partidos", [[inMain(page).locator('a[href*="/partido/"]').first(), "Próximos partidos y resultados. Al pulsar uno se abre su ficha."]], () => s.top(inMain(page).locator('a[href*="/partido/"]').first(), 200));
   await s.go(`${base}/competicion/partido/${nextGameId}`);
-  await s.shot("Tu convocatoria", [[H(page, "Convocatoria"), "Si vas convocado y si sales de titular, con el día, la hora y el lugar del partido."]], () => s.top(H(page, "Convocatoria"), 300));
+  await s.shot("Tu convocatoria", [[H(page, "Convocatoria"), "Convocatoria: si estás convocado y si eres titular, con la fecha, la hora y el lugar del partido."]], () => s.top(H(page, "Convocatoria"), 300));
   await s.go(`${base}/competicion/partido/${playedGameId}`);
-  await s.shot("Partidos jugados", [[page.locator("main h1").first(), "El resultado y la convocatoria de cada partido."]]);
+  await s.shot("Partidos jugados", [[page.locator("main h1").first(), "Resultado y convocatoria de cada partido."]]);
   s.done();
   await ctx.close();
 });
@@ -146,8 +146,8 @@ test("cap-player-pagos", async ({ browser }) => {
   const s = new Shots(page, "cap-player-pagos");
   await s.go(`${base}/pagos`);
   await s.shot("Mis pagos", [
-    [H(page, "Resumen"), "Lo que tienes pendiente con el club. Si no hay nada, estás al día."],
-    [H(page, /Pagado/), "Cada recibo pagado, con su justificante."],
+    [H(page, "Resumen"), "Importe pendiente con el club. Si no hay recibos pendientes, se indica que estás al día."],
+    [H(page, /Pagado/), "Recibos pagados, con su justificante."],
   ]);
   s.done();
   await ctx.close();
@@ -157,12 +157,12 @@ test("cap-player-avisos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.player.email);
   const s = new Shots(page, "cap-player-avisos");
   await s.go(`${base}/avisos`);
-  await s.shot("Los avisos", [[inMain(page).getByRole("link", { name: /Quién viene a la cena/ }).first(), "Lo que te envían el club y tu entrenador. Toca uno para leerlo."]]);
+  await s.shot("Avisos", [[inMain(page).getByRole("link", { name: /Quién viene a la cena/ }).first(), "Avisos del club y del entrenador. Al pulsar uno se abre completo."]]);
   await s.shot(
-    "Responde a la encuesta",
+    "Responder a la encuesta",
     [
-      [page.getByText("Sí, voy", { exact: true }).first(), "Elige tu respuesta…"],
-      [page.getByRole("button", { name: "Votar" }), "…y vota. El club ve el resultado al momento."],
+      [page.getByText("Sí, voy", { exact: true }).first(), "Opciones de respuesta de la encuesta."],
+      [page.getByRole("button", { name: "Votar" }), "«Votar» envía la respuesta. El club ve los resultados al instante."],
     ],
     async () => {
       await inMain(page).getByRole("link", { name: /Quién viene a la cena/ }).first().click();
@@ -180,15 +180,15 @@ test("cap-player-fotos", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.player.email);
   const s = new Shots(page, "cap-player-fotos");
   await s.go(`${base}/fotos`);
-  await s.shot("Los álbumes", [[inMain(page).getByRole("link", { name: /Atlético Faro/ }).first(), "Los álbumes del club y de tu equipo. Toca uno para verlo."]]);
-  await s.shot("Un álbum", [[inMain(page).locator("a:has(img), button:has(img)").first(), "Toca una foto para verla en grande."]], async () => {
+  await s.shot("Álbumes", [[inMain(page).getByRole("link", { name: /Atlético Faro/ }).first(), "Álbumes del club y de tu equipo. Al pulsar uno se abren sus fotos."]]);
+  await s.shot("Álbum", [[inMain(page).locator("a:has(img), button:has(img)").first(), "Al pulsar una foto se abre a tamaño completo."]], async () => {
     await inMain(page).getByRole("link", { name: /Atlético Faro/ }).first().click();
     await s.settle(1000);
     await s.top(H(page, "Fotos"), 200);
   });
   await s.shot(
-    "La foto",
-    [[page.getByText(/prefieres que no/).first(), "Descárgala. Y si sale tu hijo o hija y prefieres que no, pídelo desde aquí."]],
+    "Foto",
+    [[page.getByText(/prefieres que no/).first(), "Opciones de la foto: descargarla o solicitar su retirada si aparece tu hijo o hija."]],
     async () => {
       await inMain(page).locator("a:has(img), button:has(img)").first().click();
       await s.settle(1200);
@@ -202,16 +202,16 @@ test("cap-player-tienda", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.player.email);
   const s = new Shots(page, "cap-player-tienda");
   await s.go(`${base}/tienda`);
-  await s.shot("La tienda del club", [[page.getByRole("button", { name: "Pedir Chándal de paseo" }), "Las prendas del club, con su precio. Toca «Pedir» en la que quieras."]], () =>
+  await s.shot("Tienda del club", [[page.getByRole("button", { name: "Pedir Chándal de paseo" }), "Catálogo de prendas del club con su precio. «Pedir» abre el formulario de pedido."]], () =>
     s.top(page.getByRole("button", { name: "Pedir Chándal de paseo" }), 420),
   );
   const form = page.getByRole("form", { name: "Pedir Chándal de paseo" });
   await s.shot(
-    "Haz tu pedido",
+    "Hacer un pedido",
     [
-      [form.getByRole("combobox", { name: "Talla" }), "Elige talla y cantidad."],
-      [form.getByRole("textbox", { name: /Nombre y dorsal/ }), "Si se puede personalizar, pon el nombre y el dorsal."],
-      [form.getByRole("button", { name: "Hacer pedido" }), "El recibo te llega a Pagos. Mientras el club no lo encargue, puedes cancelarlo."],
+      [form.getByRole("combobox", { name: "Talla" }), "Talla y cantidad de la prenda."],
+      [form.getByRole("textbox", { name: /Nombre y dorsal/ }), "Personalización con nombre y dorsal, en las prendas que la admiten."],
+      [form.getByRole("button", { name: "Hacer pedido" }), "El importe se añade como recibo en Pagos. El pedido se puede cancelar hasta que el club lo encarga."],
     ],
     async () => {
       await page.getByRole("button", { name: "Pedir Chándal de paseo" }).click();
@@ -229,21 +229,21 @@ test("cap-player-reservas", async ({ browser }) => {
   const s = new Shots(page, "cap-player-reservas");
   await s.go(`${base}/reservas`);
   await s.shot(
-    "Reserva un campo",
+    "Reservar un campo",
     [
-      [page.getByRole("link", { name: "Día siguiente" }), "Elige el día."],
-      [page.getByRole("link", { name: /^Libre: reservar/ }).first(), "Toca una hora libre."],
+      [page.getByRole("link", { name: "Día siguiente" }), "Selección del día de la reserva."],
+      [page.getByRole("link", { name: /^Libre: reservar/ }).first(), "Horas libres del campo. Al pulsar una se selecciona."],
     ],
     async () => {
       await page.getByRole("link", { name: "Día siguiente" }).click();
       await s.settle(800);
     },
   );
-  await s.shot("Confirma", [[page.getByRole("button", { name: "Reservar" }), "Pon una nota si quieres y reserva."]], async () => {
+  await s.shot("Confirmar la reserva", [[page.getByRole("button", { name: "Reservar" }), "Nota opcional y confirmación de la reserva."]], async () => {
     await page.getByRole("link", { name: /Libre: reservar Campo 2 a las 1[0-2]/ }).first().click();
     await page.getByRole("textbox", { name: /Nota/ }).fill("Partidillo con amigos");
   });
-  await s.shot("Tus reservas", [[H(page, "Tus reservas"), "Aquí las tienes, y las anulas si no vas a ir."]], async () => {
+  await s.shot("Tus reservas", [[H(page, "Tus reservas"), "Tus reservas, con la opción de anularlas."]], async () => {
     await page.getByRole("button", { name: "Reservar" }).click();
     await s.settle(1200);
     await s.top(H(page, "Tus reservas"));
@@ -256,8 +256,8 @@ test("cap-player-proteccion", async ({ browser }) => {
   const { ctx, page } = await signIn(browser, DEMO.player.email);
   const s = new Shots(page, "cap-player-proteccion");
   await s.go(`${base}/proteccion`);
-  await s.shot("Protección y ayuda", [[page.locator("main h1").first(), "Quién es el delegado de protección del club y los teléfonos de ayuda."]]);
-  await s.shot("Pide ayuda", [[page.getByRole("textbox").first(), "Si algo te preocupa, cuéntalo aquí con tus palabras. Solo lo lee el delegado de protección del club."]], () =>
+  await s.shot("Protección y ayuda", [[page.locator("main h1").first(), "Delegado de protección del club y teléfonos de ayuda."]]);
+  await s.shot("Comunicar una preocupación", [[page.getByRole("textbox").first(), "Formulario confidencial para comunicar una preocupación. Solo lo lee el delegado de protección del club."]], () =>
     s.top(page.getByRole("textbox").first(), 260),
   );
   s.done();
@@ -269,8 +269,8 @@ test("cap-player-entrenamientos", async ({ browser }) => {
   const s = new Shots(page, "cap-player-entrenamientos");
   await s.go(`${base}/entrenamientos`);
   await s.shot("Tus entrenamientos", [
-    [page.getByRole("link", { name: "Semana siguiente" }), "Cambia de semana con las flechas."],
-    [page.getByRole("button", { name: /^Avisar que no va/ }).first(), "Cada entrenamiento con su hora y su lugar. Si no puedes ir, avisa antes de que empiece."],
+    [page.getByRole("link", { name: "Semana siguiente" }), "Las flechas cambian la semana que se muestra."],
+    [page.getByRole("button", { name: /^Avisar que no va/ }).first(), "Entrenamientos de la semana con hora y lugar. Si no puedes asistir, avisa antes de que empiece."],
   ]);
   s.done();
   await ctx.close();

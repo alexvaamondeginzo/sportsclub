@@ -1,0 +1,50 @@
+{
+ "section": "Tienda",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Tienda del club",
+   "text": "Catálogo de prendas del club con su precio. «Pedir» abre el formulario de pedido.",
+   "box": [
+    0.0359,
+    0.4905,
+    0.6154,
+    0.0711
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Hacer un pedido",
+   "text": "Talla y cantidad de la prenda.",
+   "box": [
+    0.0359,
+    0.3231,
+    0.9282,
+    0.049
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Hacer un pedido",
+   "text": "Personalización con nombre y dorsal, en las prendas que la admiten.",
+   "box": [
+    0.0359,
+    0.4842,
+    0.9282,
+    0.0932
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Hacer un pedido",
+   "text": "El importe se añade como recibo en Pagos. El pedido se puede cancelar hasta que el club lo encarga.",
+   "box": [
+    0.0359,
+    0.5855,
+    0.4184,
+    0.0711
+   ]
+  }
+ ]
+}

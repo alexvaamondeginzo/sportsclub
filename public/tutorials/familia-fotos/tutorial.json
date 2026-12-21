@@ -1,0 +1,39 @@
+{
+ "section": "Fotos",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Álbumes",
+   "text": "Álbumes del club y de tu equipo. Al pulsar uno se abren sus fotos.",
+   "box": [
+    0.0359,
+    0.4254,
+    0.9282,
+    0.391
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Álbum",
+   "text": "Al pulsar una foto se abre a tamaño completo.",
+   "box": [
+    0.0462,
+    0.4858,
+    0.3026,
+    0.1473
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Foto",
+   "text": "Opciones de la foto: descargarla o solicitar su retirada si aparece tu hijo o hija.",
+   "box": [
+    0.0863,
+    0.5841,
+    0.7923,
+    0.034
+   ]
+  }
+ ]
+}

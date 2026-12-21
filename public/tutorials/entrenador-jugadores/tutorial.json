@@ -1,0 +1,61 @@
+{
+ "section": "Jugadores",
+ "profile": "Entrenador",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Jugadores",
+   "text": "Busca jugadores por nombre o apellidos.",
+   "box": [
+    0.0359,
+    0.376,
+    0.9282,
+    0.0482
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Jugadores",
+   "text": "Filtra la lista por equipo, categoría, nivel o estado.",
+   "box": [
+    0.0359,
+    0.4771,
+    0.9282,
+    0.0466
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Ficha del jugador",
+   "text": "Contacto de emergencia e información de salud del jugador.",
+   "box": [
+    0.0385,
+    0.1268,
+    0.5786,
+    0.0383
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Nueva observación",
+   "text": "Notas sobre el jugador. Solo son visibles para el equipo técnico.",
+   "box": [
+    0.0359,
+    0.2733,
+    0.9282,
+    0.075
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Nueva observación",
+   "text": "Al guardar, la nota queda registrada en la ficha con su fecha.",
+   "box": [
+    0.0359,
+    0.3472,
+    0.5718,
+    0.0711
+   ]
+  }
+ ]
+}
