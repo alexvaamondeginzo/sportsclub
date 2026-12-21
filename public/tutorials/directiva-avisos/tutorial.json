@@ -1,0 +1,50 @@
+{
+ "section": "Avisos",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Escribe un aviso",
+   "text": "Un título corto y el mensaje.",
+   "box": [
+    0.0359,
+    0.3811,
+    0.9282,
+    0.049
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Elige a quién llega",
+   "text": "A todo el club, por rol, por equipo o a jugadores concretos. Llega a sus familias y entrenadores.",
+   "box": [
+    0.0359,
+    0.1212,
+    0.3526,
+    0.0494
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Añade una encuesta",
+   "text": "Quien lo reciba podrá votar: qué día hacemos la cena, quién lleva coche…",
+   "box": [
+    0.0923,
+    0.2938,
+    0.8718,
+    0.0782
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Enviado",
+   "text": "Ves quién lo ha leído y cómo va la encuesta.",
+   "box": [
+    0.0359,
+    0.5494,
+    0.5087,
+    0.048
+   ]
+  }
+ ]
+}

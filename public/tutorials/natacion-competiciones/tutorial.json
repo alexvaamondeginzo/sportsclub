@@ -1,0 +1,61 @@
+{
+ "section": "Competiciones",
+ "profile": "Natación",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Nueva competición",
+   "text": "Nombre, día, piscina de 25 o 50 metros y lugar.",
+   "box": [
+    0.0359,
+    0.3408,
+    0.9282,
+    0.049
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Apunta las marcas",
+   "text": "Elige al nadador y la prueba.",
+   "box": [
+    0.0359,
+    0.2461,
+    0.9282,
+    0.0786
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Apunta las marcas",
+   "text": "Su tiempo y su puesto, y añade la marca.",
+   "box": [
+    0.0359,
+    0.4593,
+    0.9282,
+    0.0786
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Marcas personales",
+   "text": "La mejor marca de cada nadador en cada prueba.",
+   "box": [
+    0.0385,
+    0.2346,
+    0.7966,
+    0.0466
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Mínimas",
+   "text": "Lo que pide cada campeonato. Quien llega sale con la etiqueta «Mínima».",
+   "box": [
+    0.0427,
+    0.2231,
+    0.7521,
+    0.1122
+   ]
+  }
+ ]
+}

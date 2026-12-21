@@ -1,0 +1,50 @@
+{
+ "section": "Tienda",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "La tienda del club",
+   "text": "Las prendas que las familias pueden pedir desde la app.",
+   "box": [
+    0.0359,
+    0.1231,
+    0.2615,
+    0.0447
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Añade una prenda",
+   "text": "Nombre, precio y tallas separadas por comas.",
+   "box": [
+    0.0359,
+    0.3949,
+    0.9282,
+    0.0778
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Añade una prenda",
+   "text": "Márcalo si se puede personalizar con nombre y dorsal.",
+   "box": [
+    0.0359,
+    0.5963,
+    0.0821,
+    0.0379
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Pedidos",
+   "text": "Los pedidos nuevos, para encargarlos al proveedor (en CSV), y los que están en curso.",
+   "box": [
+    0.0385,
+    0.5083,
+    0.559,
+    0.0383
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "section": "Seguimiento",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Tus evaluaciones",
+   "text": "La nota de cada criterio, del 1 al 5, trimestre a trimestre.",
+   "box": [
+    0.0368,
+    0.1833,
+    0.8479,
+    0.3712
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "El comentario",
+   "text": "Lo que dice tu entrenador de cómo vas.",
+   "box": [
+    0.0359,
+    0.4242,
+    0.9154,
+    0.1422
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Tus lesiones",
+   "text": "Las lesiones que ha apuntado el club y desde cuándo estás recuperado.",
+   "box": [
+    0.0385,
+    0.5932,
+    0.2419,
+    0.0352
+   ]
+  }
+ ]
+}

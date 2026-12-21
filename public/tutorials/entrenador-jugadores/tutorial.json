@@ -1,0 +1,61 @@
+{
+ "section": "Jugadores",
+ "profile": "Entrenador",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Tus jugadores",
+   "text": "Busca por nombre o apellidos.",
+   "box": [
+    0.0359,
+    0.3073,
+    0.9282,
+    0.0482
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Tus jugadores",
+   "text": "Filtra por equipo, categoría, nivel o estado.",
+   "box": [
+    0.0359,
+    0.4072,
+    0.9282,
+    0.0478
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Su ficha",
+   "text": "El contacto de emergencia y lo que hay que saber de su salud, siempre a mano.",
+   "box": [
+    0.0385,
+    0.1268,
+    0.5786,
+    0.0383
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Apunta una observación",
+   "text": "Lo que veas en los entrenamientos. Solo lo ve el equipo técnico, nunca la familia.",
+   "box": [
+    0.0359,
+    0.2733,
+    0.9282,
+    0.075
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Apunta una observación",
+   "text": "Guárdala y queda en su ficha con la fecha.",
+   "box": [
+    0.0359,
+    0.3472,
+    0.5718,
+    0.0711
+   ]
+  }
+ ]
+}

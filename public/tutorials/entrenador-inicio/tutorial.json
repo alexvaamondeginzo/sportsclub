@@ -1,0 +1,50 @@
+{
+ "section": "Inicio",
+ "profile": "Entrenador",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Tu portada",
+   "text": "El menú: todos los apartados que puedes abrir y tu cuenta.",
+   "box": [
+    0.6949,
+    0.0166,
+    0.1333,
+    0.0616
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Tu día",
+   "text": "Tus entrenamientos de hoy y cuántos faltan por pasar lista.",
+   "box": [
+    0.0393,
+    0.22,
+    0.394,
+    0.1106
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Tu día",
+   "text": "Los avisos que aún no has leído.",
+   "box": [
+    0.5402,
+    0.22,
+    0.2897,
+    0.107
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "En el campo hoy",
+   "text": "Toca «Pasar lista» al empezar el entrenamiento.",
+   "box": [
+    0.0359,
+    0.2512,
+    0.9282,
+    0.0711
+   ]
+  }
+ ]
+}

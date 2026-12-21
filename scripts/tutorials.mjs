@@ -1,0 +1,146 @@
+#!/usr/bin/env node
+/**
+ * Builds the in-app tutorials from the capture recordings (tests/recordings/cap*.rec.ts).
+ *
+ *   node scripts/tutorials.mjs <captures dir>
+ *
+ * <captures dir> holds what the «Recordings» workflow publishes: <take>/NNNN.jpg
+ * and <take>.json for each take. For each tutorial it writes
+ * public/tutorials/<id>/NN.webp (one per screen) and tutorial.json: one step
+ * per highlighted part, with its box fitted to what is drawn on the screen and
+ * the same margin on every side.
+ */
+import { mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from "node:fs";
+import path from "node:path";
+import sharp from "sharp";
+
+const TUTORIALS = {
+  "directiva-inicio": ["cap-admin-inicio", "Inicio", "Directiva"],
+  "directiva-jugadores": ["cap-admin-jugadores", "Jugadores", "Directiva"],
+  "directiva-entrenamientos": ["cap-admin-entrenamientos", "Entrenamientos", "Directiva"],
+  "directiva-partidos": ["cap-admin-partidos", "Partidos", "Directiva"],
+  "directiva-pagos": ["cap-admin-pagos", "Pagos", "Directiva"],
+  "directiva-avisos": ["cap-admin-avisos", "Avisos", "Directiva"],
+  "directiva-fotos": ["cap-admin-fotos", "Fotos", "Directiva"],
+  "directiva-tienda": ["cap-admin-tienda", "Tienda", "Directiva"],
+  "directiva-reservas": ["cap-admin-reservas", "Reservas", "Directiva"],
+  "directiva-equipo": ["cap-admin-equipo", "Equipo", "Directiva"],
+  "directiva-panel": ["cap-admin-panel", "Panel del club", "Directiva"],
+  "directiva-ajustes": ["cap-admin-ajustes", "Ajustes del club", "Directiva"],
+  "entrenador-inicio": ["cap-coach-inicio", "Inicio", "Entrenador"],
+  "entrenador-jugadores": ["cap-coach-jugadores", "Jugadores", "Entrenador"],
+  "entrenador-entrenamientos": ["cap-coach-entrenamientos", "Entrenamientos", "Entrenador"],
+  "entrenador-partidos": ["cap-coach-partidos", "Partidos", "Entrenador"],
+  "entrenador-avisos": ["cap-coach-avisos", "Avisos", "Entrenador"],
+  "entrenador-fotos": ["cap-coach-fotos", "Fotos", "Entrenador"],
+  "familia-inicio": ["cap-player-inicio", "Inicio", "Jugador y familia"],
+  "familia-misemana": ["cap-player-misemana", "Mi semana", "Jugador y familia"],
+  "familia-seguimiento": ["cap-player-seguimiento", "Seguimiento", "Jugador y familia"],
+  "familia-entrenamientos": ["cap-player-entrenamientos", "Entrenamientos", "Jugador y familia"],
+  "familia-partidos": ["cap-player-partidos", "Partidos", "Jugador y familia"],
+  "familia-pagos": ["cap-player-pagos", "Pagos", "Jugador y familia"],
+  "familia-avisos": ["cap-player-avisos", "Avisos", "Jugador y familia"],
+  "familia-fotos": ["cap-player-fotos", "Fotos", "Jugador y familia"],
+  "familia-tienda": ["cap-player-tienda", "Tienda", "Jugador y familia"],
+  "familia-reservas": ["cap-player-reservas", "Reservas", "Jugador y familia"],
+  "familia-proteccion": ["cap-player-proteccion", "Protección y ayuda", "Jugador y familia"],
+  "baloncesto-partidos": ["cap-sport-cb-marea", "Partidos", "Baloncesto"],
+  "voleibol-partidos": ["cap-sport-cv-oleaje", "Partidos", "Voleibol"],
+  "rugby-partidos": ["cap-sport-cr-titanes", "Partidos", "Rugby"],
+  "natacion-competiciones": ["cap-sport-cn-corales", "Competiciones", "Natación"],
+  "gimnasia-competiciones": ["cap-sport-cg-aurora", "Competiciones", "Gimnasia"],
+  "padel-torneos": ["cap-sport-padel-brisa", "Torneos", "Pádel"],
+};
+
+const W = 390; // CSS px of the phone screen
+const H = 844;
+const PAD = 6; // margin between the highlight and what it surrounds, the same on every side
+const NAV_TOP = 776; // the app's bottom bar on a phone: what lies under it cannot be seen
+
+/** Fits a box to what is drawn inside it: the letters, the button, the field. */
+function fit(px, iw, ih, k, b) {
+  const x0 = Math.max(0, b.x), y0 = Math.max(0, b.y);
+  const x1 = Math.min(W, b.x + b.w), y1 = Math.min(H, b.y + b.h);
+  const orig = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  if (orig.w < 4 || orig.h < 4) return orig;
+  const R = (ax, ay, bx, by) => [Math.max(0, Math.round(ax * k)), Math.max(0, Math.round(ay * k)), Math.min(iw, Math.round(bx * k)), Math.min(ih, Math.round(by * k))];
+  const at = (x, y) => (y * iw + x) * 3;
+
+  // The background is the colour just around the box.
+  const out = R(x0 - 10, y0 - 10, x1 + 10, y1 + 10), inn = R(x0 - 3, y0 - 3, x1 + 3, y1 + 3);
+  const sur = [[], [], []];
+  for (let y = out[1]; y < out[3]; y += 2)
+    for (let x = out[0]; x < out[2]; x += 2) {
+      if (x >= inn[0] && x < inn[2] && y >= inn[1] && y < inn[3]) continue;
+      const i = at(x, y);
+      sur[0].push(px[i]); sur[1].push(px[i + 1]); sur[2].push(px[i + 2]);
+    }
+  const med = (a) => (a.length ? a.sort((p, q) => p - q)[a.length >> 1] : 11);
+  const bg = sur.map(med);
+
+  const S = R(x0 - 2, y0 - 6, x1 + 2, y1 + 6);
+  const rows = new Map(), cols = new Map();
+  for (let y = S[1]; y < S[3]; y++)
+    for (let x = S[0]; x < S[2]; x++) {
+      const i = at(x, y);
+      if (Math.max(Math.abs(px[i] - bg[0]), Math.abs(px[i + 1] - bg[1]), Math.abs(px[i + 2] - bg[2])) > 34) {
+        rows.set(y, (rows.get(y) ?? 0) + 1);
+        cols.set(x, (cols.get(x) ?? 0) + 1);
+      }
+    }
+  const ys = [...rows].filter(([, n]) => n >= 3).map(([y]) => y).sort((a, b) => a - b);
+  const xs = [...cols].filter(([, n]) => n >= 3).map(([x]) => x).sort((a, b) => a - b);
+  if (ys.length < 3 || xs.length < 3) return orig;
+  let t = { x: xs[0] / k, y: ys[0] / k, w: (xs.at(-1) + 1 - xs[0]) / k, h: (ys.at(-1) + 1 - ys[0]) / k };
+
+  // Nothing found worth the name: keep the element's own box.
+  if (t.w < 30 || t.h < 10 || t.w * t.h < 0.12 * orig.w * orig.h) return orig;
+  // Small controls (a button, a box to tick): their own box is right; only grow it if the letters stick out.
+  if (orig.w <= 200 && orig.h <= 70) {
+    const ax = Math.min(orig.x, t.x), ay = Math.min(orig.y, t.y);
+    t = { x: ax, y: ay, w: Math.max(orig.x + orig.w, t.x + t.w) - ax, h: Math.max(orig.y + orig.h, t.y + t.h) - ay };
+  }
+  return t;
+}
+
+const pad = (b) => {
+  const x = Math.max(1, b.x - PAD), y = Math.max(1, b.y - PAD);
+  const r = Math.min(W - 1, b.x + b.w + PAD), d = Math.min(H - 1, b.y + b.h + PAD);
+  return [x / W, y / H, (r - x) / W, (d - y) / H].map((v) => Math.round(v * 10000) / 10000);
+};
+
+const dir = process.argv[2];
+if (!dir) {
+  console.error("Uso: node scripts/tutorials.mjs <carpeta de capturas>");
+  process.exit(1);
+}
+const outRoot = path.join(process.cwd(), "public/tutorials");
+const report = [];
+for (const [id, [take, section, profile]] of Object.entries(TUTORIALS)) {
+  const jsonPath = path.join(dir, `${take}.json`);
+  if (!existsSync(jsonPath)) {
+    report.push(`${id}: falta ${take}.json`);
+    continue;
+  }
+  const data = JSON.parse(readFileSync(jsonPath, "utf8"));
+  const out = path.join(outRoot, id);
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  const steps = [];
+  for (const [n, shot] of data.shots.entries()) {
+    const src = path.join(dir, take, `${String(n).padStart(4, "0")}.jpg`);
+    const { data: px, info } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const k = info.width / W;
+    const image = `${String(n + 1).padStart(2, "0")}.webp`;
+    await sharp(src).resize({ width: 780 }).webp({ quality: 80 }).toFile(path.join(out, image));
+    for (const c of shot.callouts) {
+      let box = c.box ? fit(px, info.width, info.height, k, c.box) : null;
+      if (box && box.y + box.h - Math.max(box.y, NAV_TOP) > box.h / 2) box = null;
+      steps.push({ image, title: shot.title, text: c.text, box: box ? pad(box) : null });
+    }
+  }
+  writeFileSync(path.join(out, "tutorial.json"), JSON.stringify({ section, profile, steps }, null, 1) + "\n");
+  const missing = data.missing?.length ? ` · sin señalar: ${data.missing.join(" | ")}` : "";
+  report.push(`${id}: ${data.shots.length} pantallas, ${steps.length} pasos${missing}`);
+}
+console.log(report.join("\n"));

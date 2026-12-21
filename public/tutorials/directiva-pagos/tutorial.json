@@ -1,0 +1,116 @@
+{
+ "section": "Pagos",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "El dinero del mes",
+   "text": "Cambia de mes con las flechas.",
+   "box": [
+    0.0359,
+    0.4562,
+    0.1231,
+    0.0592
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "El dinero del mes",
+   "text": "Lo que hay que cobrar, lo cobrado y lo vencido sin pagar.",
+   "box": [
+    0.0376,
+    0.6517,
+    0.8752,
+    0.2097
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "El dinero del mes",
+   "text": "Un cobro suelto a uno o varios jugadores: una licencia, un torneo, material…",
+   "box": [
+    0.035,
+    0.2543,
+    0.4197,
+    0.0719
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Pagos vencidos",
+   "text": "Quién debe, cuánto y desde qué día.",
+   "box": [
+    0.0359,
+    0.1236,
+    0.4615,
+    0.0447
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Pagos del mes",
+   "text": "Quién ha pagado, qué y cómo: transferencia o efectivo.",
+   "box": [
+    0.0385,
+    0.1268,
+    0.6966,
+    0.0383
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Recibos",
+   "text": "Todos los recibos del mes. Busca y filtra los que están sin pagar o pagados en parte.",
+   "box": [
+    0.0436,
+    0.2231,
+    0.7496,
+    0.0932
+   ]
+  },
+  {
+   "image": "05.webp",
+   "title": "Tipos de cuota",
+   "text": "Lo que el club cobra cada mes. Se asigna a cada jugador desde su ficha.",
+   "box": [
+    0.0385,
+    0.2172,
+    0.7179,
+    0.0533
+   ]
+  },
+  {
+   "image": "06.webp",
+   "title": "Remesas",
+   "text": "Cobra los recibos por domiciliación: la app prepara el fichero SEPA para tu banco.",
+   "box": [
+    0.0436,
+    0.2231,
+    0.8154,
+    0.0932
+   ]
+  },
+  {
+   "image": "07.webp",
+   "title": "Gastos",
+   "text": "Lo que paga el club, con su factura. El saldo de la temporada, siempre al día.",
+   "box": [
+    0.0427,
+    0.2539,
+    0.8,
+    0.1062
+   ]
+  },
+  {
+   "image": "08.webp",
+   "title": "Ajustes",
+   "text": "Recibos automáticos cada mes, recordatorios por correo a las familias y los datos de los justificantes.",
+   "box": [
+    0.0376,
+    0.216,
+    0.7538,
+    0.0486
+   ]
+  }
+ ]
+}

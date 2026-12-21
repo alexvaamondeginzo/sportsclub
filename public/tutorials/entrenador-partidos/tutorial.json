@@ -1,0 +1,61 @@
+{
+ "section": "Partidos",
+ "profile": "Entrenador",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Haz la convocatoria",
+   "text": "Marca a los convocados…",
+   "box": [
+    0.4667,
+    0.2564,
+    0.0821,
+    0.0379
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Haz la convocatoria",
+   "text": "…y a los que salen de titulares.",
+   "box": [
+    0.759,
+    0.2564,
+    0.0821,
+    0.0379
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Guárdala",
+   "text": "La familia de cada convocado la ve en la app.",
+   "box": [
+    0.0359,
+    0.6327,
+    0.6,
+    0.0711
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Partido en directo",
+   "text": "Apunta goles, tarjetas, cambios y notas desde el campo, minuto a minuto.",
+   "box": [
+    0.0359,
+    0.2299,
+    0.6957,
+    0.0616
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Estadísticas",
+   "text": "Balance, goles, rachas, minutos y goleadores.",
+   "box": [
+    0.0402,
+    0.2251,
+    0.741,
+    0.0719
+   ]
+  }
+ ]
+}

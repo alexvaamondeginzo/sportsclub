@@ -1,0 +1,39 @@
+{
+ "section": "Avisos",
+ "profile": "Entrenador",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Escribe un aviso",
+   "text": "Un título y el mensaje.",
+   "box": [
+    0.0359,
+    0.3807,
+    0.9282,
+    0.0494
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Elige el equipo",
+   "text": "Llega a sus jugadores, a sus familias y a sus entrenadores.",
+   "box": [
+    0.3231,
+    0.2618,
+    0.0821,
+    0.0379
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Enviado",
+   "text": "Ves quién lo ha leído.",
+   "box": [
+    0.0359,
+    0.4913,
+    0.5087,
+    0.048
+   ]
+  }
+ ]
+}

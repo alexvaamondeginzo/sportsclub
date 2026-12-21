@@ -1,0 +1,28 @@
+{
+ "section": "Pagos",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Mis pagos",
+   "text": "Lo que tienes pendiente con el club. Si no hay nada, estás al día.",
+   "box": [
+    0.0359,
+    0.2416,
+    0.2666,
+    0.0447
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Mis pagos",
+   "text": "Cada recibo pagado, con su justificante.",
+   "box": [
+    0.0385,
+    0.3847,
+    0.2009,
+    0.0352
+   ]
+  }
+ ]
+}

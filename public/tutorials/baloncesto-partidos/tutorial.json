@@ -1,0 +1,61 @@
+{
+ "section": "Partidos",
+ "profile": "Baloncesto",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Nuevo partido",
+   "text": "Rival, en casa o fuera, día, hora, equipo y competición.",
+   "box": [
+    0.0359,
+    0.3527,
+    0.9282,
+    0.049
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "La convocatoria",
+   "text": "Marca a los convocados y a los titulares, y guarda.",
+   "box": [
+    0.0359,
+    0.1228,
+    0.4197,
+    0.0447
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "El resultado",
+   "text": "El marcador de cada cuarto y de la prórroga.",
+   "box": [
+    0.0385,
+    0.1868,
+    0.712,
+    0.0399
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Estadísticas de cada jugador",
+   "text": "Por jugador: minutos, tiros libres, canastas de 2, triples, asistencias y faltas.",
+   "box": [
+    0.0393,
+    0.1805,
+    0.9214,
+    0.0462
+   ]
+  },
+  {
+   "image": "05.webp",
+   "title": "Partido en directo",
+   "text": "Tiros libres, canastas de 2 y triples: un toque y el marcador se suma solo.",
+   "box": [
+    0.0359,
+    0.4905,
+    0.347,
+    0.0808
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "section": "Equipo",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Invita a alguien",
+   "text": "Escribe su correo.",
+   "box": [
+    0.0359,
+    0.2757,
+    0.9282,
+    0.0506
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Invita a alguien",
+   "text": "Elige su rol: entrenador, directivo…",
+   "box": [
+    0.0359,
+    0.3665,
+    0.9282,
+    0.0506
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Envíale el enlace",
+   "text": "Mándale este enlace por WhatsApp o correo. Caduca en 7 días.",
+   "box": [
+    0.0359,
+    0.3689,
+    0.6026,
+    0.0506
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Con acceso",
+   "text": "Todas las personas con acceso, con su rol y desde cuándo.",
+   "box": [
+    0.0385,
+    0.1284,
+    0.4692,
+    0.0415
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Actividad",
+   "text": "Quién invitó, cambió roles o quitó a alguien, y cuándo. No se puede editar ni borrar.",
+   "box": [
+    0.0385,
+    0.2488,
+    0.7479,
+    0.0754
+   ]
+  }
+ ]
+}

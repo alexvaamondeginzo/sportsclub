@@ -1,0 +1,149 @@
+{
+ "section": "Jugadores",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Todos los jugadores",
+   "text": "Da de alta a un jugador rellenando su ficha.",
+   "box": [
+    0.0359,
+    0.2179,
+    0.4573,
+    0.0712
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Todos los jugadores",
+   "text": "Importa todos tus jugadores desde Excel o recibe inscripciones online.",
+   "box": [
+    0.0359,
+    0.3033,
+    0.9615,
+    0.0545
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Todos los jugadores",
+   "text": "Busca por nombre o apellidos.",
+   "box": [
+    0.0359,
+    0.4566,
+    0.9282,
+    0.0482
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Filtra la lista",
+   "text": "Filtra por categoría, nivel, equipo o estado.",
+   "box": [
+    0.0359,
+    0.1785,
+    0.9282,
+    0.0466
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Filtra la lista",
+   "text": "Cada jugador con su edad, categoría, equipo y familia. Tócalo para abrir su ficha.",
+   "box": [
+    0.0376,
+    0.6619,
+    0.4564,
+    0.0375
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Su ficha",
+   "text": "Su nombre, edad, fecha de nacimiento y desde cuándo está en el club.",
+   "box": [
+    0.0368,
+    0.2077,
+    0.7632,
+    0.0486
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Su ficha",
+   "text": "Sus datos personales. Toca un campo para cambiarlo y guarda.",
+   "box": [
+    0.0359,
+    0.7105,
+    0.189,
+    0.0447
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Emergencia y salud",
+   "text": "Contacto de emergencia, alergias, enfermedades y medicación.",
+   "box": [
+    0.0385,
+    0.1268,
+    0.5786,
+    0.0383
+   ]
+  },
+  {
+   "image": "05.webp",
+   "title": "Documentos",
+   "text": "Sube el reconocimiento médico, la licencia o el seguro, con su fecha de caducidad.",
+   "box": [
+    0.0359,
+    0.1229,
+    0.3677,
+    0.0447
+   ]
+  },
+  {
+   "image": "06.webp",
+   "title": "Equipo y cuota",
+   "text": "En qué equipo juega, quién le entrena y qué cuota paga. Cámbialo aquí.",
+   "box": [
+    0.0359,
+    0.4434,
+    0.4098,
+    0.0447
+   ]
+  },
+  {
+   "image": "07.webp",
+   "title": "Observaciones",
+   "text": "Notas del equipo técnico sobre el jugador. La familia nunca las ve.",
+   "box": [
+    0.0359,
+    0.2729,
+    0.9282,
+    0.0731
+   ]
+  },
+  {
+   "image": "08.webp",
+   "title": "Invita a la familia",
+   "text": "Escribe el correo de su madre, padre o tutor y se le envía la invitación.",
+   "box": [
+    0.0393,
+    0.1339,
+    0.6171,
+    0.0391
+   ]
+  },
+  {
+   "image": "08.webp",
+   "title": "Invita a la familia",
+   "text": "Con «Puede gestionar», la familia firma consentimientos y responde a convocatorias. Sin marcarlo, solo consulta.",
+   "box": [
+    0.1179,
+    0.519,
+    0.3282,
+    0.0427
+   ]
+  }
+ ]
+}

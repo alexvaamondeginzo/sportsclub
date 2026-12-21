@@ -1,0 +1,50 @@
+{
+ "section": "Reservas",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Reserva un campo",
+   "text": "Elige el día.",
+   "box": [
+    0.6436,
+    0.2698,
+    0.1237,
+    0.0584
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Reserva un campo",
+   "text": "Toca una hora libre.",
+   "box": [
+    0.2423,
+    0.4815,
+    0.6641,
+    0.08
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Confirma",
+   "text": "Pon una nota si quieres y reserva.",
+   "box": [
+    0.0359,
+    0.6422,
+    0.4085,
+    0.0807
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Tus reservas",
+   "text": "Aquí las tienes, y las anulas si no vas a ir.",
+   "box": [
+    0.0359,
+    0.1228,
+    0.4018,
+    0.0447
+   ]
+  }
+ ]
+}

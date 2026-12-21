@@ -1,0 +1,94 @@
+{
+ "section": "Ajustes del club",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Nombre y colores",
+   "text": "Nombre y colores, escudo y portada, y deporte: cada pestaña, una parte.",
+   "box": [
+    0.0359,
+    0.2879,
+    0.8333,
+    0.1055
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Nombre y colores",
+   "text": "Catálogos, inscripción online, memoria de la temporada y protección de menores.",
+   "box": [
+    0.0359,
+    0.1908,
+    0.9615,
+    0.0545
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Escudo y portada",
+   "text": "Sube el escudo y la foto de portada del club. Así se verá en toda la app.",
+   "box": [
+    0.0359,
+    0.466,
+    0.2278,
+    0.0447
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "Deporte",
+   "text": "El deporte del club adapta las palabras de la app: campos, equipos, partidos.",
+   "box": [
+    0.0359,
+    0.5367,
+    0.9282,
+    0.1754
+   ]
+  },
+  {
+   "image": "04.webp",
+   "title": "Catálogos",
+   "text": "Las categorías con sus edades, los niveles y las sedes y campos del club.",
+   "box": [
+    0.0385,
+    0.2073,
+    0.7504,
+    0.0525
+   ]
+  },
+  {
+   "image": "05.webp",
+   "title": "Inscripción online",
+   "text": "El enlace y el QR del formulario de inscripción. Ábrela cuando quieras recibir solicitudes.",
+   "box": [
+    0.0402,
+    0.1276,
+    0.7333,
+    0.0565
+   ]
+  },
+  {
+   "image": "06.webp",
+   "title": "Memoria de temporada",
+   "text": "Los números de la temporada por categoría, sexo y municipio. Imprímela o guárdala en PDF.",
+   "box": [
+    0.0385,
+    0.1244,
+    0.7795,
+    0.0419
+   ]
+  },
+  {
+   "image": "07.webp",
+   "title": "Protección de menores",
+   "text": "Quién es el delegado de protección y un canal para pedir ayuda, como pide la ley.",
+   "box": [
+    0.0385,
+    0.1173,
+    0.7504,
+    0.0525
+   ]
+  }
+ ]
+}

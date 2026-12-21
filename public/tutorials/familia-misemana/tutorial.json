@@ -1,0 +1,50 @@
+{
+ "section": "Mi semana",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Tu semana",
+   "text": "Cambia de semana con las flechas.",
+   "box": [
+    0.6744,
+    0.3294,
+    0.1237,
+    0.0592
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Tu semana",
+   "text": "Tu carnet: enséñalo en una competición y al escanearlo se ve que es válido.",
+   "box": [
+    0.0359,
+    0.2227,
+    0.2231,
+    0.0551
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "¿No puedes ir?",
+   "text": "Toca «Avisar que no va» y el entrenador lo verá al pasar lista. Si al final vas, cámbialo.",
+   "box": [
+    0.5769,
+    0.419,
+    0.3872,
+    0.0573
+   ]
+  },
+  {
+   "image": "03.webp",
+   "title": "En tu calendario",
+   "text": "Crea tu enlace y tendrás entrenamientos y partidos en el calendario del móvil.",
+   "box": [
+    0.0359,
+    0.6706,
+    0.7487,
+    0.0711
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "section": "Panel del club",
+ "profile": "Directiva",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Cómo va el club",
+   "text": "Jugadores activos, altas y bajas de la temporada y la deuda de más de 30 días.",
+   "box": [
+    0.0368,
+    0.3341,
+    0.8504,
+    0.2595
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Lo que conviene mirar",
+   "text": "Quién lleva semanas sin venir a entrenar.",
+   "box": [
+    0.0385,
+    0.2322,
+    0.6786,
+    0.0383
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Lo que conviene mirar",
+   "text": "Los documentos que caducan pronto. Todo se calcula solo.",
+   "box": [
+    0.0385,
+    0.6445,
+    0.8162,
+    0.0415
+   ]
+  }
+ ]
+}

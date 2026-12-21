@@ -1,0 +1,23 @@
+{
+ "section": "Entrenamientos",
+ "profile": "Jugador y familia",
+ "steps": [
+  {
+   "image": "01.webp",
+   "title": "Tus entrenamientos",
+   "text": "Cambia de semana con las flechas.",
+   "box": null
+  },
+  {
+   "image": "01.webp",
+   "title": "Tus entrenamientos",
+   "text": "Cada entrenamiento con su hora y su lugar. Si no puedes ir, avisa antes de que empiece.",
+   "box": [
+    0.5769,
+    0.4905,
+    0.3872,
+    0.0571
+   ]
+  }
+ ]
+}
