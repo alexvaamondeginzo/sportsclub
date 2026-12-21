@@ -4,8 +4,8 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "La tienda del club",
-   "text": "Las prendas del club, con su precio. Toca «Pedir» en la que quieras.",
+   "title": "Tienda del club",
+   "text": "Catálogo de prendas del club con su precio. «Pedir» abre el formulario de pedido.",
    "box": [
     0.0359,
     0.4905,
@@ -15,35 +15,35 @@
   },
   {
    "image": "02.webp",
-   "title": "Haz tu pedido",
-   "text": "Elige talla y cantidad.",
+   "title": "Hacer un pedido",
+   "text": "Talla y cantidad de la prenda.",
    "box": [
     0.0359,
-    0.2934,
+    0.3231,
     0.9282,
-    0.0786
+    0.049
    ]
   },
   {
    "image": "02.webp",
-   "title": "Haz tu pedido",
-   "text": "Si se puede personalizar, pon el nombre y el dorsal.",
+   "title": "Hacer un pedido",
+   "text": "Personalización con nombre y dorsal, en las prendas que la admiten.",
    "box": [
     0.0359,
-    0.4972,
-    0.9291,
-    0.0802
+    0.4842,
+    0.9282,
+    0.0932
    ]
   },
   {
    "image": "02.webp",
-   "title": "Haz tu pedido",
-   "text": "El recibo te llega a Pagos. Mientras el club no lo encargue, puedes cancelarlo.",
+   "title": "Hacer un pedido",
+   "text": "El importe se añade como recibo en Pagos. El pedido se puede cancelar hasta que el club lo encarga.",
    "box": [
     0.0359,
-    0.5849,
+    0.5853,
     0.4188,
-    0.0715
+    0.0711
    ]
   }
  ]

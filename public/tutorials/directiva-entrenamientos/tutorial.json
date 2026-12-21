@@ -4,58 +4,58 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "La semana de todos los equipos",
-   "text": "Cambia de semana con las flechas.",
+   "title": "Calendario semanal",
+   "text": "Las flechas cambian la semana que se muestra.",
    "box": [
-    0.6744,
+    0.6667,
     0.3839,
-    0.1237,
+    0.1239,
     0.0592
    ]
   },
   {
    "image": "01.webp",
-   "title": "La semana de todos los equipos",
-   "text": "Toca un equipo para ver solo sus entrenamientos.",
+   "title": "Calendario semanal",
+   "text": "Filtra los entrenamientos por equipo.",
    "box": [
     0.0359,
     0.4573,
-    0.9615,
+    0.941,
     0.0545
    ]
   },
   {
    "image": "01.webp",
-   "title": "La semana de todos los equipos",
-   "text": "Cada entrenamiento con su hora, campo, entrenador y cuántos van. Tócalo para abrirlo.",
+   "title": "Calendario semanal",
+   "text": "Cada entrenamiento muestra la hora, el campo, el entrenador y los asistentes previstos. Al pulsarlo se abre el detalle.",
    "box": null
   },
   {
    "image": "02.webp",
-   "title": "Todas las herramientas",
-   "text": "Añade un entrenamiento fuera del horario: un refuerzo, un amistoso o una recuperación.",
+   "title": "Herramientas",
+   "text": "Crea un entrenamiento puntual fuera del horario habitual, como un refuerzo o una recuperación.",
    "box": [
     0.0359,
-    0.1917,
+    0.1915,
     0.4162,
-    0.0713
+    0.0715
    ]
   },
   {
    "image": "02.webp",
-   "title": "Todas las herramientas",
-   "text": "Equipos, asistencia, horas, festivos, ejercicios, evaluaciones, lesiones y pizarra.",
+   "title": "Herramientas",
+   "text": "Accesos a equipos, asistencia, horas, festivos, ejercicios, evaluaciones, lesiones y pizarra.",
    "box": [
     0.0359,
     0.2773,
-    0.9615,
+    0.9607,
     0.0545
    ]
   },
   {
    "image": "03.webp",
-   "title": "Pasa lista",
-   "text": "Marca a cada jugador: presente, tarde, justificado o ausente.",
+   "title": "Pasar lista",
+   "text": "Estado de asistencia de cada jugador: presente, tarde, justificado o ausente.",
    "box": [
     0.0709,
     0.3033,
@@ -65,8 +65,8 @@
   },
   {
    "image": "03.webp",
-   "title": "Pasa lista",
-   "text": "Si la familia avisó de que no venía, ya sale marcado.",
+   "title": "Pasar lista",
+   "text": "Los jugadores cuya familia ha avisado de que no asistirán aparecen ya marcados.",
    "box": [
     0.0385,
     0.2358,
@@ -76,8 +76,8 @@
   },
   {
    "image": "04.webp",
-   "title": "Guarda la lista",
-   "text": "Al guardar, la asistencia y las horas del entrenador quedan apuntadas.",
+   "title": "Guardar la lista",
+   "text": "«Guardar» registra la asistencia y suma automáticamente las horas del entrenador.",
    "box": [
     0.0359,
     0.6564,
@@ -88,7 +88,7 @@
   {
    "image": "05.webp",
    "title": "Equipos",
-   "text": "Crea los equipos, elige su entrenador y su horario. Los entrenamientos de cada semana salen solos.",
+   "text": "Equipos del club con su entrenador y su horario. Los entrenamientos de cada semana se generan a partir de ese horario.",
    "box": [
     0.0436,
     0.1331,
@@ -99,7 +99,7 @@
   {
    "image": "06.webp",
    "title": "Asistencia",
-   "text": "Quién vino a entrenar, por equipo y por jugador. Descárgala si la necesitas.",
+   "text": "Informe de asistencia por equipo y por jugador, que se puede descargar.",
    "box": [
     0.0385,
     0.2196,
@@ -110,7 +110,7 @@
   {
    "image": "07.webp",
    "title": "Horas",
-   "text": "Las horas de cada entrenador se apuntan solas al pasar lista.",
+   "text": "Registro de horas de cada entrenador. Se suman automáticamente al pasar lista.",
    "box": [
     0.0385,
     0.2093,
@@ -121,18 +121,18 @@
   {
    "image": "08.webp",
    "title": "Días sin entrenamiento",
-   "text": "Festivos, vacaciones o cierres: los entrenamientos de esos días se cancelan solos.",
+   "text": "Festivos, vacaciones y cierres. Los entrenamientos de esos días se cancelan automáticamente.",
    "box": [
     0.0376,
-    0.2148,
+    0.2152,
     0.7436,
-    0.0442
+    0.0434
    ]
   },
   {
    "image": "09.webp",
    "title": "Evaluaciones",
-   "text": "Puntúa a cada jugador del 1 al 5 cada trimestre y publícalo cuando quieras que lo vea su familia.",
+   "text": "Evaluaciones trimestrales de cada jugador, puntuadas del 1 al 5. La familia las ve cuando se publican.",
    "box": [
     0.0402,
     0.2275,
@@ -143,7 +143,7 @@
   {
    "image": "10.webp",
    "title": "Lesiones",
-   "text": "Un lesionado sale como no disponible al pasar lista y al convocar, hasta que le des el alta.",
+   "text": "Registro de lesiones. El jugador lesionado figura como no disponible al pasar lista y al convocar hasta que recibe el alta.",
    "box": [
     0.0427,
     0.2413,

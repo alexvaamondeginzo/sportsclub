@@ -4,30 +4,30 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Tus jugadores",
-   "text": "Busca por nombre o apellidos.",
+   "title": "Jugadores",
+   "text": "Busca jugadores por nombre o apellidos.",
    "box": [
     0.0359,
-    0.3073,
+    0.376,
     0.9282,
     0.0482
    ]
   },
   {
    "image": "01.webp",
-   "title": "Tus jugadores",
-   "text": "Filtra por equipo, categoría, nivel o estado.",
+   "title": "Jugadores",
+   "text": "Filtra la lista por equipo, categoría, nivel o estado.",
    "box": [
     0.0359,
-    0.4072,
+    0.4771,
     0.9282,
-    0.0478
+    0.0466
    ]
   },
   {
    "image": "02.webp",
-   "title": "Su ficha",
-   "text": "El contacto de emergencia y lo que hay que saber de su salud, siempre a mano.",
+   "title": "Ficha del jugador",
+   "text": "Contacto de emergencia e información de salud del jugador.",
    "box": [
     0.0385,
     0.1268,
@@ -37,8 +37,8 @@
   },
   {
    "image": "03.webp",
-   "title": "Apunta una observación",
-   "text": "Lo que veas en los entrenamientos. Solo lo ve el equipo técnico, nunca la familia.",
+   "title": "Nueva observación",
+   "text": "Notas sobre el jugador. Solo son visibles para el equipo técnico.",
    "box": [
     0.0359,
     0.2733,
@@ -48,8 +48,8 @@
   },
   {
    "image": "03.webp",
-   "title": "Apunta una observación",
-   "text": "Guárdala y queda en su ficha con la fecha.",
+   "title": "Nueva observación",
+   "text": "Al guardar, la nota queda registrada en la ficha con su fecha.",
    "box": [
     0.0359,
     0.3472,

@@ -90,7 +90,7 @@ for (const [slug, meet, word] of [
     await s.shot(
       slug === "cn-corales" ? "Apunta las marcas" : "Apunta las notas",
       [
-        [form.getByRole("combobox", { name: "Deportista" }), `Elige al ${word} y la prueba.`],
+        [form.getByRole("combobox", { name: "Deportista" }), `Selección del ${word} y de la prueba en la que compite.`],
         [form.getByRole("textbox").first(), slug === "cn-corales" ? "Resultado de cada nadador: tiempo y puesto. Se puede registrar como marca." : "Resultado de cada gimnasta: nota y puesto. Se puede registrar como marca."],
       ],
       async () => {
@@ -104,7 +104,7 @@ for (const [slug, meet, word] of [
         await s.top(form.getByRole("combobox", { name: "Deportista" }), 220);
       },
     );
-    await s.shot("Marcas personales", [[page.locator("main h1").first(), `La mejor marca de cada ${word} en cada prueba.`]], async () => {
+    await s.shot("Marcas personales", [[page.locator("main h1").first(), `Mejor marca de cada ${word} en cada prueba, actualizada con cada resultado registrado.`]], async () => {
       await form.getByRole("button", { name: "Añadir marca" }).click();
       await s.settle(1200);
       await page.goto(`${base}/competicion`);

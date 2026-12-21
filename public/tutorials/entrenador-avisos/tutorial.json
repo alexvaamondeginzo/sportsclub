@@ -4,35 +4,35 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Escribe un aviso",
-   "text": "Un título y el mensaje.",
+   "title": "Nuevo aviso",
+   "text": "Título y texto del aviso.",
    "box": [
     0.0359,
-    0.3807,
+    0.4494,
     0.9282,
     0.0494
    ]
   },
   {
    "image": "02.webp",
-   "title": "Elige el equipo",
-   "text": "Llega a sus jugadores, a sus familias y a sus entrenadores.",
+   "title": "Destinatarios",
+   "text": "Al elegir un equipo, el aviso llega a sus jugadores, sus familias y sus entrenadores.",
    "box": [
     0.3231,
-    0.2618,
+    0.2624,
     0.0821,
     0.0379
    ]
   },
   {
    "image": "03.webp",
-   "title": "Enviado",
-   "text": "Ves quién lo ha leído.",
+   "title": "Aviso enviado",
+   "text": "Estado del aviso enviado: quién lo ha leído.",
    "box": [
     0.0359,
-    0.4913,
-    0.5087,
-    0.048
+    0.4885,
+    0.5085,
+    0.0545
    ]
   }
  ]

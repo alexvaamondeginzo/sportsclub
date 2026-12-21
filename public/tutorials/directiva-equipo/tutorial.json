@@ -4,8 +4,8 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Invita a alguien",
-   "text": "Escribe su correo.",
+   "title": "Invitar a una persona",
+   "text": "Correo de la persona a la que se invita.",
    "box": [
     0.0359,
     0.2757,
@@ -15,19 +15,19 @@
   },
   {
    "image": "01.webp",
-   "title": "Invita a alguien",
-   "text": "Elige su rol: entrenador, directivo…",
+   "title": "Invitar a una persona",
+   "text": "Rol de la persona invitada, que determina a qué apartados accede.",
    "box": [
     0.0359,
-    0.3665,
+    0.3669,
     0.9282,
-    0.0506
+    0.0502
    ]
   },
   {
    "image": "02.webp",
-   "title": "Envíale el enlace",
-   "text": "Mándale este enlace por WhatsApp o correo. Caduca en 7 días.",
+   "title": "Enlace de invitación",
+   "text": "Enlace de invitación para enviar por WhatsApp o correo. Caduca a los 7 días.",
    "box": [
     0.0359,
     0.3689,
@@ -37,19 +37,19 @@
   },
   {
    "image": "03.webp",
-   "title": "Con acceso",
-   "text": "Todas las personas con acceso, con su rol y desde cuándo.",
+   "title": "Personas con acceso",
+   "text": "Personas con acceso al club, con su rol y su fecha de alta.",
    "box": [
-    0.0385,
-    0.1284,
-    0.4692,
-    0.0415
+    0.0359,
+    0.1177,
+    0.4744,
+    0.0592
    ]
   },
   {
    "image": "04.webp",
    "title": "Actividad",
-   "text": "Quién invitó, cambió roles o quitó a alguien, y cuándo. No se puede editar ni borrar.",
+   "text": "Registro de cambios: invitaciones, cambios de rol y bajas, con su fecha. No se puede editar ni borrar.",
    "box": [
     0.0385,
     0.2488,

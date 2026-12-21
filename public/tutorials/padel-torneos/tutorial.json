@@ -5,7 +5,7 @@
   {
    "image": "01.webp",
    "title": "Torneos",
-   "text": "Crea un torneo: cuadro, liga o americano.",
+   "text": "Crea un torneo con formato de cuadro, liga o americano.",
    "box": [
     0.0359,
     0.2389,
@@ -16,40 +16,40 @@
   {
    "image": "02.webp",
    "title": "Nuevo torneo",
-   "text": "Nombre y formato.",
+   "text": "Nombre y formato del torneo.",
    "box": [
     0.0359,
-    0.2461,
+    0.2757,
     0.9282,
-    0.0802
+    0.0506
    ]
   },
   {
    "image": "02.webp",
    "title": "Nuevo torneo",
-   "text": "Individual o por parejas, con sus fechas, plazas y precio de inscripción.",
+   "text": "Modalidad individual o por parejas, con fechas, plazas y precio de inscripción.",
    "box": [
     0.0359,
-    0.5292,
+    0.5178,
     0.9282,
-    0.0786
+    0.09
    ]
   },
   {
    "image": "03.webp",
-   "title": "Tu torneo",
-   "text": "Se crea como borrador: inscribe parejas, abre las inscripciones y haz el sorteo cuando quieras.",
+   "title": "Torneo creado",
+   "text": "El torneo se crea como borrador. Después se inscriben las parejas, se abren las inscripciones y se realiza el sorteo.",
    "box": [
     0.0359,
-    0.2271,
-    0.2461,
-    0.048
+    0.2239,
+    0.2462,
+    0.0545
    ]
   },
   {
    "image": "04.webp",
    "title": "Ranking",
-   "text": "Individual, dobles por jugador y por parejas, con los partidos que se juegan.",
+   "text": "Rankings individual, de dobles por jugador y por parejas, con los partidos disputados.",
    "box": [
     0.0436,
     0.2231,

@@ -4,19 +4,19 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Cómo va el club",
-   "text": "Jugadores activos, altas y bajas de la temporada y la deuda de más de 30 días.",
+   "title": "Indicadores",
+   "text": "Indicadores de la temporada: jugadores activos, altas, bajas y deuda con más de 30 días.",
    "box": [
     0.0368,
-    0.3341,
+    0.4028,
     0.8504,
-    0.2595
+    0.2607
    ]
   },
   {
    "image": "02.webp",
-   "title": "Lo que conviene mirar",
-   "text": "Quién lleva semanas sin venir a entrenar.",
+   "title": "Alertas",
+   "text": "Jugadores que llevan varias semanas sin asistir a los entrenamientos.",
    "box": [
     0.0385,
     0.2322,
@@ -26,11 +26,11 @@
   },
   {
    "image": "02.webp",
-   "title": "Lo que conviene mirar",
-   "text": "Los documentos que caducan pronto. Todo se calcula solo.",
+   "title": "Alertas",
+   "text": "Documentos próximos a caducar. Los datos del panel se calculan automáticamente.",
    "box": [
     0.0385,
-    0.6445,
+    0.6434,
     0.8162,
     0.0415
    ]

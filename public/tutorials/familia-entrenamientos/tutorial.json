@@ -5,18 +5,23 @@
   {
    "image": "01.webp",
    "title": "Tus entrenamientos",
-   "text": "Cambia de semana con las flechas.",
-   "box": null
+   "text": "Las flechas cambian la semana que se muestra.",
+   "box": [
+    0.6667,
+    0.8531,
+    0.1239,
+    0.0585
+   ]
   },
   {
    "image": "01.webp",
    "title": "Tus entrenamientos",
-   "text": "Cada entrenamiento con su hora y su lugar. Si no puedes ir, avisa antes de que empiece.",
+   "text": "Entrenamientos de la semana con hora y lugar. Si no puedes asistir, avisa antes de que empiece.",
    "box": [
     0.5769,
-    0.4905,
+    0.56,
     0.3872,
-    0.0571
+    0.0573
    ]
   }
  ]

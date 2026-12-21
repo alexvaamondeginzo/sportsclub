@@ -4,30 +4,30 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Tu semana",
-   "text": "Cambia de semana con las flechas.",
+   "title": "Calendario semanal",
+   "text": "Las flechas cambian la semana que se muestra.",
    "box": [
-    0.6744,
+    0.6667,
     0.3294,
-    0.1237,
+    0.1239,
     0.0592
    ]
   },
   {
    "image": "01.webp",
-   "title": "Tu semana",
-   "text": "Tu carnet: enséñalo en una competición y al escanearlo se ve que es válido.",
+   "title": "Calendario semanal",
+   "text": "Carnet del jugador. Se presenta en competiciones y, al escanear su código, muestra si es válido.",
    "box": [
-    0.0359,
+    0.3479,
     0.2227,
-    0.2231,
-    0.0551
+    0.2214,
+    0.0549
    ]
   },
   {
    "image": "02.webp",
-   "title": "¿No puedes ir?",
-   "text": "Toca «Avisar que no va» y el entrenador lo verá al pasar lista. Si al final vas, cámbialo.",
+   "title": "Avisar de una ausencia",
+   "text": "«Avisar que no va» comunica la ausencia al entrenador, que la ve al pasar lista. El aviso se puede deshacer.",
    "box": [
     0.5769,
     0.419,
@@ -37,8 +37,8 @@
   },
   {
    "image": "03.webp",
-   "title": "En tu calendario",
-   "text": "Crea tu enlace y tendrás entrenamientos y partidos en el calendario del móvil.",
+   "title": "Calendario del móvil",
+   "text": "Enlace de calendario: añade los entrenamientos y partidos al calendario del móvil.",
    "box": [
     0.0359,
     0.6706,

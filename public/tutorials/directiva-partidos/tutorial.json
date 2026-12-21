@@ -4,41 +4,41 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "La temporada",
-   "text": "Crea un partido: rival, en casa o fuera, día, hora, equipo y competición.",
+   "title": "Resumen de la temporada",
+   "text": "Crea un partido indicando rival, si se juega en casa o fuera, fecha, hora, equipo y competición.",
    "box": [
     0.0359,
     0.2271,
     0.4419,
-    0.0719
+    0.0715
    ]
   },
   {
    "image": "01.webp",
-   "title": "La temporada",
-   "text": "Partidos jugados, goles a favor y en contra y la racha.",
+   "title": "Resumen de la temporada",
+   "text": "Resumen de la temporada: partidos jugados, goles a favor y en contra y últimos resultados.",
    "box": [
     0.0368,
     0.4467,
-    0.8538,
-    0.2358
+    0.8692,
+    0.2062
    ]
   },
   {
    "image": "01.webp",
-   "title": "La temporada",
-   "text": "Estadísticas de la temporada y tarjetas y sanciones.",
+   "title": "Resumen de la temporada",
+   "text": "Accesos a las estadísticas de la temporada y a las tarjetas y sanciones.",
    "box": [
     0.0359,
     0.3128,
-    0.8051,
+    0.9615,
     0.0545
    ]
   },
   {
    "image": "02.webp",
-   "title": "Todos los partidos",
-   "text": "Los que esperan resultado, los próximos y los jugados. Toca uno para abrirlo.",
+   "title": "Partidos",
+   "text": "Partidos pendientes de resultado, próximos y jugados. Al pulsar uno se abre su ficha.",
    "box": [
     0.0376,
     0.2567,
@@ -48,19 +48,19 @@
   },
   {
    "image": "03.webp",
-   "title": "La convocatoria",
-   "text": "Marca quién va convocado y quién sale de titular, y guarda.",
+   "title": "Convocatoria",
+   "text": "Convocatoria del partido: se marcan los convocados y los titulares y se pulsa «Guardar».",
    "box": [
     0.0359,
-    0.1235,
+    0.1177,
     0.4197,
-    0.0447
+    0.0545
    ]
   },
   {
    "image": "04.webp",
    "title": "Resultado y estadísticas",
-   "text": "Apunta el marcador y, con la convocatoria hecha, las estadísticas de cada jugador.",
+   "text": "Registro del resultado y, si hay convocatoria, de las estadísticas de cada jugador.",
    "box": [
     0.0385,
     0.1205,
@@ -71,18 +71,18 @@
   {
    "image": "05.webp",
    "title": "Partido en directo",
-   "text": "Lleva el partido desde el campo: goles, tarjetas, cambios y notas, minuto a minuto.",
+   "text": "Modo directo: registra goles, tarjetas, cambios y notas con su minuto durante el partido.",
    "box": [
     0.0359,
     0.2299,
-    0.6949,
+    0.6957,
     0.0616
    ]
   },
   {
    "image": "06.webp",
    "title": "Tarjetas y sanciones",
-   "text": "Cuántas amarillas son un partido de sanción, quién está sancionado y las tarjetas acumuladas.",
+   "text": "Número de amarillas que suponen un partido de sanción, jugadores sancionados y tarjetas acumuladas.",
    "box": [
     0.0376,
     0.2334,

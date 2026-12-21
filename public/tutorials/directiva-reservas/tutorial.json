@@ -4,19 +4,19 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "El cuadro de reservas",
-   "text": "Cambia de día con las flechas o tocando el día de la semana.",
+   "title": "Cuadro de reservas",
+   "text": "El día se cambia con las flechas o desde la barra de días de la semana.",
    "box": [
-    0.6436,
+    0.6487,
     0.3389,
-    0.1237,
+    0.1239,
     0.0585
    ]
   },
   {
    "image": "01.webp",
-   "title": "El cuadro de reservas",
-   "text": "Cada campo, hora a hora. Toca una hora libre para reservarla.",
+   "title": "Cuadro de reservas",
+   "text": "Ocupación de cada campo por horas. Al pulsar una hora libre se inicia la reserva.",
    "box": [
     0.2423,
     0.5508,
@@ -26,19 +26,19 @@
   },
   {
    "image": "02.webp",
-   "title": "Reserva un hueco",
-   "text": "Como club, también puedes reservar para un partido o bloquear el campo.",
+   "title": "Reserva del club",
+   "text": "El club puede reservar un campo para un partido o bloquearlo.",
    "box": [
     0.0359,
-    0.4242,
+    0.4822,
     0.9282,
-    0.0782
+    0.09
    ]
   },
   {
    "image": "03.webp",
    "title": "Normas de reserva",
-   "text": "Horario, duración de las franjas, días de antelación y cuántas reservas puede tener cada persona.",
+   "text": "Configuración de reservas: horario, duración de las franjas, antelación máxima y límite de reservas por persona.",
    "box": [
     0.0393,
     0.2156,

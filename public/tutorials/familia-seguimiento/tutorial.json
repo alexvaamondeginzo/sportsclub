@@ -5,34 +5,34 @@
   {
    "image": "01.webp",
    "title": "Tus evaluaciones",
-   "text": "La nota de cada criterio, del 1 al 5, trimestre a trimestre.",
+   "text": "Nota de cada criterio, del 1 al 5, por trimestre.",
    "box": [
     0.0368,
-    0.1833,
+    0.1836,
     0.8479,
-    0.3712
+    0.3697
    ]
   },
   {
    "image": "02.webp",
-   "title": "El comentario",
-   "text": "Lo que dice tu entrenador de cómo vas.",
+   "title": "Comentario del entrenador",
+   "text": "Comentario del entrenador en la evaluación.",
    "box": [
-    0.0359,
-    0.4242,
-    0.9154,
-    0.1422
+    0.0846,
+    0.4348,
+    0.8667,
+    0.128
    ]
   },
   {
    "image": "03.webp",
    "title": "Tus lesiones",
-   "text": "Las lesiones que ha apuntado el club y desde cuándo estás recuperado.",
+   "text": "Lesiones registradas por el club y fecha de alta.",
    "box": [
-    0.0385,
-    0.5932,
-    0.2419,
-    0.0352
+    0.0359,
+    0.5861,
+    0.2462,
+    0.0486
    ]
   }
  ]

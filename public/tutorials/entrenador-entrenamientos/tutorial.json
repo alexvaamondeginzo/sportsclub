@@ -4,25 +4,30 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Tu semana",
-   "text": "Los entrenamientos de tus equipos, con hora, campo y cuántos van. Toca uno para abrirlo.",
-   "box": null
-  },
-  {
-   "image": "01.webp",
-   "title": "Tu semana",
-   "text": "Añade un entrenamiento fuera del horario.",
+   "title": "Calendario semanal",
+   "text": "Entrenamientos de tus equipos con hora, campo y asistentes previstos. Al pulsar uno se abre el detalle.",
    "box": [
-    0.0359,
-    0.1917,
-    0.4162,
-    0.0713
+    0.0402,
+    0.7927,
+    0.9222,
+    0.0679
    ]
   },
   {
    "image": "01.webp",
-   "title": "Tu semana",
-   "text": "Tus equipos, asistencia, tus horas, biblioteca, evaluaciones, lesiones y pizarra.",
+   "title": "Calendario semanal",
+   "text": "Crea un entrenamiento puntual fuera del horario habitual.",
+   "box": [
+    0.0359,
+    0.1915,
+    0.4162,
+    0.0715
+   ]
+  },
+  {
+   "image": "01.webp",
+   "title": "Calendario semanal",
+   "text": "Accesos a tus equipos, asistencia, horas, biblioteca de ejercicios, evaluaciones, lesiones y pizarra.",
    "box": [
     0.0359,
     0.2773,
@@ -32,8 +37,8 @@
   },
   {
    "image": "02.webp",
-   "title": "Pasa lista",
-   "text": "Presente, tarde, justificado o ausente: un toque por jugador.",
+   "title": "Pasar lista",
+   "text": "Estado de asistencia de cada jugador: presente, tarde, justificado o ausente.",
    "box": [
     0.0709,
     0.3033,
@@ -43,8 +48,8 @@
   },
   {
    "image": "02.webp",
-   "title": "Pasa lista",
-   "text": "Si la familia avisó de que no venía, ya sale marcado.",
+   "title": "Pasar lista",
+   "text": "Los jugadores cuya familia ha avisado de que no asistirán aparecen ya marcados.",
    "box": [
     0.0385,
     0.2358,
@@ -54,8 +59,8 @@
   },
   {
    "image": "03.webp",
-   "title": "Guarda la lista",
-   "text": "Al guardar, tus horas se apuntan solas.",
+   "title": "Guardar la lista",
+   "text": "«Guardar» registra la asistencia y suma automáticamente tus horas.",
    "box": [
     0.0359,
     0.6564,
@@ -66,40 +71,40 @@
   {
    "image": "04.webp",
    "title": "Plan de la sesión",
-   "text": "Añade ejercicios de la biblioteca con su parte y sus minutos.",
+   "text": "Plan de la sesión: ejercicios de la biblioteca con su parte del entrenamiento y su duración.",
    "box": [
     0.0359,
-    0.6062,
-    0.4573,
-    0.0719
+    0.6066,
+    0.4564,
+    0.0715
    ]
   },
   {
    "image": "05.webp",
-   "title": "Evalúa a un jugador",
-   "text": "Puntúa del 1 al 5 técnica, táctica, condición física, actitud y trabajo en equipo.",
+   "title": "Evaluar a un jugador",
+   "text": "Puntuación del 1 al 5 en técnica, táctica, condición física, actitud y trabajo en equipo.",
    "box": [
     0.0359,
-    0.0071,
+    0.064,
     0.8128,
-    0.1994
+    0.1422
    ]
   },
   {
    "image": "05.webp",
-   "title": "Evalúa a un jugador",
-   "text": "Añade un comentario para la familia.",
+   "title": "Evaluar a un jugador",
+   "text": "Comentario de la evaluación, visible para la familia cuando se publica.",
    "box": [
     0.0359,
-    0.701,
+    0.6868,
     0.9282,
-    0.0999
+    0.1133
    ]
   },
   {
    "image": "06.webp",
-   "title": "Publícala",
-   "text": "La familia la ve en su seguimiento. Si aún no, guárdala como borrador.",
+   "title": "Publicar la evaluación",
+   "text": "«Publicar» hace visible la evaluación en el seguimiento de la familia. Como borrador solo la ve el equipo técnico.",
    "box": [
     0.0359,
     0.609,
@@ -109,25 +114,25 @@
   },
   {
    "image": "07.webp",
-   "title": "Apunta una lesión",
-   "text": "Elige al jugador, el tipo de lesión y la zona.",
+   "title": "Nueva lesión",
+   "text": "Registro de una lesión: jugador, tipo de lesión y zona.",
    "box": [
     0.0359,
-    0.2461,
+    0.2346,
     0.9282,
-    0.0786
+    0.09
    ]
   },
   {
    "image": "07.webp",
-   "title": "Apunta una lesión",
-   "text": "Mientras dure, sale como no disponible al pasar lista y al convocar.",
+   "title": "Nueva lesión",
+   "text": "Mientras la lesión está activa, el jugador figura como no disponible al pasar lista y al convocar.",
    "box": null
   },
   {
    "image": "08.webp",
    "title": "Mis horas",
-   "text": "Tus horas se apuntan solas al pasar lista. Aquí añades lo que no sea un entrenamiento.",
+   "text": "Registro de horas. Las de entrenamiento se suman al pasar lista; aquí se añaden otras horas de trabajo.",
    "box": [
     0.041,
     0.2204,
@@ -138,12 +143,12 @@
   {
    "image": "09.webp",
    "title": "Pizarra",
-   "text": "Mueve las fichas, dibuja flechas y guarda tus jugadas.",
+   "text": "Pizarra táctica: permite mover fichas, dibujar flechas y guardar jugadas.",
    "box": [
     0.0402,
     0.218,
     0.7872,
-    0.06
+    0.0596
    ]
   }
  ]

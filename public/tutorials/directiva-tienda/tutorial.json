@@ -4,33 +4,33 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "La tienda del club",
-   "text": "Las prendas que las familias pueden pedir desde la app.",
+   "title": "Tienda del club",
+   "text": "Catálogo de prendas que las familias pueden pedir desde la app.",
    "box": [
     0.0359,
-    0.1231,
+    0.1177,
     0.2615,
-    0.0447
+    0.0545
    ]
   },
   {
    "image": "02.webp",
-   "title": "Añade una prenda",
-   "text": "Nombre, precio y tallas separadas por comas.",
+   "title": "Nueva prenda",
+   "text": "Nombre de la prenda, precio y tallas disponibles, separadas por comas.",
    "box": [
     0.0359,
-    0.3949,
+    0.3823,
     0.9282,
-    0.0778
+    0.0916
    ]
   },
   {
    "image": "02.webp",
-   "title": "Añade una prenda",
-   "text": "Márcalo si se puede personalizar con nombre y dorsal.",
+   "title": "Nueva prenda",
+   "text": "Indica si la prenda admite personalización con nombre y dorsal.",
    "box": [
     0.0359,
-    0.5963,
+    0.5969,
     0.0821,
     0.0379
    ]
@@ -38,10 +38,10 @@
   {
    "image": "03.webp",
    "title": "Pedidos",
-   "text": "Los pedidos nuevos, para encargarlos al proveedor (en CSV), y los que están en curso.",
+   "text": "Pedidos nuevos, exportables en CSV para enviarlos al proveedor, y pedidos en curso.",
    "box": [
     0.0385,
-    0.5083,
+    0.5095,
     0.559,
     0.0383
    ]

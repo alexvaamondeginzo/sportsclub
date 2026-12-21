@@ -4,8 +4,8 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Los partidos",
-   "text": "Los próximos partidos y los resultados. Toca uno para abrirlo.",
+   "title": "Partidos",
+   "text": "Próximos partidos y resultados. Al pulsar uno se abre su ficha.",
    "box": [
     0.0376,
     0.2567,
@@ -16,18 +16,18 @@
   {
    "image": "02.webp",
    "title": "Tu convocatoria",
-   "text": "Si vas convocado y si sales de titular, con el día, la hora y el lugar del partido.",
+   "text": "Convocatoria: si estás convocado y si eres titular, con la fecha, la hora y el lugar del partido.",
    "box": [
     0.0359,
-    0.4795,
+    0.4783,
     0.4197,
-    0.0447
+    0.0545
    ]
   },
   {
    "image": "03.webp",
    "title": "Partidos jugados",
-   "text": "El resultado y la convocatoria de cada partido.",
+   "text": "Resultado y convocatoria de cada partido.",
    "box": [
     0.0385,
     0.235,

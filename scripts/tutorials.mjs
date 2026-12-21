@@ -56,6 +56,7 @@ const W = 390; // CSS px of the phone screen
 const H = 844;
 const PAD = 6; // margin between the highlight and what it surrounds, the same on every side
 const NAV_TOP = 776; // the app's bottom bar on a phone: what lies under it cannot be seen
+const HEADER = 60; // the app's floating top bar on a phone
 
 /** Fits a box to what is drawn inside it: the letters, the button, the field. */
 function fit(px, iw, ih, k, b) {
@@ -100,6 +101,36 @@ function fit(px, iw, ih, k, b) {
     const ax = Math.min(orig.x, t.x), ay = Math.min(orig.y, t.y);
     t = { x: ax, y: ay, w: Math.max(orig.x + orig.w, t.x + t.w) - ax, h: Math.max(orig.y + orig.h, t.y + t.h) - ay };
   }
+  // No edge may cut through letters: each side moves out while the line just beyond it has something
+  // drawn, until there are 2 px of empty space (a field's label right above it, the tail of a «g»…).
+  const has = (fromX, toX, fromY, toY) => {
+    let n = 0;
+    for (let y = fromY; y < toY; y++)
+      for (let x = fromX; x < toX; x++) {
+        const i = at(x, y);
+        if (Math.max(Math.abs(px[i] - bg[0]), Math.abs(px[i + 1] - bg[1]), Math.abs(px[i + 2] - bg[2])) > 34 && ++n >= 3) return true;
+      }
+    return false;
+  };
+  let [ax0, ay0, ax1, ay1] = [Math.round(t.x * k), Math.round(t.y * k), Math.round((t.x + t.w) * k), Math.round((t.y + t.h) * k)];
+  const reach = Math.round(30 * k), gap = Math.round(2 * k);
+  const grow = (get, set, line, dir, limit) => {
+    let empty = 0;
+    for (let v = get() + (dir < 0 ? -1 : 0), steps = 0; steps < reach && v >= 0 && v < limit; v += dir, steps++) {
+      if (line(v)) {
+        set(dir < 0 ? v : v + 1);
+        empty = 0;
+      } else if (++empty >= gap) break;
+    }
+  };
+  grow(() => ay0, (v) => (ay0 = v), (y) => has(ax0, ax1, y, y + 1), -1, ih);
+  grow(() => ay1, (v) => (ay1 = v), (y) => has(ax0, ax1, y, y + 1), 1, ih);
+  grow(() => ax0, (v) => (ax0 = v), (x) => has(x, x + 1, ay0, ay1), -1, iw);
+  grow(() => ax1, (v) => (ax1 = v), (x) => has(x, x + 1, ay0, ay1), 1, iw);
+  t = { x: ax0 / k, y: ay0 / k, w: (ax1 - ax0) / k, h: (ay1 - ay0) / k };
+
+  // The app's floating bar covers the top of the screen: a block running under it is highlighted from below the bar.
+  if (t.y < HEADER && t.y + t.h > HEADER + 30) t = { ...t, y: HEADER, h: t.y + t.h - HEADER };
   return t;
 }
 

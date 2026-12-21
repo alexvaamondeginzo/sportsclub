@@ -4,35 +4,35 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Los avisos",
-   "text": "Lo que te envían el club y tu entrenador. Toca uno para leerlo.",
+   "title": "Avisos",
+   "text": "Avisos del club y del entrenador. Al pulsar uno se abre completo.",
    "box": [
-    0.035,
-    0.327,
-    0.8214,
+    0.0359,
+    0.3957,
+    0.8205,
     0.1647
    ]
   },
   {
    "image": "02.webp",
-   "title": "Responde a la encuesta",
-   "text": "Elige tu respuesta…",
+   "title": "Responder a la encuesta",
+   "text": "Opciones de respuesta de la encuesta.",
    "box": [
     0.1718,
-    0.4969,
+    0.5004,
     0.1615,
-    0.0474
+    0.0403
    ]
   },
   {
    "image": "02.webp",
-   "title": "Responde a la encuesta",
-   "text": "…y vota. El club ve el resultado al momento.",
+   "title": "Responder a la encuesta",
+   "text": "«Votar» envía la respuesta. El club ve los resultados al instante.",
    "box": [
-    0.035,
+    0.0359,
     0.6469,
-    0.2863,
-    0.0716
+    0.2855,
+    0.0715
    ]
   }
  ]

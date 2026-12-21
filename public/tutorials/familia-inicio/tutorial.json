@@ -4,52 +4,52 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Tu portada",
-   "text": "El menú: todos los apartados del club y tu cuenta.",
+   "title": "Inicio",
+   "text": "Menú principal: apartados del club y acceso a tu cuenta.",
    "box": [
-    0.6949,
-    0.0166,
-    0.1333,
-    0.0616
+    0.6179,
+    0.064,
+    0.2923,
+    0.0569
    ]
   },
   {
    "image": "02.webp",
-   "title": "Tu día",
-   "text": "Tu próximo entrenamiento. Si no puedes ir, avisa con un toque.",
+   "title": "Resumen del día",
+   "text": "Próximo entrenamiento, con la opción de avisar si no vas a asistir.",
    "box": [
-    0.1154,
-    0.3779,
+    0.1615,
+    0.378,
     0.3872,
-    0.057
+    0.0573
    ]
   },
   {
    "image": "02.webp",
-   "title": "Tu día",
-   "text": "Si tienes algo pendiente de pago.",
-   "box": [
-    0.0368,
-    0.4818,
-    0.2026,
-    0.0446
-   ]
-  },
-  {
-   "image": "02.webp",
-   "title": "Tu día",
-   "text": "Los avisos que aún no has leído.",
+   "title": "Resumen del día",
+   "text": "Pagos pendientes con el club, si los hay.",
    "box": [
     0.0359,
-    0.6494,
-    0.8974,
-    0.0379
+    0.4475,
+    0.2077,
+    0.0873
+   ]
+  },
+  {
+   "image": "02.webp",
+   "title": "Resumen del día",
+   "text": "Avisos pendientes de leer.",
+   "box": [
+    0.0359,
+    0.6513,
+    0.1462,
+    0.0344
    ]
   },
   {
    "image": "03.webp",
    "title": "Próximos entrenamientos",
-   "text": "Se cuenta con que vas. Si no puedes ir, avisa con un toque antes de que empiece.",
+   "text": "Por defecto figuras como asistente. Si no puedes ir, avisa antes de que empiece el entrenamiento.",
    "box": null
   }
  ]

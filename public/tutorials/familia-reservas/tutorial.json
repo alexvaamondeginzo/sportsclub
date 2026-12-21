@@ -4,46 +4,46 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Reserva un campo",
-   "text": "Elige el día.",
+   "title": "Reservar un campo",
+   "text": "Selección del día de la reserva.",
    "box": [
-    0.6436,
-    0.2698,
-    0.1237,
-    0.0584
+    0.6487,
+    0.3389,
+    0.1239,
+    0.0585
    ]
   },
   {
    "image": "01.webp",
-   "title": "Reserva un campo",
-   "text": "Toca una hora libre.",
+   "title": "Reservar un campo",
+   "text": "Horas libres del campo. Al pulsar una se selecciona.",
    "box": [
     0.2423,
-    0.4815,
+    0.5508,
     0.6641,
     0.08
    ]
   },
   {
    "image": "02.webp",
-   "title": "Confirma",
-   "text": "Pon una nota si quieres y reserva.",
+   "title": "Confirmar la reserva",
+   "text": "Nota opcional y confirmación de la reserva.",
    "box": [
     0.0359,
-    0.6422,
+    0.7117,
     0.4085,
-    0.0807
+    0.0814
    ]
   },
   {
    "image": "03.webp",
    "title": "Tus reservas",
-   "text": "Aquí las tienes, y las anulas si no vas a ir.",
+   "text": "Tus reservas, con la opción de anularlas.",
    "box": [
     0.0359,
-    0.1228,
-    0.4018,
-    0.0447
+    0.1177,
+    0.4017,
+    0.0545
    ]
   }
  ]

@@ -4,46 +4,46 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Escribe un aviso",
-   "text": "Un título corto y el mensaje.",
+   "title": "Nuevo aviso",
+   "text": "Título y texto del aviso.",
    "box": [
     0.0359,
-    0.3811,
+    0.4498,
     0.9282,
     0.049
    ]
   },
   {
    "image": "02.webp",
-   "title": "Elige a quién llega",
-   "text": "A todo el club, por rol, por equipo o a jugadores concretos. Llega a sus familias y entrenadores.",
+   "title": "Destinatarios",
+   "text": "Destinatarios: todo el club, un rol, un equipo o jugadores concretos. El aviso llega también a sus familias y entrenadores.",
    "box": [
     0.0359,
-    0.1212,
-    0.3526,
-    0.0494
+    0.1177,
+    0.353,
+    0.0569
    ]
   },
   {
    "image": "03.webp",
-   "title": "Añade una encuesta",
-   "text": "Quien lo reciba podrá votar: qué día hacemos la cena, quién lleva coche…",
+   "title": "Encuesta",
+   "text": "Encuesta opcional: los destinatarios responden eligiendo una de las opciones.",
    "box": [
     0.0923,
-    0.2938,
+    0.282,
     0.8718,
-    0.0782
+    0.09
    ]
   },
   {
    "image": "04.webp",
-   "title": "Enviado",
-   "text": "Ves quién lo ha leído y cómo va la encuesta.",
+   "title": "Aviso enviado",
+   "text": "Estado del aviso enviado: quién lo ha leído y resultados de la encuesta.",
    "box": [
     0.0359,
-    0.5494,
-    0.5087,
-    0.048
+    0.5466,
+    0.5085,
+    0.0545
    ]
   }
  ]

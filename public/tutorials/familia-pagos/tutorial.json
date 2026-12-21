@@ -5,23 +5,23 @@
   {
    "image": "01.webp",
    "title": "Mis pagos",
-   "text": "Lo que tienes pendiente con el club. Si no hay nada, estás al día.",
+   "text": "Importe pendiente con el club. Si no hay recibos pendientes, se indica que estás al día.",
    "box": [
     0.0359,
-    0.2416,
-    0.2666,
-    0.0447
+    0.3049,
+    0.2667,
+    0.0545
    ]
   },
   {
    "image": "01.webp",
    "title": "Mis pagos",
-   "text": "Cada recibo pagado, con su justificante.",
+   "text": "Recibos pagados, con su justificante.",
    "box": [
-    0.0385,
-    0.3847,
-    0.2009,
-    0.0352
+    0.0359,
+    0.4459,
+    0.2043,
+    0.0486
    ]
   }
  ]

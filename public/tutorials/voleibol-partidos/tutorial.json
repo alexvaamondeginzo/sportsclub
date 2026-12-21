@@ -5,29 +5,29 @@
   {
    "image": "01.webp",
    "title": "Nuevo partido",
-   "text": "Rival, en casa o fuera, día, hora, equipo y competición.",
+   "text": "Datos del partido: rival, si se juega en casa o fuera, fecha, hora, equipo y competición.",
    "box": [
     0.0359,
-    0.3527,
+    0.3811,
     0.9282,
-    0.049
+    0.0904
    ]
   },
   {
    "image": "02.webp",
-   "title": "La convocatoria",
-   "text": "Marca a los convocados y a los titulares, y guarda.",
+   "title": "Convocatoria",
+   "text": "Convocatoria: se marcan los convocados y los titulares y se pulsa «Guardar».",
    "box": [
     0.0359,
-    0.1228,
+    0.1169,
     0.4197,
-    0.0447
+    0.0545
    ]
   },
   {
    "image": "03.webp",
-   "title": "El resultado",
-   "text": "Los puntos de cada set.",
+   "title": "Resultado",
+   "text": "Puntos de cada set.",
    "box": [
     0.0385,
     0.1868,
@@ -38,23 +38,23 @@
   {
    "image": "04.webp",
    "title": "Estadísticas de cada jugador",
-   "text": "Por jugador: minutos y puntos.",
+   "text": "Estadísticas por jugador: minutos y puntos.",
    "box": [
     0.0393,
     0.1805,
-    0.9214,
+    0.9205,
     0.0462
    ]
   },
   {
    "image": "05.webp",
    "title": "Partido en directo",
-   "text": "Un toque por punto, del equipo o del rival: el marcador se lleva solo.",
+   "text": "Registro de cada punto, propio o del rival. El marcador se actualiza automáticamente.",
    "box": [
     0.0359,
     0.4905,
     0.3385,
-    0.0808
+    0.081
    ]
   }
  ]

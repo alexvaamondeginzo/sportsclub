@@ -4,30 +4,30 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Haz la convocatoria",
-   "text": "Marca a los convocados…",
+   "title": "Convocatoria",
+   "text": "Casilla «Convocado»: incluye al jugador en la convocatoria del partido.",
    "box": [
     0.4667,
-    0.2564,
+    0.2563,
     0.0821,
     0.0379
    ]
   },
   {
    "image": "01.webp",
-   "title": "Haz la convocatoria",
-   "text": "…y a los que salen de titulares.",
+   "title": "Convocatoria",
+   "text": "Casilla «Titular»: indica que el jugador forma parte de la alineación inicial.",
    "box": [
     0.759,
-    0.2564,
+    0.2563,
     0.0821,
     0.0379
    ]
   },
   {
    "image": "02.webp",
-   "title": "Guárdala",
-   "text": "La familia de cada convocado la ve en la app.",
+   "title": "Guardar la convocatoria",
+   "text": "La convocatoria guardada es visible en la app para la familia de cada jugador convocado.",
    "box": [
     0.0359,
     0.6327,
@@ -38,7 +38,7 @@
   {
    "image": "03.webp",
    "title": "Partido en directo",
-   "text": "Apunta goles, tarjetas, cambios y notas desde el campo, minuto a minuto.",
+   "text": "Modo directo: registra goles, tarjetas, cambios y notas con su minuto durante el partido.",
    "box": [
     0.0359,
     0.2299,
@@ -49,12 +49,12 @@
   {
    "image": "04.webp",
    "title": "Estadísticas",
-   "text": "Balance, goles, rachas, minutos y goleadores.",
+   "text": "Estadísticas de la temporada: balance, goles, rachas, minutos jugados y goleadores.",
    "box": [
     0.0402,
     0.2251,
     0.741,
-    0.0719
+    0.0715
    ]
   }
  ]

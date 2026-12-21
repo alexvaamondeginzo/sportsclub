@@ -4,34 +4,34 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Los álbumes",
-   "text": "Los álbumes del club y de tu equipo. Toca uno para verlo.",
+   "title": "Álbumes",
+   "text": "Álbumes del club y de tu equipo. Al pulsar uno se abren sus fotos.",
    "box": [
     0.0359,
-    0.3566,
+    0.4254,
     0.9282,
     0.391
    ]
   },
   {
    "image": "02.webp",
-   "title": "Un álbum",
-   "text": "Toca una foto para verla en grande.",
+   "title": "Álbum",
+   "text": "Al pulsar una foto se abre a tamaño completo.",
    "box": [
     0.0359,
-    0.4656,
+    0.481,
     0.3231,
-    0.156
+    0.1923
    ]
   },
   {
    "image": "03.webp",
-   "title": "La foto",
-   "text": "Descárgala. Y si sale tu hijo o hija y prefieres que no, pídelo desde aquí.",
+   "title": "Foto",
+   "text": "Opciones de la foto: descargarla o solicitar su retirada si aparece tu hijo o hija.",
    "box": [
-    0.0359,
+    0.0863,
     0.5841,
-    0.8427,
+    0.7923,
     0.034
    ]
   }

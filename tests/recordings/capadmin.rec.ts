@@ -34,7 +34,7 @@ test("cap-admin-inicio", async ({ browser }) => {
     "En el campo hoy",
     [
       [inMain(page).getByText(/^Pasar lista$/i), "«Pasar lista» abre la lista del entrenamiento para registrar la asistencia de cada jugador."],
-      [inMain(page).getByText(/^Lista pasada$/i), "«Lista pasada» indica que la asistencia de ese entrenamiento ya está registrada."],
+      [inMain(page).getByRole("link", { name: /Lista pasada/i }), "«Lista pasada» indica que la asistencia de ese entrenamiento ya está registrada."],
     ],
     () => s.top(H(page, /En el campo hoy/i)),
   );
@@ -118,7 +118,7 @@ test("cap-admin-entrenamientos", async ({ browser }) => {
   await s.shot("Calendario semanal", [
     [page.getByRole("link", { name: "Semana siguiente" }), "Las flechas cambian la semana que se muestra."],
     [page.getByRole("navigation", { name: "Filtrar por grupo" }), "Filtra los entrenamientos por equipo."],
-    [inMain(page).locator(`a[href*="/entrenamientos/${sessionId}"]`), "Cada entrenamiento muestra la hora, el campo, el entrenador y los asistentes previstos. Al pulsarlo se abre el detalle."],
+    [inMain(page).locator('a[href*="/entrenamientos/"]').filter({ hasText: /\d{1,2}:\d{2}/ }), "Cada entrenamiento muestra la hora, el campo, el entrenador y los asistentes previstos. Al pulsarlo se abre el detalle."],
   ]);
   await s.shot(
     "Herramientas",

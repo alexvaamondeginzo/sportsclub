@@ -4,8 +4,8 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "El dinero del mes",
-   "text": "Cambia de mes con las flechas.",
+   "title": "Resumen del mes",
+   "text": "Las flechas cambian el mes que se muestra.",
    "box": [
     0.0359,
     0.4562,
@@ -15,8 +15,8 @@
   },
   {
    "image": "01.webp",
-   "title": "El dinero del mes",
-   "text": "Lo que hay que cobrar, lo cobrado y lo vencido sin pagar.",
+   "title": "Resumen del mes",
+   "text": "Resumen del mes: importe a cobrar, importe cobrado e importe vencido sin pagar.",
    "box": [
     0.0376,
     0.6517,
@@ -26,30 +26,30 @@
   },
   {
    "image": "01.webp",
-   "title": "El dinero del mes",
-   "text": "Un cobro suelto a uno o varios jugadores: una licencia, un torneo, material…",
+   "title": "Resumen del mes",
+   "text": "Crea un cobro puntual a uno o varios jugadores, por ejemplo una licencia, un torneo o material.",
    "box": [
-    0.035,
+    0.0359,
     0.2543,
-    0.4197,
+    0.4188,
     0.0719
    ]
   },
   {
    "image": "02.webp",
    "title": "Pagos vencidos",
-   "text": "Quién debe, cuánto y desde qué día.",
+   "text": "Recibos vencidos: jugador, importe y fecha de vencimiento.",
    "box": [
     0.0359,
-    0.1236,
+    0.1177,
     0.4615,
-    0.0447
+    0.0545
    ]
   },
   {
    "image": "03.webp",
    "title": "Pagos del mes",
-   "text": "Quién ha pagado, qué y cómo: transferencia o efectivo.",
+   "text": "Cobros registrados: jugador, concepto y método de pago (transferencia o efectivo).",
    "box": [
     0.0385,
     0.1268,
@@ -60,18 +60,18 @@
   {
    "image": "04.webp",
    "title": "Recibos",
-   "text": "Todos los recibos del mes. Busca y filtra los que están sin pagar o pagados en parte.",
+   "text": "Recibos del mes, con búsqueda y filtro por estado: pendiente, pagado o pago parcial.",
    "box": [
-    0.0436,
+    0.0359,
     0.2231,
-    0.7496,
-    0.0932
+    0.7564,
+    0.1576
    ]
   },
   {
    "image": "05.webp",
    "title": "Tipos de cuota",
-   "text": "Lo que el club cobra cada mes. Se asigna a cada jugador desde su ficha.",
+   "text": "Cuotas del club. A cada jugador se le asigna la suya desde su ficha.",
    "box": [
     0.0385,
     0.2172,
@@ -82,7 +82,7 @@
   {
    "image": "06.webp",
    "title": "Remesas",
-   "text": "Cobra los recibos por domiciliación: la app prepara el fichero SEPA para tu banco.",
+   "text": "Remesas de domiciliación: generan el fichero SEPA que se envía al banco para cobrar los recibos.",
    "box": [
     0.0436,
     0.2231,
@@ -93,18 +93,18 @@
   {
    "image": "07.webp",
    "title": "Gastos",
-   "text": "Lo que paga el club, con su factura. El saldo de la temporada, siempre al día.",
+   "text": "Gastos del club con su factura y saldo de la temporada.",
    "box": [
-    0.0427,
+    0.0359,
     0.2539,
-    0.8,
-    0.1062
+    0.8068,
+    0.1742
    ]
   },
   {
    "image": "08.webp",
    "title": "Ajustes",
-   "text": "Recibos automáticos cada mes, recordatorios por correo a las familias y los datos de los justificantes.",
+   "text": "Configuración de cobros: recibos mensuales automáticos, recordatorios por correo y datos de los justificantes.",
    "box": [
     0.0376,
     0.216,

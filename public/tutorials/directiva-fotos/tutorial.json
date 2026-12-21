@@ -4,46 +4,41 @@
  "steps": [
   {
    "image": "01.webp",
-   "title": "Crea un álbum",
-   "text": "Ponle título, fecha y el equipo al que pertenece, y créalo.",
-   "box": [
-    0.0359,
-    0.8151,
-    0.4085,
-    0.0712
-   ]
+   "title": "Nuevo álbum",
+   "text": "Crea un álbum indicando título, fecha y equipo.",
+   "box": null
   },
   {
    "image": "02.webp",
-   "title": "Sube las fotos",
-   "text": "Elige varias desde el móvil y se suben de una vez, sin los datos de ubicación.",
+   "title": "Subir fotos",
+   "text": "Subida de fotos: permite seleccionar varias a la vez. Se eliminan los datos de ubicación de cada foto.",
    "box": [
     0.0359,
-    0.4652,
+    0.534,
     0.4342,
     0.0719
    ]
   },
   {
    "image": "03.webp",
-   "title": "El álbum",
-   "text": "Los vídeos se añaden con un enlace de YouTube o Vimeo.",
+   "title": "Álbum",
+   "text": "Los vídeos se añaden mediante un enlace de YouTube o Vimeo.",
    "box": [
     0.0359,
-    0.2934,
+    0.3231,
     0.9282,
-    0.0786
+    0.049
    ]
   },
   {
    "image": "03.webp",
-   "title": "El álbum",
-   "text": "Las fotos del álbum. Las familias las ven en la app.",
+   "title": "Álbum",
+   "text": "Fotos del álbum, visibles para las familias en la app.",
    "box": [
     0.0359,
-    0.6301,
+    0.6248,
     0.1915,
-    0.0447
+    0.0545
    ]
   }
  ]
