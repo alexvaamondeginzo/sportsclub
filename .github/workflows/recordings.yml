@@ -68,6 +68,8 @@ jobs:
           for d in */; do
             d=${d%/}
             [ -f "$d/0000.jpg" ] || continue
+            # The tutorials' still captures stay as pictures, without the losses of a video.
+            case "$d" in cap-*) continue ;; esac
             timeout 900 ffmpeg -nostdin -loglevel error -y -framerate 30 -i "$d/%04d.jpg" -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p "$d.mp4"
             rm -rf "$d"
           done
