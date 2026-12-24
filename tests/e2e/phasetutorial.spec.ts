@@ -14,11 +14,25 @@ test("the tutorial opens the first time only, and stays in my account", async ({
   if (resetError) throw resetError;
 
   await login(page, USERS.adminB.email, `${APP}/mi-zona`);
-  const tutorial = page.getByRole("dialog", { name: "Cómo funciona la app" });
-  await expect(tutorial).toBeVisible();
-  while (await tutorial.getByRole("button", { name: "Siguiente" }).count()) await tutorial.getByRole("button", { name: "Siguiente" }).click();
+  const tutorial = page.getByRole("dialog");
+  await expect(tutorial.getByRole("heading", { name: "Aprende la app probándola" })).toBeVisible();
+
+  // One topic, done for real: the invitation.
+  await tutorial.getByRole("button", { name: "Jugadores y familias" }).click();
+  await tutorial.getByRole("button", { name: "Saltar" }).click();
+  await tutorial.getByRole("button", { name: "Crear invitación" }).click();
+  await expect(tutorial.getByRole("status")).toContainText("Caduca a los 7 días");
+  await tutorial.getByRole("button", { name: "Siguiente" }).click();
+
+  // The rest can be skipped.
+  const end = tutorial.getByRole("button", { name: "Entrar en la app" });
+  const skip = tutorial.getByRole("button", { name: "Saltar" });
+  await expect(async () => {
+    if (await skip.isVisible()) await skip.click();
+    await expect(end).toBeVisible({ timeout: 100 });
+  }).toPass({ timeout: 30_000 });
   const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/mi-zona"));
-  await tutorial.getByRole("button", { name: "Terminar" }).click();
+  await end.click();
   await expect(tutorial).toBeHidden();
   await saved;
 

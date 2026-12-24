@@ -380,6 +380,7 @@ body:has(.site) {
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
   }
   .chip-on,
+  .chip-on:hover,
   .chip[aria-current="page"],
   .chip[aria-current="true"] {
     color: var(--background);

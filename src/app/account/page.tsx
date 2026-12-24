@@ -12,7 +12,7 @@ import { initials } from "@/lib/text";
 import { Button } from "@/components/ui/button";
 import { getTenantContext } from "@/core/tenant/context";
 import { OpenTutorial } from "@/modules/tutorials/components/tutorial";
-import { tutorialSteps } from "@/modules/tutorials/steps";
+import { tutorialFor } from "@/modules/tutorials/chapters";
 import { DeleteAccount, LeaveClub, PasswordForm, ProfileForm } from "@/modules/account/components/account-forms";
 
 export const metadata: Metadata = { title: "Mi cuenta" };
@@ -41,7 +41,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
   const weight = (roles: string[] | null) => (roles?.includes("admin") ? 2 : roles?.includes("coach") ? 1 : 0);
   const mainClub = [...(clubs ?? [])].sort((a, b) => weight(b.roles) - weight(a.roles))[0];
   const mainCtx = mainClub ? await getTenantContext(mainClub.slug) : null;
-  const tutorial = mainCtx ? tutorialSteps(mainCtx) : [];
+  const tutorial = mainCtx ? tutorialFor(mainCtx) : null;
 
   return (
     <>
@@ -62,13 +62,13 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
           <ProfileForm fullName={user.fullName} email={user.email} />
         </section>
 
-        {tutorial.length ? (
+        {tutorial ? (
           <section aria-labelledby="tutorial" className="grid max-w-2xl gap-8">
             <h2 id="tutorial" className="text-[clamp(2.25rem,5vw,3.75rem)]">
               Tutorial
             </h2>
             <div>
-              <OpenTutorial steps={tutorial} />
+              <OpenTutorial tutorial={tutorial} />
             </div>
           </section>
         ) : null}

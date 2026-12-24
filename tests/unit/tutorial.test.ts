@@ -1,36 +1,47 @@
-import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { MODULES, type ModuleKey, type Role } from "@/core/auth/roles";
-import type { SportFamily } from "@/core/sports";
-import { tutorialSteps } from "@/modules/tutorials/steps";
+import { SPORTS, sportTerms, type Sport } from "@/core/sports";
+import { tutorialFor } from "@/modules/tutorials/chapters";
 
-const steps = (roles: Role[], family: SportFamily = "team", modules: readonly ModuleKey[] = MODULES) =>
-  tutorialSteps({ roles, modules: new Set(modules), terms: { family } });
+const tutorial = (roles: Role[], sport: Sport = "futbol", modules: readonly ModuleKey[] = MODULES) =>
+  tutorialFor({ roles, sport, modules: new Set(modules), terms: sportTerms(sport) });
+const ids = (t: ReturnType<typeof tutorial>) => t.chapters.map((c) => c.id);
+const kinds = (t: ReturnType<typeof tutorial>) => t.chapters.flatMap((c) => c.scenes.map((s) => s.practice.kind));
 
 describe("the app's tutorial", () => {
-  it("is short for every profile, and every picture exists", () => {
-    for (const role of ["admin", "coach", "player", "guardian"] as const) {
-      const list = steps([role]);
-      expect(list.length).toBeGreaterThan(4);
-      expect(list.length).toBeLessThan(10);
-      for (const s of list) {
-        expect(existsSync(`public/tutorials/${s.image}`), s.image).toBe(true);
-        const [x, y, w, h] = s.box;
-        expect(x + w).toBeLessThanOrEqual(1);
-        expect(y + h).toBeLessThanOrEqual(1);
+  it("has a handful of short topics for every profile and sport", () => {
+    for (const sport of SPORTS) {
+      for (const role of ["admin", "coach", "player", "guardian"] as const) {
+        const { chapters } = tutorial([role], sport);
+        expect(chapters.length).toBeGreaterThan(3);
+        expect(chapters.length).toBeLessThan(9);
+        expect(new Set(chapters.map((c) => c.id)).size).toBe(chapters.length);
+        for (const c of chapters) {
+          expect(c.scenes.length).toBeGreaterThan(0);
+          expect(c.scenes.length).toBeLessThan(3);
+          for (const s of c.scenes) {
+            if (s.practice.kind === "open") expect(s.practice.rows[s.practice.target]).toBeDefined();
+            if (s.practice.kind === "explore") expect(s.practice.cards.length).toBeGreaterThan(0);
+          }
+        }
       }
     }
   });
 
   it("with several roles, shows the one that covers the most", () => {
-    expect(steps(["guardian", "admin"])).toEqual(steps(["admin"]));
-    expect(steps(["player", "coach"])).toEqual(steps(["coach"]));
+    expect(tutorial(["guardian", "admin"])).toEqual(tutorial(["admin"]));
+    expect(tutorial(["player", "coach"])).toEqual(tutorial(["coach"]));
   });
 
   it("leaves out what the club does not use", () => {
-    const titles = (s: { title: string }[]) => s.map((x) => x.title);
-    expect(titles(steps(["guardian"], "team", ["training"]))).not.toContain("Pagos");
-    expect(titles(steps(["admin"], "racket"))).not.toContain("Partidos");
-    expect(titles(steps(["admin"], "team"))).toContain("Partidos");
+    expect(ids(tutorial(["guardian"], "futbol", ["training"]))).not.toContain("pagos");
+    expect(ids(tutorial(["admin"], "padel"))).not.toContain("partidos");
+    expect(kinds(tutorial(["admin"], "padel"))).toContain("book");
+    expect(kinds(tutorial(["admin"], "futbol"))).toContain("live");
+  });
+
+  it("uses the words of the sport", () => {
+    expect(tutorial(["coach"], "baloncesto").words.score.map((s) => s.label)).toContain("Triple");
+    expect(tutorial(["coach"], "futbol").words.score.map((s) => s.label)).toEqual(["Gol"]);
   });
 });

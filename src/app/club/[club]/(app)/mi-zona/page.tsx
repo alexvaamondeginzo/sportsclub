@@ -6,7 +6,7 @@ import { Check, Lock } from "lucide-react";
 import { SectionTitle } from "@/components/layout/page-header";
 import { cn } from "@/lib/utils";
 import { FirstTimeTutorial } from "@/modules/tutorials/components/tutorial";
-import { tutorialSteps } from "@/modules/tutorials/steps";
+import { tutorialFor } from "@/modules/tutorials/chapters";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser, isPlatformAdmin } from "@/core/auth/session";
@@ -68,7 +68,7 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
 
   return (
     <>
-      {user && !user.tutorialSeen ? <FirstTimeTutorial steps={tutorialSteps(ctx)} /> : null}
+      {user && !user.tutorialSeen ? <FirstTimeTutorial tutorial={tutorialFor(ctx)} /> : null}
       {/* The club's crest and its name almost edge to edge, who you are underneath. With a cover photo, the photo
           behind it all, sharp, shaded just enough to read the text, reaching up under the floating bar and fading
           into the page. */}
