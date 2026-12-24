@@ -274,7 +274,7 @@ describe("volcano · tools per person", () => {
       branding: { displayName: "X", logoPath: null, primaryColor: "#000", secondaryColor: "#000", contactEmail: null, contactPhone: null, address: null, website: null, whiteLabel: false },
       billing: null,
     }) as TenantContext;
-  const scope = (c: TenantContext): VolcanoScope => ({ kind: "club", db: {} as Db, user: { id: "u", email: "e", fullName: "" }, ctx: c, now: new Date() });
+  const scope = (c: TenantContext): VolcanoScope => ({ kind: "club", db: {} as Db, user: { id: "u", email: "e", fullName: "", tutorialSeen: true }, ctx: c, now: new Date() });
   const all = ["players", "training", "treasury", "comms", "competitions", "bookings", "tournaments", "volcano"];
 
   it("families get their own tools, not the staff reports", () => {
@@ -299,7 +299,7 @@ describe("volcano · tools per person", () => {
   });
 
   it("the console only sees platform counts", () => {
-    const keys = Object.keys(volcanoTools({ kind: "platform", db: {} as Db, user: { id: "u", email: "e", fullName: "" }, now: new Date() }));
+    const keys = Object.keys(volcanoTools({ kind: "platform", db: {} as Db, user: { id: "u", email: "e", fullName: "", tutorialSeen: true }, now: new Date() }));
     expect(keys).toContain("platform_overview");
     expect(keys).not.toContain("club_overview");
   });

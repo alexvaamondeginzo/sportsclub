@@ -14,7 +14,6 @@ import { OfflineProvider } from "@/modules/offline/components/offline-provider";
 import { BillingNotice } from "@/modules/billing/components/billing-notice";
 import { ClubHeader } from "@/modules/site/components/club-header";
 import { headerMember } from "@/modules/site/member-nav";
-import { TutorialProvider } from "@/modules/tutorials/components/tutorial-context";
 
 /**
  * Tab title, icon and installable app in the club's name — for members
@@ -54,9 +53,7 @@ async function ClubShell({ params, children }: { params: LayoutProps<"/club/[clu
         <ClubHeader slug={ctx.slug} clubName={ctx.branding.displayName} logoUrl={clubAssetUrl(ctx.branding.logoPath)} member={member} />
         <BillingNotice ctx={ctx} />
         <OfflineProvider userId={user?.id ?? null}>
-          <TutorialProvider value={{ base: `/club/${ctx.slug}`, roles: ctx.roles, sport: ctx.sport }}>
-            <main>{children}</main>
-          </TutorialProvider>
+          <main>{children}</main>
         </OfflineProvider>
         {!ctx.branding.whiteLabel ? <ClubCredit /> : null}
       </div>

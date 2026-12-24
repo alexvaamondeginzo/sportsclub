@@ -10,6 +10,9 @@ import { createClient } from "@/core/db/server";
 import { brandStyle } from "@/core/branding/theme";
 import { initials } from "@/lib/text";
 import { Button } from "@/components/ui/button";
+import { getTenantContext } from "@/core/tenant/context";
+import { OpenTutorial } from "@/modules/tutorials/components/tutorial";
+import { tutorialSteps } from "@/modules/tutorials/steps";
 import { DeleteAccount, LeaveClub, PasswordForm, ProfileForm } from "@/modules/account/components/account-forms";
 
 export const metadata: Metadata = { title: "Mi cuenta" };
@@ -34,6 +37,12 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
       ? "Eres la única persona que administra la plataforma: no puedes borrar tu cuenta."
       : null;
 
+  // The tutorial of the club where this person does the most.
+  const weight = (roles: string[] | null) => (roles?.includes("admin") ? 2 : roles?.includes("coach") ? 1 : 0);
+  const mainClub = [...(clubs ?? [])].sort((a, b) => weight(b.roles) - weight(a.roles))[0];
+  const mainCtx = mainClub ? await getTenantContext(mainClub.slug) : null;
+  const tutorial = mainCtx ? tutorialSteps(mainCtx) : [];
+
   return (
     <>
       <AppHeader email={user.email} />
@@ -52,6 +61,17 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
           </h2>
           <ProfileForm fullName={user.fullName} email={user.email} />
         </section>
+
+        {tutorial.length ? (
+          <section aria-labelledby="tutorial" className="grid max-w-2xl gap-8">
+            <h2 id="tutorial" className="text-[clamp(2.25rem,5vw,3.75rem)]">
+              Tutorial
+            </h2>
+            <div>
+              <OpenTutorial steps={tutorial} />
+            </div>
+          </section>
+        ) : null}
 
         <section aria-labelledby="password" className="grid max-w-2xl gap-8">
           <h2 id="password" className="text-[clamp(2.25rem,5vw,3.75rem)]">

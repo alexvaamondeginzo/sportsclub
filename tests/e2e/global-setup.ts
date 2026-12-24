@@ -21,7 +21,8 @@ export default async function globalSetup() {
       email: u.email,
       password: PASSWORD,
       email_confirm: true,
-      user_metadata: { full_name: u.name },
+      // The tutorial would open over every story; its own test (phasetutorial) clears this mark.
+      user_metadata: { full_name: u.name, tutorial_seen: true },
     });
     if (error && !/already/i.test(error.message)) throw error;
   }

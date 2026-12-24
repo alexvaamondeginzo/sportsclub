@@ -5,7 +5,8 @@ import { Suspense } from "react";
 import { Check, Lock } from "lucide-react";
 import { SectionTitle } from "@/components/layout/page-header";
 import { cn } from "@/lib/utils";
-import { TutorialButton } from "@/modules/tutorials/components/tutorial-button";
+import { FirstTimeTutorial } from "@/modules/tutorials/components/tutorial";
+import { tutorialSteps } from "@/modules/tutorials/steps";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS } from "@/core/auth/roles";
 import { getSessionUser, isPlatformAdmin } from "@/core/auth/session";
@@ -67,6 +68,7 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
 
   return (
     <>
+      {user && !user.tutorialSeen ? <FirstTimeTutorial steps={tutorialSteps(ctx)} /> : null}
       {/* The club's crest and its name almost edge to edge, who you are underneath. With a cover photo, the photo
           behind it all, sharp, shaded just enough to read the text, reaching up under the floating bar and fading
           into the page. */}
@@ -97,7 +99,6 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
                 Invitar al equipo
               </Link>
             ) : null}
-            <TutorialButton />
           </div>
         </div>
       </section>

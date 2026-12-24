@@ -72,7 +72,7 @@ export default async function seedDemo() {
     if (error) throw new Error(`recordings: ${what}: ${error.message}`);
   };
   const user = async (email: string, full_name: string) => {
-    const { data, error } = await db.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true, user_metadata: { full_name } });
+    const { data, error } = await db.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true, user_metadata: { full_name, tutorial_seen: true } });
     if (error) throw error;
     return data.user.id;
   };

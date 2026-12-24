@@ -7,6 +7,8 @@ export type SessionUser = {
   id: string;
   email: string;
   fullName: string;
+  /** The app's tutorial opens by itself only until this is true. */
+  tutorialSeen: boolean;
 };
 
 /**
@@ -18,11 +20,12 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getUser();
   if (error || !data.user) return null;
-  const meta = (data.user.user_metadata ?? {}) as { full_name?: unknown };
+  const meta = (data.user.user_metadata ?? {}) as { full_name?: unknown; tutorial_seen?: unknown };
   return {
     id: data.user.id,
     email: data.user.email ?? "",
     fullName: typeof meta.full_name === "string" ? meta.full_name : "",
+    tutorialSeen: meta.tutorial_seen === true,
   };
 });
 

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
-import { TutorialButton } from "@/modules/tutorials/components/tutorial-button";
 
 /** Plain text of a title, to size it: strings, numbers and the children of elements. */
 function textOf(node: React.ReactNode): string {
@@ -53,11 +52,7 @@ export function PageHeader({ title, meta, children }: { title: React.ReactNode; 
         </div>
         {main.length ? <div className="flex flex-wrap gap-3 md:pb-2">{main}</div> : null}
       </div>
-      {/* The section's tutorial goes first among the actions; with none of either, the row disappears. */}
-      <div className="page-actions empty:hidden">
-        <TutorialButton />
-        {rest}
-      </div>
+      {rest.length ? <div className="page-actions empty:hidden">{rest}</div> : null}
     </header>
   );
 }
