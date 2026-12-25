@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { z } from "zod";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { ConfirmButton } from "@/components/forms/confirm-button";
 import { SubmitButton } from "@/components/forms/form-controls";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -148,9 +149,9 @@ async function Album({ params, searchParams }: PageProps<"/club/[club]/fotos/[al
                   <input type="hidden" name="slug" value={hidden.slug} />
                   <input type="hidden" name="albumId" value={hidden.albumId} />
                   <input type="hidden" name="itemId" value={selected.id} />
-                  <SubmitButton variant="ghost" size="sm">
-                    Borrar la foto
-                  </SubmitButton>
+                  <ConfirmButton variant="ghost" question="Desaparece del álbum para todos.">
+                Borrar la foto
+              </ConfirmButton>
                 </form>
               </div>
             </div>

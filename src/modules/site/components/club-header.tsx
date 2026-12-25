@@ -4,29 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-  CalendarDays,
-  Gamepad2,
-  GalleryVerticalEnd,
-  Home,
-  Layers,
-  LayoutGrid,
   LogOut,
-  Megaphone,
   Menu,
   MoreHorizontal,
   Repeat,
   Settings,
-  Shirt,
-  Camera,
   CreditCard,
   ChartColumn,
   ShieldCheck,
-  Trophy,
-  ChartNoAxesColumn,
-  UserCog,
   UserRound,
-  Users,
-  Wallet,
   X,
   Lock,
   ChevronDown,
@@ -44,24 +30,9 @@ import { initials } from "@/lib/text";
 import { cn } from "@/lib/utils";
 import { signOut } from "@/modules/auth/actions";
 import { Volcano } from "@/modules/volcano/components/volcano";
+import { NAV_ICONS } from "../nav-icons";
 
-const ICONS = {
-  home: Home,
-  users: Users,
-  layers: Layers,
-  "user-cog": UserCog,
-  calendar: CalendarDays,
-  wallet: Wallet,
-  megaphone: Megaphone,
-  settings: Settings,
-  court: LayoutGrid,
-  trophy: Trophy,
-  gamepad: Gamepad2,
-  sticker: GalleryVerticalEnd,
-  chart: ChartNoAxesColumn,
-  shirt: Shirt,
-  camera: Camera,
-} as const;
+const ICONS = NAV_ICONS;
 
 export type MemberNavItem = {
   id: string;
@@ -317,8 +288,12 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
               href={i.href}
               onClick={close}
               aria-current={isActive(pathname, i.href, home) ? "page" : undefined}
-              className="display flex items-center gap-3 py-1 text-[1.9rem] leading-tight uppercase aria-[current=page]:text-white not-aria-[current=page]:text-[#c7c7cc]"
+              className="display group flex items-center gap-3 py-1 text-[1.9rem] leading-tight uppercase aria-[current=page]:text-white not-aria-[current=page]:text-[#c7c7cc]"
             >
+              {(() => {
+                const Icon = ICONS[i.icon];
+                return <Icon aria-hidden className="size-6 shrink-0 text-[#8e8e93] group-aria-[current=page]:text-white" strokeWidth={1.75} />;
+              })()}
               {i.label}
               {i.locked ? <LockMark className="size-5" /> : null}
               {i.badge ? <span className="rounded-full bg-[var(--site-brand,#111)] px-2 font-sans text-xs leading-5 text-white">{badgeLabel(i.badge)}</span> : null}

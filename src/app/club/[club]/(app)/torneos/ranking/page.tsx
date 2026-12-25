@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { ListOrdered } from "lucide-react";
 import { BackLink, PageHeader } from "@/components/layout/page-header";
+import { EmptyState } from "@/components/layout/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { requireTournaments } from "@/modules/tournaments/access";
@@ -59,7 +61,7 @@ async function Ranking({
         ))}
       </nav>
       {rows.length === 0 ? (
-        <p className="panel p-8 text-lg text-muted-foreground">Todavía no hay partidos jugados para este ranking.</p>
+        <EmptyState icon={ListOrdered} title="Sin partidos en este ranking">El ranking se calcula con los partidos jugados en los torneos del club.</EmptyState>
       ) : (
         <ol className="border-t border-border">
           {rows.map((r, i) => (

@@ -20,6 +20,7 @@ import { FamilyUpcoming } from "@/modules/training/components/family-upcoming";
 import { FamilyPayments } from "@/modules/treasury/components/family-payments";
 import { UnreadAnnouncements } from "@/modules/announcements/components/unread-announcements";
 import { PREVIEW_SECTIONS, navLabel, visibleNav } from "@/modules/registry";
+import { NAV_ICONS } from "@/modules/site/nav-icons";
 import { HeaderCrest } from "@/modules/site/components/club-header";
 import { HomeToday } from "@/modules/site/components/home-today";
 import { getCoverPhoto } from "@/modules/site/public";
@@ -118,12 +119,14 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
                 .map((entry) => {
                   // Sections in progress: a lock and «Próximamente» for everyone but the platform admins.
                   const locked = !platformAdmin && PREVIEW_SECTIONS.has(entry.id);
+                  const Icon = NAV_ICONS[entry.icon];
                   return (
                     <li key={entry.id}>
                       <Link
                         href={`/club/${ctx.slug}${entry.path}`}
                         className="site-lift flex h-full max-w-full flex-col border-t border-border pt-4 pb-8"
                       >
+                        <Icon aria-hidden className="mb-3 size-7 text-muted-foreground" strokeWidth={1.5} />
                         <span className="display min-w-0 text-[clamp(1.25rem,5.2vw,2.2rem)] break-words">
                           {navLabel(entry, ctx.terms)}
                           {locked ? <Lock aria-hidden className="ml-2 inline size-[0.7em] align-baseline text-muted-foreground" strokeWidth={1.75} /> : null}

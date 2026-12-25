@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { z } from "zod";
 import { BackLink, SectionTitle } from "@/components/layout/page-header";
+import { ConfirmButton } from "@/components/forms/confirm-button";
 import { SubmitButton } from "@/components/forms/form-controls";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ROLE_LABELS, isRole } from "@/core/auth/roles";
 import { createClient } from "@/core/db/server";
@@ -139,9 +139,9 @@ async function Announcement({
             <form action={deleteAnnouncement}>
               <input type="hidden" name="slug" value={hidden.slug} />
               <input type="hidden" name="announcementId" value={hidden.announcementId} />
-              <Button type="submit" variant="ghost">
+              <ConfirmButton variant="ghost" question="Se borra para todos los que lo recibieron.">
                 Borrar aviso
-              </Button>
+              </ConfirmButton>
             </form>
           </div>
         </section>

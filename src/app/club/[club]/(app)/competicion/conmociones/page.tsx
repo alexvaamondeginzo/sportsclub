@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BackLink, HowItWorks, PageHeader, SectionTitle } from "@/components/layout/page-header";
-import { Button } from "@/components/ui/button";
+import { ConfirmButton } from "@/components/forms/confirm-button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { formatDate } from "@/lib/dates";
@@ -95,9 +95,9 @@ async function Concussions({ params }: { params: PageProps<"/club/[club]/competi
             <form action={deleteConcussion}>
               <input type="hidden" name="slug" value={ctx.slug} />
               <input type="hidden" name="concussionId" value={c.id} />
-              <Button type="submit" variant="destructive" size="sm">
+              <ConfirmButton variant="outline" question="No se puede deshacer.">
                 Borrar este registro
-              </Button>
+              </ConfirmButton>
             </form>
           </div>
         </details>

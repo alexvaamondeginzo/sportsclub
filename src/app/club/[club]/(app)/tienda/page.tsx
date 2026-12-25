@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Shirt } from "lucide-react";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { EmptyState } from "@/components/layout/empty-state";
 import { SubmitButton } from "@/components/forms/form-controls";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getSessionUser } from "@/core/auth/session";
@@ -104,7 +106,9 @@ async function Shop({ params }: { params: PageProps<"/club/[club]/tienda">["para
       <section aria-labelledby="t-items" className="grid gap-8">
         <SectionTitle id="t-items">Prendas</SectionTitle>
         {shown.length === 0 ? (
-          <p className="text-muted-foreground">{staff ? "Todavía no hay prendas. Añade la primera abajo." : "El club todavía no tiene prendas a la venta."}</p>
+          <EmptyState icon={Shirt} title={staff ? "Sin prendas" : "Sin prendas a la venta"}>
+            {staff ? "Añade la primera abajo: las familias podrán pedirla desde la app." : "Cuando el club añada prendas, podrás pedirlas desde aquí."}
+          </EmptyState>
         ) : (
           <ul className="grid gap-4 md:grid-cols-2">
             {shown.map((p) => (

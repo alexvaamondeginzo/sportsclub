@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ChartNoAxesColumn } from "lucide-react";
 import { AutoFilterForm } from "@/components/forms/auto-filter-form";
+import { EmptyState } from "@/components/layout/empty-state";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -86,9 +88,9 @@ async function Stats({
       </PageHeader>
 
       {record.played === 0 ? (
-        <p className="panel p-8 text-lg text-muted-foreground">
-          Aún no hay partidos jugados. Cuando apuntéis resultados y estadísticas, aquí aparecerán las gráficas de la temporada.
-        </p>
+        <EmptyState icon={ChartNoAxesColumn} title="Sin partidos jugados">
+          Cuando apuntéis resultados y estadísticas, aquí aparecerán las gráficas de la temporada.
+        </EmptyState>
       ) : (
         <>
           <dl aria-label="Resumen" className="figures">

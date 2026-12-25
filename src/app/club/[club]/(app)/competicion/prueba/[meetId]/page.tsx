@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { X } from "lucide-react";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { ConfirmButton } from "@/components/forms/confirm-button";
 import { PendingButton } from "@/components/forms/form-controls";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { formatDate } from "@/lib/dates";
@@ -211,9 +211,9 @@ async function Meet({
           <form action={deleteMeet}>
             <input type="hidden" name="slug" value={ctx.slug} />
             <input type="hidden" name="meetId" value={m.id} />
-            <Button type="submit" variant="destructive" size="sm">
-              Borrar competición y sus marcas
-            </Button>
+            <ConfirmButton variant="outline" question="Se borran la competición y todas sus marcas.">
+                Borrar competición y sus marcas
+              </ConfirmButton>
           </form>
         </section>
       ) : null}

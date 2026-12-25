@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { z } from "zod";
 import { BackLink, PageHeader } from "@/components/layout/page-header";
-import { Button } from "@/components/ui/button";
+import { ConfirmButton } from "@/components/forms/confirm-button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { deleteBoard } from "@/modules/coach/actions";
@@ -48,9 +48,9 @@ async function Board({
         <form action={deleteBoard}>
           <input type="hidden" name="slug" value={ctx.slug} />
           <input type="hidden" name="boardId" value={board.id} />
-          <Button type="submit" variant="outline">
-            Borrar jugada
-          </Button>
+          <ConfirmButton variant="outline" question="No se puede deshacer.">
+                Borrar jugada
+              </ConfirmButton>
         </form>
       </PageHeader>
       <TacticBoard

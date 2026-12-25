@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { CalendarDays, Medal } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
+import { EmptyState } from "@/components/layout/empty-state";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -145,9 +147,9 @@ async function Games({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
       ) : null}
 
       {list.length === 0 ? (
-        <p className="panel p-8 text-lg text-muted-foreground">
-          Todavía no hay partidos.{manage ? " Crea el primero con «Nuevo partido» y haz la convocatoria." : ""}
-        </p>
+        <EmptyState icon={CalendarDays} title="Sin partidos">
+          {manage ? "Crea el primero con «Nuevo partido» y haz la convocatoria." : "Aquí aparecerán los partidos, las convocatorias y los resultados."}
+        </EmptyState>
       ) : null}
 
       {pending.length > 0 && manage ? (
@@ -228,9 +230,9 @@ async function Meets({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
         </p>
       ) : null}
       {(meets ?? []).length === 0 ? (
-        <p className="panel p-8 text-lg text-muted-foreground">
-          Todavía no hay competiciones.{manage ? " Crea la primera y apunta las marcas de cada deportista." : ""}
-        </p>
+        <EmptyState icon={Medal} title="Sin competiciones">
+          {manage ? "Crea la primera y apunta las marcas de cada deportista." : "Aquí aparecerán las competiciones y los resultados de cada deportista."}
+        </EmptyState>
       ) : (
         <ul className="border-t border-border">
           {(meets ?? []).map((m) => (
