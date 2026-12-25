@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Presentation } from "lucide-react";
 import { BackLink, PageHeader } from "@/components/layout/page-header";
+import { EmptyState } from "@/components/layout/empty-state";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -32,7 +34,7 @@ async function Boards({ params }: { params: PageProps<"/club/[club]/entrenamient
         </Button>
       </PageHeader>
       {(boards ?? []).length === 0 ? (
-        <p className="panel p-8 text-lg text-muted-foreground">Todavía no hay jugadas guardadas.</p>
+        <EmptyState icon={Presentation} title="Sin jugadas guardadas">Las jugadas que guardes en la pizarra aparecerán aquí.</EmptyState>
       ) : (
         <ul className="border-t border-border">
           {(boards ?? []).map((b) => {

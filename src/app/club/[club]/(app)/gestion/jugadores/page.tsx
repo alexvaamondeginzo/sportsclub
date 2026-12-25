@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AutoFilterForm } from "@/components/forms/auto-filter-form";
+import { EmptyState } from "@/components/layout/empty-state";
 import { Suspense } from "react";
-import { Search } from "lucide-react";
+import { Search, SearchX, Users } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -177,25 +178,28 @@ async function Players({
           {filtered ? ` de ${all.length}` : ""}
         </p>
         {rows.length === 0 ? (
-          <div className="panel grid gap-4 p-8">
-            <p className="text-lg">
-              {all.length === 0
-                ? writer
-                  ? "Todavía no hay jugadores. Da de alta el primero o impórtalos desde un Excel."
-                  : `Todavía no tienes jugadores en tus ${ctx.terms.groups.toLowerCase()}.`
-                : "Ningún jugador coincide con los filtros."}
-            </p>
-            {all.length === 0 && writer ? (
-              <div className="flex flex-wrap gap-3">
-                <Button asChild>
-                  <Link href={`${base}/new`}>Nuevo jugador</Link>
-                </Button>
-                <Button asChild variant="outline">
-                  <Link href={`${base}/import`}>Importar</Link>
-                </Button>
-              </div>
-            ) : null}
-          </div>
+          <EmptyState
+            icon={all.length === 0 ? Users : SearchX}
+            title={all.length === 0 ? "Sin jugadores" : "Ningún jugador coincide"}
+            action={
+              all.length === 0 && writer ? (
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Button asChild>
+                    <Link href={`${base}/new`}>Nuevo jugador</Link>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <Link href={`${base}/import`}>Importar desde Excel</Link>
+                  </Button>
+                </div>
+              ) : null
+            }
+          >
+            {all.length === 0
+              ? writer
+                ? "Da de alta el primero o impórtalos todos desde un Excel."
+                : `Cuando haya jugadores en tus ${ctx.terms.groups.toLowerCase()}, aparecerán aquí.`
+              : "Prueba con otro nombre o quita alguno de los filtros."}
+          </EmptyState>
         ) : (
           <Table>
             <TableHeader>

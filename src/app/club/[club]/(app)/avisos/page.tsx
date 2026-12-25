@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Pin } from "lucide-react";
+import { Megaphone, Pin } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
+import { EmptyState } from "@/components/layout/empty-state";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -42,7 +43,7 @@ async function Announcements({ params }: { params: PageProps<"/club/[club]/aviso
       </PageHeader>
 
       {list.length === 0 ? (
-        <p className="panel p-8 text-lg text-muted-foreground">Todavía no hay avisos.</p>
+        <EmptyState icon={Megaphone} title="Sin avisos">Aquí aparecerán los comunicados del club y de los entrenadores.</EmptyState>
       ) : (
         <ul className="border-t border-border">
           {list.map((a) => {

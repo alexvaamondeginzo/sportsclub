@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Timer } from "lucide-react";
 import { AutoFilterForm } from "@/components/forms/auto-filter-form";
+import { EmptyState } from "@/components/layout/empty-state";
 import { BackLink, PageHeader } from "@/components/layout/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -82,7 +84,7 @@ async function Bests({
         ) : null}
       </PageHeader>
       {bests.length === 0 ? (
-        <p className="panel p-8 text-lg text-muted-foreground">Todavía no hay marcas. Se apuntan dentro de cada competición.</p>
+        <EmptyState icon={Timer} title="Sin marcas">Las marcas se apuntan dentro de cada competición y aquí se ve la mejor de cada deportista.</EmptyState>
       ) : (
         <ul className="border-t border-border">
           {bests.map((b) => {

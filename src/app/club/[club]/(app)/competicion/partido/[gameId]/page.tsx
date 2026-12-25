@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BackLink, PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { ConfirmButton } from "@/components/forms/confirm-button";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -221,9 +222,9 @@ async function Game({
           <form action={deleteGame}>
             <input type="hidden" name="slug" value={ctx.slug} />
             <input type="hidden" name="gameId" value={g.id} />
-            <Button type="submit" variant="destructive" size="sm">
-              Borrar partido
-            </Button>
+            <ConfirmButton variant="outline" question="Se borran también su convocatoria y sus estadísticas.">
+                Borrar partido
+              </ConfirmButton>
           </form>
         </section>
       ) : null}

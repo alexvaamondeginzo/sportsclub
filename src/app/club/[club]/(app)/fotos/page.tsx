@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Camera } from "lucide-react";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { EmptyState } from "@/components/layout/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
 import { formatDate } from "@/lib/dates";
@@ -79,9 +80,9 @@ async function Photos({ params }: { params: PageProps<"/club/[club]/fotos">["par
       <section aria-labelledby="t-albums" className="grid gap-6">
         <SectionTitle id="t-albums">Álbumes</SectionTitle>
         {list.length === 0 ? (
-          <p className="text-lg text-muted-foreground">
-            {manage ? "Todavía no hay álbumes. Crea el primero y sube las fotos desde el móvil." : "Todavía no hay fotos de tus equipos."}
-          </p>
+          <EmptyState icon={Camera} title={manage ? "Sin álbumes" : "Sin fotos todavía"}>
+            {manage ? "Crea el primero y sube las fotos desde el móvil." : "Aquí aparecerán los álbumes del club y de tus equipos."}
+          </EmptyState>
         ) : (
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((a) => {

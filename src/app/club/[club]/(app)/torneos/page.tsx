@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Trophy } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
+import { EmptyState } from "@/components/layout/empty-state";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { createClient } from "@/core/db/server";
@@ -67,7 +69,7 @@ async function Tournaments({ params }: { params: PageProps<"/club/[club]/torneos
         </div>
       </PageHeader>
       {active.length === 0 && past.length === 0 ? (
-        <p className="panel p-8 text-lg text-muted-foreground">Todavía no hay torneos.</p>
+        <EmptyState icon={Trophy} title="Sin torneos">Aquí aparecerán los torneos del club, con sus inscripciones, cuadros y resultados.</EmptyState>
       ) : null}
       {active.length > 0 ? <ul className="border-t border-border">{active.map(row)}</ul> : null}
       {past.length > 0 ? (

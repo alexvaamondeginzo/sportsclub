@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Layers } from "lucide-react";
 import { PageHeader, SectionTitle } from "@/components/layout/page-header";
+import { EmptyState } from "@/components/layout/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getSessionUser } from "@/core/auth/session";
 import { createClient } from "@/core/db/server";
@@ -74,7 +76,9 @@ async function Groups({ params }: { params: PageProps<"/club/[club]/gestion/grup
           {manager ? `${ctx.terms.groups} del club` : `Tus ${ctx.terms.groups.toLowerCase()}`} <span className="ml-3 text-muted-foreground">{active.length}</span>
         </SectionTitle>
         {active.length === 0 ? (
-          <p className="text-lg text-muted-foreground">{manager ? `Todavía no hay ${ctx.terms.groups.toLowerCase()}. Crea el primero arriba.` : `Todavía no tienes ${ctx.terms.groups.toLowerCase()} asignados.`}</p>
+          <EmptyState icon={Layers} title={`Sin ${ctx.terms.groups.toLowerCase()}`}>
+            {manager ? "Crea el primero arriba, con su entrenador y su horario." : `Cuando el club te asigne ${ctx.terms.groups.toLowerCase()}, aparecerán aquí.`}
+          </EmptyState>
         ) : (
           <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {active.map((g) => (
