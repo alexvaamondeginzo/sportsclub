@@ -9,7 +9,7 @@ import { SignupClubForm } from "@/modules/billing/components/signup-club-form";
 import { formatEuros } from "@/modules/treasury/money";
 
 export const metadata: Metadata = {
-  title: "Da de alta tu club",
+  title: "Da de alta tu club deportivo",
   description: "Crea tu club en MAGMA y pruébalo gratis: jugadores, entrenamientos, asistencia, cuotas y avisos a las familias.",
 };
 

@@ -3,7 +3,10 @@ import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
 import { VipForm } from "@/modules/vip/components/vip-form";
 
-export const metadata: Metadata = { title: "Web a medida para tu club" };
+export const metadata: Metadata = {
+  title: "Página web a medida para clubes deportivos",
+  description: "Una web hecha para tu club, con tu escudo y tus colores. La hacemos contigo, desde Lanzarote y para clubes de toda Canarias.",
+};
 
 /**
  * MAGMA for VIP clubs: a website made entirely to measure. The club
