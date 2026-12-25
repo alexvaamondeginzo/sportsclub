@@ -1,3 +1,4 @@
 # CodeQL findings reviewed by hand and accepted as false positives.
 # rule<TAB>file<TAB>why
 js/user-controlled-bypass	src/app/auth/confirm/route.ts	The URL parameters only choose which Supabase check to run (code or token_hash); Supabase verifies the token itself, and with no valid token the user is sent to /login?error=link.
+js/client-side-request-forgery	public/sw.js	The "keep-pages" message is only accepted from this same origin, and each URL must be on this origin and match KEEP (training sessions and the live match page) before it is fetched.
