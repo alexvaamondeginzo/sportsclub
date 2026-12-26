@@ -95,8 +95,8 @@ export function GuardianRow({
   const [unlinkState, unlinkAction] = useActionState(unlinkGuardian, null);
   const [confirming, setConfirming] = useState(false);
   return (
-    <li className="grid gap-4 border-b border-border py-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-      <div className="min-w-0">
+    <li className="flex flex-wrap items-center justify-between gap-4 border-b border-border py-6">
+      <div className="min-w-[min(100%,16rem)] flex-1">
         <p className="display text-3xl">{name || email}</p>
         <p className="mt-1 text-muted-foreground">
           {relationship ? RELATIONSHIP_LABELS[relationship] : "Tutor"}, {email}

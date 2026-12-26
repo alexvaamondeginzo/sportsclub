@@ -118,8 +118,8 @@ export function AttendanceTaker({
       </div>
       <ul className="border-t border-border">
         {roster.map((r) => (
-          <li key={r.player_id} className="grid gap-3 border-b border-border py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-            <p className="min-w-0">
+          <li key={r.player_id} className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4">
+            <p className="min-w-[min(100%,14rem)] flex-1">
               <span className="display block truncate text-2xl">
                 {r.last_name}, {r.first_name}
               </span>
@@ -127,7 +127,7 @@ export function AttendanceTaker({
               {r.rsvp === "no" ? <span className="text-sm text-muted-foreground">La familia avisó de que no venía</span> : null}
               {injured[r.player_id] ? <span className="block text-sm text-destructive">{injured[r.player_id]}</span> : null}
             </p>
-            <div role="group" aria-label={`Asistencia de ${r.first_name} ${r.last_name}`} className="grid grid-cols-4 gap-1 md:w-[30rem]">
+            <div role="group" aria-label={`Asistencia de ${r.first_name} ${r.last_name}`} className="grid w-full grid-cols-4 gap-1 md:w-[30rem] md:max-w-full">
               {ATTENDANCE_STATUSES.map((s) => {
                 const on = marks[r.player_id] === s;
                 return (
