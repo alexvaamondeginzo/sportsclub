@@ -8,7 +8,7 @@ test("the admin opens the panel from the home page", async ({ page }) => {
   await login(page, USERS.adminB.email, `${APP}/mi-zona`);
   await page.getByRole("link", { name: /Alertas/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Panel" })).toBeVisible();
-  await expect(page.getByText("Jugadores en activo")).toBeVisible();
+  await expect(page.getByRole("term").filter({ hasText: "Jugadores en activo" })).toBeVisible();
   for (const name of [/Han dejado de venir/, /Recibos atrasados/, /Documentos que caducan/]) {
     await expect(page.getByRole("region", { name })).toBeVisible();
   }

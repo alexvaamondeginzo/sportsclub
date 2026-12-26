@@ -609,26 +609,28 @@ body:has(.site) {
 }
 
 /*
- * Two columns on a computer: the sections of a long page (a player's
- * record, a session, a match) flow down two columns instead of one wide
- * one. Below 1280px they stay one under the other.
+ * Two columns on a computer: a long page (a player's record, a session, a
+ * match) puts its two halves side by side from 1280px; below that they
+ * stay one under the other. Each half is a <div> of sections.
  */
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
+.split > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: inherit;
+}
+.split > div:empty {
+  display: none;
+}
 @media (min-width: 80rem) {
-  .split {
-    display: block;
-    columns: 2;
+  .split:not(:has(> div:empty)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     column-gap: 5rem;
-  }
-  .split > * {
-    break-inside: avoid;
-    margin-bottom: 5rem;
-  }
-  .split > *:last-child {
-    margin-bottom: 0;
   }
 }
 
