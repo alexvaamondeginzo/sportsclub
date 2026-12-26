@@ -45,7 +45,7 @@ async function Subscription({ params, searchParams }: PageProps<"/club/[club]/ge
       <PageHeader title="Suscripción" />
 
       {sp.tarjeta === "1" ? (
-        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_var(--foreground)]">
           Tarjeta guardada. Gracias por confiar en MAGMA. En unos segundos verás aquí la suscripción al día.
         </p>
       ) : null}

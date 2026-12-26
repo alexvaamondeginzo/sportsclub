@@ -12,7 +12,7 @@ const buttonVariants = cva(
         default: "bg-primary text-primary-foreground hover:bg-primary/85",
         destructive: "text-destructive shadow-[inset_0_0_0_1px_var(--destructive)] hover:bg-destructive hover:text-background",
         // Thin white outline that fills on hover.
-        outline: "text-foreground shadow-[inset_0_0_0_1px_rgb(255_255_255_/_0.5)] hover:bg-foreground hover:text-background",
+        outline: "text-foreground shadow-[inset_0_0_0_1px_var(--line-strong)] hover:bg-foreground hover:text-background",
         secondary: "bg-muted text-foreground hover:bg-secondary",
         ghost: "text-muted-foreground hover:text-foreground",
         link: "font-sans text-base font-medium normal-case text-foreground underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground",

@@ -319,6 +319,11 @@ Migración `20261206000100_club_alerts.sql` (solo `club.manage`):
 - `club_growth(club)`: jugadores en activo, al inicio de la temporada (mes de inicio de Pagos → Ajustes), altas y bajas de la temporada y del mes.
 - Pruebas: `supabase/tests/041_club_alerts.test.sql` (11).
 
+Migración `20261226000100_club_evolution.sql` (solo `club.manage`):
+
+- `club_evolution(club)`: los últimos 12 meses (el actual incluido), por mes: jugadores en activo el último día del mes (hoy en el mes en curso), asistencias y plazas de los entrenamientos con lista pasada, y, si el club usa Pagos, lo cargado con vencimiento en el mes (sin anulados ni condonados) y lo cobrado en el mes. Lo pinta el Panel en «Últimos 12 meses»; antes de aplicar la migración el Panel simplemente no muestra las gráficas.
+- Pruebas: `supabase/tests/046_club_evolution.test.sql` (7).
+
 ## Encuestas
 
 Migración `20261205000100_polls.sql`. Una encuesta va siempre dentro de un aviso y hereda su público, su aviso al móvil y su correo.

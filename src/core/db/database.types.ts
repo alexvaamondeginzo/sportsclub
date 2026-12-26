@@ -6365,6 +6365,17 @@ export type Database = {
           reason: string;
         }[];
       };
+      club_evolution: {
+        Args: { p_club: string };
+        Returns: {
+          attended: number;
+          billed_cents: number | null;
+          collected_cents: number | null;
+          expected: number;
+          month: string;
+          players: number;
+        }[];
+      };
       club_growth: {
         Args: { p_club: string };
         Returns: {

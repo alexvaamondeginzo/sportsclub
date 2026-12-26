@@ -71,7 +71,7 @@ async function Batch({ params, searchParams }: PageProps<"/club/[club]/pagos/rem
       </div>
 
       {collected !== null && batch.status === "collected" ? (
-        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_var(--foreground)]">
           Remesa cobrada: {collected} {collected === 1 ? "recibo pagado" : "recibos pagados"}, con su justificante.
         </p>
       ) : null}

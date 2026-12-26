@@ -65,7 +65,7 @@ async function Members({
       </PageHeader>
 
       {removed ? (
-        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_var(--foreground)]">
           La persona se ha quitado del club. Queda constancia en el registro de actividad.
         </p>
       ) : null}

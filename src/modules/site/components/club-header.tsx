@@ -22,6 +22,8 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -31,6 +33,7 @@ import { cn } from "@/lib/utils";
 import { signOut } from "@/modules/auth/actions";
 import { Volcano } from "@/modules/volcano/components/volcano";
 import { NAV_ICONS } from "../nav-icons";
+import { THEME_OPTIONS, ThemeButtons, ThemeSync, useTheme, type ThemeChoice } from "../theme";
 
 const ICONS = NAV_ICONS;
 
@@ -112,6 +115,7 @@ export function ClubHeader({ slug, clubName, logoUrl, member }: Props) {
 
   return (
     <>
+      <ThemeSync />
       <header className="sticky top-0 z-40 flex justify-center px-3 pt-3 text-foreground sm:pt-5 print:hidden">
         <div className="glass-bar flex h-14 max-w-full min-w-0 items-center gap-x-3 rounded-full py-2 pr-2 pl-2 sm:gap-x-5">
           {member.volcano ? (
@@ -169,7 +173,7 @@ function DesktopNav({ items, home, pathname }: { items: MemberNavItem[]; home: s
             key={i.id}
             href={i.href}
             aria-current={active ? "page" : undefined}
-            className={cn("relative flex items-center gap-1.5 py-1 whitespace-nowrap", active ? "text-white" : "text-[#c7c7cc] hover:text-white")}
+            className={cn("relative flex items-center gap-1.5 py-1 whitespace-nowrap", active ? "text-foreground" : "text-[var(--nav-dim)] hover:text-foreground")}
           >
             <NavLabel item={i} />
           </Link>
@@ -177,7 +181,7 @@ function DesktopNav({ items, home, pathname }: { items: MemberNavItem[]; home: s
       })}
       {more.length ? (
         <DropdownMenu>
-          <DropdownMenuTrigger className={cn("flex items-center gap-1 py-1 whitespace-nowrap outline-none", moreActive ? "text-white" : "text-[#c7c7cc] hover:text-white")}>
+          <DropdownMenuTrigger className={cn("flex items-center gap-1 py-1 whitespace-nowrap outline-none", moreActive ? "text-foreground" : "text-[var(--nav-dim)] hover:text-foreground")}>
             Más
             {moreBadge ? <span aria-hidden className="size-1.5 rounded-full bg-[var(--site-brand,#ff6a1a)]" /> : null}
             <ChevronDown aria-hidden className="size-4" />
@@ -198,6 +202,7 @@ function DesktopNav({ items, home, pathname }: { items: MemberNavItem[]; home: s
 }
 
 function AccountMenu({ member }: { member: HeaderMember }) {
+  const [theme, setTheme] = useTheme();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex size-10 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background hover:opacity-90 max-xl:hidden">
@@ -249,6 +254,15 @@ function AccountMenu({ member }: { member: HeaderMember }) {
           </DropdownMenuItem>
         ) : null}
         <DropdownMenuSeparator />
+        <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">Apariencia</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as ThemeChoice)}>
+          {THEME_OPTIONS.map((o) => (
+            <DropdownMenuRadioItem key={o.value} value={o.value} onSelect={(e) => e.preventDefault()}>
+              {o.label}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
         <form action={signOut}>
           <DropdownMenuItem asChild>
             <button type="submit" className="w-full">
@@ -269,7 +283,7 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
       <SheetTrigger className="flex size-10 items-center justify-center rounded-full bg-foreground text-background xl:hidden" aria-label="Menú">
         <Menu aria-hidden className="size-5" />
       </SheetTrigger>
-      <SheetContent side="right" showCloseButton={false} className="site w-full max-w-sm overflow-y-auto border-0 bg-[#0b0b0c] p-6 text-foreground">
+      <SheetContent side="right" showCloseButton={false} className="site w-full max-w-sm overflow-y-auto border-0 bg-background p-6 text-foreground">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <SheetTitle className="display truncate text-3xl text-foreground uppercase">{clubName}</SheetTitle>
@@ -288,11 +302,11 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
               href={i.href}
               onClick={close}
               aria-current={isActive(pathname, i.href, home) ? "page" : undefined}
-              className="display group flex items-center gap-3 py-1 text-[1.9rem] leading-tight uppercase aria-[current=page]:text-white not-aria-[current=page]:text-[#c7c7cc]"
+              className="display group flex items-center gap-3 py-1 text-[1.9rem] leading-tight uppercase aria-[current=page]:text-foreground not-aria-[current=page]:text-[var(--nav-dim)]"
             >
               {(() => {
                 const Icon = ICONS[i.icon];
-                return <Icon aria-hidden className="size-6 shrink-0 text-[#8e8e93] group-aria-[current=page]:text-white" strokeWidth={1.75} />;
+                return <Icon aria-hidden className="size-6 shrink-0 text-[var(--nav-icon)] group-aria-[current=page]:text-foreground" strokeWidth={1.75} />;
               })()}
               {i.label}
               {i.locked ? <LockMark className="size-5" /> : null}
@@ -327,6 +341,10 @@ function MobileMenu({ clubName, member, pathname, home }: { clubName: string; me
               Cambiar de club
             </Link>
           ) : null}
+          <div className="grid gap-2 pt-2">
+            <span className="text-sm text-muted-foreground">Apariencia</span>
+            <ThemeButtons />
+          </div>
           <form action={signOut}>
             <button type="submit" className="text-lg font-semibold text-muted-foreground">
               Cerrar sesión
@@ -361,7 +379,7 @@ function BottomBar({ items, home, pathname }: { items: MemberNavItem[]; home: st
               <Link
                 href={i.href}
                 aria-current={active ? "page" : undefined}
-                className={cn("relative flex min-h-[3.75rem] flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold", active ? "text-white" : "text-[#c7c7cc]")}
+                className={cn("relative flex min-h-[3.75rem] flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold", active ? "text-foreground" : "text-[var(--nav-dim)]")}
               >
                 <Icon aria-hidden className="size-5" strokeWidth={1.5} />
                 <span className={cn("max-w-full truncate px-1", barLabel(i.label).length > 11 && "text-[0.62rem] tracking-tight")}>{barLabel(i.label)}</span>
@@ -392,12 +410,12 @@ function MoreLink({ items, pathname, home }: { items: MemberNavItem[]; pathname:
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className={cn("flex min-h-[3.75rem] w-full flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold", active ? "text-white" : "text-[#c7c7cc]")}
+        className={cn("flex min-h-[3.75rem] w-full flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold", active ? "text-foreground" : "text-[var(--nav-dim)]")}
       >
         <MoreHorizontal aria-hidden className="size-5" strokeWidth={1.5} />
         Más
       </SheetTrigger>
-      <SheetContent side="bottom" className="site rounded-t-3xl border-0 bg-[#0b0b0c] p-6 text-foreground">
+      <SheetContent side="bottom" className="site rounded-t-3xl border-0 bg-background p-6 text-foreground">
         <SheetTitle className="display text-2xl text-foreground uppercase">Más</SheetTitle>
         <SheetDescription className="sr-only">Otras secciones del club</SheetDescription>
         <ul className="mt-4 grid gap-1">

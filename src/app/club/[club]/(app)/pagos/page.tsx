@@ -50,7 +50,7 @@ async function Treasury({
       <div className="page grid gap-10">
         <PageHeader title="Mis pagos" />
         {typeof sp.pago === "string" && PAY_MESSAGES[sp.pago] ? (
-          <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+          <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_var(--foreground)]">
             {PAY_MESSAGES[sp.pago]}
           </p>
         ) : null}

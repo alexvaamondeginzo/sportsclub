@@ -93,7 +93,7 @@ async function Players({
       </PageHeader>
 
       {sp.deleted ? (
-        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_var(--foreground)]">
           Ficha eliminada.
         </p>
       ) : null}

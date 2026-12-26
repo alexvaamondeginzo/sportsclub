@@ -40,7 +40,7 @@ async function Board({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-10">
       <BackLink href={`/club/${ctx.slug}/entrenamientos/pizarra`}>Pizarra</BackLink>
       {nueva ? (
-        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_var(--foreground)]">
           Jugada guardada.
         </p>
       ) : null}

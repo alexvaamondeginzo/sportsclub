@@ -191,7 +191,7 @@ export function FormMessage({ state }: { state: ActionResult<unknown> | null }) 
       role={state.ok ? "status" : "alert"}
       className={cn(
         "flex items-start gap-2 px-4 py-3 text-sm",
-        state.ok ? "text-foreground shadow-[inset_2px_0_0_#fff]" : "text-destructive shadow-[inset_2px_0_0_var(--destructive)]",
+        state.ok ? "text-foreground shadow-[inset_2px_0_0_var(--foreground)]" : "text-destructive shadow-[inset_2px_0_0_var(--destructive)]",
       )}
     >
       {state.ok ? (

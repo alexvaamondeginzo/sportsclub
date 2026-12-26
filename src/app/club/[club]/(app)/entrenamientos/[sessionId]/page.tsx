@@ -71,7 +71,7 @@ async function Session({
       <div className="grid gap-10">
         <BackLink href={`/club/${ctx.slug}/entrenamientos?semana=${day}`}>Entrenamientos</BackLink>
         {created ? (
-          <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+          <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_var(--foreground)]">
             Sesión extra creada.
           </p>
         ) : null}
@@ -92,132 +92,138 @@ async function Session({
         {s.notes && (canManage || canRecord) ? <p className="max-w-3xl text-lg text-foreground/85">Nota: {s.notes}</p> : null}
       </div>
 
-      {canRecord && s.status !== "cancelled" ? (
-        <section aria-labelledby="t-list" className="grid gap-8">
-          <SectionTitle id="t-list">Pasar lista</SectionTitle>
-          <AttendanceTaker slug={ctx.slug} sessionId={s.id} roster={roster ?? []} canAdd={s.status === "scheduled"} injured={injured} />
-        </section>
-      ) : null}
-
-      {!canRecord && canManage && roster ? (
-        <section aria-labelledby="t-roster" className="grid gap-8">
-          <SectionTitle id="t-roster">Convocados</SectionTitle>
-          <ul className="border-t border-border">
-            {roster.map((r) => (
-              <li key={r.player_id} className="flex justify-between border-b border-border py-4">
-                <span className="display text-2xl">
-                  {r.last_name}, {r.first_name}
-                </span>
-                <span className={injured[r.player_id] ? "text-destructive" : "text-muted-foreground"}>
-                  {injured[r.player_id] ?? (r.rsvp === "no" ? "No va" : "Va")}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      {plan && (canManage || plan.items.length > 0) ? (
-        <section aria-labelledby="t-plan" className="grid gap-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <SectionTitle id="t-plan">Plan de la sesión</SectionTitle>
-            {plan.items.length ? (
-              <span className="text-muted-foreground">
-                {totalMinutes(plan.items)} min de {plan.sessionMinutes}
-                {totalMinutes(plan.items) > plan.sessionMinutes ? ", se pasa de tiempo" : ""}
-              </span>
-            ) : null}
-          </div>
-          {plan.items.length === 0 ? (
-            <p className="text-muted-foreground">
-              Todavía no hay plan. Añade ejercicios de la biblioteca o copia el de otra sesión del {ctx.terms.group.toLowerCase()}.
-            </p>
-          ) : (
-            <div className="grid gap-8">
-              {byPhase(plan.items).map((g) => (
-                <div key={g.phase} className="grid gap-2">
-                  <h3 className="display text-2xl">
-                    {PHASE_LABELS[g.phase as Phase]} <span className="text-base text-muted-foreground"> {g.minutes} min</span>
-                  </h3>
-                  <ol className="border-t border-border">
-                    {g.items.map((it) => (
-                      <li key={it.id} className="grid grid-cols-[4rem_minmax(0,1fr)_auto] items-start gap-4 border-b border-border py-4">
-                        <span className="figure text-xl tabular-nums">{it.minutes}′</span>
-                        <span className="min-w-0">
-                          <span className="block font-medium">{it.name}</span>
-                          {it.description ? <span className="block text-sm text-muted-foreground">{it.description}</span> : null}
-                        </span>
-                        {canManage ? (
-                          <span className="flex gap-1">
-                            {(["up", "down"] as const).map((dir) => (
-                              <form key={dir} action={movePlanItem}>
-                                <input type="hidden" name="slug" value={ctx.slug} />
-                                <input type="hidden" name="sessionId" value={s.id} />
-                                <input type="hidden" name="itemId" value={it.id} />
-                                <input type="hidden" name="dir" value={dir} />
-                                <PendingButton
-                                  aria-label={`${dir === "up" ? "Subir" : "Bajar"} ${it.name}`}
-                                  className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
-                                >
-                                  {dir === "up" ? <ArrowUp className="size-4" aria-hidden /> : <ArrowDown className="size-4" aria-hidden />}
-                                </PendingButton>
-                              </form>
-                            ))}
-                            <form action={removePlanItem}>
-                              <input type="hidden" name="slug" value={ctx.slug} />
-                              <input type="hidden" name="sessionId" value={s.id} />
-                              <input type="hidden" name="itemId" value={it.id} />
-                              <PendingButton aria-label={`Quitar ${it.name}`} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
-                                <X className="size-4" aria-hidden />
-                              </PendingButton>
-                            </form>
-                          </span>
-                        ) : (
-                          <span />
-                        )}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
-            </div>
-          )}
-          {canManage ? (
-            <div className="grid gap-8">
-              <PlanItemForm slug={ctx.slug} sessionId={s.id} library={plan.library} />
-              {plan.copyFrom.length ? <CopyPlanForm slug={ctx.slug} sessionId={s.id} sessions={plan.copyFrom} /> : null}
-            </div>
+      <div className="split gap-20">
+        <div>
+          {canRecord && s.status !== "cancelled" ? (
+            <section aria-labelledby="t-list" className="grid gap-8">
+              <SectionTitle id="t-list">Pasar lista</SectionTitle>
+              <AttendanceTaker slug={ctx.slug} sessionId={s.id} roster={roster ?? []} canAdd={s.status === "scheduled"} injured={injured} />
+            </section>
           ) : null}
-        </section>
-      ) : null}
 
-      {!canRecord && !canManage ? <FamilyUpcoming ctx={ctx} /> : null}
+          {!canRecord && canManage && roster ? (
+            <section aria-labelledby="t-roster" className="grid gap-8">
+              <SectionTitle id="t-roster">Convocados</SectionTitle>
+              <ul className="border-t border-border">
+                {roster.map((r) => (
+                  <li key={r.player_id} className="flex justify-between border-b border-border py-4">
+                    <span className="display text-2xl">
+                      {r.last_name}, {r.first_name}
+                    </span>
+                    <span className={injured[r.player_id] ? "text-destructive" : "text-muted-foreground"}>
+                      {injured[r.player_id] ?? (r.rsvp === "no" ? "No va" : "Va")}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
-      {canManage ? (
-        <section aria-labelledby="t-edit" className="grid gap-8">
-          <SectionTitle id="t-edit">Cambiar esta sesión</SectionTitle>
-          <SessionForm
-            place={ctx.terms.place}
-            group={ctx.terms.group}
-            slug={ctx.slug}
-            sessionId={s.id}
-            groups={[]}
-            initial={{
-              groupId: s.group_id,
-              day,
-              startTime: localTime(s.starts_at, ctx.timezone),
-              endTime: localTime(s.ends_at, ctx.timezone),
-              courtId: s.court_id ?? "",
-              coachId: s.coach_member_id ?? "",
-              notes: s.notes ?? "",
-            }}
-            courts={courtOptions(places, s.court_id)}
-            coaches={(staff ?? []).map((m) => ({ value: m.member_id, label: `${m.full_name}, ${isRole(m.role) ? ROLE_LABELS[m.role] : m.role}` }))}
-            submitLabel="Guardar sesión"
-          />
-          <SessionStatusControls slug={ctx.slug} sessionId={s.id} status={s.status} extra={!s.schedule_id} />
-        </section>
-      ) : null}
+        </div>
+        <div>
+          {plan && (canManage || plan.items.length > 0) ? (
+            <section aria-labelledby="t-plan" className="grid gap-8">
+              <div className="flex flex-wrap items-baseline justify-between gap-4">
+                <SectionTitle id="t-plan">Plan de la sesión</SectionTitle>
+                {plan.items.length ? (
+                  <span className="text-muted-foreground">
+                    {totalMinutes(plan.items)} min de {plan.sessionMinutes}
+                    {totalMinutes(plan.items) > plan.sessionMinutes ? ", se pasa de tiempo" : ""}
+                  </span>
+                ) : null}
+              </div>
+              {plan.items.length === 0 ? (
+                <p className="text-muted-foreground">
+                  Todavía no hay plan. Añade ejercicios de la biblioteca o copia el de otra sesión del {ctx.terms.group.toLowerCase()}.
+                </p>
+              ) : (
+                <div className="grid gap-8">
+                  {byPhase(plan.items).map((g) => (
+                    <div key={g.phase} className="grid gap-2">
+                      <h3 className="display text-2xl">
+                        {PHASE_LABELS[g.phase as Phase]} <span className="text-base text-muted-foreground"> {g.minutes} min</span>
+                      </h3>
+                      <ol className="border-t border-border">
+                        {g.items.map((it) => (
+                          <li key={it.id} className="grid grid-cols-[4rem_minmax(0,1fr)_auto] items-start gap-4 border-b border-border py-4">
+                            <span className="figure text-xl tabular-nums">{it.minutes}′</span>
+                            <span className="min-w-0">
+                              <span className="block font-medium">{it.name}</span>
+                              {it.description ? <span className="block text-sm text-muted-foreground">{it.description}</span> : null}
+                            </span>
+                            {canManage ? (
+                              <span className="flex gap-1">
+                                {(["up", "down"] as const).map((dir) => (
+                                  <form key={dir} action={movePlanItem}>
+                                    <input type="hidden" name="slug" value={ctx.slug} />
+                                    <input type="hidden" name="sessionId" value={s.id} />
+                                    <input type="hidden" name="itemId" value={it.id} />
+                                    <input type="hidden" name="dir" value={dir} />
+                                    <PendingButton
+                                      aria-label={`${dir === "up" ? "Subir" : "Bajar"} ${it.name}`}
+                                      className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+                                    >
+                                      {dir === "up" ? <ArrowUp className="size-4" aria-hidden /> : <ArrowDown className="size-4" aria-hidden />}
+                                    </PendingButton>
+                                  </form>
+                                ))}
+                                <form action={removePlanItem}>
+                                  <input type="hidden" name="slug" value={ctx.slug} />
+                                  <input type="hidden" name="sessionId" value={s.id} />
+                                  <input type="hidden" name="itemId" value={it.id} />
+                                  <PendingButton aria-label={`Quitar ${it.name}`} className="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
+                                    <X className="size-4" aria-hidden />
+                                  </PendingButton>
+                                </form>
+                              </span>
+                            ) : (
+                              <span />
+                            )}
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {canManage ? (
+                <div className="grid gap-8">
+                  <PlanItemForm slug={ctx.slug} sessionId={s.id} library={plan.library} />
+                  {plan.copyFrom.length ? <CopyPlanForm slug={ctx.slug} sessionId={s.id} sessions={plan.copyFrom} /> : null}
+                </div>
+              ) : null}
+            </section>
+          ) : null}
+
+          {!canRecord && !canManage ? <FamilyUpcoming ctx={ctx} /> : null}
+
+          {canManage ? (
+            <section aria-labelledby="t-edit" className="grid gap-8">
+              <SectionTitle id="t-edit">Cambiar esta sesión</SectionTitle>
+              <SessionForm
+                place={ctx.terms.place}
+                group={ctx.terms.group}
+                slug={ctx.slug}
+                sessionId={s.id}
+                groups={[]}
+                initial={{
+                  groupId: s.group_id,
+                  day,
+                  startTime: localTime(s.starts_at, ctx.timezone),
+                  endTime: localTime(s.ends_at, ctx.timezone),
+                  courtId: s.court_id ?? "",
+                  coachId: s.coach_member_id ?? "",
+                  notes: s.notes ?? "",
+                }}
+                courts={courtOptions(places, s.court_id)}
+                coaches={(staff ?? []).map((m) => ({ value: m.member_id, label: `${m.full_name}, ${isRole(m.role) ? ROLE_LABELS[m.role] : m.role}` }))}
+                submitLabel="Guardar sesión"
+              />
+              <SessionStatusControls slug={ctx.slug} sessionId={s.id} status={s.status} extra={!s.schedule_id} />
+            </section>
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }

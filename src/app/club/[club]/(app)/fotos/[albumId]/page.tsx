@@ -82,7 +82,7 @@ async function Album({ params, searchParams }: PageProps<"/club/[club]/fotos/[al
       </div>
 
       {sp.retirada === "1" ? (
-        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_var(--foreground)]">
           Hecho: la foto ya no se ve y el club revisará tu petición.
         </p>
       ) : null}

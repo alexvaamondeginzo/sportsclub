@@ -4,6 +4,13 @@
 >
 > **Logo.** `MagmaLogo` (`src/components/brand/magma-logo.tsx`, trazados en `magma-paths.ts`): MAGMA con la **G en naranja** (un anillo abierto cuya barra lleva el **volcán**); con `tagline` añade «gestión de clubes deportivos»; con `mark` dibuja solo la G (icono, favicon). La animación (las letras suben desde el suelo, el anillo naranja se dibuja y el volcán asoma sobre la barra) suena al entrar, en la consola de plataforma, al abrir la app instalada y en el «Con MAGMA» del pie. Respeta «reducir movimiento». Los trazados salen tal cual del pack «MAGMA_logo_final» (originales en `public/brand/`). Los iconos (`src/app/icon.svg`, `apple-icon.png`, `favicon.ico`) son la G naranja sobre negro.
 >
+> **Pulido (diciembre 2026).**
+> - **Modo claro** opcional en la app del club. Cada persona lo elige en su menú, en «Apariencia»: Oscuro (por defecto), Claro o Como el dispositivo. Se guarda en ese dispositivo (`localStorage`, clave `magma-theme`) y un script en `<head>` (`src/modules/site/theme-script.ts`) pone `html[data-theme="light"]` antes de pintar. Los tokens claros están en `globals.css`. En claro, el naranja de texto y foco pasa a `#c2410c` y el color del club usa `--site-brand`. Una zona con foto, como la portada de Inicio, sigue oscura con `.on-dark`. Los colores de líneas y menú son variables (`--line-strong`, `--line-hover`, `--nav-dim`, `--nav-icon`, `--glass`, `--glass-line`): no se escriben a mano.
+> - **Dos columnas en ordenador**: `.split` con dos `<div>` de secciones pone las dos mitades de una ficha larga (jugador, sesión, partido) lado a lado desde 1280 px; si una mitad queda vacía, la otra ocupa todo el ancho.
+> - **Pantallas vacías**: `EmptyState` (icono, título, una frase y, si toca, el botón para empezar).
+> - **Borrar**: `ConfirmButton` pide un segundo toque con una frase de lo que pasa.
+> - **Gráficas del Panel**: `src/components/charts/month-charts.tsx`, sin librerías y con tabla oculta para lectores de pantalla.
+
 > Lo que sigue es la referencia histórica del primer estilo (blanco y negro); los componentes siguen las mismas reglas de forma.
 
 Blanco y negro, inspirado en la web de un gran club de fútbol: muy pocos elementos en pantalla, tipografía condensada enorme en mayúsculas, contornos finos en lugar de cajas grises, y el color del club solo donde identifica al club.

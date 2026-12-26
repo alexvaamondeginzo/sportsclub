@@ -73,7 +73,7 @@ async function Home({ params }: { params: PageProps<"/club/[club]/mi-zona">["par
       {/* The club's crest and its name almost edge to edge, who you are underneath. With a cover photo, the photo
           behind it all, sharp, shaded just enough to read the text, reaching up under the floating bar and fading
           into the page. */}
-      <section className={cn("relative isolate", !cover.url && "studio-light")}>
+      <section className={cn("relative isolate", cover.url ? "on-dark bg-[#0b0b0c] text-foreground" : "studio-light")}>
         {cover.url ? (
           <div aria-hidden className="absolute inset-x-0 -top-[4.25rem] bottom-0 -z-10 overflow-hidden sm:-top-[4.75rem]">
             <Image src={cover.url} alt="" fill preload sizes="100vw" className="object-cover" />

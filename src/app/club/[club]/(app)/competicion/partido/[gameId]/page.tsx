@@ -67,7 +67,7 @@ async function Game({
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-14">
       <BackLink href={`/club/${ctx.slug}/competicion`}>Partidos</BackLink>
       {typeof sp.terminado === "string" ? (
-        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+        <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_var(--foreground)]">
           {sp.terminado === "1"
             ? "Partido terminado: el resultado y las fichas se han rellenado con lo apuntado en directo."
             : "Partido terminado. Alguna ficha no se ha podido rellenar: revisa las estadísticas de abajo."}
@@ -124,110 +124,115 @@ async function Game({
       {sp.creado ? <p role="status" className="panel p-5">Partido creado. Ahora haz la convocatoria.</p> : null}
       {g.notes ? <p className="max-w-3xl text-lg whitespace-pre-line text-muted-foreground">{g.notes}</p> : null}
 
-      {/* Convocatoria: la ve todo el que puede ver a esos jugadores (las familias, la de los suyos). */}
-      <section aria-labelledby="t-callup" className="grid gap-6">
-        <SectionTitle id="t-callup">Convocatoria</SectionTitle>
-        {manage ? (
-          <CallupForm
-            slug={ctx.slug}
-            gameId={g.id}
-            players={(players ?? [])
-              .filter((p) => p.status === "active" || p.status === "trial" || called.some((c) => c.player_id === p.id))
-              .map((p) => ({ id: p.id, name: fullName(p), inGroup: inGroup.has(p.id) }))
-              .sort((x, y) => Number(y.inGroup) - Number(x.inGroup) || x.name.localeCompare(y.name))}
-            called={called.map((c) => c.player_id)}
-            starters={called.filter((c) => c.starter).map((c) => c.player_id)}
-            flags={flagsInfo.flags}
-            blocked={flagsInfo.blocked}
-          />
-        ) : called.length === 0 ? (
-          <p className="text-muted-foreground">Todavía no hay convocatoria{g.status === "scheduled" ? "." : " de los tuyos en este partido."}</p>
-        ) : (
-          <ul className="border-t border-border">
-            {called.map((c) => (
-              <li key={c.player_id} className="flex items-center justify-between gap-4 border-b border-border py-3">
-                <span className="font-medium">{name.get(c.player_id) ?? "Jugador"}</span>
-                <span className="text-sm text-muted-foreground uppercase">{c.starter ? "Titular" : "Convocado"}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <div className="split gap-14">
+        <div>
+          {/* Convocatoria: la ve todo el que puede ver a esos jugadores (las familias, la de los suyos). */}
+          <section aria-labelledby="t-callup" className="grid gap-6">
+            <SectionTitle id="t-callup">Convocatoria</SectionTitle>
+            {manage ? (
+              <CallupForm
+                slug={ctx.slug}
+                gameId={g.id}
+                players={(players ?? [])
+                  .filter((p) => p.status === "active" || p.status === "trial" || called.some((c) => c.player_id === p.id))
+                  .map((p) => ({ id: p.id, name: fullName(p), inGroup: inGroup.has(p.id) }))
+                  .sort((x, y) => Number(y.inGroup) - Number(x.inGroup) || x.name.localeCompare(y.name))}
+                called={called.map((c) => c.player_id)}
+                starters={called.filter((c) => c.starter).map((c) => c.player_id)}
+                flags={flagsInfo.flags}
+                blocked={flagsInfo.blocked}
+              />
+            ) : called.length === 0 ? (
+              <p className="text-muted-foreground">Todavía no hay convocatoria{g.status === "scheduled" ? "." : " de los tuyos en este partido."}</p>
+            ) : (
+              <ul className="border-t border-border">
+                {called.map((c) => (
+                  <li key={c.player_id} className="flex items-center justify-between gap-4 border-b border-border py-3">
+                    <span className="font-medium">{name.get(c.player_id) ?? "Jugador"}</span>
+                    <span className="text-sm text-muted-foreground uppercase">{c.starter ? "Titular" : "Convocado"}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+        <div>
+          {/* Resultado y estadísticas. */}
+          <section aria-labelledby="t-result" className="grid gap-6">
+            <SectionTitle id="t-result">Resultado y estadísticas</SectionTitle>
+            {manage ? (
+              <ResultForm
+                // A fresh form when the match changes elsewhere (live end): the router keeps client state between visits.
+                key={g.live_ended_at ?? "form"}
+                slug={ctx.slug}
+                gameId={g.id}
+                initial={{ status: g.status, scoreFor: g.score_for, scoreAgainst: g.score_against }}
+                scoreWord={word}
+                fields={fields}
+                periodTitle={rule ? `Marcador por ${rule.label.toLowerCase()}` : undefined}
+                periods={
+                  rule
+                    ? Array.from({ length: kind === "basketball" ? 6 : rule.max }, (_, i) => i + 1).map((n) => {
+                        const p = (periodRows ?? []).find((x) => x.period === n);
+                        return { n, label: rule.name(n), scoreFor: p?.score_for ?? null, scoreAgainst: p?.score_against ?? null };
+                      })
+                    : []
+                }
+                scoreFromPeriods={
+                  kind === "volleyball"
+                    ? "Si apuntas los sets, el resultado (3-1, 3-2…) se calcula solo."
+                    : rule
+                      ? "Si apuntas el marcador por partes, el resultado final se suma solo."
+                      : null
+                }
+                rows={called.map((c) => ({
+                  playerId: c.player_id,
+                  name: name.get(c.player_id) ?? "Jugador",
+                  starter: c.starter,
+                  stats: Object.fromEntries(fields.map((f) => [f.column, c[f.column]])),
+                }))}
+              />
+            ) : g.status === "played" && called.length > 0 ? (
+              <ul className="border-t border-border">
+                {called.map((c) => (
+                  <li key={c.player_id} className="flex flex-wrap items-center justify-between gap-4 border-b border-border py-3">
+                    <span className="font-medium">{name.get(c.player_id) ?? "Jugador"}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {fields
+                        .filter((f) => f.column === "minutes" ? c.minutes !== null : (c[f.column] ?? 0) > 0)
+                        .map((f) => `${c[f.column]} ${f.short.toLowerCase()}`)
+                        .join(", ") || "Sin datos"}
+                      {kind === "basketball" || kind === "rugby" ? `, ${c.goals} puntos` : ""}
+                      {kind === "basketball" && c.fouls >= BASKETBALL_FOUL_OUT ? ", eliminado por faltas" : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-muted-foreground">{g.status === "cancelled" ? "Partido suspendido." : "Todavía no se ha jugado."}</p>
+            )}
+          </section>
 
-      {/* Resultado y estadísticas. */}
-      <section aria-labelledby="t-result" className="grid gap-6">
-        <SectionTitle id="t-result">Resultado y estadísticas</SectionTitle>
-        {manage ? (
-          <ResultForm
-            // A fresh form when the match changes elsewhere (live end): the router keeps client state between visits.
-            key={g.live_ended_at ?? "form"}
-            slug={ctx.slug}
-            gameId={g.id}
-            initial={{ status: g.status, scoreFor: g.score_for, scoreAgainst: g.score_against }}
-            scoreWord={word}
-            fields={fields}
-            periodTitle={rule ? `Marcador por ${rule.label.toLowerCase()}` : undefined}
-            periods={
-              rule
-                ? Array.from({ length: kind === "basketball" ? 6 : rule.max }, (_, i) => i + 1).map((n) => {
-                    const p = (periodRows ?? []).find((x) => x.period === n);
-                    return { n, label: rule.name(n), scoreFor: p?.score_for ?? null, scoreAgainst: p?.score_against ?? null };
-                  })
-                : []
-            }
-            scoreFromPeriods={
-              kind === "volleyball"
-                ? "Si apuntas los sets, el resultado (3-1, 3-2…) se calcula solo."
-                : rule
-                  ? "Si apuntas el marcador por partes, el resultado final se suma solo."
-                  : null
-            }
-            rows={called.map((c) => ({
-              playerId: c.player_id,
-              name: name.get(c.player_id) ?? "Jugador",
-              starter: c.starter,
-              stats: Object.fromEntries(fields.map((f) => [f.column, c[f.column]])),
-            }))}
-          />
-        ) : g.status === "played" && called.length > 0 ? (
-          <ul className="border-t border-border">
-            {called.map((c) => (
-              <li key={c.player_id} className="flex flex-wrap items-center justify-between gap-4 border-b border-border py-3">
-                <span className="font-medium">{name.get(c.player_id) ?? "Jugador"}</span>
-                <span className="text-sm text-muted-foreground">
-                  {fields
-                    .filter((f) => f.column === "minutes" ? c.minutes !== null : (c[f.column] ?? 0) > 0)
-                    .map((f) => `${c[f.column]} ${f.short.toLowerCase()}`)
-                    .join(", ") || "Sin datos"}
-                  {kind === "basketball" || kind === "rugby" ? `, ${c.goals} puntos` : ""}
-                  {kind === "basketball" && c.fouls >= BASKETBALL_FOUL_OUT ? ", eliminado por faltas" : ""}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-muted-foreground">{g.status === "cancelled" ? "Partido suspendido." : "Todavía no se ha jugado."}</p>
-        )}
-      </section>
-
-      {manage ? (
-        <section aria-labelledby="t-edit" className="grid gap-6">
-          <SectionTitle id="t-edit">Datos del partido</SectionTitle>
-          <GameForm
-            slug={ctx.slug}
-            groups={(groups ?? []).map((x) => ({ value: x.id, label: x.name }))}
-            groupWord={ctx.terms.group}
-            initial={{ id: g.id, opponent: g.opponent, isHome: g.is_home, day, time, place: g.place, competition: g.competition, groupId: g.group_id, notes: g.notes }}
-          />
-          <form action={deleteGame}>
-            <input type="hidden" name="slug" value={ctx.slug} />
-            <input type="hidden" name="gameId" value={g.id} />
-            <ConfirmButton variant="outline" question="Se borran también su convocatoria y sus estadísticas.">
-                Borrar partido
-              </ConfirmButton>
-          </form>
-        </section>
-      ) : null}
+          {manage ? (
+            <section aria-labelledby="t-edit" className="grid gap-6">
+              <SectionTitle id="t-edit">Datos del partido</SectionTitle>
+              <GameForm
+                slug={ctx.slug}
+                groups={(groups ?? []).map((x) => ({ value: x.id, label: x.name }))}
+                groupWord={ctx.terms.group}
+                initial={{ id: g.id, opponent: g.opponent, isHome: g.is_home, day, time, place: g.place, competition: g.competition, groupId: g.group_id, notes: g.notes }}
+              />
+              <form action={deleteGame}>
+                <input type="hidden" name="slug" value={ctx.slug} />
+                <input type="hidden" name="gameId" value={g.id} />
+                <ConfirmButton variant="outline" question="Se borran también su convocatoria y sus estadísticas.">
+                    Borrar partido
+                  </ConfirmButton>
+              </form>
+            </section>
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }
