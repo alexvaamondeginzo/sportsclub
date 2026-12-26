@@ -37,7 +37,7 @@ function Axis({ points }: { points: MonthPoint[] }) {
     <div className="grid text-center text-[0.7rem] text-muted-foreground" style={{ gridTemplateColumns: `repeat(${points.length}, minmax(0, 1fr))` }} aria-hidden>
       {points.map((p, i) => (
         <span key={p.month} className={cn("truncate", i % 2 === 1 && "max-sm:invisible")}>
-          {monthLabel(p.month)}
+          {MONTHS[Number(p.month.slice(5, 7)) - 1]}
         </span>
       ))}
     </div>

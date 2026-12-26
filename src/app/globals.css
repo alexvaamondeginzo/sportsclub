@@ -678,6 +678,10 @@ html[data-theme="light"] .site ::selection {
   background: #c2410c;
   color: #ffffff;
 }
+/* The MAGMA wordmark of the footer, in black letters. */
+html[data-theme="light"] .site .magma-logo .magma-l:not(.on-dark *) {
+  fill: #0b0b0c;
+}
 /* A dark island in a light page: the home with a cover photo, its text stays white. */
 html[data-theme="light"] .site .on-dark {
   color-scheme: dark;
