@@ -73,7 +73,7 @@ function ClubCredit() {
 function ShellSkeleton() {
   return (
     <div className="min-h-dvh" aria-busy="true">
-      <div className="flex h-20 items-center gap-3 border-b border-border bg-[#0b0b0c] px-5 md:px-8">
+      <div className="flex h-20 items-center gap-3 border-b border-border bg-background px-5 md:px-8">
         <Skeleton className="size-11" />
         <Skeleton className="h-7 w-48" />
       </div>

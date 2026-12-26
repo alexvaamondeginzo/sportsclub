@@ -63,6 +63,14 @@
   --chart-3: #f5b546;
   --chart-4: #8ab4ff;
   --chart-5: #a6a6a6;
+
+  /* Lines and chrome that light mode redraws (see «Light mode» below). */
+  --line-strong: rgb(255 255 255 / 0.5);
+  --line-hover: rgb(255 255 255 / 0.6);
+  --nav-dim: #c7c7cc;
+  --nav-icon: #8e8e93;
+  --glass: rgb(28 28 30 / 0.6);
+  --glass-line: rgb(255 255 255 / 0.12);
 }
 
 @theme inline {
@@ -144,7 +152,7 @@
   button:focus-visible,
   [tabindex]:focus-visible,
   summary:focus-visible {
-    outline: 2px solid #ff6a1a;
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
 }
@@ -192,8 +200,8 @@ body:has(.site) {
   background: none;
 }
 .site select.field option {
-  background: #161618;
-  color: #f7f6f3;
+  background: var(--popover);
+  color: var(--popover-foreground);
 }
 .site-card {
   border-top: 1px solid var(--border);
@@ -210,7 +218,7 @@ body:has(.site) {
   font-size: 0.875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #a1a1a6;
+  color: var(--muted-foreground);
 }
 .site-glass {
   background: rgb(255 255 255 / 0.12);
@@ -308,10 +316,10 @@ body:has(.site) {
   }
   /* The one pane of glass: the bar of each page, floating over it. */
   .glass-bar {
-    background: rgb(28 28 30 / 0.6);
+    background: var(--glass);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
     backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+    box-shadow: inset 0 0 0 1px var(--glass-line);
   }
   /* The other actions: one row of boxes that slides sideways on a phone, and wraps on a computer. */
   .page-actions,
@@ -377,7 +385,7 @@ body:has(.site) {
   }
   .chip:hover {
     color: var(--foreground);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
+    box-shadow: inset 0 0 0 1px var(--line-hover);
   }
   .chip-on,
   .chip-on:hover,
@@ -532,7 +540,7 @@ body:has(.site) {
   .page-actions [data-slot="button"][data-variant="secondary"]:hover {
     color: var(--foreground);
     background: none;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
+    box-shadow: inset 0 0 0 1px var(--line-hover);
   }
   .page-actions [data-slot="button"][aria-current="page"] {
     color: var(--background);
@@ -555,19 +563,19 @@ body:has(.site) {
     transition: border-color 120ms;
   }
   .field:hover {
-    border-bottom-color: rgb(255 255 255 / 0.6);
+    border-bottom-color: var(--line-hover);
   }
   .field:focus-visible {
-    border-bottom-color: #ff6a1a;
-    box-shadow: 0 1px 0 0 #ff6a1a;
+    border-bottom-color: var(--ring);
+    box-shadow: 0 1px 0 0 var(--ring);
     outline: none;
   }
   .field[aria-invalid="true"] {
     border-bottom-color: var(--destructive);
   }
   select.field option {
-    background: #0d0d0d;
-    color: #fff;
+    background: var(--popover);
+    color: var(--popover-foreground);
   }
   /* Same width and side margins as the club header, so content lines up under it. */
   .page {
@@ -598,6 +606,91 @@ body:has(.site) {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/*
+ * Two columns on a computer: the sections of a long page (a player's
+ * record, a session, a match) flow down two columns instead of one wide
+ * one. Below 1280px they stay one under the other.
+ */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 80rem) {
+  .split {
+    display: block;
+    columns: 2;
+    column-gap: 5rem;
+  }
+  .split > * {
+    break-inside: avoid;
+    margin-bottom: 5rem;
+  }
+  .split > *:last-child {
+    margin-bottom: 0;
+  }
+}
+
+/*
+ * Light mode for the club app, chosen by each person in their menu
+ * (Apariencia). Dark stays the default. The script in the root layout
+ * sets html[data-theme="light"] before the first paint.
+ */
+html[data-theme="light"]:has(.site),
+html[data-theme="light"] body:has(.site) {
+  background: #fbfbfa;
+}
+html[data-theme="light"] .site,
+html[data-theme="light"] body:has(.site) {
+  color-scheme: light;
+  --background: #fbfbfa;
+  --foreground: #0b0b0c;
+  --card: #f1f1ef;
+  --card-foreground: #0b0b0c;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0c;
+  --primary: #c2410c;
+  --primary-foreground: #ffffff;
+  --secondary: #ececea;
+  --secondary-foreground: #0b0b0c;
+  --muted: #efefed;
+  --muted-foreground: #5c5c63;
+  --accent: #ececea;
+  --accent-foreground: #0b0b0c;
+  --destructive: #c42b1c;
+  --border: rgb(11 11 12 / 0.12);
+  --input: rgb(11 11 12 / 0.32);
+  --ring: #c2410c;
+  --line-strong: rgb(11 11 12 / 0.45);
+  --line-hover: rgb(11 11 12 / 0.6);
+  --nav-dim: #48484a;
+  --nav-icon: #6e6e73;
+  --glass: rgb(255 255 255 / 0.74);
+  --glass-line: rgb(11 11 12 / 0.09);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+/* The club colour, in its shade that reads on white. */
+html[data-theme="light"] .site {
+  --brand-primary: var(--site-brand, #c2410c);
+}
+html[data-theme="light"] .site ::selection {
+  background: #c2410c;
+  color: #ffffff;
+}
+/* A dark island in a light page: the home with a cover photo, its text stays white. */
+html[data-theme="light"] .site .on-dark {
+  color-scheme: dark;
+  --background: #0b0b0c;
+  --foreground: #f7f6f3;
+  --muted-foreground: #a1a1a6;
+  --border: rgb(247 246 243 / 0.12);
+  --input: rgb(247 246 243 / 0.28);
+  --line-hover: rgb(255 255 255 / 0.6);
+  --primary: #ff6a1a;
+  --primary-foreground: #0b0b0c;
+  --ring: #ff6a1a;
+  color: var(--foreground);
 }
 
 /* Printing (receipts): white paper, no app chrome. */

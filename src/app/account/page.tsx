@@ -50,7 +50,7 @@ async function Account({ searchParams }: { searchParams: PageProps<"/account">["
         <PageHeader title="Mi cuenta" />
 
         {left ? (
-          <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_#fff]">
+          <p role="status" className="px-4 py-3 shadow-[inset_2px_0_0_var(--foreground)]">
             Has salido del club.
           </p>
         ) : null}

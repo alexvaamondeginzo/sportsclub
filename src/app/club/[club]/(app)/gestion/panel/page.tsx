@@ -8,6 +8,7 @@ import { createClient } from "@/core/db/server";
 import { can, requireTenant } from "@/core/tenant/context";
 import { formatDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
+import { MonthBars, MonthLine, MonthPairs, monthLabel } from "@/components/charts/month-charts";
 import { formatEuros } from "@/modules/treasury/money";
 
 export const metadata: Metadata = { title: "Panel" };
@@ -27,9 +28,11 @@ async function Panel({ params }: { params: PageProps<"/club/[club]/gestion/panel
   const ctx = await requireTenant(club);
   if (!can(ctx, "club.manage")) notFound();
   const supabase = await createClient();
-  const [{ data: alerts }, { data: growth }] = await Promise.all([
+  const [{ data: alerts }, { data: growth }, { data: evolution }] = await Promise.all([
     supabase.rpc("club_alerts", { p_club: ctx.clubId }),
     supabase.rpc("club_growth", { p_club: ctx.clubId }).maybeSingle(),
+    // Before its migration is applied this answers with an error: the charts are simply left out.
+    supabase.rpc("club_evolution", { p_club: ctx.clubId }),
   ]);
   const list: Alert[] = alerts ?? [];
   const of = (kind: string) => list.filter((a) => a.kind === kind);
@@ -77,6 +80,8 @@ async function Panel({ params }: { params: PageProps<"/club/[club]/gestion/panel
           ))}
         </dl>
       ) : null}
+
+      {evolution && evolution.length > 0 ? <Evolution rows={evolution} /> : null}
 
       {registrations ? (
         <p className="panel flex flex-wrap items-center justify-between gap-4 p-5 text-lg">
@@ -131,5 +136,51 @@ async function Panel({ params }: { params: PageProps<"/club/[club]/gestion/panel
         </li>
       ))}
     </div>
+  );
+}
+
+type EvolutionRow = { month: string; players: number; attended: number; expected: number; billed_cents: number | null; collected_cents: number | null };
+
+const percent = (n: number) => `${Math.round(n)} %`;
+
+/** The last twelve months: players, attendance and, with Pagos, what was billed and collected. */
+function Evolution({ rows }: { rows: EvolutionRow[] }) {
+  const first = rows[0]!;
+  const last = rows.at(-1)!;
+  const change = last.players - first.players;
+  const attendance = rows.map((r) => ({ month: r.month, value: r.expected > 0 ? (r.attended / r.expected) * 100 : null }));
+  const known = attendance.filter((a) => a.value != null);
+  const average = known.length ? known.reduce((n, a) => n + (a.value ?? 0), 0) / known.length : null;
+  const treasury = rows.every((r) => r.billed_cents != null);
+  const billed = rows.reduce((n, r) => n + (r.billed_cents ?? 0), 0);
+  const collected = rows.reduce((n, r) => n + (r.collected_cents ?? 0), 0);
+  return (
+    <section aria-labelledby="t-evolution" className="grid gap-6">
+      <SectionTitle id="t-evolution">Últimos 12 meses</SectionTitle>
+      <div className="grid gap-x-10 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+        <MonthLine
+          title="Jugadores en activo"
+          points={rows.map((r) => ({ month: r.month, value: r.players }))}
+          note={`${change >= 0 ? "+" : ""}${change} desde ${monthLabel(first.month, true)}`}
+        />
+        <MonthBars
+          title="Asistencia a los entrenamientos"
+          points={attendance}
+          format={percent}
+          max={100}
+          note={average != null ? `Media de ${percent(average)} en los meses con lista pasada` : "Aparece cuando se pase lista en los entrenamientos"}
+        />
+        {treasury ? (
+          <MonthPairs
+            title="Cobros"
+            points={rows.map((r) => ({ month: r.month, a: r.billed_cents ?? 0, b: r.collected_cents ?? 0 }))}
+            format={formatEuros}
+            labels={["Cargado", "Cobrado"]}
+            headline={formatEuros(collected)}
+            note={`cobrados de ${formatEuros(billed)} cargados en el año`}
+          />
+        ) : null}
+      </div>
+    </section>
   );
 }

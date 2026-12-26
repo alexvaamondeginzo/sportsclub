@@ -25,7 +25,7 @@ export function PlayerStatusControl({ slug, playerId, status, name }: { slug: st
         «Baja» guarda la fecha de hoy y conserva la ficha y su historial. Eliminar la ficha es definitivo: úsalo solo si se creó por error o si la familia
         pide que se borren sus datos.
       </p>
-      <div className="grid gap-3 rounded-2xl p-6 shadow-[inset_0_0_0_1px_rgb(255_123_114_/_0.45)]">
+      <div className="grid gap-3 rounded-2xl p-6 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--destructive)_45%,transparent)]">
         {confirming ? (
           <form action={del} className="grid gap-3">
             <input type="hidden" name="slug" value={slug} />

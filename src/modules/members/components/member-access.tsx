@@ -46,7 +46,7 @@ export function MemberAccess({
         </div>
       </div>
 
-      <div className="grid gap-3 rounded-2xl p-6 shadow-[inset_0_0_0_1px_rgb(255_123_114_/_0.45)]">
+      <div className="grid gap-3 rounded-2xl p-6 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--destructive)_45%,transparent)]">
         <FormMessage state={removeState} />
         {confirming ? (
           <form action={removeAction} className="grid gap-3">
